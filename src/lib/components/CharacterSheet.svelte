@@ -5,7 +5,7 @@
 		attacks,
 		type Attacks
 	} from '$lib/rules/characters';
-	import { weaponReach } from '$lib/rules/combat';
+	import { opportunityAttacksPerRound, weaponReach } from '$lib/rules/combat';
 	import type { Ability, Character } from '$lib/engine/types';
 
 	let { character }: { character: Character } = $props();
@@ -111,6 +111,10 @@
 			{:else}
 				<li class="opacity-40">No weapon</li>
 			{/each}
+			<li class="flex justify-between gap-4 total pt-1">
+				<span>Opportunity attacks <span class="text-sm opacity-60">per round</span></span>
+				<span class="font-bold">{opportunityAttacksPerRound(character)}</span>
+			</li>
 		</ul>
 	</section>
 </div>

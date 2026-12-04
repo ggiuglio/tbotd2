@@ -18,6 +18,8 @@ export type TurnState = {
 	actions: Actions;
 	// Meters left in the move action under way, 0 when none is
 	movement: number;
+	// Opportunity attacks each character has made this round, by id; cleared when a new round starts
+	opportunityAttacks: Record<string, number>;
 };
 
 // Rounding slack, so a click right on the edge of the range still counts
@@ -32,7 +34,8 @@ export function startTurns(characters: Character[]): TurnState {
 		current: 0,
 		round: 1,
 		actions: FULL_ACTIONS,
-		movement: 0
+		movement: 0,
+		opportunityAttacks: {}
 	};
 }
 
@@ -40,7 +43,16 @@ export function endTurn(state: TurnState): TurnState {
 	const next = state.current + 1;
 	const fresh = { actions: FULL_ACTIONS, movement: 0 };
 	if (next < state.order.length) return { ...state, current: next, ...fresh };
-	return { ...state, current: 0, round: state.round + 1, ...fresh };
+	return { ...state, current: 0, ...fresh, ...newRound(state) };
+}
+
+function newRound(state: TurnState): Pick<TurnState, 'round' | 'opportunityAttacks'> {
+	return { round: state.round + 1, opportunityAttacks: {} };
+}
+
+export function recordOpportunityAttack(state: TurnState, id: string): TurnState {
+	const made = state.opportunityAttacks;
+	return { ...state, opportunityAttacks: { ...made, [id]: (made[id] ?? 0) + 1 } };
 }
 
 // The block a move uses: the move block first, so the standard one stays free for an action
@@ -89,13 +101,17 @@ export function spendAction(state: TurnState, block: ActionBlock): TurnState {
 	return { ...state, actions: { ...state.actions, [block]: false } };
 }
 
-// Takes a character out of the order, e.g. when it dies; the active character stays active
+// Takes a character out of the order, e.g. when it dies. Another active character stays active;
+// when it is the active one, the next in the order starts its turn
 export function removeFromTurns(state: TurnState, id: string): TurnState {
 	const index = state.order.indexOf(id);
 	if (index === -1) return state;
 	const order = state.order.filter((o) => o !== id);
-	const current = index < state.current ? state.current - 1 : state.current;
-	return { ...state, order, current: order.length ? current % order.length : 0 };
+	if (index < state.current) return { ...state, order, current: state.current - 1 };
+	if (index > state.current) return { ...state, order };
+	const fresh = { actions: FULL_ACTIONS, movement: 0 };
+	if (state.current < order.length) return { ...state, order, ...fresh };
+	return { ...state, order, current: 0, ...fresh, ...newRound(state) };
 }
 
 export function activeId(state: TurnState): string | undefined {

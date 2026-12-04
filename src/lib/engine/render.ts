@@ -14,6 +14,7 @@ export const MOOD_COLOR: Record<Mood, string> = {
 };
 
 const ACTIVE_COLOR = '#f9a825';
+const DEAD_COLOR = '#9e9e9e';
 
 // A circle on the map, in pixels
 export type Area = { center: Point; radius: number };
@@ -128,7 +129,11 @@ export function render(
 	ctx.textBaseline = 'top';
 	for (const character of characters) {
 		const radius = characterRadius(character);
-		const color = character.mood ? MOOD_COLOR[character.mood] : TYPE_COLOR[character.type];
+		const color = character.dead
+			? DEAD_COLOR
+			: character.mood
+				? MOOD_COLOR[character.mood]
+				: TYPE_COLOR[character.type];
 		if (character.id === activeId) {
 			ctx.strokeStyle = ACTIVE_COLOR;
 			ctx.lineWidth = 4;
@@ -141,8 +146,20 @@ export function render(
 		ctx.beginPath();
 		ctx.arc(character.position.x, character.position.y, radius, 0, Math.PI * 2);
 		ctx.stroke();
+		// A cross over the dead
+		if (character.dead) {
+			const arm = radius * 0.6;
+			const { x, y } = character.position;
+			ctx.beginPath();
+			ctx.moveTo(x - arm, y - arm);
+			ctx.lineTo(x + arm, y + arm);
+			ctx.moveTo(x + arm, y - arm);
+			ctx.lineTo(x - arm, y + arm);
+			ctx.stroke();
+		}
 		ctx.fillStyle = color;
-		const label = character.mood ? `${character.name} (${character.mood})` : character.name;
+		const status = character.dead ? 'dead' : character.mood;
+		const label = status ? `${character.name} (${status})` : character.name;
 		ctx.fillText(label, character.position.x, character.position.y + radius + 4);
 	}
 }

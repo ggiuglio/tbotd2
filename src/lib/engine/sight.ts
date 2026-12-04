@@ -44,9 +44,11 @@ export function pick(
 	for (const character of characters) {
 		if (character.id === viewer.id) continue;
 		consider(distance(point, character.position) - characterRadius(character), {
-			description: character.mood
-				? `${character.name}, ${character.description}, looking ${character.mood}`
-				: `${character.name}, ${character.description}`,
+			description: character.dead
+				? `${character.name}, ${character.description}, dead`
+				: character.mood
+					? `${character.name}, ${character.description}, looking ${character.mood}`
+					: `${character.name}, ${character.description}`,
 			point: character.position,
 			character
 		});

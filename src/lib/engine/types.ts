@@ -99,4 +99,7 @@ export type Character = {
 	inventory: Inventory;
 	// NPCs only
 	mood?: Mood;
+	// Set when the HP reach 0: the body stays on the map, out of the turn order, and can no longer act,
+	// be attacked or be talked to
+	dead?: boolean;
 };

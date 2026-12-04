@@ -37,6 +37,9 @@
 		inCombat,
 		areFriends,
 		aimAttack,
+		opportunityAttacks,
+		opportunityAttacksInPlace,
+		type OpportunityAttack,
 		attackBands,
 		type AimedAttack,
 		isDead,
@@ -52,6 +55,7 @@
 		FULL_ACTIONS,
 		movementLeft,
 		quickBlock,
+		recordOpportunityAttack,
 		removeFromTurns,
 		spendAction,
 		spendMovement,
@@ -97,8 +101,8 @@
 			if (!target) return undefined;
 			return usableAttacks(active, target).length > 0 ? actionCursor(mode) : 'not-allowed';
 		}
+		if (mode === 'talk') return target && !target.dead ? actionCursor(mode) : 'not-allowed';
 		if (target) return actionCursor(mode);
-		if (mode === 'talk') return 'not-allowed';
 		return sighting?.object ? actionCursor(mode) : undefined;
 	});
 
@@ -106,7 +110,9 @@
 	let sightBand = $derived.by(() => {
 		const attacker = active;
 		const target = hoveredSighting?.character;
-		if (mode !== 'attack' || !attacker || !target || areFriends(target, attacker)) return undefined;
+		if (mode !== 'attack' || !attacker || !target || target.dead || areFriends(target, attacker)) {
+			return undefined;
+		}
 		if (!heldAttacks(attacker).some((a) => a.weapon.ranged)) return undefined;
 		return band(
 			attacker.position,
@@ -153,7 +159,7 @@
 		const mover = active;
 		if (!moveRange || !mover) return [];
 		return characters.flatMap((c) => {
-			if (c.id === mover.id || areFriends(c, mover)) return [];
+			if (c.id === mover.id || c.dead || areFriends(c, mover)) return [];
 			const reach = menaceReach(c);
 			if (reach === null) return [];
 			return [{ center: c.position, radius: characterRadius(c) + reach * PIXELS_PER_METER }];
@@ -264,6 +270,7 @@
 		if (!active) return;
 		const npc = pick(map, characters, active, target)?.character;
 		if (npc?.type !== 'PNG' || !npc.mood) addLog(active.name, 'finds no one to talk to there');
+		else if (npc.dead) addLog(active.name, `cannot talk to ${npc.name}, who is dead`);
 		else if (!canSeeCharacter(active, npc)) addLog(active.name, `cannot see ${npc.name}`);
 		else addLog(active.name, `talks to ${npc.name}, who is ${npc.mood}`, talkOptions(npc));
 	}
@@ -276,6 +283,10 @@
 		const victim = pick(map, characters, attacker, target)?.character;
 		if (!victim) {
 			addLog(attacker.name, 'finds no one to attack there');
+			return;
+		}
+		if (victim.dead) {
+			addLog(attacker.name, `leaves ${victim.name} alone, already dead`);
 			return;
 		}
 		const held = heldAttacks(attacker);
@@ -294,8 +305,56 @@
 		}
 		spend('standard');
 
+		// Shooting within an enemy's reach gives it an opportunity attack, before the shot
+		if (usable.some((a) => a.weapon.ranged) && !standInPlace(attacker)) return;
+
+		const hurt = resolveAttacks(attacker, victim, usable);
+		characters = characters.map((c) => (c.id === victim.id ? hurt : c));
+		if (isDead(hurt)) die(hurt);
+	}
+
+	// Each enemy given the opportunity strikes in turn, until the target drops; every strike counts towards
+	// the enemy's opportunity attacks this round. Returns the target as left, and the strike that dropped it
+	function sufferOpportunityAttacks(
+		target: Character,
+		opportunities: OpportunityAttack[]
+	): { hurt: Character; fatal?: OpportunityAttack } {
+		let hurt = target;
+		for (const opportunity of opportunities) {
+			turns = recordOpportunityAttack(turns, opportunity.attacker.id);
+			hurt = resolveAttacks(opportunity.attacker, hurt, opportunity.attacks, 'makes an opportunity attack on');
+			if (isDead(hurt)) return { hurt, fatal: opportunity };
+		}
+		return { hurt };
+	}
+
+	// Opportunity attacks on a character doing something where it stands (shooting, equipping) within
+	// enemy reach. Returns whether it survives to carry on
+	function standInPlace(character: Character): boolean {
+		const opportunities = opportunityAttacksInPlace(map, characters, character, turns.opportunityAttacks);
+		if (opportunities.length === 0) return true;
+		const { hurt } = sufferOpportunityAttacks(character, opportunities);
+		characters = characters.map((c) => (c.id === hurt.id ? hurt : c));
+		if (!isDead(hurt)) return true;
+		die(hurt);
+		return false;
+	}
+
+	// The body stays where it fell, out of the turn order
+	function die(character: Character) {
+		turns = removeFromTurns(turns, character.id);
+		addLog(character.name, 'dies');
+	}
+
+	// Rolls each attack in turn until the victim drops, logging every one; returns the victim as left
+	function resolveAttacks(
+		attacker: Character,
+		victim: Character,
+		aimed: AimedAttack[],
+		kind = 'attacks'
+	): Character {
 		let hurt = victim;
-		for (const a of usable) {
+		for (const a of aimed) {
 			if (isDead(hurt)) break;
 			const { check, damage } = rollAttack(a, hurt);
 			hurt = takeAttack(hurt, damage);
@@ -306,20 +365,13 @@
 				a.rangePenalty ? `${a.rangePenalty} range` : '',
 				a.cover ? `${a.coverPenalty} for ${a.cover}/4 cover` : ''
 			].filter(Boolean);
-			const range = penalties.length ? ` (${penalties.join(', ')})` : '';
+			const notes = penalties.length ? ` (${penalties.join(', ')})` : '';
 			addLog(
 				attacker.name,
-				`attacks ${victim.name} with ${a.weapon.name}${range}: ${formatCheck(check, 'AC')}${outcome}`
+				`${kind} ${victim.name} with ${a.weapon.name}${notes}: ${formatCheck(check, 'AC')}${outcome}`
 			);
 		}
-
-		if (isDead(hurt)) {
-			characters = characters.filter((c) => c.id !== victim.id);
-			turns = removeFromTurns(turns, victim.id);
-			addLog(victim.name, 'dies');
-		} else {
-			characters = characters.map((c) => (c.id === victim.id ? hurt : c));
-		}
+		return hurt;
 	}
 
 	// The held weapons that can hit the target, aimed at it: within reach and with no wall between
@@ -348,6 +400,10 @@
 	function chooseTalk(speaker: Character, choice: Extract<Choice, { characterId: string }>): boolean {
 		const npc = characters.find((c) => c.id === choice.characterId);
 		if (!npc?.mood) return false;
+		if (npc.dead) {
+			addLog(speaker.name, `cannot talk to ${npc.name}, who is dead`);
+			return false;
+		}
 		if (!canSeeCharacter(speaker, npc)) {
 			addLog(speaker.name, `cannot see ${npc.name}`);
 			return false;
@@ -457,23 +513,40 @@
 			path = truncatePath(active.position, path, moveLeft * PIXELS_PER_METER);
 			meters = moveLeft;
 		}
-		if (timed) {
-			const next = spendMovement(turns, movement(active), meters);
-			if (!next) {
-				addLog(active.name, `cannot move that far (${meters.toFixed(1)} m)`);
-				return;
-			}
-			turns = next;
+
+		if (timed && !spendMovement(turns, movement(active), meters)) {
+			addLog(active.name, `cannot move that far (${meters.toFixed(1)} m)`);
+			return;
 		}
+
+		// Enemies strike as the mover leaves their reach; dropping to 0 HP stops it where it was hit.
+		// Resolved before the move is shown, so the attacks are logged first
+		const { hurt: mover, fatal } = sufferOpportunityAttacks(
+			active,
+			opportunityAttacks(map, characters, active, path, turns.opportunityAttacks)
+		);
+		const fallen = fatal !== undefined;
+		if (fatal) {
+			path = fatal.travelled > 0 ? truncatePath(active.position, path, fatal.travelled) : [fatal.at];
+			meters = fatal.travelled / PIXELS_PER_METER;
+		}
+		// Only the meters actually walked are spent
+		if (timed) turns = spendMovement(turns, movement(active), meters) ?? turns;
 		const destination = path[path.length - 1];
 		animation = startMove(active, path, performance.now());
-		characters = moveCharacter(characters, active.id, destination);
-		const where = partial
+		const hurt = mover;
+		characters = moveCharacter(
+			characters.map((c) => (c.id === hurt.id ? hurt : c)),
+			active.id,
+			destination
+		);
+		const where = partial || fallen
 			? `towards ${thing ? thing.name : `(${Math.round(target.x)}, ${Math.round(target.y)})`}`
 			: thing
 				? `next to ${thing.name}`
 				: `to (${Math.round(destination.x)}, ${Math.round(destination.y)})`;
 		addLog(active.name, `moves ${where}, ${meters.toFixed(1)} m`);
+		if (fallen) die(hurt);
 	}
 
 	// Equipping a weapon is a quick action, so only on the character's own turn; anything else is free
@@ -489,8 +562,10 @@
 				return;
 			}
 			spend(block);
-			addLog(owner.name, `equips ${equipped.name}`);
 		}
+		// Equipping within an enemy's reach gives it an opportunity attack, before the item is in place
+		if (equipped && timed && !standInPlace(owner)) return;
+		if (equipped) addLog(owner.name, `equips ${equipped.name}`);
 		updateInventory(owner.id, inventory);
 	}
 

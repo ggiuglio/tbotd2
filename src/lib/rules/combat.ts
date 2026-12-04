@@ -1,8 +1,15 @@
 import { characterRadius } from '$lib/engine/characters';
-import { band, distance, PIXELS_PER_METER, pointSegmentDistance } from '$lib/engine/geometry';
+import {
+	band,
+	distance,
+	pathLength,
+	PIXELS_PER_METER,
+	pointSegmentDistance,
+	truncatePath
+} from '$lib/engine/geometry';
 import { wallBetween } from '$lib/engine/sight';
 import type { Character, Cover, GameMap, Item, Point, Reach } from '$lib/engine/types';
-import { attacks, armorClass, type Attack } from './characters';
+import { abilityModifier, attacks, armorClass, type Attack } from './characters';
 import { check, type CheckResult } from './checks';
 import { roll } from './dice';
 
@@ -95,8 +102,9 @@ export function coverBetween(
 	for (const obj of map.objects) {
 		if (obj.cover < FULL_COVER && crosses(obj.center, obj.radius)) quarters += obj.cover;
 	}
+	// A body on the floor gives no cover
 	for (const other of characters) {
-		if (other.id === attacker.id || other.id === target.id) continue;
+		if (other.id === attacker.id || other.id === target.id || other.dead) continue;
 		if (crosses(other.position, characterRadius(other))) quarters += CHARACTER_COVER;
 	}
 	return Math.min(quarters, MAX_PARTIAL_COVER) as Cover;
@@ -107,7 +115,8 @@ export type AimedAttack = Attack & { rangePenalty: number; cover: Cover; coverPe
 
 // Melee hits within the weapon's reach with no wall between the centers, and ignores cover.
 // Ranged hits within three times its range, with the range penalty and -2 per quarter of cover.
-// Null when the weapon cannot hit the target from where the attacker stands, or a ranged attack meets full cover
+// Null when the weapon cannot hit the target from where the attacker stands, a ranged attack meets full cover,
+// or either is dead
 export function aimAttack(
 	map: GameMap,
 	characters: Character[],
@@ -115,6 +124,7 @@ export function aimAttack(
 	target: Character,
 	attack: Attack
 ): AimedAttack | null {
+	if (attacker.dead || target.dead) return null;
 	if (!attack.weapon.ranged) {
 		if (!inMeleeReach(attacker, target, attack.weapon)) return null;
 		if (wallBetween(map, attacker.position, target.position)) return null;
@@ -151,22 +161,24 @@ export function rollAttack(attack: Attack, target: Character): AttackResult {
 	return { check: result, damage: Math.max(0, rolled + attack.damageBonus) };
 }
 
-// An attacked NPC turns hostile, hit or miss
+// An attacked NPC turns hostile, hit or miss; at 0 HP the target is dead
 export function takeAttack(target: Character, damage: number): Character {
+	const current = Math.max(0, target.hp.current - damage);
 	return {
 		...target,
-		hp: { ...target.hp, current: Math.max(0, target.hp.current - damage) },
-		mood: target.mood ? 'hostile' : undefined
+		hp: { ...target.hp, current },
+		mood: target.mood ? 'hostile' : undefined,
+		dead: current <= 0
 	};
 }
 
-// Time is limited only while at least one NPC is hostile
+// Time is limited only while at least one living NPC is hostile
 export function inCombat(characters: Character[]): boolean {
-	return characters.some((c) => c.type === 'PNG' && c.mood === 'hostile');
+	return characters.some((c) => c.type === 'PNG' && c.mood === 'hostile' && !c.dead);
 }
 
 export function isDead(character: Character): boolean {
-	return character.hp.current <= 0;
+	return character.dead === true;
 }
 
 // How far (meters, from the edge) the character threatens: the longest reach of its melee weapons,
@@ -207,4 +219,105 @@ function side(character: Character): Side {
 
 export function areFriends(a: Character, b: Character): boolean {
 	return side(a) === side(b);
+}
+
+// Hostile NPCs against the party: neutral NPCs are no one's enemy
+export function areEnemies(a: Character, b: Character): boolean {
+	const sides = [side(a), side(b)];
+	return sides.includes('party') && sides.includes('hostile');
+}
+
+// How many opportunity attacks a character can make each round: its Dexterity modifier, at least 1
+export function opportunityAttacksPerRound(character: Character): number {
+	return Math.max(1, abilityModifier(character.abilities.dex));
+}
+
+// Opportunity attacks made this round, by character id
+export type OpportunityAttacksMade = Record<string, number>;
+
+// An enemy's attacks on a character that gives it the opportunity
+export type OpportunityAttack = {
+	attacker: Character;
+	attacks: AimedAttack[];
+	// Where the target is hit, and how far along its path it has walked to get there (0 when not moving)
+	at: Point;
+	travelled: number;
+};
+
+// Living enemies of the target that hold a melee weapon and have opportunity attacks left this round,
+// each with its melee attacks
+function opportunists(
+	characters: Character[],
+	target: Character,
+	made: OpportunityAttacksMade
+): { enemy: Character; melee: Attack[] }[] {
+	return characters.flatMap((enemy) => {
+		if (enemy.id === target.id || enemy.dead || !areEnemies(enemy, target)) return [];
+		if ((made[enemy.id] ?? 0) >= opportunityAttacksPerRound(enemy)) return [];
+		const melee = heldAttacks(enemy).filter((a) => !a.weapon.ranged);
+		return melee.length > 0 ? [{ enemy, melee }] : [];
+	});
+}
+
+// The enemy's melee attacks that reach the target standing at the point
+function meleeAt(
+	map: GameMap,
+	characters: Character[],
+	enemy: Character,
+	melee: Attack[],
+	target: Character,
+	at: Point
+): AimedAttack[] {
+	return melee.flatMap((a) => aimAttack(map, characters, enemy, { ...target, position: at }, a) ?? []);
+}
+
+// Shooting a ranged weapon or equipping an item within an enemy's melee reach gives it an opportunity attack,
+// with each melee weapon that reaches
+export function opportunityAttacksInPlace(
+	map: GameMap,
+	characters: Character[],
+	target: Character,
+	made: OpportunityAttacksMade
+): OpportunityAttack[] {
+	return opportunists(characters, target, made).flatMap(({ enemy, melee }) => {
+		const attacks = meleeAt(map, characters, enemy, melee, target, target.position);
+		return attacks.length > 0 ? [{ attacker: enemy, attacks, at: target.position, travelled: 0 }] : [];
+	});
+}
+
+// Pixels between the points checked along a path when looking for where the mover leaves a reach
+const OPPORTUNITY_STEP = 2;
+
+// Walking out of an enemy's melee reach gives it an opportunity attack, made from the last point of the path
+// still in reach with each melee weapon that reached. At most one per enemy for the whole move,
+// in the order they happen along the path
+export function opportunityAttacks(
+	map: GameMap,
+	characters: Character[],
+	mover: Character,
+	path: Point[],
+	made: OpportunityAttacksMade
+): OpportunityAttack[] {
+	const total = pathLength(mover.position, path);
+	const pointAt = (travelled: number) =>
+		travelled === 0 ? mover.position : truncatePath(mover.position, path, travelled).at(-1)!;
+	const result: OpportunityAttack[] = [];
+
+	for (const { enemy, melee } of opportunists(characters, mover, made)) {
+		const aimAt = (at: Point) => meleeAt(map, characters, enemy, melee, mover, at);
+		let last = { at: mover.position, travelled: 0, attacks: aimAt(mover.position) };
+		for (let travelled = OPPORTUNITY_STEP; ; travelled += OPPORTUNITY_STEP) {
+			const step = Math.min(travelled, total);
+			const at = pointAt(step);
+			const attacks = aimAt(at);
+			if (last.attacks.length > 0 && attacks.length === 0) {
+				result.push({ attacker: enemy, ...last });
+				break;
+			}
+			last = { at, travelled: step, attacks };
+			if (step === total) break;
+		}
+	}
+
+	return result.sort((a, b) => a.travelled - b.travelled);
 }

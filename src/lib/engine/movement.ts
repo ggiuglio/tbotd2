@@ -26,8 +26,9 @@ export function fits(map: GameMap, characters: Character[], mover: Character, po
 		if (distance(obj.center, point) < radius + obj.radius) return false;
 	}
 
+	// Bodies on the floor can be walked over
 	for (const other of characters) {
-		if (other.id === mover.id) continue;
+		if (other.id === mover.id || other.dead) continue;
 		if (distance(other.position, point) < radius + characterRadius(other)) return false;
 	}
 
@@ -55,8 +56,9 @@ export function isPathClear(
 		if (pointSegmentDistance(obj.center, from, to) < radius + obj.radius) return false;
 	}
 
+	// Bodies on the floor can be walked over
 	for (const other of characters) {
-		if (other.id === mover.id) continue;
+		if (other.id === mover.id || other.dead) continue;
 		if (pointSegmentDistance(other.position, from, to) < radius + characterRadius(other)) {
 			return false;
 		}
