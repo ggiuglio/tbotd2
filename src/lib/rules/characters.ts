@@ -1,3 +1,4 @@
+import { sizeRadius } from '$lib/engine/characters';
 import type { Character, Item } from '$lib/engine/types';
 
 const BASE_AC = 10;
@@ -74,4 +75,10 @@ function meleeStrength(character: Character, weapon: Item): number {
 	const modifier = abilityModifier(character.abilities.str);
 	if (weapon.type !== 'twoHandedWeapon' || modifier <= 0) return modifier;
 	return Math.floor(modifier * TWO_HANDED_STRENGTH);
+}
+
+// Meters the center travels per move action: the base movement plus the size radius, e.g. 9 + 0.75 = 9.75
+// for a medium character. Adding the radius keeps large creatures from barely moving
+export function movement(character: Character): number {
+	return character.baseMovement + sizeRadius(character.size);
 }

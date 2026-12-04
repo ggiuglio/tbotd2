@@ -1,20 +1,137 @@
 import { characterRadius } from '$lib/engine/characters';
-import { distance } from '$lib/engine/geometry';
-import type { Character } from '$lib/engine/types';
+import { band, distance, PIXELS_PER_METER, pointSegmentDistance } from '$lib/engine/geometry';
+import { wallBetween } from '$lib/engine/sight';
+import type { Character, Cover, GameMap, Item, Point, Reach } from '$lib/engine/types';
 import { attacks, armorClass, type Attack } from './characters';
 import { check, type CheckResult } from './checks';
 import { roll } from './dice';
 
-// How far apart the edges of two characters can be for a melee attack
-const MELEE_REACH = 10;
+// Meters from the attacker's edge to the target's edge
+const REACH_METERS: Record<Reach, number> = {
+	medium: 1.5,
+	long: 3
+};
 
-export function inMeleeReach(attacker: Character, target: Character): boolean {
+// Rounding slack in pixels, so a target right on the edge of the reach still counts
+const REACH_EPSILON = 0.5;
+
+// Bare hands reach as far as a medium weapon
+export function weaponReach(weapon?: Item): number {
+	return REACH_METERS[weapon?.reach ?? 'medium'];
+}
+
+// Pixels between the edges of two characters
+function edgeGap(a: Character, b: Character): number {
+	return distance(a.position, b.position) - characterRadius(a) - characterRadius(b);
+}
+
+// Meters between the edges of two characters, the distance reach and range are measured on
+export function edgeDistance(a: Character, b: Character): number {
+	return edgeGap(a, b) / PIXELS_PER_METER;
+}
+
+export function inMeleeReach(attacker: Character, target: Character, weapon: Item): boolean {
+	return edgeGap(attacker, target) <= weaponReach(weapon) * PIXELS_PER_METER + REACH_EPSILON;
+}
+
+// Attack penalty for each multiple of a ranged weapon's range: none within it, -2 up to twice it,
+// -3 up to three times it. A bow with a 9 m range: 0 up to 9 m, -2 up to 18 m, -3 up to 27 m
+const RANGE_PENALTIES = [0, -2, -3];
+
+// Rounding slack in meters, so a target right on the edge of a range band still counts in it
+const RANGE_EPSILON = 0.02;
+
+// The attack penalty of a ranged weapon at the given meters (edge to edge, see edgeDistance()),
+// or null when the target is beyond three times the range and cannot be hit
+export function rangePenalty(weapon: Item, meters: number): number | null {
+	const range = weapon.range ?? 0;
+	const band = RANGE_PENALTIES.findIndex((_, i) => meters <= range * (i + 1) + RANGE_EPSILON);
+	return band === -1 ? null : RANGE_PENALTIES[band];
+}
+
+// Cover is counted in quarters: full cover (4) stops the attack, otherwise the quarters add up to 3 at most
+const FULL_COVER = 4;
+const MAX_PARTIAL_COVER = 3;
+
+// Attack penalty for each quarter of cover
+const COVER_PENALTY_PER_QUARTER = -2;
+
+// Each character between the attacker and the target gives this much cover
+const CHARACTER_COVER = 1;
+
+// Walls and full-cover objects block the line of sight; partial cover only makes the target harder to hit
+function sightBlocked(map: GameMap, from: Point, to: Point): boolean {
 	return (
-		distance(attacker.position, target.position) -
-			characterRadius(attacker) -
-			characterRadius(target) <=
-		MELEE_REACH
+		wallBetween(map, from, to) ||
+		map.objects.some(
+			(obj) => obj.cover === FULL_COVER && pointSegmentDistance(obj.center, from, to) < obj.radius
+		)
 	);
+}
+
+// Quarters of cover the target has against a ranged attacker.
+// Three lines are checked for walls and full-cover objects: the two edges of the line of sight stripe
+// (see band()) and the line between the centers. Each blocked line is a quarter of cover: one edge is 1/4,
+// one edge and the center 2/4, and all three full cover (4).
+// Then every partial-cover object and every character on the center line adds its cover, up to 3
+export function coverBetween(
+	map: GameMap,
+	characters: Character[],
+	attacker: Character,
+	target: Character
+): Cover {
+	const from = attacker.position;
+	const to = target.position;
+	const [a1, b1, b2, a2] = band(from, characterRadius(attacker), to, characterRadius(target));
+	const blocked = [
+		sightBlocked(map, a1, b1),
+		sightBlocked(map, from, to),
+		sightBlocked(map, a2, b2)
+	].filter(Boolean).length;
+	if (blocked === 3) return FULL_COVER;
+
+	const crosses = (center: Point, radius: number) => pointSegmentDistance(center, from, to) < radius;
+	let quarters = blocked;
+	for (const obj of map.objects) {
+		if (obj.cover < FULL_COVER && crosses(obj.center, obj.radius)) quarters += obj.cover;
+	}
+	for (const other of characters) {
+		if (other.id === attacker.id || other.id === target.id) continue;
+		if (crosses(other.position, characterRadius(other))) quarters += CHARACTER_COVER;
+	}
+	return Math.min(quarters, MAX_PARTIAL_COVER) as Cover;
+}
+
+// An attack aimed at one target: the range and cover penalties are already in its bonus
+export type AimedAttack = Attack & { rangePenalty: number; cover: Cover; coverPenalty: number };
+
+// Melee hits within the weapon's reach with no wall between the centers, and ignores cover.
+// Ranged hits within three times its range, with the range penalty and -2 per quarter of cover.
+// Null when the weapon cannot hit the target from where the attacker stands, or a ranged attack meets full cover
+export function aimAttack(
+	map: GameMap,
+	characters: Character[],
+	attacker: Character,
+	target: Character,
+	attack: Attack
+): AimedAttack | null {
+	if (!attack.weapon.ranged) {
+		if (!inMeleeReach(attacker, target, attack.weapon)) return null;
+		if (wallBetween(map, attacker.position, target.position)) return null;
+		return { ...attack, rangePenalty: 0, cover: 0, coverPenalty: 0 };
+	}
+	const range = rangePenalty(attack.weapon, edgeDistance(attacker, target));
+	if (range === null) return null;
+	const cover = coverBetween(map, characters, attacker, target);
+	if (cover === FULL_COVER) return null;
+	const coverPenalty = cover * COVER_PENALTY_PER_QUARTER;
+	return {
+		...attack,
+		bonus: attack.bonus + range + coverPenalty,
+		rangePenalty: range,
+		cover,
+		coverPenalty
+	};
 }
 
 // Every weapon held attacks: one per hand, or one for a two-handed weapon
@@ -52,15 +169,32 @@ export function isDead(character: Character): boolean {
 	return character.hp.current <= 0;
 }
 
-// Meters around a character's edge it threatens with bare hands or a normal melee weapon
-const MENACE_REACH = 1.5;
-
-// How far (meters, from the edge) the character threatens: bare hands or any melee weapon menace,
-// only ranged weapons in hand menace nothing (null)
+// How far (meters, from the edge) the character threatens: the longest reach of its melee weapons,
+// bare hands when it holds none; only ranged weapons in hand menace nothing (null)
 export function menaceReach(character: Character): number | null {
 	const held = heldAttacks(character);
-	if (held.length > 0 && held.every((a) => a.weapon.ranged)) return null;
-	return MENACE_REACH;
+	if (held.length === 0) return weaponReach();
+	const melee = held.filter((a) => !a.weapon.ranged);
+	if (melee.length === 0) return null;
+	return Math.max(...melee.map((a) => weaponReach(a.weapon)));
+}
+
+// A band around a character, in meters from its edge, and the attack penalty inside it
+export type AttackBand = { meters: number; penalty: number };
+
+// How far the character's held weapons hit: its melee reach (bare hands when it holds nothing),
+// and for each ranged weapon one band per range multiple. Farthest first, so nearer bands draw on top
+export function attackBands(character: Character): AttackBand[] {
+	const bands: AttackBand[] = [];
+	const reach = menaceReach(character);
+	if (reach !== null) bands.push({ meters: reach, penalty: 0 });
+	for (const { weapon } of heldAttacks(character)) {
+		if (!weapon.ranged) continue;
+		RANGE_PENALTIES.forEach((penalty, i) =>
+			bands.push({ meters: (weapon.range ?? 0) * (i + 1), penalty })
+		);
+	}
+	return bands.sort((a, b) => b.meters - a.meters);
 }
 
 // PGs and friendly NPCs are on one side; neutral and hostile NPCs each on their own

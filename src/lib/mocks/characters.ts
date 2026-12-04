@@ -13,7 +13,7 @@ export const characters: Character[] = [
 		level: 3,
 		abilities: { str: 8, dex: 16, con: 12, int: 14, wis: 12, cha: 10 },
 		hp: { current: 20, max: 20 },
-		speed: 9,
+		baseMovement: 9,
 		inventory: inventories.aria
 	},
 	{
@@ -26,7 +26,7 @@ export const characters: Character[] = [
 		level: 3,
 		abilities: { str: 16, dex: 10, con: 16, int: 8, wis: 13, cha: 10 },
 		hp: { current: 31, max: 31 },
-		speed: 7.5,
+		baseMovement: 9,
 		inventory: inventories.borin
 	},
 	{
@@ -35,12 +35,26 @@ export const characters: Character[] = [
 		description: 'a scrawny goblin with yellow eyes and a notched blade',
 		type: 'PNG',
 		size: 'medium',
-		position: { x: 850, y: 1000 },
+		position: { x: 500, y: 330 },
 		level: 1,
 		abilities: { str: 8, dex: 14, con: 10, int: 10, wis: 8, cha: 8 },
 		hp: { current: 7, max: 7 },
-		speed: 9,
+		baseMovement: 6,
 		inventory: inventories.goblin,
+		mood: 'hostile'
+	},
+	{
+		id: 'goblin-pike',
+		name: 'Pike Goblin',
+		description: 'a wiry goblin gripping a pike twice its own height',
+		type: 'PNG',
+		size: 'medium',
+		position: { x: 400, y: 200 },
+		level: 1,
+		abilities: { str: 10, dex: 12, con: 10, int: 8, wis: 8, cha: 8 },
+		hp: { current: 7, max: 7 },
+		baseMovement: 6,
+		inventory: inventories['goblin-pike'],
 		mood: 'hostile'
 	},
 	{
@@ -53,7 +67,7 @@ export const characters: Character[] = [
 		level: 1,
 		abilities: { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10 },
 		hp: { current: 4, max: 4 },
-		speed: 9,
+		baseMovement: 9,
 		inventory: inventories.innkeeper,
 		mood: 'neutral'
 	}

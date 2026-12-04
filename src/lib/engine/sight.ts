@@ -57,9 +57,11 @@ export function pick(
 
 // Walls block sight, except the one being looked at
 export function canSee(map: GameMap, viewer: Character, sighting: Sighting): boolean {
-	return !map.walls.some(
-		(wall) =>
-			wall !== sighting.wall &&
-			segmentsCross(viewer.position, sighting.point, wall.from, wall.to)
-	);
+	return !wallBetween(map, viewer.position, sighting.point, sighting.wall);
 }
+
+// Some wall crosses the line between the two points, apart from the one left out
+export function wallBetween(map: GameMap, from: Point, to: Point, except?: Wall): boolean {
+	return map.walls.some((wall) => wall !== except && segmentsCross(from, to, wall.from, wall.to));
+}
+

@@ -1,6 +1,6 @@
 import type { Point } from './types';
 
-// Map scale: a medium character (40 pixels wide) takes about a meter and a half
+// Map scale: a medium character (0.75 m radius) is 37.5 pixels wide
 export const PIXELS_PER_METER = 25;
 
 export function distance(a: Point, b: Point): number {
@@ -71,4 +71,27 @@ export function segmentsCross(a: Point, b: Point, c: Point, d: Point): boolean {
 
 function cross(o: Point, a: Point, b: Point): number {
 	return (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
+}
+
+// The strip between two circles: the two lines joining the opposite sides of the circles,
+// at right angles to the line between the centers. Its four corners, in drawing order
+export function band(a: Point, radiusA: number, b: Point, radiusB: number): Point[] {
+	const length = distance(a, b) || 1;
+	// Unit vector at right angles to a -> b
+	const nx = -(b.y - a.y) / length;
+	const ny = (b.x - a.x) / length;
+	return [
+		{ x: a.x + nx * radiusA, y: a.y + ny * radiusA },
+		{ x: b.x + nx * radiusB, y: b.y + ny * radiusB },
+		{ x: b.x - nx * radiusB, y: b.y - ny * radiusB },
+		{ x: a.x - nx * radiusA, y: a.y - ny * radiusA }
+	];
+}
+
+// Evenly spaced points on a circle, starting from the right and going around
+export function pointsAround(center: Point, radius: number, count: number): Point[] {
+	return Array.from({ length: count }, (_, i) => {
+		const angle = (i / count) * Math.PI * 2;
+		return { x: center.x + Math.cos(angle) * radius, y: center.y + Math.sin(angle) * radius };
+	});
 }

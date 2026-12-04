@@ -7,7 +7,18 @@ const ariaShortbow: Item = {
 	quantity: 1,
 	weight: 2,
 	ranged: true,
+	range: 9,
 	damage: { count: 1, sides: 6 }
+};
+
+const goblinPike: Item = {
+	id: 'pike',
+	name: 'Pike',
+	type: 'twoHandedWeapon',
+	quantity: 1,
+	weight: 18,
+	reach: 'long',
+	damage: { count: 1, sides: 10 }
 };
 
 // Temporary hardcoded inventories, keyed by character id
@@ -42,9 +53,18 @@ export const inventories: Record<string, Inventory> = {
 			body: { id: 'leather-armor', name: 'Leather Armor', type: 'armor', quantity: 1, weight: 10, armorClassBonus: 1 }
 		},
 		carried: [
-			{ id: 'shortbow', name: 'Shortbow', type: 'twoHandedWeapon', quantity: 1, weight: 2, ranged: true, damage: { count: 1, sides: 6 } },
+			{ id: 'shortbow', name: 'Shortbow', type: 'twoHandedWeapon', quantity: 1, weight: 2, ranged: true, range: 9, damage: { count: 1, sides: 6 } },
 			{ id: 'arrow', name: 'Arrow', type: 'miscellanea', quantity: 10, weight: 0.05 }
 		]
+	},
+	'goblin-pike': {
+		equipped: {
+			// A two-handed weapon fills both hands
+			rightHand: goblinPike,
+			leftHand: goblinPike,
+			body: { id: 'leather-armor', name: 'Leather Armor', type: 'armor', quantity: 1, weight: 10, armorClassBonus: 1 }
+		},
+		carried: []
 	},
 	innkeeper: {
 		equipped: {},

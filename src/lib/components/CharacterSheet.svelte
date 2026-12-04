@@ -1,5 +1,11 @@
 <script lang="ts">
-	import { abilityModifier, armorClassBreakdown, attacks, type Attacks } from '$lib/rules/characters';
+	import {
+		abilityModifier,
+		armorClassBreakdown,
+		attacks,
+		type Attacks
+	} from '$lib/rules/characters';
+	import { weaponReach } from '$lib/rules/combat';
 	import type { Ability, Character } from '$lib/engine/types';
 
 	let { character }: { character: Character } = $props();
@@ -38,10 +44,10 @@
 <div class="space-y-6">
 	<div>
 		<div class="text-3xl font-bold">{character.name}</div>
-		<div class="opacity-70">Level {character.level} · {character.type} · {character.size}</div>
+		<div class="opacity-70">Level {character.level} · {character.type}</div>
 	</div>
 
-	<dl class="grid grid-cols-3 gap-3 text-center">
+	<dl class="grid grid-cols-2 gap-3 text-center sm:grid-cols-4">
 		<div class="stat">
 			<dt>HP</dt>
 			<dd>{character.hp.current}/{character.hp.max}</dd>
@@ -51,8 +57,12 @@
 			<dd>{ac.total}</dd>
 		</div>
 		<div class="stat">
-			<dt>Speed</dt>
-			<dd>{character.speed} m</dd>
+			<dt>Size</dt>
+			<dd class="capitalize">{character.size}</dd>
+		</div>
+		<div class="stat">
+			<dt>Movement</dt>
+			<dd>{character.baseMovement} m</dd>
 		</div>
 	</dl>
 
@@ -94,7 +104,7 @@
 				<li class="flex justify-between gap-4">
 					<span>
 						{weapon.name}
-						<span class="text-sm opacity-60">{label} · {weapon.ranged ? 'ranged' : 'melee'}</span>
+						<span class="text-sm opacity-60">{label} · {weapon.ranged ? 'ranged' : `melee ${weaponReach(weapon)} m`}</span>
 					</span>
 					<span class="font-bold">{signed(bonus)}</span>
 				</li>

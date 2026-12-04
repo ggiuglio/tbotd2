@@ -21,13 +21,27 @@ export type Area = { center: Point; radius: number };
 // How far the active character can still move
 export type MoveRange = Area;
 
+// How far the active character's attacks hit, and the attack penalty there
+export type AttackArea = Area & { penalty: number };
+
+// Fill opacity by attack penalty: the bigger the penalty, the lighter the shade
+const ATTACK_SHADE: Record<number, number> = {
+	0: 0.3,
+	[-2]: 0.17,
+	[-3]: 0.07
+};
+
 export function render(
 	ctx: CanvasRenderingContext2D,
 	map: GameMap,
 	characters: Character[],
 	activeId?: string,
 	moveRange?: MoveRange,
-	menaceAreas: Area[] = []
+	menaceAreas: Area[] = [],
+	// How far the active character's attacks hit, farthest first
+	attackAreas: AttackArea[] = [],
+	// The line of sight from a ranged attacker to the enemy under the mouse: the corners of the strip
+	sightBand?: Point[]
 ) {
 	ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 
@@ -56,6 +70,19 @@ export function render(
 		ctx.setLineDash([]);
 	}
 
+	// Each area is a disc: nearer ones draw on top of farther ones, and without a penalty is the darkest
+	for (const area of attackAreas) {
+		ctx.beginPath();
+		ctx.arc(area.center.x, area.center.y, area.radius, 0, Math.PI * 2);
+		ctx.fillStyle = `rgba(249, 168, 37, ${ATTACK_SHADE[area.penalty] ?? ATTACK_SHADE[0]})`;
+		ctx.fill();
+		ctx.strokeStyle = 'rgba(249, 168, 37, 0.8)';
+		ctx.lineWidth = 2;
+		ctx.setLineDash([6, 4]);
+		ctx.stroke();
+		ctx.setLineDash([]);
+	}
+
 	ctx.strokeStyle = '#333';
 	ctx.lineWidth = 4;
 	ctx.lineCap = 'round';
@@ -71,6 +98,27 @@ export function render(
 	for (const obj of map.objects) {
 		ctx.beginPath();
 		ctx.arc(obj.center.x, obj.center.y, obj.radius, 0, Math.PI * 2);
+		ctx.stroke();
+	}
+
+	if (sightBand) {
+		const [a1, b1, b2, a2] = sightBand;
+		ctx.beginPath();
+		ctx.moveTo(a1.x, a1.y);
+		ctx.lineTo(b1.x, b1.y);
+		ctx.lineTo(b2.x, b2.y);
+		ctx.lineTo(a2.x, a2.y);
+		ctx.closePath();
+		ctx.fillStyle = 'rgba(30, 136, 229, 0.15)';
+		ctx.fill();
+		// The two edges
+		ctx.strokeStyle = 'rgba(30, 136, 229, 0.9)';
+		ctx.lineWidth = 1.5;
+		ctx.beginPath();
+		ctx.moveTo(a1.x, a1.y);
+		ctx.lineTo(b1.x, b1.y);
+		ctx.moveTo(a2.x, a2.y);
+		ctx.lineTo(b2.x, b2.y);
 		ctx.stroke();
 	}
 

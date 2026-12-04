@@ -1,5 +1,6 @@
 <script lang="ts">
 	import ActionPanel, { type ActionMode } from '$lib/components/ActionPanel.svelte';
+	import { actionCursor } from '$lib/components/actionIcons';
 	import CharacterSheet from '$lib/components/CharacterSheet.svelte';
 	import LifeGauge from '$lib/components/LifeGauge.svelte';
 	import InventoryPanel from '$lib/components/Inventory.svelte';
@@ -19,8 +20,9 @@
 	import { findPath, findPathNextTo, isNextTo } from '$lib/engine/pathfinding';
 	import { canSee, pick } from '$lib/engine/sight';
 	import { characterRadius } from '$lib/engine/characters';
-	import { pathLength, PIXELS_PER_METER, truncatePath } from '$lib/engine/geometry';
+	import { band, pathLength, PIXELS_PER_METER, truncatePath } from '$lib/engine/geometry';
 	import { npcTurn } from '$lib/rules/npc';
+	import { movement } from '$lib/rules/characters';
 	import {
 		containerOptions,
 		contentsText,
@@ -34,7 +36,9 @@
 		heldAttacks,
 		inCombat,
 		areFriends,
-		inMeleeReach,
+		aimAttack,
+		attackBands,
+		type AimedAttack,
 		isDead,
 		menaceReach,
 		rollAttack,
@@ -71,6 +75,47 @@
 	let log = $state.raw<LogEntry[]>([]);
 
 	let mode = $state<ActionMode>('move');
+
+	// Where the mouse is on the map, null when it is off the map
+	let hovered = $state<Point | null>(null);
+
+	// Over an object or a character the cursor shows the selected action's icon: look and move work on both,
+	// talk only on characters and shows the not-allowed cursor anywhere else,
+	// attack only on characters it can hit and shows the not-allowed cursor over the others
+	// What is under the mouse, only when the PG on turn can act on it
+	let hoveredSighting = $derived(
+		hovered && active?.type === 'PG' && !animation
+			? pick(map, characters, active, hovered)
+			: undefined
+	);
+
+	let mapCursor = $derived.by(() => {
+		if (!hovered || active?.type !== 'PG' || animation) return undefined;
+		const sighting = hoveredSighting;
+		const target = sighting?.character;
+		if (mode === 'attack') {
+			if (!target) return undefined;
+			return usableAttacks(active, target).length > 0 ? actionCursor(mode) : 'not-allowed';
+		}
+		if (target) return actionCursor(mode);
+		if (mode === 'talk') return 'not-allowed';
+		return sighting?.object ? actionCursor(mode) : undefined;
+	});
+
+	// In attack mode, over an enemy while holding a ranged weapon: the line of sight to it
+	let sightBand = $derived.by(() => {
+		const attacker = active;
+		const target = hoveredSighting?.character;
+		if (mode !== 'attack' || !attacker || !target || areFriends(target, attacker)) return undefined;
+		if (!heldAttacks(attacker).some((a) => a.weapon.ranged)) return undefined;
+		return band(
+			attacker.position,
+			characterRadius(attacker),
+			target.position,
+			characterRadius(target)
+		);
+	});
+
 	let sheetOpen = $state(false);
 	let inventoryOpen = $state(false);
 	let consoleHeight = $state(0);
@@ -94,7 +139,7 @@
 	let available = $derived(timed ? turns.actions : FULL_ACTIONS);
 
 	// Meters the active character can still move this turn; unlimited outside combat
-	let moveLeft = $derived(active && timed ? movementLeft(turns, active.speed) : Infinity);
+	let moveLeft = $derived(active && timed ? movementLeft(turns, movement(active)) : Infinity);
 
 	// Shown around the active PG in move mode, only in combat where movement is limited
 	let moveRange = $derived(
@@ -115,6 +160,18 @@
 		});
 	});
 
+	// Shown around the active PG in attack mode: how far its melee weapons hit (or its bare hands),
+	// and the range bands of its ranged weapons, shaded by penalty
+	let attackAreas = $derived.by(() => {
+		const attacker = active;
+		if (mode !== 'attack' || attacker?.type !== 'PG') return [];
+		return attackBands(attacker).map(({ meters, penalty }) => ({
+			center: attacker.position,
+			radius: characterRadius(attacker) + meters * PIXELS_PER_METER,
+			penalty
+		}));
+	});
+
 	function spend(block: ActionBlock) {
 		if (timed) turns = spendAction(turns, block);
 	}
@@ -133,8 +190,10 @@
 		const id = active?.id;
 		const range = moveRange;
 		const menace = menaceAreas;
+		const attack = attackAreas;
+		const sight = sightBand;
 		if (!current) {
-			render(ctx, currentMap, chars, id, range, menace);
+			render(ctx, currentMap, chars, id, range, menace, attack, sight);
 			return;
 		}
 		let frame = requestAnimationFrame(function tick(now) {
@@ -224,10 +283,7 @@
 			addLog(attacker.name, 'has no weapon to attack with');
 			return;
 		}
-		const usable = held.filter(
-			(a) =>
-				canSeeCharacter(attacker, victim) && (a.weapon.ranged || inMeleeReach(attacker, victim))
-		);
+		const usable = usableAttacks(attacker, victim);
 		if (usable.length === 0) {
 			addLog(attacker.name, `cannot reach ${victim.name}`);
 			return;
@@ -246,9 +302,14 @@
 			const outcome = check.success
 				? `, ${damage} damage, ${hurt.hp.current}/${hurt.hp.max} HP left`
 				: '';
+			const penalties = [
+				a.rangePenalty ? `${a.rangePenalty} range` : '',
+				a.cover ? `${a.coverPenalty} for ${a.cover}/4 cover` : ''
+			].filter(Boolean);
+			const range = penalties.length ? ` (${penalties.join(', ')})` : '';
 			addLog(
 				attacker.name,
-				`attacks ${victim.name} with ${a.weapon.name}: ${formatCheck(check, 'AC')}${outcome}`
+				`attacks ${victim.name} with ${a.weapon.name}${range}: ${formatCheck(check, 'AC')}${outcome}`
 			);
 		}
 
@@ -259,6 +320,12 @@
 		} else {
 			characters = characters.map((c) => (c.id === victim.id ? hurt : c));
 		}
+	}
+
+	// The held weapons that can hit the target, aimed at it: within reach and with no wall between
+	// for melee, or within three times the range and not behind full cover for ranged
+	function usableAttacks(attacker: Character, victim: Character): AimedAttack[] {
+		return heldAttacks(attacker).flatMap((a) => aimAttack(map, characters, attacker, victim, a) ?? []);
 	}
 
 	function canSeeCharacter(viewer: Character, other: Character): boolean {
@@ -391,7 +458,7 @@
 			meters = moveLeft;
 		}
 		if (timed) {
-			const next = spendMovement(turns, active.speed, meters);
+			const next = spendMovement(turns, movement(active), meters);
 			if (!next) {
 				addLog(active.name, `cannot move that far (${meters.toFixed(1)} m)`);
 				return;
@@ -462,7 +529,10 @@
 				width={map.width}
 				height={map.height}
 				class="block border border-neutral-300 bg-white"
+				style:cursor={mapCursor}
 				onclick={handleMapClick}
+				onmousemove={(event) => (hovered = { x: event.offsetX, y: event.offsetY })}
+				onmouseleave={() => (hovered = null)}
 			></canvas>
 		</div>
 	</div>

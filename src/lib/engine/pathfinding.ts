@@ -1,4 +1,4 @@
-import { distance } from './geometry';
+import { distance, pointsAround } from './geometry';
 import { characterRadius } from './characters';
 import { fits, isPathClear } from './movement';
 import type { Character, GameMap, Point } from './types';
@@ -173,15 +173,9 @@ export function findPathNextTo(
 	radius: number
 ): Point[] | null {
 	const reach = radius + characterRadius(mover) + ADJACENT_GAP;
-	const spots: Point[] = [];
-	for (let i = 0; i < ADJACENT_SPOTS; i++) {
-		const angle = (i / ADJACENT_SPOTS) * 2 * Math.PI;
-		const spot = {
-			x: Math.round(center.x + Math.cos(angle) * reach),
-			y: Math.round(center.y + Math.sin(angle) * reach)
-		};
-		if (fits(map, characters, mover, spot)) spots.push(spot);
-	}
+	const spots = pointsAround(center, reach, ADJACENT_SPOTS)
+		.map((p) => ({ x: Math.round(p.x), y: Math.round(p.y) }))
+		.filter((spot) => fits(map, characters, mover, spot));
 	spots.sort((a, b) => distance(mover.position, a) - distance(mover.position, b));
 
 	for (const spot of spots) {
