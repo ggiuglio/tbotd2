@@ -1,19 +1,34 @@
 <script lang="ts">
-	import { canEquip, equip, unequip } from '$lib/rules/inventory';
+	import { canEquip, defaultSlot, equip, unequip } from '$lib/rules/inventory';
 	import type { EquipmentSlot, Inventory, Item } from '$lib/engine/types';
 	import { dragStore } from '$lib/state/drag.svelte';
 
 	let {
 		inventory,
 		onchange,
-		ontake
+		ontake,
+		onput,
+		onsell,
+		gold
 	}: {
 		inventory: Inventory;
 		// equipped is the item just put in a slot, if any
 		onchange: (inventory: Inventory, equipped?: Item) => void;
 		// An item from an open container dropped on the list; without it, container items are refused
 		ontake?: (item: Item) => void;
+		// Puts the item (from its slot when equipped) in the open container; without it, no Put in button
+		onput?: (item: Item, slot?: EquipmentSlot) => void;
+		// Asks the trading NPC for an offer on one unit of the item; without it, no Sell button
+		onsell?: (item: Item, slot?: EquipmentSlot) => void;
+		// The character's gold coins, shown above the items
+		gold?: number;
 	} = $props();
+
+	// The buttons do what dragging does
+	function equipToDefault(item: Item) {
+		const slot = defaultSlot(inventory, item);
+		if (slot) onchange(equip(inventory, item.id, slot), item);
+	}
 
 	// Laid out like a body facing the viewer, so the right hand is on the left.
 	// Positions are in pixels inside the figure
@@ -142,6 +157,9 @@
 		ondragleave={() => over === 'list' && (over = null)}
 		ondrop={dropOnList}
 	>
+		{#if gold !== undefined}
+			<p class="mb-2 text-sm"><span class="opacity-60">Gold</span> <strong>{gold}</strong></p>
+		{/if}
 		<ul class="space-y-1">
 			{#each items as { item, slot }}
 				<li
@@ -156,7 +174,20 @@
 						{#if item.quantity > 1}<span class="opacity-70">×{item.quantity}</span>{/if}
 						{#if slot}<span class="text-sm opacity-60">equipped</span>{/if}
 					</span>
-					<span class="opacity-70">{Math.round(item.weight * item.quantity * 100) / 100} lb</span>
+					<span class="flex items-baseline gap-3">
+						{#if slot}
+							<button class="action" onclick={() => onchange(unequip(inventory, slot))}>Unequip</button>
+						{:else if defaultSlot(inventory, item)}
+							<button class="action" onclick={() => equipToDefault(item)}>Equip</button>
+						{/if}
+						{#if onput}
+							<button class="action" onclick={() => onput(item, slot)}>Put in</button>
+						{/if}
+						{#if onsell}
+							<button class="action" onclick={() => onsell(item, slot)}>Sell</button>
+						{/if}
+						<span class="opacity-70">{Math.round(item.weight * item.quantity * 100) / 100} lb</span>
+					</span>
 				</li>
 			{:else}
 				<li class="opacity-40">Nothing</li>
@@ -166,6 +197,14 @@
 </div>
 
 <style>
+	.action {
+		font-size: 0.85rem;
+		color: #8a3b12;
+	}
+	.action:hover {
+		text-decoration: underline;
+	}
+
 	.figure {
 		position: relative;
 		width: 296px;

@@ -12,12 +12,12 @@
 	];
 </script>
 
-<nav class="paper grid w-28 grid-cols-2 place-content-center place-items-center gap-1 py-2" aria-label="Actions">
+<nav class="paper grid w-28 overflow-visible grid-cols-2 place-content-center place-items-center gap-1 py-2" aria-label="Actions">
 	{#each ACTIONS as { key, label }}
 		<button
 			class="icon-button"
 			class:selected={mode === key}
-			title={label}
+			data-tooltip={label}
 			aria-label={label}
 			aria-pressed={mode === key}
 			onclick={() => (mode = key)}

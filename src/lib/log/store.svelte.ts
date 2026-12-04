@@ -25,9 +25,15 @@ class LogStore {
 		this.conversation = null;
 	}
 
-	startExamination(characterId: string, objectId: string) {
+	// Takes the options away, e.g. when the character does something else or the turn ends
+	clearFocus() {
 		this.conversation = null;
-		this.examination = { characterId, objectId };
+		this.examination = null;
+	}
+
+	startExamination(characterId: string, kind: Examination['kind'], id: string) {
+		this.conversation = null;
+		this.examination = { characterId, kind, id };
 	}
 }
 

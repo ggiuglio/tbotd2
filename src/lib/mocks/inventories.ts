@@ -70,7 +70,11 @@ export const inventories: Record<string, Inventory> = {
 		equipped: {},
 		carried: [
 			{ id: 'club', name: 'Club', type: 'weapon', quantity: 1, weight: 2, damage: { count: 1, sides: 4 } },
-			{ id: 'ale', name: 'Mug of Ale', type: 'miscellanea', quantity: 3, weight: 1 }
+			{ id: 'ale', name: 'Mug of Ale', type: 'miscellanea', quantity: 3, weight: 1, forSale: true, price: 1 },
+			{ id: 'rations', name: 'Travel Rations', type: 'miscellanea', quantity: 5, weight: 2, forSale: true, price: 2 },
+			{ id: 'torch', name: 'Torch', type: 'miscellanea', quantity: 4, weight: 1, forSale: true, price: 1 },
+			{ id: 'dagger', name: 'Dagger', type: 'weapon', quantity: 1, weight: 1, damage: { count: 1, sides: 4 }, forSale: true, price: 8 },
+			{ id: 'healing-potion', name: 'Healing Potion', type: 'miscellanea', quantity: 2, weight: 0.5, forSale: true, price: 25 }
 		]
 	}
 };

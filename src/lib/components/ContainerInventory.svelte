@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Character, RoundObject } from '$lib/engine/types';
-	import { putItem } from '$lib/rules/objects';
+	import { putItem, takeItem } from '$lib/rules/objects';
 	import { dragStore } from '$lib/state/drag.svelte';
 	import { apply, game } from '$lib/state/game';
 
@@ -53,7 +53,12 @@
 					{item.name}
 					{#if item.quantity > 1}<span class="opacity-70">×{item.quantity}</span>{/if}
 				</span>
-				<span class="opacity-70">{Math.round(item.weight * item.quantity * 100) / 100} lb</span>
+				<span class="flex items-baseline gap-3">
+					<button class="action" onclick={() => apply(takeItem(game(), owner, container.id, item.id))}>
+						Take
+					</button>
+					<span class="opacity-70">{Math.round(item.weight * item.quantity * 100) / 100} lb</span>
+				</span>
 			</li>
 		{:else}
 			<li class="opacity-40">Empty</li>
@@ -62,6 +67,14 @@
 </section>
 
 <style>
+	.action {
+		font-size: 0.85rem;
+		color: #8a3b12;
+	}
+	.action:hover {
+		text-decoration: underline;
+	}
+
 	.list {
 		border: 2px dashed transparent;
 		border-radius: 12px;

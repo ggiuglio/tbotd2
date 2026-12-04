@@ -12,7 +12,8 @@
 	];
 </script>
 
-<div class="paper flex w-16 flex-col items-center gap-2 py-3" aria-label="Time left this turn">
+<div class="paper ink flex w-16 flex-col items-center gap-2 py-2" aria-label="Time left this turn">
+	<span class="text-xs font-bold leading-none opacity-70" aria-hidden="true">Time</span>
 	{#each BLOCKS as { key, label, size }}
 		{@const available = actions?.[key] ?? false}
 		<div

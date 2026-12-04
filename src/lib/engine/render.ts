@@ -1,5 +1,6 @@
 import { characterRadius } from './characters';
-import type { Character, CharacterType, GameMap, Mood, Point } from './types';
+import { isPassable } from './doors';
+import type { Character, CharacterType, Door, GameMap, Mood, Point } from './types';
 
 const TYPE_COLOR: Record<CharacterType, string> = {
 	PG: '#1e88e5',
@@ -94,6 +95,8 @@ export function render(
 		ctx.stroke();
 	}
 
+	for (const door of map.doors) drawDoor(ctx, door);
+
 	ctx.strokeStyle = '#4e342e';
 	ctx.lineWidth = 2;
 	for (const obj of map.objects) {
@@ -162,4 +165,31 @@ export function render(
 		const label = status ? `${character.name} (${status})` : character.name;
 		ctx.fillText(label, character.position.x, character.position.y + radius + 4);
 	}
+}
+
+const DOOR_COLOR = '#8d5524';
+
+// Closed: a thick wooden plank across the gap, with a small square lock when locked.
+// Open or broken: a thin dashed line, to show where the door is
+function drawDoor(ctx: CanvasRenderingContext2D, door: Door) {
+	ctx.save();
+	ctx.strokeStyle = DOOR_COLOR;
+	ctx.lineCap = 'butt';
+	if (isPassable(door)) {
+		ctx.lineWidth = 1.5;
+		ctx.setLineDash([4, 4]);
+	} else {
+		ctx.lineWidth = 7;
+	}
+	ctx.beginPath();
+	ctx.moveTo(door.from.x, door.from.y);
+	ctx.lineTo(door.to.x, door.to.y);
+	ctx.stroke();
+	if (door.state === 'locked') {
+		const x = (door.from.x + door.to.x) / 2;
+		const y = (door.from.y + door.to.y) / 2;
+		ctx.fillStyle = '#f9a825';
+		ctx.fillRect(x - 4, y - 4, 8, 8);
+	}
+	ctx.restore();
 }

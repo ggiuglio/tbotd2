@@ -14,6 +14,7 @@
 	import { charactersStore } from '$lib/state/characters.svelte';
 	import { apply, game } from '$lib/state/game';
 	import { mapStore } from '$lib/state/map.svelte';
+	import { logStore } from '$lib/log/store.svelte';
 	import { turnsStore } from '$lib/state/turns.svelte';
 	import { render } from '$lib/engine/render';
 	import { applyMove, isMoveFinished } from '$lib/engine/animation';
@@ -23,9 +24,12 @@
 	import { pick } from '$lib/engine/sight';
 	import { look } from '$lib/rules/look';
 	import { npcTurn } from '$lib/rules/npc';
-	import { takeItem } from '$lib/rules/objects';
+	import { putItem, takeItem } from '$lib/rules/objects';
 	import { panelsStore } from '$lib/state/panels.svelte';
 	import ContainerInventory from '$lib/components/ContainerInventory.svelte';
+	import TradePanel from '$lib/components/TradePanel.svelte';
+	import { askForOffer } from '$lib/rules/trade';
+	import { tradeStore } from '$lib/state/trade.svelte';
 	import { inCombat } from '$lib/rules/combat';
 	import { attack } from '$lib/rules/attack';
 	import { move, movementAvailable } from '$lib/rules/move';
@@ -38,7 +42,6 @@
 
 	let canvas: HTMLCanvasElement;
 	let mapView: HTMLDivElement;
-	let headerHeight = $state(0);
 
 	// Containers change as they are opened and emptied
 	// Read-only views of the game state: changes go through the stores, or game() and apply()
@@ -80,6 +83,9 @@
 	// The container whose contents are shown next to the inventory, if any
 	let openContainer = $derived(map.objects.find((o) => o.id === panelsStore.containerId));
 
+	// The NPC being traded with, if any
+	let tradeNpc = $derived(charactersStore.find(tradeStore.npcId ?? undefined));
+
 	// The PG shown in the panels, see turnsStore.currentCharacter
 	let currentCharacter = $derived(turnsStore.currentCharacter);
 
@@ -95,7 +101,7 @@
 		mode === 'move' && active?.type === 'PG' && timed ? moveRangeArea(active, moveLeft) : undefined
 	);
 
-	// Shown with the move range: the areas threatened by every character not friendly to the mover
+	// Shown with the move range: the areas threatened by the mover's enemies
 	let menace = $derived(moveRange && active ? menaceAreas(characters, active) : []);
 
 	// Shown around the active PG in attack mode, shaded by penalty
@@ -128,6 +134,18 @@
 	// Changes only when a new turn starts, not when the order shrinks around the same character
 	let turnKey = $derived(`${turns.round}:${activeId(turns)}`);
 
+	// The options under the log, and a trade, belong to the turn they were offered in
+	$effect(() => {
+		void turnKey;
+		logStore.clearFocus();
+		panelsStore.closeTrade();
+	});
+
+	// Trading is free, but only on the trader's own turn and not while someone is walking
+	let canTrade = $derived(
+		currentCharacter !== undefined && currentCharacter.id === active?.id && !animation
+	);
+
 	// At the start of each turn, scroll the map so the acting character sits in the middle
 	// of the visible area, between the header and the console
 	$effect(() => {
@@ -139,7 +157,7 @@
 			const scale = rect.width / canvas.width;
 			const x = rect.left + position.x * scale;
 			const y = rect.top + position.y * scale;
-			const visibleTop = headerHeight;
+			const visibleTop = 0;
 			const visibleBottom = window.innerHeight - consoleHeight - PANEL_GAP;
 			mapView.scrollBy({ left: x - window.innerWidth / 2, behavior: 'smooth' });
 			window.scrollBy({ top: y - (visibleTop + visibleBottom) / 2, behavior: 'smooth' });
@@ -161,6 +179,9 @@
 	function handleMapClick(event: MouseEvent) {
 		if (active?.type !== 'PG' || animation) return;
 		const target = { x: event.offsetX, y: event.offsetY };
+		// Any new action takes the last options and a trade away; looking or talking may open new ones
+		logStore.clearFocus();
+		panelsStore.closeTrade();
 		if (mode === 'look') lookAt(target);
 		else if (mode === 'talk') talkAt(target);
 		else if (mode === 'attack') attackAt(target);
@@ -204,20 +225,6 @@
 </script>
 
 <div class="min-h-screen bg-neutral-100">
-	<header
-		bind:clientHeight={headerHeight}
-		class="sticky top-0 z-10 flex flex-wrap items-center gap-4 border-b border-neutral-300 bg-white px-4 py-3"
-	>
-		<span class="text-sm text-neutral-500">Round {turns.round}</span>
-		<button
-			class="ml-auto rounded bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-700 disabled:opacity-40"
-			disabled={active?.type !== 'PG' || animation !== null}
-			onclick={handleEndTurn}
-		>
-			End turn
-		</button>
-	</header>
-
 	<!-- A margin around the map lets it scroll past its edges: wide enough on the sides
 	     to clear the turn order list, and at the bottom to clear the console -->
 	<div bind:this={mapView} class="overflow-auto">
@@ -236,7 +243,13 @@
 		</div>
 	</div>
 
-	<TurnOrder {turns} {characters} top={headerHeight + PANEL_GAP} />
+	<TurnOrder
+		{turns}
+		{characters}
+		top={PANEL_GAP}
+		canEndTurn={active?.type === 'PG' && animation === null}
+		onendturn={handleEndTurn}
+	/>
 
 	<div
 		bind:clientHeight={consoleHeight}
@@ -253,7 +266,17 @@
 	</div>
 
 	{#if currentCharacter}
-		{#if openContainer}
+		{#if tradeNpc}
+			<Panel
+				title="Commerce"
+				side="left"
+				top={PANEL_GAP}
+				bottom={consoleHeight + 2 * PANEL_GAP}
+				onclose={() => panelsStore.closeTrade()}
+			>
+				<TradePanel npc={tradeNpc} trader={currentCharacter} canAct={canTrade} />
+			</Panel>
+		{:else if openContainer}
 			<Panel
 				title="Container"
 				side="left"
@@ -284,9 +307,23 @@
 			>
 				<InventoryPanel
 					inventory={currentCharacter.inventory}
-					onchange={(inventory, equipped) => apply(equipItem(game(), currentCharacter, inventory, equipped))}
+					gold={currentCharacter.gold}
+					onchange={(inventory, equipped) => {
+						logStore.clearFocus();
+						apply(equipItem(game(), currentCharacter, inventory, equipped));
+					}}
 					ontake={openContainer
 						? (item) => apply(takeItem(game(), currentCharacter, openContainer.id, item.id))
+						: undefined}
+					onput={openContainer
+						? (item, slot) => apply(putItem(game(), currentCharacter, openContainer.id, item, slot))
+						: undefined}
+					onsell={tradeNpc && canTrade
+						? (item, slot) => {
+								const result = askForOffer(game(), currentCharacter, tradeNpc, item, slot);
+								apply(result.state);
+								tradeStore.offer = result.offer ?? null;
+							}
 						: undefined}
 				/>
 			</Panel>

@@ -14,7 +14,8 @@ export const characters: Character[] = [
 		abilities: { str: 8, dex: 16, con: 12, int: 14, wis: 12, cha: 10 },
 		hp: { current: 20, max: 20 },
 		baseMovement: 9,
-		inventory: inventories.aria
+		inventory: inventories.aria,
+		gold: 25
 	},
 	{
 		id: 'borin',
@@ -27,7 +28,8 @@ export const characters: Character[] = [
 		abilities: { str: 16, dex: 10, con: 16, int: 8, wis: 13, cha: 10 },
 		hp: { current: 31, max: 31 },
 		baseMovement: 9,
-		inventory: inventories.borin
+		inventory: inventories.borin,
+		gold: 40
 	},
 	{
 		id: 'goblin',
@@ -41,6 +43,7 @@ export const characters: Character[] = [
 		hp: { current: 7, max: 7 },
 		baseMovement: 6,
 		inventory: inventories.goblin,
+		gold: 3,
 		mood: 'hostile',
 		topics: [
 			{
@@ -67,6 +70,7 @@ export const characters: Character[] = [
 		hp: { current: 7, max: 7 },
 		baseMovement: 6,
 		inventory: inventories['goblin-pike'],
+		gold: 1,
 		mood: 'hostile',
 		topics: [
 			{
@@ -88,6 +92,7 @@ export const characters: Character[] = [
 		hp: { current: 4, max: 4 },
 		baseMovement: 9,
 		inventory: inventories.innkeeper,
+		gold: 60,
 		mood: 'neutral',
 		topics: [
 			{

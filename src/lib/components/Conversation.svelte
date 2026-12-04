@@ -2,13 +2,16 @@
 	import type { Character, Topic } from '$lib/engine/types';
 	import { logStore } from '$lib/log/store.svelte';
 	import { askAbout, diplomacy, taunt, type TalkResult } from '$lib/rules/talk';
+	import { canTrade, startTrade } from '$lib/rules/trade';
 	import { animationStore } from '$lib/state/animation.svelte';
 	import { charactersStore } from '$lib/state/characters.svelte';
 	import { apply, game } from '$lib/state/game';
+	import { panelsStore } from '$lib/state/panels.svelte';
 	import { turnsStore } from '$lib/state/turns.svelte';
 
 	// The conversation under way, at the bottom of the log: what the speaker can say next.
-	// Each option runs its rule; taunting or diplomacy ends the conversation, a topic is asked only once
+	// Each option runs its rule; taunting or diplomacy ends the conversation, a topic is asked only once.
+	// Neutral and friendly NPCs also offer commerce
 
 	let conversation = $derived(logStore.conversation);
 	let speaker = $derived(charactersStore.find(conversation?.speakerId));
@@ -36,6 +39,11 @@
 		if (run((s, n) => taunt(game(), s, n))) logStore.endConversation();
 	}
 
+	// Opens the trade panel next to the inventory; the conversation stays open
+	function commerce() {
+		if (run((s, n) => startTrade(game(), s, n)) && npc) panelsStore.openTrade(npc.id);
+	}
+
 	function diplomatic() {
 		if (run((s, n) => diplomacy(game(), s, n))) logStore.endConversation();
 	}
@@ -49,6 +57,9 @@
 		<div class="flex gap-x-4">
 			<button class="option" disabled={!canSpeak} onclick={taunting}>› Taunt</button>
 			<button class="option" disabled={!canSpeak} onclick={diplomatic}>› Diplomacy</button>
+			{#if canTrade(npc)}
+				<button class="option" disabled={!canSpeak} onclick={commerce}>› Commerce</button>
+			{/if}
 		</div>
 	</div>
 {/if}

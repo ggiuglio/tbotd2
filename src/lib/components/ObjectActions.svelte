@@ -15,7 +15,11 @@
 
 	let examination = $derived(logStore.examination);
 	let character = $derived(charactersStore.find(examination?.characterId));
-	let object = $derived(mapStore.current.objects.find((o) => o.id === examination?.objectId));
+	let object = $derived(
+		examination?.kind === 'object'
+			? mapStore.current.objects.find((o) => o.id === examination.id)
+			: undefined
+	);
 
 	// Only on the character's own turn, and not while someone is walking
 	let canAct = $derived(
@@ -35,7 +39,7 @@
 	}
 </script>
 
-{#if examination && character && object}
+{#if character && object}
 	<div class="flex flex-wrap gap-x-4 pl-4" class:muted={!canAct}>
 		<button class="option" disabled={!canAct} onclick={() => run((c, o) => searchForTraps(game(), c, o))}>
 			› Search for traps

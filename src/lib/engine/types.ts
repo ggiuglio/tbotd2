@@ -28,10 +28,26 @@ export type RoundObject = {
 	actions?: ObjectAction[];
 };
 
+// A broken door stays open for good
+export type DoorState = 'open' | 'closed' | 'locked' | 'broken';
+
+// A door fills a gap in the walls: while closed or locked it blocks like a wall
+export type Door = {
+	id: string;
+	from: Point;
+	to: Point;
+	description: string;
+	state: DoorState;
+	// DCs of the Dexterity check to pick its lock and the Strength check to break it, defaults when omitted
+	lockDC?: number;
+	breakDC?: number;
+};
+
 export type GameMap = {
 	width: number;
 	height: number;
 	walls: Wall[];
+	doors: Door[];
 	objects: RoundObject[];
 };
 
@@ -87,6 +103,12 @@ export type Item = {
 	range?: number;
 	// Weapons only: rolled on a hit
 	damage?: Dice;
+	// Keys only: the ids of the doors it unlocks, or any door for a skeleton key
+	unlocks?: string[] | 'any';
+	// In an NPC's inventory: offered in commerce, at the price
+	forSale?: boolean;
+	// Gold coins per unit an NPC asks for it
+	price?: number;
 };
 
 export type EquipmentSlot = 'neck' | 'leftFinger' | 'rightFinger' | 'body' | 'leftHand' | 'rightHand';
@@ -113,6 +135,8 @@ export type Character = {
 	// Meters per move action before the size is added, see movement()
 	baseMovement: number;
 	inventory: Inventory;
+	// Gold coins, apart from the inventory
+	gold: number;
 	// NPCs only
 	mood?: Mood;
 	// NPCs only: what they can be asked about in a conversation

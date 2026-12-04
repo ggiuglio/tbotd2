@@ -5,7 +5,7 @@ import type { Sighting } from '$lib/engine/sight';
 import type { ActionMode, Character } from '$lib/engine/types';
 
 // The CSS cursor over the map for what is under the mouse: the selected action's icon where it applies.
-// Look and move work on characters and objects; talk only on living characters, with the not-allowed cursor
+// Look and move work on characters, objects and doors; talk only on living characters, with the not-allowed cursor
 // anywhere else; attack only on characters the actor can hit, with the not-allowed cursor over the others.
 // Undefined leaves the default arrow
 export function mapCursor(
@@ -22,5 +22,5 @@ export function mapCursor(
 	}
 	if (mode === 'talk') return target && !target.dead ? actionCursor(mode) : 'not-allowed';
 	if (target) return actionCursor(mode);
-	return sighting?.object ? actionCursor(mode) : undefined;
+	return sighting?.object || sighting?.door ? actionCursor(mode) : undefined;
 }

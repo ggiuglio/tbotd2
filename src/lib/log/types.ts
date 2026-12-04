@@ -11,8 +11,9 @@ export type Conversation = {
 	asked: string[];
 };
 
-// The object last looked at, shown at the bottom of the log with what the character can do with it
+// The object or door last looked at, shown at the bottom of the log with what the character can do with it
 export type Examination = {
 	characterId: string;
-	objectId: string;
+	kind: 'object' | 'door';
+	id: string;
 };

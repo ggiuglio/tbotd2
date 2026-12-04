@@ -1,4 +1,5 @@
 import { characterRadius } from './characters';
+import { blockingWalls } from './doors';
 import { distance, pointSegmentDistance, segmentDistance } from './geometry';
 import type { Character, GameMap, Point } from './types';
 
@@ -18,7 +19,7 @@ export function fits(map: GameMap, characters: Character[], mover: Character, po
 		return false;
 	}
 
-	for (const wall of map.walls) {
+	for (const wall of blockingWalls(map)) {
 		if (pointSegmentDistance(point, wall.from, wall.to) < radius + WALL_HALF_THICKNESS) return false;
 	}
 
@@ -48,7 +49,7 @@ export function isPathClear(
 
 	const radius = characterRadius(mover);
 
-	for (const wall of map.walls) {
+	for (const wall of blockingWalls(map)) {
 		if (segmentDistance(from, to, wall.from, wall.to) < radius + WALL_HALF_THICKNESS) return false;
 	}
 

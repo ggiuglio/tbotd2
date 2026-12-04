@@ -9,9 +9,10 @@ import type {
 	RoundObject
 } from '$lib/engine/types';
 import { log } from '$lib/log/logger';
+import { checkOpportunityAttack } from './attack';
 import { abilityCheck } from './checks';
 import { findCharacter, spendActionTime, spendQuickActionTime, updateCharacter, type GameState } from './game';
-import { addItem, removeItem, unequip } from './inventory';
+import { addItem, isGold, removeItem, unequip } from './inventory';
 
 // What an action on an object did: the new state, and whether it was carried out
 export type ObjectResult = { state: GameState; done: boolean };
@@ -26,20 +27,20 @@ export function inReach(character: Character, obj: RoundObject): boolean {
 // Every action on an object needs it within reach; logged when it is not
 export function checkReach(actor: Character, obj: RoundObject): boolean {
 	if (inReach(actor, obj)) return true;
-	log({ type: 'outOfReach', actor, object: obj });
+	log({ type: 'outOfReach', actor, name: obj.description });
 	return false;
 }
 
 // A standard action: a Wisdom check against the trap's DC. Without a trap there is nothing to find,
-// and the log cannot tell the two apart. Parked: no object has a trap yet, and a found or missed trap
-// has no effect
+// and the log cannot tell the two apart. Searching within an enemy's reach gives it an opportunity attack
+// first, which may drop the actor. Parked: no object has a trap yet, and a found or missed trap has no effect
 export function searchForTraps(state: GameState, actor: Character, obj: RoundObject): ObjectResult {
-	return search(state, actor, obj, obj.trap, 'wis', 'trap');
+	return search(state, actor, obj, obj.trap, 'wis', 'trap', true);
 }
 
 // A standard action: an Intelligence check against the DC of what the object hides
 export function inspect(state: GameState, actor: Character, obj: RoundObject): ObjectResult {
-	return search(state, actor, obj, obj.secret, 'int', 'secret');
+	return search(state, actor, obj, obj.secret, 'int', 'secret', false);
 }
 
 function search(
@@ -48,14 +49,21 @@ function search(
 	obj: RoundObject,
 	hidden: Discovery | undefined,
 	ability: 'wis' | 'int',
-	kind: 'trap' | 'secret'
+	kind: 'trap' | 'secret',
+	givesOpportunity: boolean
 ): ObjectResult {
 	if (!checkReach(actor, obj)) return { state, done: false };
 	const spent = spendActionTime(state, actor, 'standard', 'search');
 	if (!spent) return { state, done: false };
+	state = spent;
+	if (givesOpportunity) {
+		const { state: struck, fatal } = checkOpportunityAttack(state, actor);
+		if (fatal) return { state: struck, done: false };
+		state = struck;
+	}
 	const found = hidden && abilityCheck(actor, ability, hidden.dc).success ? hidden : undefined;
 	log({ type: 'searched', actor, object: obj, kind, found });
-	return { state: spent, done: true };
+	return { state, done: true };
 }
 
 // A quick action: the object's contents and the actor's inventory are shown side by side
@@ -79,7 +87,7 @@ export function doObjectAction(
 	return { state, done: true };
 }
 
-// Moves a whole stack from the container into the taker's carried items. Takes no time
+// Moves a whole stack from the container into the taker's carried items, or gold coins into its gold. Takes no time
 export function takeItem(
 	state: GameState,
 	taker: Character,
@@ -96,6 +104,8 @@ export function takeItem(
 	state = updateObject(state, { ...obj, contents: obj.contents?.filter((i) => i !== item) });
 	const current = findCharacter(state, taker.id);
 	log({ type: 'took', actor: taker, item, object: obj });
+	// Coins go to the purse, not the inventory
+	if (isGold(item)) return updateCharacter(state, { ...current, gold: current.gold + item.quantity });
 	return updateCharacter(state, { ...current, inventory: addItem(current.inventory, item) });
 }
 

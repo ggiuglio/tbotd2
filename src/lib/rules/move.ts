@@ -11,7 +11,10 @@ import { inCombat, opportunityAttacks } from './combat';
 import type { GameState } from './game';
 import { movementLeft, spendMovement } from './turns';
 
-// A round thing to walk next to: a character or an object
+// How far a door sticks out of its line, for stopping next to it
+const DOOR_HALF_THICKNESS = 4;
+
+// A round thing to walk next to: a character, an object, or the middle of a door
 type Thing = { name: string; center: Point; radius: number };
 
 // What a move did, and the path walked (null when the mover did not move) for the page to animate
@@ -81,6 +84,15 @@ function thingAt(sighting?: Sighting): Thing | null {
 		const { description, center, radius } = sighting.object;
 		return { name: description, center, radius };
 	}
+	// A door is walked up to from either side, at its middle
+	if (sighting?.door) {
+		const { description, from, to } = sighting.door;
+		return {
+			name: description,
+			center: { x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 },
+			radius: DOOR_HALF_THICKNESS
+		};
+	}
 	return null;
 }
 
@@ -119,7 +131,8 @@ export function limitToMovement(
 
 // Whether the turn has the time for the meters; logged when it has not
 function canSpendMovement(state: GameState, mover: Character, meters: number): boolean {
-	if (!inCombat(state.characters) || spendMovement(state.turns, movement(mover), meters)) return true;
+	if (!inCombat(state.characters) || spendMovement(state.turns, movement(mover), meters))
+		return true;
 	log({ type: 'tooFar', actor: mover, meters });
 	return false;
 }
@@ -127,5 +140,8 @@ function canSpendMovement(state: GameState, mover: Character, meters: number): b
 // Takes the meters walked out of the turn; outside combat time is not counted
 export function spendMovementTime(state: GameState, mover: Character, meters: number): GameState {
 	if (!inCombat(state.characters)) return state;
-	return { ...state, turns: spendMovement(state.turns, movement(mover), meters) ?? state.turns };
+	return {
+		...state,
+		turns: spendMovement(state.turns, movement(mover), meters) ?? state.turns
+	};
 }

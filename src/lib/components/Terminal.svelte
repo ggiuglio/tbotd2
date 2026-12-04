@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { logStore } from '$lib/log/store.svelte';
 	import Conversation from './Conversation.svelte';
+	import DoorActions from './DoorActions.svelte';
 	import ObjectActions from './ObjectActions.svelte';
 
 	// The entries come from the log store; under them, what can be said or done next
@@ -27,6 +28,7 @@
 		{/each}
 		<Conversation />
 		<ObjectActions />
+		<DoorActions />
 	</div>
 </div>
 

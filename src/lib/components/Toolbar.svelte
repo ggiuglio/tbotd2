@@ -5,11 +5,11 @@
 	}: { sheetOpen: boolean; inventoryOpen: boolean } = $props();
 </script>
 
-<nav class="paper flex w-16 flex-col items-center justify-around py-2">
+<nav class="paper flex w-16 flex-col overflow-visible items-center justify-around py-2">
 	<button
 		class="icon-button"
 		class:selected={sheetOpen}
-		title="Character sheet"
+		data-tooltip="Character sheet"
 		aria-label="Character sheet"
 		aria-pressed={sheetOpen}
 		onclick={() => (sheetOpen = !sheetOpen)}
@@ -24,7 +24,7 @@
 	<button
 		class="icon-button"
 		class:selected={inventoryOpen}
-		title="Inventory"
+		data-tooltip="Inventory"
 		aria-label="Inventory"
 		aria-pressed={inventoryOpen}
 		onclick={() => (inventoryOpen = !inventoryOpen)}
@@ -37,7 +37,7 @@
 		</svg>
 	</button>
 	<!-- Not implemented yet -->
-	<button class="icon-button" title="Spellbook (coming soon)" aria-label="Spellbook" disabled>
+	<button class="icon-button" data-tooltip="Spellbook (coming soon)" aria-label="Spellbook" disabled>
 		<!-- Book with a star -->
 		<svg viewBox="0 0 24 24">
 			<path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z" />

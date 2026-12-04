@@ -1,18 +1,25 @@
 import { characterRadius } from './characters';
+import { blockingWalls } from './doors';
 import { closestPointOnSegment, distance, segmentsCross } from './geometry';
-import type { Character, GameMap, Point, RoundObject, Wall } from './types';
+import type { Character, Door, GameMap, Point, RoundObject, Wall } from './types';
 
 // How far outside a wall, an object or a character a click still picks it
 const PICK_TOLERANCE = 8;
 
-// What a click picked: its description, the point to look at, and the wall, object or character it is if any
+// What a click picked: its description, the point to look at, and the wall, door, object or character it is
 export type Sighting = {
 	description: string;
 	point: Point;
 	wall?: Wall;
+	door?: Door;
 	object?: RoundObject;
 	character?: Character;
 };
+
+// What the door looks like from where it is: open, closed, locked or broken
+export function doorDescription(door: Door): string {
+	return `${door.description}, ${door.state === 'broken' ? 'broken open' : door.state}`;
+}
 
 // The thing closest to the point, ignoring the viewer, or undefined when the point is on bare floor
 export function pick(
@@ -33,6 +40,11 @@ export function pick(
 	for (const wall of map.walls) {
 		const closest = closestPointOnSegment(point, wall.from, wall.to);
 		consider(distance(point, closest), { description: wall.description, point: closest, wall });
+	}
+	// After the walls, so a door wins over the wall it sits in
+	for (const door of map.doors) {
+		const closest = closestPointOnSegment(point, door.from, door.to);
+		consider(distance(point, closest), { description: doorDescription(door), point: closest, door });
 	}
 	for (const obj of map.objects) {
 		consider(distance(point, obj.center) - obj.radius, {
@@ -57,18 +69,34 @@ export function pick(
 	return best;
 }
 
-// Walls block sight, except the one being looked at
+// Walls and closed doors block sight, except the one being looked at
 export function canSee(map: GameMap, viewer: Character, sighting: Sighting): boolean {
-	return !wallBetween(map, viewer.position, sighting.point, sighting.wall);
+	return !wallBetween(map, viewer.position, sighting.point, sighting.wall ?? sighting.door);
 }
 
-// Walls between the two centers block the view
+// Walls and closed doors between the two centers block the view
 export function canSeeCharacter(map: GameMap, viewer: Character, other: Character): boolean {
 	return !wallBetween(map, viewer.position, other.position);
 }
 
-// Some wall crosses the line between the two points, apart from the one left out
-export function wallBetween(map: GameMap, from: Point, to: Point, except?: Wall): boolean {
-	return map.walls.some((wall) => wall !== except && segmentsCross(from, to, wall.from, wall.to));
+// Some wall or closed door crosses the line between the two points, apart from the one left out
+export function wallBetween(
+	map: GameMap,
+	from: Point,
+	to: Point,
+	except?: { from: Point; to: Point }
+): boolean {
+	return blockingWalls(map).some(
+		(wall) => !sameSegment(wall, except) && segmentsCross(from, to, wall.from, wall.to)
+	);
 }
 
+function sameSegment(a: { from: Point; to: Point }, b?: { from: Point; to: Point }): boolean {
+	return (
+		b !== undefined &&
+		a.from.x === b.from.x &&
+		a.from.y === b.from.y &&
+		a.to.x === b.to.x &&
+		a.to.y === b.to.y
+	);
+}

@@ -132,6 +132,41 @@ export const map: GameMap = {
 		},
 		{ from: { x: 1200, y: 870 }, to: { x: 1260, y: 870 }, description: 'a bare corridor wall' }
 	],
+	// In the gaps left in the walls; the keys that open them are in mocks/inventories and the containers
+	doors: [
+		{
+			id: 'hall-east-door',
+			from: { x: 700, y: 300 },
+			to: { x: 700, y: 380 },
+			description: 'a heavy oak door banded with iron',
+			state: 'closed'
+		},
+		{
+			id: 'library-west-door',
+			from: { x: 1000, y: 300 },
+			to: { x: 1000, y: 380 },
+			description: 'a carved door with a brass keyhole',
+			state: 'locked',
+			lockDC: 15,
+			breakDC: 20
+		},
+		{
+			id: 'hall-south-door',
+			from: { x: 360, y: 550 },
+			to: { x: 440, y: 550 },
+			description: 'a plain wooden door',
+			state: 'open'
+		},
+		{
+			id: 'crypt-west-door',
+			from: { x: 500, y: 870 },
+			to: { x: 500, y: 950 },
+			description: 'a rusted iron gate',
+			state: 'locked',
+			lockDC: 13,
+			breakDC: 22
+		}
+	],
 	objects: [
 		// Great Hall columns and armchair
 		{
@@ -173,7 +208,8 @@ export const map: GameMap = {
 			contents: [
 				{ id: 'silver-dagger', name: 'Silver Dagger', type: 'weapon', quantity: 1, weight: 1, attackBonus: 1, damage: { count: 1, sides: 4 } },
 				{ id: 'ring-of-warding', name: 'Ring of Warding', type: 'ring', quantity: 1, weight: 0, armorClassBonus: 1 },
-				{ id: 'torch', name: 'Torch', type: 'miscellanea', quantity: 3, weight: 1 }
+				{ id: 'torch', name: 'Torch', type: 'miscellanea', quantity: 3, weight: 1 },
+				{ id: 'brass-key', name: 'Brass Key', type: 'miscellanea', quantity: 1, weight: 0, unlocks: ['library-west-door'] }
 			]
 		},
 		// Library cabinet by the west door
@@ -188,6 +224,7 @@ export const map: GameMap = {
 			contents: [
 				{ id: 'healing-potion', name: 'Potion of Healing', type: 'miscellanea', quantity: 1, weight: 0.5 },
 				{ id: 'silver-key', name: 'Silver Key', type: 'miscellanea', quantity: 1, weight: 0 },
+				{ id: 'skeleton-key', name: 'Skeleton Key', type: 'miscellanea', quantity: 1, weight: 0, unlocks: 'any' },
 				{ id: 'gold-coin', name: 'Gold Coin', type: 'miscellanea', quantity: 12, weight: 0.02 }
 			]
 		},

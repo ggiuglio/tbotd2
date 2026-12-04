@@ -2,6 +2,7 @@ import type { Sighting } from '$lib/engine/sight';
 import type {
 	Character,
 	Discovery,
+	Door,
 	HitPoints,
 	Item,
 	Mood,
@@ -16,7 +17,19 @@ import type { AimedAttack } from '$lib/rules/combat';
 export type LogEvent =
 	// Turns
 	| { type: 'turnEnded'; actor: Character }
-	| { type: 'noTime'; actor: Character; action: 'attack' | 'talk' | 'move' | 'equip a weapon' | 'search' | 'open it' }
+	| { type: 'noTime'; actor: Character; action:
+				| 'attack'
+				| 'talk'
+				| 'move'
+				| 'equip a weapon'
+				| 'search'
+				| 'open it'
+				| 'open the door'
+				| 'close the door'
+				| 'unlock the door'
+				| 'pick the lock'
+				| 'break the door';
+	  }
 	| { type: 'died'; actor: Character }
 	// Looking
 	| { type: 'sawNothing'; actor: Character }
@@ -55,7 +68,7 @@ export type LogEvent =
 	// The target's HP after the damage
 	| { type: 'damaged'; actor: Character; target: Character; damage: number; hp: HitPoints }
 	// Objects
-	| { type: 'outOfReach'; actor: Character; object: RoundObject }
+	| { type: 'outOfReach'; actor: Character; name: string }
 	| {
 			type: 'searched';
 			actor: Character;
@@ -69,6 +82,23 @@ export type LogEvent =
 	| { type: 'itemGone'; actor: Character }
 	| { type: 'took'; actor: Character; item: Item; object: RoundObject }
 	| { type: 'stored'; actor: Character; item: Item; object: RoundObject }
+	// Doors
+	| { type: 'doorOpened'; actor: Character; door: Door }
+	| { type: 'doorClosed'; actor: Character; door: Door }
+	| { type: 'doorBlocked'; actor: Character; door: Door; blocker: Character }
+	| { type: 'keyTried'; actor: Character; door: Door; key: Item; fits: boolean }
+	| { type: 'lockPicked'; actor: Character; door: Door; check: CheckResult }
+	| { type: 'doorBroken'; actor: Character; door: Door; check: CheckResult }
+	// Commerce
+	| { type: 'askedToTrade'; actor: Character; npc: Character }
+	| { type: 'refusedToTrade'; actor: Character }
+	| { type: 'cannotAfford'; actor: Character; item: Item; price: number }
+	| { type: 'bought'; actor: Character; item: Item; seller: Character; price: number }
+	// The NPC's offer for one unit of the item
+	| { type: 'offered'; actor: Character; item: Item; gold: number }
+	| { type: 'cannotPay'; actor: Character; item: Item }
+	| { type: 'sold'; actor: Character; item: Item; buyer: Character; price: number }
+	| { type: 'offerDeclined'; actor: Character; item: Item; gold: number }
 	// Moving
 	| { type: 'alreadyNextTo'; actor: Character; name: string }
 	| { type: 'cannotGetThere'; actor: Character; name?: string }

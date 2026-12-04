@@ -1,16 +1,19 @@
 import type { Point } from '$lib/engine/types';
 import type { LogEvent } from './events';
-import { formatCheck, itemLabel } from './format';
+import { formatCheck, healthCondition, itemLabel } from './format';
 import { logStore } from './store.svelte';
 import type { LogEntry } from './types';
 
 // Writes what happened to the log. Talking to someone opens the conversation with them,
-// looking at an object offers what can be done with it
+// looking at an object or a door offers what can be done with it
 export function log(event: LogEvent) {
 	logStore.add(describe(event));
 	if (event.type === 'talkedTo') logStore.startConversation(event.actor.id, event.npc.id);
-	const obj = event.type === 'saw' ? event.sighting.object : undefined;
-	if (obj) logStore.startExamination(event.actor.id, obj.id);
+	if (event.type === 'saw') {
+		const { object, door } = event.sighting;
+		if (object) logStore.startExamination(event.actor.id, 'object', object.id);
+		if (door) logStore.startExamination(event.actor.id, 'door', door.id);
+	}
 }
 
 // The entry for an event: who did it, and the text
@@ -29,8 +32,12 @@ export function describe(event: LogEvent): LogEntry {
 			return entry('sees nothing of note');
 		case 'cannotSeeThere':
 			return entry('cannot see there');
-		case 'saw':
-			return entry(`sees ${event.sighting.description}`);
+		case 'saw': {
+			// A living character looked at also shows how hurt it is
+			const seen = event.sighting.character;
+			const health = seen && !seen.dead ? `, and ${healthCondition(seen.hp)}` : '';
+			return entry(`sees ${event.sighting.description}${health}`);
+		}
 		case 'cannotSee':
 			return entry(`cannot see ${event.target.name}`);
 
@@ -82,7 +89,7 @@ export function describe(event: LogEvent): LogEntry {
 			);
 
 		case 'outOfReach':
-			return entry(`is too far away to reach ${event.object.description}`);
+			return entry(`is too far away to reach ${event.name}`);
 		case 'searched': {
 			const what = event.kind === 'trap' ? 'for traps' : 'closely';
 			const verb = event.kind === 'trap' ? 'searches' : 'inspects';
@@ -99,6 +106,46 @@ export function describe(event: LogEvent): LogEntry {
 			return entry(`takes ${itemLabel(event.item)} from ${event.object.description}`);
 		case 'stored':
 			return entry(`puts ${itemLabel(event.item)} in ${event.object.description}`);
+
+		case 'doorOpened':
+			return entry(`opens ${event.door.description}`);
+		case 'doorClosed':
+			return entry(`closes ${event.door.description}`);
+		case 'doorBlocked':
+			return entry(`cannot close ${event.door.description}: ${event.blocker.name} is in the way`);
+		case 'keyTried':
+			return entry(
+				event.fits
+					? `unlocks ${event.door.description} with ${event.key.name} and opens it`
+					: `tries ${event.key.name} on ${event.door.description}, but it does not fit`
+			);
+		case 'lockPicked':
+			return entry(
+				`${event.check.success ? 'picks the lock and opens' : 'fails to pick the lock of'} ` +
+					`${event.door.description}: ${formatCheck(event.check)}`
+			);
+		case 'doorBroken':
+			return entry(
+				`${event.check.success ? 'breaks down' : 'throws a shoulder against'} ` +
+					`${event.door.description}${event.check.success ? '' : ', but it holds'}: ${formatCheck(event.check)}`
+			);
+
+		case 'askedToTrade':
+			return entry(`asks ${event.npc.name} what is for sale`);
+		case 'refusedToTrade':
+			return entry('has no wish to trade');
+		case 'cannotAfford':
+			return entry(`cannot afford ${event.item.name} (${coins(event.price)})`);
+		case 'bought':
+			return entry(`buys ${itemLabel(event.item)} from ${event.seller.name} for ${coins(event.price)}`);
+		case 'offered':
+			return entry(`"I'll give you ${coins(event.gold)} for ${itemLabel(event.item)}."`);
+		case 'cannotPay':
+			return entry(`cannot pay for ${event.item.name}, out of gold`);
+		case 'sold':
+			return entry(`sells ${itemLabel(event.item)} to ${event.buyer.name} for ${coins(event.price)}`);
+		case 'offerDeclined':
+			return entry(`turns down ${coins(event.gold)} for ${event.item.name}`);
 
 		case 'alreadyNextTo':
 			return entry(`is already next to ${event.name}`);
@@ -124,6 +171,10 @@ export function describe(event: LogEvent): LogEntry {
 
 function moodChange(before: string, after: string): string {
 	return before === after ? `stays ${after}` : `becomes ${after}`;
+}
+
+function coins(gold: number): string {
+	return gold === 1 ? '1 gold coin' : `${gold} gold coins`;
 }
 
 function point({ x, y }: Point): string {

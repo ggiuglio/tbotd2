@@ -15,6 +15,7 @@
 	aria-valuemax={hp.max}
 	aria-valuenow={hp.current}
 >
+	<span class="text-xs font-bold leading-none opacity-70" aria-hidden="true">Health</span>
 	<!-- Fills from the bottom, red for the HP left -->
 	<div class="vial">
 		<div class="fill" style:height="{ratio * 100}%"></div>
