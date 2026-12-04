@@ -28,7 +28,8 @@ export type LogEvent =
 				| 'close the door'
 				| 'unlock the door'
 				| 'pick the lock'
-				| 'break the door';
+				| 'break the door'
+				| 'search the body';
 	  }
 	| { type: 'died'; actor: Character }
 	// Looking
@@ -82,6 +83,11 @@ export type LogEvent =
 	| { type: 'itemGone'; actor: Character }
 	| { type: 'took'; actor: Character; item: Item; object: RoundObject }
 	| { type: 'stored'; actor: Character; item: Item; object: RoundObject }
+	// Bodies
+	| { type: 'notDead'; actor: Character; target: Character }
+	| { type: 'searchedBody'; actor: Character; body: Character }
+	| { type: 'tookFromBody'; actor: Character; item: Item; body: Character }
+	| { type: 'tookGold'; actor: Character; gold: number; body: Character }
 	// Doors
 	| { type: 'doorOpened'; actor: Character; door: Door }
 	| { type: 'doorClosed'; actor: Character; door: Door }

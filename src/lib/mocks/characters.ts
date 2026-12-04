@@ -45,6 +45,7 @@ export const characters: Character[] = [
 		inventory: inventories.goblin,
 		gold: 3,
 		mood: 'hostile',
+		attitude: 'aggressive',
 		topics: [
 			{
 				id: 'why-here',
@@ -72,6 +73,7 @@ export const characters: Character[] = [
 		inventory: inventories['goblin-pike'],
 		gold: 1,
 		mood: 'hostile',
+		attitude: 'defensive',
 		topics: [
 			{
 				id: 'pike',

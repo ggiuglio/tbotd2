@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { logStore } from '$lib/log/store.svelte';
+	import BodyActions from './BodyActions.svelte';
 	import Conversation from './Conversation.svelte';
 	import DoorActions from './DoorActions.svelte';
 	import ObjectActions from './ObjectActions.svelte';
@@ -29,6 +30,7 @@
 		<Conversation />
 		<ObjectActions />
 		<DoorActions />
+		<BodyActions />
 	</div>
 </div>
 

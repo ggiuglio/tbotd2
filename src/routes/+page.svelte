@@ -23,11 +23,13 @@
 	import type { ActionMode, Character, Point } from '$lib/engine/types';
 	import { pick } from '$lib/engine/sight';
 	import { look } from '$lib/rules/look';
-	import { npcTurn } from '$lib/rules/npc';
+	import { npcStep } from '$lib/rules/npc';
 	import { putItem, takeItem } from '$lib/rules/objects';
 	import { panelsStore } from '$lib/state/panels.svelte';
 	import ContainerInventory from '$lib/components/ContainerInventory.svelte';
 	import TradePanel from '$lib/components/TradePanel.svelte';
+	import BodyInventory from '$lib/components/BodyInventory.svelte';
+	import { takeFromBody } from '$lib/rules/loot';
 	import { askForOffer } from '$lib/rules/trade';
 	import { tradeStore } from '$lib/state/trade.svelte';
 	import { inCombat } from '$lib/rules/combat';
@@ -82,6 +84,9 @@
 
 	// The container whose contents are shown next to the inventory, if any
 	let openContainer = $derived(map.objects.find((o) => o.id === panelsStore.containerId));
+
+	// The dead character being searched, if any
+	let openBody = $derived(charactersStore.find(panelsStore.bodyId ?? undefined));
 
 	// The NPC being traded with, if any
 	let tradeNpc = $derived(charactersStore.find(tradeStore.npcId ?? undefined));
@@ -164,14 +169,16 @@
 		});
 	});
 
+	// An NPC's turn plays out one step at a time: each waits for the last walk to end, then a short delay
 	$effect(() => {
-		const current = turns;
-		const id = activeId(current);
-		const npc = characters.find((c) => c.id === id);
-		if (npc?.type !== 'PNG') return;
+		const npc = active;
+		// An attack changes only the time left, not the NPC: the turns make the next step run
+		void turns;
+		if (npc?.type !== 'PNG' || animation) return;
 		const timer = setTimeout(() => {
-			turnsStore.current = npcTurn(current);
-			log({ type: 'turnEnded', actor: npc });
+			const step = npcStep(game(), npc);
+			apply(step.state);
+			if (step.path) animationStore.start(npc, step.path);
 		}, NPC_DELAY_MS);
 		return () => clearTimeout(timer);
 	});
@@ -276,6 +283,16 @@
 			>
 				<TradePanel npc={tradeNpc} trader={currentCharacter} canAct={canTrade} />
 			</Panel>
+		{:else if openBody}
+			<Panel
+				title="Body"
+				side="left"
+				top={PANEL_GAP}
+				bottom={consoleHeight + 2 * PANEL_GAP}
+				onclose={() => panelsStore.closeBody()}
+			>
+				<BodyInventory body={openBody} looter={currentCharacter} />
+			</Panel>
 		{:else if openContainer}
 			<Panel
 				title="Container"
@@ -312,9 +329,11 @@
 						logStore.clearFocus();
 						apply(equipItem(game(), currentCharacter, inventory, equipped));
 					}}
-					ontake={openContainer
-						? (item) => apply(takeItem(game(), currentCharacter, openContainer.id, item.id))
-						: undefined}
+					ontake={openBody
+						? (item) => apply(takeFromBody(game(), currentCharacter, openBody.id, item.id))
+						: openContainer
+							? (item) => apply(takeItem(game(), currentCharacter, openContainer.id, item.id))
+							: undefined}
 					onput={openContainer
 						? (item, slot) => apply(putItem(game(), currentCharacter, openContainer.id, item, slot))
 						: undefined}

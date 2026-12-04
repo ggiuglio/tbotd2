@@ -37,7 +37,23 @@ export function move(
 	const route = findRoute(state, mover, target, thing);
 	if (!route) return unmoved;
 
+	return walk(state, mover, route, left, target, thing?.name);
+}
+
+// Walks the route as far as the movement left allows, see move(). Target and name are what the walk
+// is headed for, for the log; short when the route itself stops before it, e.g. at a weapon's reach
+export function walk(
+	state: GameState,
+	mover: Character,
+	route: Point[],
+	left: number,
+	target: Point,
+	name?: string,
+	short = false
+): MoveResult {
+	const unmoved = { state, path: null };
 	let { path, meters, stopped } = limitToMovement(mover, route, left);
+	stopped ||= short;
 	if (!canSpendMovement(state, mover, meters)) return unmoved;
 
 	// Resolved before the move is shown, so the attacks are logged first
@@ -58,7 +74,7 @@ export function move(
 
 	const destination = path[path.length - 1];
 	state = { ...state, characters: moveCharacter(state.characters, mover.id, destination) };
-	log({ type: 'moved', actor: mover, meters, name: thing?.name, target, destination, stopped });
+	log({ type: 'moved', actor: mover, meters, name, target, destination, stopped });
 	return { state, path };
 }
 

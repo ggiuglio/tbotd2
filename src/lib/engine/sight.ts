@@ -56,17 +56,23 @@ export function pick(
 	for (const character of characters) {
 		if (character.id === viewer.id) continue;
 		consider(distance(point, character.position) - characterRadius(character), {
-			description: character.dead
-				? `${character.name}, ${character.description}, dead`
-				: character.mood
-					? `${character.name}, ${character.description}, looking ${character.mood}`
-					: `${character.name}, ${character.description}`,
+			description: characterDescription(character),
 			point: character.position,
 			character
 		});
 	}
 
 	return best;
+}
+
+// Name and description, and for an NPC how it looks: dead, or its mood; a hostile one also shows
+// how it fights (defensive when not set)
+function characterDescription(character: Character): string {
+	const base = `${character.name}, ${character.description}`;
+	if (character.dead) return `${base}, dead`;
+	if (character.mood === 'hostile') return `${base}, looking hostile and ${character.attitude ?? 'defensive'}`;
+	if (character.mood) return `${base}, looking ${character.mood}`;
+	return base;
 }
 
 // Walls and closed doors block sight, except the one being looked at

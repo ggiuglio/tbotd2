@@ -80,10 +80,18 @@ function strike(
 		// An attacked NPC turns hostile, hit or miss
 		state = updateCharacter(state, { ...victim, mood: victim.mood && 'hostile' });
 		if (!hit.success) continue;
+		state = provoke(state, victimId);
 		state = calculateDamage(state, attacker, victimId, attack);
 		state = checkVictimDead(state, victimId);
 	}
 	return state;
+}
+
+// A hit NPC that was not aggressive becomes so: it goes after its enemies, see npcStep()
+function provoke(state: GameState, victimId: string): GameState {
+	const victim = findCharacter(state, victimId);
+	if (victim.type !== 'PNG' || victim.attitude === 'aggressive') return state;
+	return updateCharacter(state, { ...victim, attitude: 'aggressive' });
 }
 
 // d20 + attack bonus (range and cover penalties included) against the victim's AC

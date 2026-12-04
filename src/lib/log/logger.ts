@@ -5,14 +5,15 @@ import { logStore } from './store.svelte';
 import type { LogEntry } from './types';
 
 // Writes what happened to the log. Talking to someone opens the conversation with them,
-// looking at an object or a door offers what can be done with it
+// looking at an object, a door or a body offers what can be done with it
 export function log(event: LogEvent) {
 	logStore.add(describe(event));
 	if (event.type === 'talkedTo') logStore.startConversation(event.actor.id, event.npc.id);
 	if (event.type === 'saw') {
-		const { object, door } = event.sighting;
+		const { object, door, character } = event.sighting;
 		if (object) logStore.startExamination(event.actor.id, 'object', object.id);
 		if (door) logStore.startExamination(event.actor.id, 'door', door.id);
+		if (character?.dead) logStore.startExamination(event.actor.id, 'body', character.id);
 	}
 }
 
@@ -106,6 +107,15 @@ export function describe(event: LogEvent): LogEntry {
 			return entry(`takes ${itemLabel(event.item)} from ${event.object.description}`);
 		case 'stored':
 			return entry(`puts ${itemLabel(event.item)} in ${event.object.description}`);
+
+		case 'notDead':
+			return entry(`cannot search ${event.target.name}, who is still alive`);
+		case 'searchedBody':
+			return entry(`searches ${event.body.name}'s body`);
+		case 'tookFromBody':
+			return entry(`takes ${itemLabel(event.item)} from ${event.body.name}'s body`);
+		case 'tookGold':
+			return entry(`takes ${coins(event.gold)} from ${event.body.name}'s body`);
 
 		case 'doorOpened':
 			return entry(`opens ${event.door.description}`);

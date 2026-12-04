@@ -64,6 +64,10 @@ export type Topic = { id: string; question: string; answer: string };
 // How an NPC feels about the PGs, from best to worst
 export type Mood = 'friendly' | 'neutral' | 'hostile';
 
+// How a hostile NPC fights: an aggressive one goes after the closest enemy wherever it is,
+// a defensive one only attacks enemies it can reach with one move
+export type Attitude = 'aggressive' | 'defensive';
+
 export type Ability = 'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha';
 
 export type AbilityScores = Record<Ability, number>;
@@ -139,6 +143,8 @@ export type Character = {
 	gold: number;
 	// NPCs only
 	mood?: Mood;
+	// NPCs only, defensive when omitted
+	attitude?: Attitude;
 	// NPCs only: what they can be asked about in a conversation
 	topics?: Topic[];
 	// Set when the HP reach 0: the body stays on the map, out of the turn order, and can no longer act,
