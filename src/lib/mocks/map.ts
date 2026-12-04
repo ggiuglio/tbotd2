@@ -153,7 +153,14 @@ export const map: GameMap = {
 			center: { x: 550, y: 450 },
 			radius: 25,
 			cover: 1,
-			description: 'a worn leather armchair facing the cold hearth'
+			description: 'a worn leather armchair facing the cold hearth',
+			actions: [
+				{
+					id: 'sit',
+					label: 'Sit in the armchair',
+					result: 'sinks into the cracked leather; it still smells of pipe smoke'
+				}
+			]
 		},
 		// Chest at the end of the dead-end corridor
 		{
@@ -162,6 +169,7 @@ export const map: GameMap = {
 			radius: 15,
 			cover: 1,
 			description: 'a small iron-bound chest',
+			openable: true,
 			contents: [
 				{ id: 'silver-dagger', name: 'Silver Dagger', type: 'weapon', quantity: 1, weight: 1, attackBonus: 1, damage: { count: 1, sides: 4 } },
 				{ id: 'ring-of-warding', name: 'Ring of Warding', type: 'ring', quantity: 1, weight: 0, armorClassBonus: 1 },
@@ -175,6 +183,8 @@ export const map: GameMap = {
 			radius: 20,
 			cover: 2,
 			description: 'a small walnut cabinet with a cracked door',
+			openable: true,
+			secret: { dc: 14, description: 'a false bottom in the lower shelf, empty but for dust' },
 			contents: [
 				{ id: 'healing-potion', name: 'Potion of Healing', type: 'miscellanea', quantity: 1, weight: 0.5 },
 				{ id: 'silver-key', name: 'Silver Key', type: 'miscellanea', quantity: 1, weight: 0 },
@@ -190,7 +200,17 @@ export const map: GameMap = {
 			description: 'a round reading table with a book left open on it'
 		},
 		// Crypt altar and columns
-		{ id: 'crypt-altar', center: { x: 850, y: 860 }, radius: 30, cover: 2, description: 'a low stone altar stained dark' },
+		{
+			id: 'crypt-altar',
+			center: { x: 850, y: 860 },
+			radius: 30,
+			cover: 2,
+			description: 'a low stone altar stained dark',
+			secret: { dc: 13, description: 'a faint carving of a key under the stains' },
+			actions: [
+				{ id: 'touch', label: 'Touch the stains', result: 'feels the stone go cold under the fingers' }
+			]
+		},
 		{ id: 'crypt-column-1', center: { x: 650, y: 950 }, radius: 30, cover: 4, description: 'a squat column carved with skulls' },
 		{ id: 'crypt-column-2', center: { x: 1050, y: 950 }, radius: 30, cover: 4, description: 'a squat column carved with skulls' }
 	]

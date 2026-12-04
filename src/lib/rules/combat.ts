@@ -9,9 +9,7 @@ import {
 } from '$lib/engine/geometry';
 import { wallBetween } from '$lib/engine/sight';
 import type { Character, Cover, GameMap, Item, Point, Reach } from '$lib/engine/types';
-import { abilityModifier, attacks, armorClass, type Attack } from './characters';
-import { check, type CheckResult } from './checks';
-import { roll } from './dice';
+import { abilityModifier, attacks, type Attack } from './characters';
 
 // Meters from the attacker's edge to the target's edge
 const REACH_METERS: Record<Reach, number> = {
@@ -144,32 +142,21 @@ export function aimAttack(
 	};
 }
 
+// The held weapons that can hit the target, aimed at it: within reach and with no wall between
+// for melee, or within three times the range and not behind full cover for ranged
+export function usableAttacks(
+	map: GameMap,
+	characters: Character[],
+	attacker: Character,
+	target: Character
+): AimedAttack[] {
+	return heldAttacks(attacker).flatMap((a) => aimAttack(map, characters, attacker, target, a) ?? []);
+}
+
 // Every weapon held attacks: one per hand, or one for a two-handed weapon
 export function heldAttacks(character: Character): Attack[] {
 	const { leftHand, rightHand, twoHands } = attacks(character);
 	return [rightHand, leftHand, twoHands].filter((a) => a !== null);
-}
-
-export type AttackResult = { check: CheckResult; damage: number };
-
-// d20 + attack bonus against the target's AC; a hit deals the weapon dice + the damage bonus, never below 0
-export function rollAttack(attack: Attack, target: Character): AttackResult {
-	const result = check(attack.bonus, armorClass(target));
-	if (!result.success) return { check: result, damage: 0 };
-	const dice = attack.weapon.damage;
-	const rolled = dice ? roll(dice.count, dice.sides) : 0;
-	return { check: result, damage: Math.max(0, rolled + attack.damageBonus) };
-}
-
-// An attacked NPC turns hostile, hit or miss; at 0 HP the target is dead
-export function takeAttack(target: Character, damage: number): Character {
-	const current = Math.max(0, target.hp.current - damage);
-	return {
-		...target,
-		hp: { ...target.hp, current },
-		mood: target.mood ? 'hostile' : undefined,
-		dead: current <= 0
-	};
 }
 
 // Time is limited only while at least one living NPC is hostile

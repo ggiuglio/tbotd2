@@ -62,6 +62,11 @@ export function canSee(map: GameMap, viewer: Character, sighting: Sighting): boo
 	return !wallBetween(map, viewer.position, sighting.point, sighting.wall);
 }
 
+// Walls between the two centers block the view
+export function canSeeCharacter(map: GameMap, viewer: Character, other: Character): boolean {
+	return !wallBetween(map, viewer.position, other.position);
+}
+
 // Some wall crosses the line between the two points, apart from the one left out
 export function wallBetween(map: GameMap, from: Point, to: Point, except?: Wall): boolean {
 	return map.walls.some((wall) => wall !== except && segmentsCross(from, to, wall.from, wall.to));

@@ -1,0 +1,131 @@
+import { characterRadius } from '$lib/engine/characters';
+import { pathLength, PIXELS_PER_METER, truncatePath } from '$lib/engine/geometry';
+import { moveCharacter } from '$lib/engine/movement';
+import { findPath, findPathNextTo, isNextTo } from '$lib/engine/pathfinding';
+import type { Sighting } from '$lib/engine/sight';
+import type { Character, Point } from '$lib/engine/types';
+import { log } from '$lib/log/logger';
+import { checkOpportunityAttack } from './attack';
+import { movement } from './characters';
+import { inCombat, opportunityAttacks } from './combat';
+import type { GameState } from './game';
+import { movementLeft, spendMovement } from './turns';
+
+// A round thing to walk next to: a character or an object
+type Thing = { name: string; center: Point; radius: number };
+
+// What a move did, and the path walked (null when the mover did not move) for the page to animate
+export type MoveResult = { state: GameState; path: Point[] | null };
+
+// Clicking a character or an object walks next to it, anywhere else walks to the point.
+// Too far: walks the same path as far as the movement left allows. Enemies strike as the mover leaves
+// their reach, and dropping to 0 HP stops it where it was hit
+export function move(
+	state: GameState,
+	mover: Character,
+	target: Point,
+	sighting?: Sighting
+): MoveResult {
+	const unmoved = { state, path: null };
+	const left = checkMovementLeft(state, mover);
+	if (left === null) return unmoved;
+
+	const thing = thingAt(sighting);
+	const route = findRoute(state, mover, target, thing);
+	if (!route) return unmoved;
+
+	let { path, meters, stopped } = limitToMovement(mover, route, left);
+	if (!canSpendMovement(state, mover, meters)) return unmoved;
+
+	// Resolved before the move is shown, so the attacks are logged first
+	const { state: struck, fatal } = checkOpportunityAttack(
+		state,
+		mover,
+		opportunityAttacks(state.map, state.characters, mover, path, state.turns.opportunityAttacks)
+	);
+	state = struck;
+	if (fatal) {
+		path = fatal.travelled > 0 ? truncatePath(mover.position, path, fatal.travelled) : [fatal.at];
+		meters = fatal.travelled / PIXELS_PER_METER;
+		stopped = true;
+	} else {
+		// A dead mover is out of the turn order already: its leftover movement does not matter
+		state = spendMovementTime(state, mover, meters);
+	}
+
+	const destination = path[path.length - 1];
+	state = { ...state, characters: moveCharacter(state.characters, mover.id, destination) };
+	log({ type: 'moved', actor: mover, meters, name: thing?.name, target, destination, stopped });
+	return { state, path };
+}
+
+// How far the mover can still go this turn; unlimited outside combat
+export function movementAvailable(state: GameState, mover: Character): number {
+	return inCombat(state.characters) ? movementLeft(state.turns, movement(mover)) : Infinity;
+}
+
+// The meters left, or null (logged) when the mover has no time left to move
+export function checkMovementLeft(state: GameState, mover: Character): number | null {
+	const left = movementAvailable(state, mover);
+	if (left > 0) return left;
+	log({ type: 'noTime', actor: mover, action: 'move' });
+	return null;
+}
+
+function thingAt(sighting?: Sighting): Thing | null {
+	const character = sighting?.character;
+	if (character) {
+		return { name: character.name, center: character.position, radius: characterRadius(character) };
+	}
+	if (sighting?.object) {
+		const { description, center, radius } = sighting.object;
+		return { name: description, center, radius };
+	}
+	return null;
+}
+
+// The waypoints to the target, or next to the thing; null (logged) when already there or no way leads there
+export function findRoute(
+	state: GameState,
+	mover: Character,
+	target: Point,
+	thing: Thing | null
+): Point[] | null {
+	if (thing && isNextTo(mover, thing.center, thing.radius)) {
+		log({ type: 'alreadyNextTo', actor: mover, name: thing.name });
+		return null;
+	}
+	const path = thing
+		? findPathNextTo(state.map, state.characters, mover, thing.center, thing.radius)
+		: findPath(state.map, state.characters, mover, target);
+	if (!path) log({ type: 'cannotGetThere', actor: mover, name: thing?.name });
+	return path;
+}
+
+// The route cut to the meters left; stopped when it falls short of the end
+export function limitToMovement(
+	mover: Character,
+	route: Point[],
+	left: number
+): { path: Point[]; meters: number; stopped: boolean } {
+	const meters = pathLength(mover.position, route) / PIXELS_PER_METER;
+	if (meters <= left) return { path: route, meters, stopped: false };
+	return {
+		path: truncatePath(mover.position, route, left * PIXELS_PER_METER),
+		meters: left,
+		stopped: true
+	};
+}
+
+// Whether the turn has the time for the meters; logged when it has not
+function canSpendMovement(state: GameState, mover: Character, meters: number): boolean {
+	if (!inCombat(state.characters) || spendMovement(state.turns, movement(mover), meters)) return true;
+	log({ type: 'tooFar', actor: mover, meters });
+	return false;
+}
+
+// Takes the meters walked out of the turn; outside combat time is not counted
+export function spendMovementTime(state: GameState, mover: Character, meters: number): GameState {
+	if (!inCombat(state.characters)) return state;
+	return { ...state, turns: spendMovement(state.turns, movement(mover), meters) ?? state.turns };
+}

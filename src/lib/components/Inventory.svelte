@@ -1,14 +1,18 @@
 <script lang="ts">
 	import { canEquip, equip, unequip } from '$lib/rules/inventory';
 	import type { EquipmentSlot, Inventory, Item } from '$lib/engine/types';
+	import { dragStore } from '$lib/state/drag.svelte';
 
 	let {
 		inventory,
-		onchange
+		onchange,
+		ontake
 	}: {
 		inventory: Inventory;
 		// equipped is the item just put in a slot, if any
 		onchange: (inventory: Inventory, equipped?: Item) => void;
+		// An item from an open container dropped on the list; without it, container items are refused
+		ontake?: (item: Item) => void;
 	} = $props();
 
 	// Laid out like a body facing the viewer, so the right hand is on the left.
@@ -22,10 +26,8 @@
 		{ key: 'leftFinger', label: 'Left finger', x: 208, y: 208 }
 	];
 
-	// What is being dragged: an item, and the slot it comes from when already equipped
-	type Dragged = { item: Item; slot?: EquipmentSlot };
-
-	let dragged = $state.raw<Dragged | null>(null);
+	// Shared with an open container, so items can be dragged between the two
+	let dragged = $derived(dragStore.current);
 	let over = $state<EquipmentSlot | 'list' | null>(null);
 
 	// Every item the character owns, equipped first; a two-handed weapon fills two slots but is listed once
@@ -42,18 +44,19 @@
 	});
 
 	function startDrag(event: DragEvent, item: Item, slot?: EquipmentSlot) {
-		dragged = { item, slot };
+		dragStore.start({ item, from: 'inventory', slot });
 		// Firefox needs some data to start a drag
 		event.dataTransfer?.setData('text/plain', item.id);
 	}
 
 	function endDrag() {
-		dragged = null;
+		dragStore.end();
 		over = null;
 	}
 
+	// Slots take only the character's own items: a container item goes to the list first
 	function canDropOn(slot: EquipmentSlot): boolean {
-		return dragged !== null && canEquip(dragged.item, slot);
+		return dragged?.from === 'inventory' && canEquip(dragged.item, slot);
 	}
 
 	function dragOverSlot(event: DragEvent, slot: EquipmentSlot) {
@@ -71,16 +74,21 @@
 		endDrag();
 	}
 
-	// Only equipped items can be dropped back on the list
+	// The list takes equipped items back, and items from an open container
+	function canDropOnList(): boolean {
+		return dragged?.slot !== undefined || (dragged?.from === 'container' && ontake !== undefined);
+	}
+
 	function dragOverList(event: DragEvent) {
-		if (!dragged?.slot) return;
+		if (!canDropOnList()) return;
 		event.preventDefault();
 		over = 'list';
 	}
 
 	function dropOnList(event: DragEvent) {
 		event.preventDefault();
-		if (dragged?.slot) onchange(unequip(inventory, dragged.slot));
+		if (dragged?.from === 'container') ontake?.(dragged.item);
+		else if (dragged?.slot) onchange(unequip(inventory, dragged.slot));
 		endDrag();
 	}
 </script>
@@ -139,7 +147,7 @@
 				<li
 					class="flex cursor-grab justify-between gap-4"
 					class:opacity-40={dragged?.item === item}
-					draggable={item.type !== 'miscellanea'}
+					draggable="true"
 					ondragstart={(e) => startDrag(e, item, slot)}
 					ondragend={endDrag}
 				>

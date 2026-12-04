@@ -1,0 +1,90 @@
+import type { Sighting } from '$lib/engine/sight';
+import type {
+	Character,
+	Discovery,
+	HitPoints,
+	Item,
+	Mood,
+	ObjectAction,
+	Point,
+	RoundObject
+} from '$lib/engine/types';
+import type { CheckResult } from '$lib/rules/checks';
+import type { AimedAttack } from '$lib/rules/combat';
+
+// What a character did or failed to do, as raw game data: the logger decides how to write it
+export type LogEvent =
+	// Turns
+	| { type: 'turnEnded'; actor: Character }
+	| { type: 'noTime'; actor: Character; action: 'attack' | 'talk' | 'move' | 'equip a weapon' | 'search' | 'open it' }
+	| { type: 'died'; actor: Character }
+	// Looking
+	| { type: 'sawNothing'; actor: Character }
+	| { type: 'cannotSeeThere'; actor: Character }
+	| { type: 'saw'; actor: Character; sighting: Sighting }
+	| { type: 'cannotSee'; actor: Character; target: Character }
+	// Talking
+	| { type: 'noOneToTalkTo'; actor: Character }
+	// Opens the conversation in the log
+	| { type: 'talkedTo'; actor: Character; npc: Character }
+	| { type: 'said'; actor: Character; text: string }
+	| { type: 'refusedToAnswer'; actor: Character }
+	| { type: 'alreadyFriendly'; actor: Character; npc: Character }
+	| { type: 'taunted'; actor: Character; npc: Character; before: Mood; after: Mood }
+	| {
+			type: 'diplomacy';
+			actor: Character;
+			npc: Character;
+			check: CheckResult;
+			before: Mood;
+			after: Mood;
+	  }
+	// Fighting
+	| { type: 'noOneToAttack'; actor: Character }
+	| { type: 'targetDead'; actor: Character; target: Character; action: 'attack' | 'talk' }
+	| { type: 'noWeapon'; actor: Character }
+	| { type: 'cannotReach'; actor: Character; target: Character }
+	| {
+			type: 'attackRolled';
+			actor: Character;
+			target: Character;
+			attack: AimedAttack;
+			check: CheckResult;
+			opportunity: boolean;
+	  }
+	// The target's HP after the damage
+	| { type: 'damaged'; actor: Character; target: Character; damage: number; hp: HitPoints }
+	// Objects
+	| { type: 'outOfReach'; actor: Character; object: RoundObject }
+	| {
+			type: 'searched';
+			actor: Character;
+			object: RoundObject;
+			kind: 'trap' | 'secret';
+			// What was found, nothing when there was nothing or the check failed
+			found?: Discovery;
+	  }
+	| { type: 'opened'; actor: Character; object: RoundObject }
+	| { type: 'objectAction'; actor: Character; object: RoundObject; action: ObjectAction }
+	| { type: 'itemGone'; actor: Character }
+	| { type: 'took'; actor: Character; item: Item; object: RoundObject }
+	| { type: 'stored'; actor: Character; item: Item; object: RoundObject }
+	// Moving
+	| { type: 'alreadyNextTo'; actor: Character; name: string }
+	| { type: 'cannotGetThere'; actor: Character; name?: string }
+	| { type: 'tooFar'; actor: Character; meters: number }
+	| {
+			type: 'moved';
+			actor: Character;
+			meters: number;
+			// The character or object walked to, if any
+			name?: string;
+			// Where it was headed, and where it ended up
+			target: Point;
+			destination: Point;
+			// Stopped short of the target, e.g. out of movement or dropped by an opportunity attack
+			stopped: boolean;
+	  }
+	// Equipment
+	| { type: 'notOwnTurn'; actor: Character }
+	| { type: 'equipped'; actor: Character; item: Item };

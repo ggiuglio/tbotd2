@@ -1,9 +1,5 @@
-<script module lang="ts">
-	// What a click on the map does
-	export type ActionMode = 'look' | 'talk' | 'move' | 'attack';
-</script>
-
 <script lang="ts">
+	import type { ActionMode } from '$lib/engine/types';
 	import { ACTION_ICONS } from './actionIcons';
 
 	let { mode = $bindable() }: { mode: ActionMode } = $props();

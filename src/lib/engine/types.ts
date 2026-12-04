@@ -6,16 +6,26 @@ export type Wall = { from: Point; to: Point; description: string };
 // Quarters of cover an object gives to whoever is behind it: 0 for a rug, 1 for a chair, 4 (full) for a column
 export type Cover = 0 | 1 | 2 | 3 | 4;
 
+// Something found by a successful check against the DC: a trap, or a hidden detail
+export type Discovery = { dc: number; description: string };
+
+// Something special a character can do with an object, e.g. sit in a chair: the log tells what happens
+export type ObjectAction = { id: string; label: string; result: string };
+
 export type RoundObject = {
 	id: string;
 	center: Point;
 	radius: number;
 	description: string;
 	cover: Cover;
-	// Items inside a container, e.g. a cabinet or a chest
+	// Containers, e.g. a cabinet or a chest, can be opened to move items in and out
+	openable?: boolean;
 	contents?: Item[];
-	// Containers start closed: their contents are hidden until opened
-	opened?: boolean;
+	// Found by searching for traps (Wisdom)
+	trap?: Discovery;
+	// Found by inspecting the object closely (Intelligence)
+	secret?: Discovery;
+	actions?: ObjectAction[];
 };
 
 export type GameMap = {
@@ -27,7 +37,13 @@ export type GameMap = {
 
 export type CharacterType = 'PG' | 'PNG';
 
+// What a click on the map does
+export type ActionMode = 'look' | 'talk' | 'move' | 'attack';
+
 export type CharacterSize = 'medium';
+
+// Something a character can be asked about: what the speaker says, and what the character answers
+export type Topic = { id: string; question: string; answer: string };
 
 // How an NPC feels about the PGs, from best to worst
 export type Mood = 'friendly' | 'neutral' | 'hostile';
@@ -99,6 +115,8 @@ export type Character = {
 	inventory: Inventory;
 	// NPCs only
 	mood?: Mood;
+	// NPCs only: what they can be asked about in a conversation
+	topics?: Topic[];
 	// Set when the HP reach 0: the body stays on the map, out of the turn order, and can no longer act,
 	// be attacked or be talked to
 	dead?: boolean;

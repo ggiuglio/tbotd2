@@ -59,6 +59,11 @@ export function unequip(inventory: Inventory, slot: EquipmentSlot): Inventory {
 	return { equipped, carried: addToCarried(inventory.carried, item) };
 }
 
+// Takes the whole carried stack out
+export function removeItem(inventory: Inventory, itemId: string): Inventory {
+	return { ...inventory, carried: inventory.carried.filter((i) => i.id !== itemId) };
+}
+
 export function addItem(inventory: Inventory, item: Item): Inventory {
 	return { ...inventory, carried: addToCarried(inventory.carried, item) };
 }

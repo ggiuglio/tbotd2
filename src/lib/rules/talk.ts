@@ -1,20 +1,95 @@
-import type { LogOption } from '$lib/engine/log';
-import type { Character, Mood } from '$lib/engine/types';
+import { canSeeCharacter } from '$lib/engine/sight';
+import type { Character, Mood, Topic } from '$lib/engine/types';
+import { log } from '$lib/log/logger';
 import { abilityCheck, type CheckResult } from './checks';
+import { findCharacter, spendQuickActionTime, updateCharacter, type GameState } from './game';
 
 // From best to worst: taunting moves one step right, diplomacy one step left
 const MOODS: Mood[] = ['friendly', 'neutral', 'hostile'];
 
 const DIPLOMACY_BASE_DC = 15;
 
-export function talkOptions(npc: Character): LogOption[] {
-	return [
-		{ label: 'Taunt', choice: { kind: 'taunt', characterId: npc.id } },
-		{ label: 'Diplomacy', choice: { kind: 'diplomacy', characterId: npc.id } }
-	];
+// An NPC that can be talked to: it has a mood
+type Listener = Character & { mood: Mood };
+
+// What an action in a conversation did: the new state, and whether it was carried out
+export type TalkResult = { state: GameState; done: boolean };
+
+// Starting to talk takes no time and changes nothing: the log opens the conversation with the NPC
+export function talk(state: GameState, speaker: Character, npc: Character | undefined): GameState {
+	if (checkCanTalkTo(state, speaker, npc)) log({ type: 'talkedTo', actor: speaker, npc });
+	return state;
 }
 
-export function taunt(mood: Mood): Mood {
+// Saying one of the NPC's topics takes no time: the NPC answers, unless it is hostile.
+// A refused topic stays on offer, e.g. for after diplomacy
+export function askAbout(
+	state: GameState,
+	speaker: Character,
+	npc: Character,
+	topic: Topic
+): TalkResult {
+	if (!checkCanTalkTo(state, speaker, npc)) return { state, done: false };
+	log({ type: 'said', actor: speaker, text: topic.question });
+	if (npc.mood === 'hostile') {
+		log({ type: 'refusedToAnswer', actor: npc });
+		return { state, done: false };
+	}
+	log({ type: 'said', actor: npc, text: topic.answer });
+	return { state, done: true };
+}
+
+// A quick action: the NPC's mood worsens one step
+export function taunt(state: GameState, speaker: Character, npc: Character): TalkResult {
+	if (!checkCanTalkTo(state, speaker, npc)) return { state, done: false };
+	const spent = spendQuickActionTime(state, speaker, 'talk');
+	if (!spent) return { state, done: false };
+	const mood = tauntedMood(npc.mood);
+	log({ type: 'taunted', actor: speaker, npc, before: npc.mood, after: mood });
+	return { state: setMood(spent, npc.id, mood), done: true };
+}
+
+// A quick action: a Charisma check against the NPC's diplomacy DC, on a success its mood improves one step.
+// An NPC already friendly needs no convincing, and it takes no time
+export function diplomacy(state: GameState, speaker: Character, npc: Character): TalkResult {
+	if (!checkCanTalkTo(state, speaker, npc)) return { state, done: false };
+	if (npc.mood === 'friendly') {
+		log({ type: 'alreadyFriendly', actor: speaker, npc });
+		return { state, done: true };
+	}
+	const spent = spendQuickActionTime(state, speaker, 'talk');
+	if (!spent) return { state, done: false };
+	const { mood, check } = diplomacyCheck(speaker, npc);
+	log({ type: 'diplomacy', actor: speaker, npc, check, before: npc.mood, after: mood });
+	return { state: setMood(spent, npc.id, mood), done: true };
+}
+
+// Only living NPCs in sight can be talked to; logged when the speaker cannot
+export function checkCanTalkTo(
+	state: GameState,
+	speaker: Character,
+	npc: Character | undefined
+): npc is Listener {
+	if (npc?.type !== 'PNG' || !npc.mood) {
+		log({ type: 'noOneToTalkTo', actor: speaker });
+		return false;
+	}
+	if (npc.dead) {
+		log({ type: 'targetDead', actor: speaker, target: npc, action: 'talk' });
+		return false;
+	}
+	if (!canSeeCharacter(state.map, speaker, npc)) {
+		log({ type: 'cannotSee', actor: speaker, target: npc });
+		return false;
+	}
+	return true;
+}
+
+function setMood(state: GameState, id: string, mood: Mood): GameState {
+	return updateCharacter(state, { ...findCharacter(state, id), mood });
+}
+
+export function tauntedMood(mood: Mood): Mood {
 	return shift(mood, 1);
 }
 
@@ -24,7 +99,7 @@ export function diplomacyDC(npc: Character): number {
 }
 
 // Charisma check against the NPC's diplomacy DC: on a success the mood improves one step
-export function diplomacy(speaker: Character, npc: Character): { mood: Mood; check: CheckResult } {
+export function diplomacyCheck(speaker: Character, npc: Character): { mood: Mood; check: CheckResult } {
 	const mood = npc.mood ?? 'neutral';
 	const check = abilityCheck(speaker, 'cha', diplomacyDC(npc));
 	return { mood: check.success ? shift(mood, -1) : mood, check };

@@ -1,4 +1,4 @@
-import type { ActionMode } from './ActionPanel.svelte';
+import type { ActionMode } from '$lib/engine/types';
 
 // The inside of a 24x24 SVG for each action, drawn with strokes only
 export const ACTION_ICONS: Record<ActionMode, string> = {

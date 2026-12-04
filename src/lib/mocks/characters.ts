@@ -41,7 +41,19 @@ export const characters: Character[] = [
 		hp: { current: 7, max: 7 },
 		baseMovement: 6,
 		inventory: inventories.goblin,
-		mood: 'hostile'
+		mood: 'hostile',
+		topics: [
+			{
+				id: 'why-here',
+				question: 'What are you doing down here?',
+				answer: 'Shiny things in the crypt. Mine! Go away!'
+			},
+			{
+				id: 'boss',
+				question: 'Who do you work for?',
+				answer: 'Big boss Grukk. He eats talky ones like you.'
+			}
+		]
 	},
 	{
 		id: 'goblin-pike',
@@ -55,7 +67,14 @@ export const characters: Character[] = [
 		hp: { current: 7, max: 7 },
 		baseMovement: 6,
 		inventory: inventories['goblin-pike'],
-		mood: 'hostile'
+		mood: 'hostile',
+		topics: [
+			{
+				id: 'pike',
+				question: 'That pike is far too big for you.',
+				answer: 'Big pike, long poke! You stay over there.'
+			}
+		]
 	},
 	{
 		id: 'innkeeper',
@@ -69,6 +88,23 @@ export const characters: Character[] = [
 		hp: { current: 4, max: 4 },
 		baseMovement: 9,
 		inventory: inventories.innkeeper,
-		mood: 'neutral'
+		mood: 'neutral',
+		topics: [
+			{
+				id: 'goblins',
+				question: 'Where did these goblins come from?',
+				answer: 'Up from the crypt, a week past. Nobody goes down there anymore.'
+			},
+			{
+				id: 'crypt',
+				question: 'What is in the crypt?',
+				answer: 'The old lords of this house, and whatever they were buried with.'
+			},
+			{
+				id: 'room',
+				question: 'Do you have a room for the night?',
+				answer: 'Rooms, aye, but no guests. Not with those things about.'
+			}
+		]
 	}
 ];
