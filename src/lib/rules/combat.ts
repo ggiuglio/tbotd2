@@ -7,6 +7,7 @@ import {
 	pointSegmentDistance,
 	truncatePath
 } from '$lib/engine/geometry';
+import { isRevealedAt } from '$lib/engine/sections';
 import { wallBetween } from '$lib/engine/sight';
 import type { Character, Cover, GameMap, Item, Point, Reach } from '$lib/engine/types';
 import { abilityModifier, attacks, type Attack } from './characters';
@@ -159,9 +160,11 @@ export function heldAttacks(character: Character): Attack[] {
 	return [rightHand, leftHand, twoHands].filter((a) => a !== null);
 }
 
-// Time is limited only while at least one living NPC is hostile
-export function inCombat(characters: Character[]): boolean {
-	return characters.some((c) => c.type === 'PNG' && c.mood === 'hostile' && !c.dead);
+// Time is limited while a living hostile NPC is in play: in a revealed section, and so in the turn order
+export function inCombat(map: GameMap, characters: Character[]): boolean {
+	return characters.some(
+		(c) => c.type === 'PNG' && c.mood === 'hostile' && !c.dead && isRevealedAt(map, c.position)
+	);
 }
 
 export function isDead(character: Character): boolean {

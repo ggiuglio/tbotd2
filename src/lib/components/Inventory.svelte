@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { canEquip, defaultSlot, equip, unequip } from '$lib/rules/inventory';
-	import type { EquipmentSlot, Inventory, Item } from '$lib/engine/types';
+	import type { Character, EquipmentSlot, Inventory, Item } from '$lib/engine/types';
+	import { itemDetails } from './itemDetails';
 	import { dragStore } from '$lib/state/drag.svelte';
 
 	let {
@@ -9,7 +10,8 @@
 		ontake,
 		onput,
 		onsell,
-		gold
+		gold,
+		owner
 	}: {
 		inventory: Inventory;
 		// equipped is the item just put in a slot, if any
@@ -22,6 +24,8 @@
 		onsell?: (item: Item, slot?: EquipmentSlot) => void;
 		// The character's gold coins, shown above the items
 		gold?: number;
+		// Whose inventory it is: clicking an item's name shows its details as this character uses it
+		owner?: Character;
 	} = $props();
 
 	// The buttons do what dragging does
@@ -40,6 +44,10 @@
 		{ key: 'rightFinger', label: 'Right finger', x: 0, y: 208 },
 		{ key: 'leftFinger', label: 'Left finger', x: 208, y: 208 }
 	];
+
+	// The item whose details are shown under it, by its key in the list
+	let detailed = $state<string | null>(null);
+	const itemKey = (item: Item, slot?: EquipmentSlot) => `${item.id}:${slot ?? 'carried'}`;
 
 	// Shared with an open container, so items can be dragged between the two
 	let dragged = $derived(dragStore.current);
@@ -162,15 +170,27 @@
 		{/if}
 		<ul class="space-y-1">
 			{#each items as { item, slot }}
+				{@const key = itemKey(item, slot)}
 				<li
-					class="flex cursor-grab justify-between gap-4"
+					class="flex cursor-grab flex-wrap justify-between gap-x-4"
 					class:opacity-40={dragged?.item === item}
 					draggable="true"
 					ondragstart={(e) => startDrag(e, item, slot)}
 					ondragend={endDrag}
 				>
 					<span>
-						{item.name}
+						{#if owner}
+							<button
+								class="item-name"
+								aria-expanded={detailed === key}
+								title="Show details"
+								onclick={() => (detailed = detailed === key ? null : key)}
+							>
+								{item.name}
+							</button>
+						{:else}
+							{item.name}
+						{/if}
 						{#if item.quantity > 1}<span class="opacity-70">×{item.quantity}</span>{/if}
 						{#if slot}<span class="text-sm opacity-60">equipped</span>{/if}
 					</span>
@@ -188,6 +208,13 @@
 						{/if}
 						<span class="opacity-70">{Math.round(item.weight * item.quantity * 100) / 100} lb</span>
 					</span>
+					{#if owner && detailed === key}
+						<ul class="details basis-full">
+							{#each itemDetails(item, owner) as line}
+								<li>{line}</li>
+							{/each}
+						</ul>
+					{/if}
 				</li>
 			{:else}
 				<li class="opacity-40">Nothing</li>
@@ -203,6 +230,24 @@
 	}
 	.action:hover {
 		text-decoration: underline;
+	}
+
+	.item-name {
+		text-align: left;
+		cursor: pointer;
+	}
+	.item-name:hover,
+	.item-name[aria-expanded='true'] {
+		text-decoration: underline dotted;
+	}
+
+	.details {
+		margin: 2px 0 6px 12px;
+		padding-left: 8px;
+		border-left: 2px solid rgba(43, 43, 58, 0.25);
+		font-size: 0.85rem;
+		line-height: 1.35;
+		opacity: 0.8;
 	}
 
 	.figure {

@@ -1,4 +1,6 @@
 import type { Character } from '$lib/engine/types';
+import { abilityModifier } from './characters';
+import { d20 } from './dice';
 
 // The time of a turn is split in three blocks: the standard block allows a standard action, a move
 // or a quick action, the move block a move or a quick action, the quick block only a quick action
@@ -10,8 +12,10 @@ export type Actions = Record<ActionBlock, boolean>;
 export const FULL_ACTIONS: Actions = { standard: true, move: true, quick: true };
 
 export type TurnState = {
-	// Character ids
+	// Character ids, highest initiative first
 	order: string[];
+	// Each character's initiative roll, by id
+	initiative: Record<string, number>;
 	current: number;
 	round: number;
 	// Time left to the active character
@@ -28,9 +32,12 @@ const MOVEMENT_EPSILON = 0.01;
 // would be hidden under the character, so the next move action is shown instead
 const MIN_MOVEMENT = 1;
 
+// Everyone rolls initiative, and acts from the highest roll down
 export function startTurns(characters: Character[]): TurnState {
+	const initiative = Object.fromEntries(characters.map((c) => [c.id, rollInitiative(c)]));
 	return {
-		order: shuffle(characters.map((c) => c.id)),
+		order: byInitiative(characters.map((c) => c.id), initiative),
+		initiative,
 		current: 0,
 		round: 1,
 		actions: FULL_ACTIONS,
@@ -118,12 +125,21 @@ export function activeId(state: TurnState): string | undefined {
 	return state.order[state.current];
 }
 
-// Fisher-Yates, returns a new array
-function shuffle<T>(items: T[]): T[] {
-	const result = [...items];
-	for (let i = result.length - 1; i > 0; i--) {
-		const j = Math.floor(Math.random() * (i + 1));
-		[result[i], result[j]] = [result[j], result[i]];
-	}
-	return result;
+// d20 + Dexterity modifier
+export function rollInitiative(character: Character): number {
+	return d20() + abilityModifier(character.abilities.dex);
+}
+
+// Characters joining a round under way, with their initiative rolls: each takes its place in the order.
+// The one acting keeps acting; whoever lands before it waits for the next round
+export function addToTurns(state: TurnState, rolls: Record<string, number>): TurnState {
+	const initiative = { ...state.initiative, ...rolls };
+	const acting = activeId(state);
+	const order = byInitiative([...state.order, ...Object.keys(rolls)], initiative);
+	return { ...state, order, initiative, current: acting ? order.indexOf(acting) : 0 };
+}
+
+// Highest first; ties keep their order
+function byInitiative(ids: string[], initiative: Record<string, number>): string[] {
+	return [...ids].sort((a, b) => (initiative[b] ?? 0) - (initiative[a] ?? 0));
 }

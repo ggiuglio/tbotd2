@@ -1,9 +1,9 @@
 import type { Character } from '$lib/engine/types';
-import { characters as initialCharacters } from '$lib/mocks/characters';
+import { DEFAULT_LEVEL, level } from '$lib/mocks/levels';
 
-// Every character on the map, the dead included
+// Every character on the map, the dead included. See loadLevel()
 class CharactersStore {
-	current = $state.raw<Character[]>(initialCharacters);
+	current = $state.raw<Character[]>(level(DEFAULT_LEVEL).characters);
 
 	find(id: string | undefined): Character | undefined {
 		return this.current.find((c) => c.id === id);

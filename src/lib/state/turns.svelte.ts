@@ -1,10 +1,12 @@
 import type { Character } from '$lib/engine/types';
+import { revealedCharacters } from '$lib/rules/sections';
 import { activeId, startTurns, type TurnState } from '$lib/rules/turns';
 import { charactersStore } from './characters.svelte';
+import { mapStore } from './map.svelte';
 
 // Whose turn it is, the time left to them, and the opportunity attacks made this round
 class TurnsStore {
-	current = $state.raw<TurnState>(startTurns(charactersStore.current));
+	current = $state.raw<TurnState>(startTurns(revealedCharacters(mapStore.current, charactersStore.current)));
 
 	// The id of the character whose turn it is
 	get activeId(): string | undefined {

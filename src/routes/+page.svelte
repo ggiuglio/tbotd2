@@ -1,7 +1,12 @@
 <script lang="ts">
 	import ActionPanel from '$lib/components/ActionPanel.svelte';
 	import { mapCursor } from '$lib/graphic-effects/cursor';
-	import { attackAreas, menaceAreas, moveRangeArea, sightBand } from '$lib/graphic-effects/overlays';
+	import {
+		attackAreas,
+		menaceAreas,
+		moveRangeArea,
+		sightBand
+	} from '$lib/graphic-effects/overlays';
 	import CharacterSheet from '$lib/components/CharacterSheet.svelte';
 	import LifeGauge from '$lib/components/LifeGauge.svelte';
 	import InventoryPanel from '$lib/components/Inventory.svelte';
@@ -11,6 +16,9 @@
 	import Toolbar from '$lib/components/Toolbar.svelte';
 	import TurnOrder from '$lib/components/TurnOrder.svelte';
 	import { tick, untrack } from 'svelte';
+	import { page } from '$app/state';
+	import { DEFAULT_LEVEL } from '$lib/mocks/levels';
+	import { loadLevel } from '$lib/state/level';
 	import { charactersStore } from '$lib/state/characters.svelte';
 	import { apply, game } from '$lib/state/game';
 	import { mapStore } from '$lib/state/map.svelte';
@@ -38,6 +46,15 @@
 	import { equipItem } from '$lib/rules/equip';
 	import { talk } from '$lib/rules/talk';
 	import { activeId, endTurn, FULL_ACTIONS } from '$lib/rules/turns';
+
+	// The level played, from ?level= in the URL: 1 when missing
+	let levelNumber = $derived(Number(page.url.searchParams.get('level') ?? DEFAULT_LEVEL));
+
+	// Starts the level before anything is drawn, and again from scratch whenever the parameter changes
+	$effect.pre(() => {
+		const number = levelNumber;
+		untrack(() => loadLevel(number));
+	});
 
 	// Delay before an NPC acts, so its turn is visible
 	const NPC_DELAY_MS = 600;
@@ -95,7 +112,7 @@
 	let currentCharacter = $derived(turnsStore.currentCharacter);
 
 	// Outside combat time is unlimited: every block is available and none is spent
-	let timed = $derived(inCombat(characters));
+	let timed = $derived(inCombat(map, characters));
 	let available = $derived(timed ? turns.actions : FULL_ACTIONS);
 
 	// Meters the active character can still move this turn; unlimited outside combat
@@ -325,6 +342,7 @@
 				<InventoryPanel
 					inventory={currentCharacter.inventory}
 					gold={currentCharacter.gold}
+					owner={currentCharacter}
 					onchange={(inventory, equipped) => {
 						logStore.clearFocus();
 						apply(equipItem(game(), currentCharacter, inventory, equipped));

@@ -1,13 +1,17 @@
 export type Point = { x: number; y: number };
 
+// A rectangle on the map, in pixels
+export type Rect = { x: number; y: number; width: number; height: number };
+
 // Descriptions are what a character sees when looking at the thing, e.g. "a bare stone wall"
 export type Wall = { from: Point; to: Point; description: string };
 
 // Quarters of cover an object gives to whoever is behind it: 0 for a rug, 1 for a chair, 4 (full) for a column
 export type Cover = 0 | 1 | 2 | 3 | 4;
 
-// Something found by a successful check against the DC: a trap, or a hidden detail
-export type Discovery = { dc: number; description: string };
+// Something found by a successful check against the DC: a trap, or a hidden detail.
+// Hidden items, e.g. a key under a loose stone, are added to the object's contents when found
+export type Discovery = { dc: number; description: string; items?: Item[] };
 
 // Something special a character can do with an object, e.g. sit in a chair: the log tells what happens
 export type ObjectAction = { id: string; label: string; result: string };
@@ -20,6 +24,8 @@ export type RoundObject = {
 	cover: Cover;
 	// Containers, e.g. a cabinet or a chest, can be opened to move items in and out
 	openable?: boolean;
+	// A locked container opens only with a key that unlocks it, see Item.unlocks
+	locked?: boolean;
 	contents?: Item[];
 	// Found by searching for traps (Wisdom)
 	trap?: Discovery;
@@ -41,7 +47,14 @@ export type Door = {
 	// DCs of the Dexterity check to pick its lock and the Strength check to break it, defaults when omitted
 	lockDC?: number;
 	breakDC?: number;
+	// The sections revealed the first time the door is opened, see Section
+	reveals?: string[];
 };
+
+// A part of the level, e.g. a floor of a dungeon with its rooms: until revealed it is hidden on the map,
+// and the NPCs in it are out of the turn order. Revealed by opening a door that leads into it.
+// Its areas must not overlap
+export type Section = { id: string; name: string; areas: Rect[]; revealed?: boolean };
 
 export type GameMap = {
 	width: number;
@@ -49,6 +62,8 @@ export type GameMap = {
 	walls: Wall[];
 	doors: Door[];
 	objects: RoundObject[];
+	// Without sections the whole map is revealed from the start
+	sections?: Section[];
 };
 
 export type CharacterType = 'PG' | 'PNG';
@@ -56,10 +71,11 @@ export type CharacterType = 'PG' | 'PNG';
 // What a click on the map does
 export type ActionMode = 'look' | 'talk' | 'move' | 'attack';
 
-export type CharacterSize = 'medium';
+export type CharacterSize = 'medium' | 'large';
 
-// Something a character can be asked about: what the speaker says, and what the character answers
-export type Topic = { id: string; question: string; answer: string };
+// Something a character can be asked about: what the speaker says, and what the character answers.
+// A secret is only told by a friendly NPC
+export type Topic = { id: string; question: string; answer: string; friendlyOnly?: boolean };
 
 // How an NPC feels about the PGs, from best to worst
 export type Mood = 'friendly' | 'neutral' | 'hostile';
@@ -107,8 +123,10 @@ export type Item = {
 	range?: number;
 	// Weapons only: rolled on a hit
 	damage?: Dice;
-	// Keys only: the ids of the doors it unlocks, or any door for a skeleton key
+	// Keys only: the ids of the doors and containers it unlocks, or any of them for a skeleton key
 	unlocks?: string[] | 'any';
+	// Tools only, e.g. thieves' tools: added to the check to pick a lock while carried
+	lockpickBonus?: number;
 	// In an NPC's inventory: offered in commerce, at the price
 	forSale?: boolean;
 	// Gold coins per unit an NPC asks for it

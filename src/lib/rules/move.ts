@@ -80,7 +80,7 @@ export function walk(
 
 // How far the mover can still go this turn; unlimited outside combat
 export function movementAvailable(state: GameState, mover: Character): number {
-	return inCombat(state.characters) ? movementLeft(state.turns, movement(mover)) : Infinity;
+	return inCombat(state.map, state.characters) ? movementLeft(state.turns, movement(mover)) : Infinity;
 }
 
 // The meters left, or null (logged) when the mover has no time left to move
@@ -147,7 +147,7 @@ export function limitToMovement(
 
 // Whether the turn has the time for the meters; logged when it has not
 function canSpendMovement(state: GameState, mover: Character, meters: number): boolean {
-	if (!inCombat(state.characters) || spendMovement(state.turns, movement(mover), meters))
+	if (!inCombat(state.map, state.characters) || spendMovement(state.turns, movement(mover), meters))
 		return true;
 	log({ type: 'tooFar', actor: mover, meters });
 	return false;
@@ -155,7 +155,7 @@ function canSpendMovement(state: GameState, mover: Character, meters: number): b
 
 // Takes the meters walked out of the turn; outside combat time is not counted
 export function spendMovementTime(state: GameState, mover: Character, meters: number): GameState {
-	if (!inCombat(state.characters)) return state;
+	if (!inCombat(state.map, state.characters)) return state;
 	return {
 		...state,
 		turns: spendMovement(state.turns, movement(mover), meters) ?? state.turns

@@ -1,5 +1,6 @@
 import { characterRadius } from './characters';
 import { isPassable } from './doors';
+import { revealedAreas } from './sections';
 import type { Character, CharacterType, Door, GameMap, Mood, Point } from './types';
 
 const TYPE_COLOR: Record<CharacterType, string> = {
@@ -43,7 +44,7 @@ export function render(
 	// How far the active character's attacks hit, farthest first
 	attackAreas: AttackArea[] = [],
 	// The line of sight from a ranged attacker to the enemy under the mouse: the corners of the strip
-	sightBand?: Point[]
+	sightBand?: Point[],
 ) {
 	ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 
@@ -165,6 +166,43 @@ export function render(
 		const label = status ? `${character.name} (${status})` : character.name;
 		ctx.fillText(label, character.position.x, character.position.y + radius + 4);
 	}
+
+	drawHidden(ctx, map);
+}
+
+const HIDDEN_COLOR = '#a3a3a3';
+
+// How far a revealed area is drawn past its edges, so the walls on them show whole
+const REVEALED_MARGIN = 3;
+
+// Everything outside the revealed sections is covered in solid grey, drawn over all the rest:
+// neither the rooms nor who is in them show. Nothing on a map without sections.
+// The cover is drawn apart with the revealed areas cut out of it, so they may overlap
+function drawHidden(ctx: CanvasRenderingContext2D, map: GameMap) {
+	const revealed = revealedAreas(map);
+	if (!revealed) return;
+	const cover = coverCanvas(map.width, map.height);
+	const coverCtx = cover.getContext('2d');
+	if (!coverCtx) return;
+	coverCtx.fillStyle = HIDDEN_COLOR;
+	coverCtx.fillRect(0, 0, map.width, map.height);
+	for (const { x, y, width, height } of revealed) {
+		coverCtx.clearRect(
+			x - REVEALED_MARGIN,
+			y - REVEALED_MARGIN,
+			width + 2 * REVEALED_MARGIN,
+			height + 2 * REVEALED_MARGIN
+		);
+	}
+	ctx.drawImage(cover, 0, 0);
+}
+
+// One canvas for the cover, kept between frames
+let cover: OffscreenCanvas | undefined;
+
+function coverCanvas(width: number, height: number): OffscreenCanvas {
+	if (!cover || cover.width !== width || cover.height !== height) cover = new OffscreenCanvas(width, height);
+	return cover;
 }
 
 const DOOR_COLOR = '#8d5524';

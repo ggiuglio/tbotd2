@@ -12,6 +12,7 @@ import { log } from '$lib/log/logger';
 import { checkOpportunityAttack } from './attack';
 import { abilityCheck } from './checks';
 import { findCharacter, spendActionTime, spendQuickActionTime, updateCharacter, type GameState } from './game';
+import { fits, keys } from './doors';
 import { addItem, isGold, removeItem, unequip } from './inventory';
 
 // What an action on an object did: the new state, and whether it was carried out
@@ -63,16 +64,41 @@ function search(
 	}
 	const found = hidden && abilityCheck(actor, ability, hidden.dc).success ? hidden : undefined;
 	log({ type: 'searched', actor, object: obj, kind, found });
+	if (found?.items?.length) state = revealItems(state, actor, obj, found);
 	return { state, done: true };
 }
 
-// A quick action: the object's contents and the actor's inventory are shown side by side
+// Found hidden items go into the object's contents, which can then be opened; they are found only once
+function revealItems(
+	state: GameState,
+	actor: Character,
+	obj: RoundObject,
+	found: Discovery
+): GameState {
+	const current = findObject(state, obj.id);
+	const contents = (found.items ?? []).reduce(mergeInto, current.contents ?? []);
+	const secret = current.secret && { ...current.secret, items: undefined };
+	log({ type: 'revealed', actor, object: current, items: found.items ?? [] });
+	return updateObject(state, { ...current, openable: true, contents, secret });
+}
+
+// A quick action: the object's contents and the actor's inventory are shown side by side.
+// A locked one needs a key that fits among the actor's things, which unlocks it for good
 export function open(state: GameState, actor: Character, obj: RoundObject): ObjectResult {
 	if (!obj.openable || !checkReach(actor, obj)) return { state, done: false };
+	const key = obj.locked ? keys(actor).find((k) => fits(k, obj)) : undefined;
+	if (obj.locked && !key) {
+		log({ type: 'objectLocked', actor, object: obj });
+		return { state, done: false };
+	}
 	const spent = spendQuickActionTime(state, actor, 'open it');
 	if (!spent) return { state, done: false };
+	if (key) {
+		log({ type: 'objectUnlocked', actor, object: obj, key });
+		state = updateObject(spent, { ...findObject(spent, obj.id), locked: false });
+	} else state = spent;
 	log({ type: 'opened', actor, object: obj });
-	return { state: spent, done: true };
+	return { state, done: true };
 }
 
 // Takes no time: the log tells what happens

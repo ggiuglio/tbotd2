@@ -53,17 +53,17 @@ export function attacks(character: Character): Attacks {
 	const { leftHand, rightHand } = character.inventory.equipped;
 	const twoHanded = [leftHand, rightHand].find((item) => item?.type === 'twoHandedWeapon');
 	if (twoHanded) {
-		return { leftHand: null, rightHand: null, twoHands: attack(character, twoHanded) };
+		return { leftHand: null, rightHand: null, twoHands: weaponAttack(character, twoHanded) };
 	}
 	return {
-		leftHand: leftHand?.type === 'weapon' ? attack(character, leftHand) : null,
-		rightHand: rightHand?.type === 'weapon' ? attack(character, rightHand) : null,
+		leftHand: leftHand?.type === 'weapon' ? weaponAttack(character, leftHand) : null,
+		rightHand: rightHand?.type === 'weapon' ? weaponAttack(character, rightHand) : null,
 		twoHands: null
 	};
 }
 
 // Ranged: Dexterity + weapon bonus; melee: Strength + weapon bonus. Damage adds the same ability modifier
-function attack(character: Character, weapon: Item): Attack {
+export function weaponAttack(character: Character, weapon: Item): Attack {
 	const ability = weapon.ranged
 		? abilityModifier(character.abilities.dex)
 		: meleeStrength(character, weapon);

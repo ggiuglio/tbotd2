@@ -19,17 +19,21 @@
 		onendturn: () => void;
 	} = $props();
 
-	// The acting character first, then the ones still to act this round, then next round's first ones
+	// The acting character first, then the ones still to act this round, then next round's first ones.
 	let upcoming = $derived(
 		turns.order
 			.map((_, i) => {
 				const index = (turns.current + i) % turns.order.length;
 				return {
 					character: characters.find((c) => c.id === turns.order[index]),
-					nextRound: i > 0 && index <= turns.current
+					nextRound: i > 0 && index <= turns.current,
+					acting: i === 0
 				};
 			})
-			.filter((u): u is { character: Character; nextRound: boolean } => u.character !== undefined)
+			.filter(
+				(u): u is { character: Character; nextRound: boolean; acting: boolean } =>
+					u.character !== undefined
+			)
 	);
 </script>
 
@@ -39,12 +43,12 @@
 		<button class="end-turn" disabled={!canEndTurn} onclick={onendturn}>End turn</button>
 	</header>
 	<ol class="flex flex-col gap-1" aria-label="Turn order">
-		{#each upcoming as { character, nextRound }, i (character.id)}
+		{#each upcoming as { character, nextRound, acting }, i (character.id)}
 			{#if nextRound && !upcoming[i - 1]?.nextRound}
 				<li class="px-2 pt-1 text-xs text-neutral-500">Round {turns.round + 1}</li>
 			{/if}
 			<li
-				class="flex items-baseline justify-between gap-2 rounded px-2 py-1 text-sm shadow-sm {i === 0
+				class="flex items-baseline justify-between gap-2 rounded px-2 py-1 text-sm shadow-sm {acting
 					? 'bg-amber-400 font-semibold text-neutral-900'
 					: 'bg-white/90 text-neutral-700'}"
 			>

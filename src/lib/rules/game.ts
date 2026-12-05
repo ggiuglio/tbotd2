@@ -33,7 +33,7 @@ export function updateCharacter(state: GameState, character: Character): GameSta
 
 // Outside combat time is unlimited: every block is available and none is spent
 export function availableActions(state: GameState): Actions {
-	return inCombat(state.characters) ? state.turns.actions : FULL_ACTIONS;
+	return inCombat(state.map, state.characters) ? state.turns.actions : FULL_ACTIONS;
 }
 
 // Takes the block out of the actor's turn, or logs that there is no time left and returns null
@@ -47,7 +47,7 @@ export function spendActionTime(
 		log({ type: 'noTime', actor, action });
 		return null;
 	}
-	if (!inCombat(state.characters)) return state;
+	if (!inCombat(state.map, state.characters)) return state;
 	return { ...state, turns: spendAction(state.turns, block) };
 }
 

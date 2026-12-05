@@ -8,7 +8,8 @@ import type {
 	Mood,
 	ObjectAction,
 	Point,
-	RoundObject
+	RoundObject,
+	Section
 } from '$lib/engine/types';
 import type { CheckResult } from '$lib/rules/checks';
 import type { AimedAttack } from '$lib/rules/combat';
@@ -43,6 +44,7 @@ export type LogEvent =
 	| { type: 'talkedTo'; actor: Character; npc: Character }
 	| { type: 'said'; actor: Character; text: string }
 	| { type: 'refusedToAnswer'; actor: Character }
+	| { type: 'keptSecret'; actor: Character }
 	| { type: 'alreadyFriendly'; actor: Character; npc: Character }
 	| { type: 'taunted'; actor: Character; npc: Character; before: Mood; after: Mood }
 	| {
@@ -79,6 +81,10 @@ export type LogEvent =
 			found?: Discovery;
 	  }
 	| { type: 'opened'; actor: Character; object: RoundObject }
+	| { type: 'objectLocked'; actor: Character; object: RoundObject }
+	| { type: 'objectUnlocked'; actor: Character; object: RoundObject; key: Item }
+	// Hidden items found in an object, after the search that found them
+	| { type: 'revealed'; actor: Character; object: RoundObject; items: Item[] }
 	| { type: 'objectAction'; actor: Character; object: RoundObject; action: ObjectAction }
 	| { type: 'itemGone'; actor: Character }
 	| { type: 'took'; actor: Character; item: Item; object: RoundObject }
@@ -105,6 +111,9 @@ export type LogEvent =
 	| { type: 'cannotPay'; actor: Character; item: Item }
 	| { type: 'sold'; actor: Character; item: Item; buyer: Character; price: number }
 	| { type: 'offerDeclined'; actor: Character; item: Item; gold: number }
+	// Sections
+	| { type: 'sectionRevealed'; actor: Character; section: Section }
+	| { type: 'rolledInitiative'; actor: Character; roll: number }
 	// Moving
 	| { type: 'alreadyNextTo'; actor: Character; name: string }
 	| { type: 'cannotGetThere'; actor: Character; name?: string }

@@ -50,6 +50,8 @@ export function describe(event: LogEvent): LogEntry {
 			return entry(`"${event.text}"`);
 		case 'refusedToAnswer':
 			return entry('glares and refuses to answer');
+		case 'keptSecret':
+			return entry('looks away: "I don\'t trust you enough for that."');
 		case 'alreadyFriendly':
 			return entry(`speaks with ${event.npc.name}, who is already friendly`);
 		case 'taunted':
@@ -97,6 +99,12 @@ export function describe(event: LogEvent): LogEntry {
 			const outcome = event.found ? `finds ${event.found.description}` : 'finds nothing';
 			return entry(`${verb} ${event.object.description} ${what} and ${outcome}`);
 		}
+		case 'objectLocked':
+			return entry(`finds ${event.object.description} locked, and has no key that fits`);
+		case 'objectUnlocked':
+			return entry(`unlocks ${event.object.description} with ${event.key.name}`);
+		case 'revealed':
+			return entry(`finds ${event.items.map(itemLabel).join(', ')} hidden there`);
 		case 'opened':
 			return entry(`opens ${event.object.description}`);
 		case 'objectAction':
@@ -156,6 +164,11 @@ export function describe(event: LogEvent): LogEntry {
 			return entry(`sells ${itemLabel(event.item)} to ${event.buyer.name} for ${coins(event.price)}`);
 		case 'offerDeclined':
 			return entry(`turns down ${coins(event.gold)} for ${event.item.name}`);
+
+		case 'sectionRevealed':
+			return entry(`opens the way into ${event.section.name}`);
+		case 'rolledInitiative':
+			return entry(`appears, and rolls ${event.roll} for initiative`);
 
 		case 'alreadyNextTo':
 			return entry(`is already next to ${event.name}`);

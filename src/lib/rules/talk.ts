@@ -21,8 +21,8 @@ export function talk(state: GameState, speaker: Character, npc: Character | unde
 	return state;
 }
 
-// Saying one of the NPC's topics takes no time: the NPC answers, unless it is hostile.
-// A refused topic stays on offer, e.g. for after diplomacy
+// Saying one of the NPC's topics takes no time: the NPC answers, unless it is hostile, or the topic
+// is a secret it only tells when friendly. A refused topic stays on offer, e.g. for after diplomacy
 export function askAbout(
 	state: GameState,
 	speaker: Character,
@@ -33,6 +33,10 @@ export function askAbout(
 	log({ type: 'said', actor: speaker, text: topic.question });
 	if (npc.mood === 'hostile') {
 		log({ type: 'refusedToAnswer', actor: npc });
+		return { state, done: false };
+	}
+	if (topic.friendlyOnly && npc.mood !== 'friendly') {
+		log({ type: 'keptSecret', actor: npc });
 		return { state, done: false };
 	}
 	log({ type: 'said', actor: npc, text: topic.answer });

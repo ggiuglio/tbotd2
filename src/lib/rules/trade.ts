@@ -2,6 +2,7 @@ import type { Character, EquipmentSlot, Item } from '$lib/engine/types';
 import { log } from '$lib/log/logger';
 import { findCharacter, updateCharacter, type GameState } from './game';
 import { addItem, takeOne, unequip } from './inventory';
+import { randomFloat } from './random';
 import { checkCanTalkTo } from './talk';
 
 // Without a price, an NPC offers between these for an item
@@ -143,5 +144,5 @@ export function declineOffer(state: GameState, seller: Character, offer: Offer):
 }
 
 function between(min: number, max: number): number {
-	return min + Math.random() * (max - min);
+	return min + randomFloat() * (max - min);
 }
