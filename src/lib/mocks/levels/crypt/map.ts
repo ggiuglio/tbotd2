@@ -67,10 +67,15 @@ export const map: GameMap = {
 		wall(1600, 700, 1600, 960, 'a wall of piled rocks'),
 		wall(1600, 1080, 1600, 1350, 'a wall of piled rocks'),
 
-		// The ogre's den
-		wall(1600, 700, 1900, 700, 'a low cave roof, the rock gouged by something huge'),
-		wall(1900, 700, 1900, 1350, 'a cave wall streaked with old blood'),
-		wall(1600, 1350, 1900, 1350, 'a cave wall stinking of rot')
+		// The ogre's den, behind its own wall 40 pixels east of the lair's so nothing is reached across
+		// (see docs/level-design.md), and the short passage through the rock from the plank door
+		wall(1600, 960, 1640, 960, 'the rock of a short passage, worn smooth by a huge shoulder'),
+		wall(1600, 1080, 1640, 1080, 'the rock of a short passage, worn smooth by a huge shoulder'),
+		wall(1640, 700, 1640, 960, 'a wall of piled rocks'),
+		wall(1640, 1080, 1640, 1350, 'a wall of piled rocks'),
+		wall(1640, 700, 1940, 700, 'a low cave roof, the rock gouged by something huge'),
+		wall(1940, 700, 1940, 1350, 'a cave wall streaked with old blood'),
+		wall(1640, 1350, 1940, 1350, 'a cave wall stinking of rot')
 	],
 	doors: [
 		{
@@ -121,7 +126,14 @@ export const map: GameMap = {
 				{ x: 1150, y: 700, width: 450, height: 650 }
 			]
 		},
-		{ id: 'den', name: "the ogre's den", areas: [{ x: 1600, y: 700, width: 300, height: 650 }] }
+		{
+			id: 'den',
+			name: "the ogre's den",
+			areas: [
+				{ x: 1600, y: 960, width: 40, height: 120 },
+				{ x: 1640, y: 700, width: 300, height: 650 }
+			]
+		}
 	],
 	// One per section, drawn by the scripts/draw-*.mjs to match its walls and objects. A picture covers
 	// the box around its section's areas, and is blank outside them
@@ -129,7 +141,7 @@ export const map: GameMap = {
 		{ src: '/maps/inn.svg', area: { x: 100, y: 100, width: 700, height: 500 } },
 		{ src: '/maps/crypt.svg', area: { x: 200, y: 600, width: 800, height: 750 } },
 		{ src: '/maps/lair.svg', area: { x: 1000, y: 700, width: 600, height: 650 } },
-		{ src: '/maps/den.svg', area: { x: 1600, y: 700, width: 300, height: 650 } }
+		{ src: '/maps/den.svg', area: { x: 1600, y: 700, width: 340, height: 650 } }
 	],
 	objects: [
 		// The inn
@@ -307,7 +319,7 @@ export const map: GameMap = {
 		// The ogre's den
 		{
 			id: 'den-bones',
-			center: { x: 1820, y: 780 },
+			center: { x: 1860, y: 780 },
 			radius: 35,
 			cover: 2,
 			description: 'a pile of gnawed bones, some of them goblin',

@@ -22,4 +22,5 @@ A wall is a line with no thickness, so the thickness has to come from the layout
 
 Melee attacks are not affected: they already need no wall between the two centers.
 
-Known exception: in the crypt level the goblin lair and the ogre's den share the wall at x = 1600.
+Example: in the crypt level the ogre's den has its own west wall 40 px east of the goblin lair's east
+wall, and a short passage joins the two at the plank door.

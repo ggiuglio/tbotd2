@@ -24,21 +24,25 @@ import {
 	turned
 } from './pencil.mjs';
 
-const ROOM = { x: 1600, y: 700, width: 300, height: 650 };
+const ROOM = { x: 1640, y: 700, width: 300, height: 650 };
 const RIGHT = ROOM.x + ROOM.width;
 const BOTTOM = ROOM.y + ROOM.height;
 
-begin(ROOM, 53);
+// The short way through the rock from the plank door, which is in the lair's wall
+const PASSAGE = { x: 1600, y: 960, width: 40, height: 120 };
 
+begin({ x: PASSAGE.x, y: ROOM.y, width: PASSAGE.width + ROOM.width, height: ROOM.height }, 53, [PASSAGE, ROOM]);
+
+caveFloor(PASSAGE.x, PASSAGE.y, PASSAGE.width, PASSAGE.height);
 caveFloor(ROOM.x, ROOM.y, ROOM.width, ROOM.height);
 
 // --- Old blood on the east wall and the floor under it
 
 for (const [x, y, rx, ry] of [
-	[1880, 900, 16, 34],
-	[1872, 1010, 22, 18],
-	[1886, 1130, 12, 40],
-	[1868, 1215, 14, 10]
+	[1920, 900, 16, 34],
+	[1912, 1010, 22, 18],
+	[1926, 1130, 12, 40],
+	[1908, 1215, 14, 10]
 ]) {
 	fill(ellipseShape(x, y, rx, ry), PENCIL, 0.2);
 	stain(x - 4, y + 3, rx * 0.7, ry * 0.7, 0.14);
@@ -50,13 +54,15 @@ for (const [x, y, rx, ry] of [
 rockRim(ROOM.x, ROOM.y, RIGHT, ROOM.y, 0, 1);
 rockRim(ROOM.x, BOTTOM, RIGHT, BOTTOM, 0, -1);
 rockRim(RIGHT, ROOM.y, RIGHT, BOTTOM, -1, 0);
+rockRim(PASSAGE.x, PASSAGE.y, ROOM.x, PASSAGE.y, 0, 1);
+rockRim(PASSAGE.x, PASSAGE.y + PASSAGE.height, ROOM.x, PASSAGE.y + PASSAGE.height, 0, -1);
 piledRocks(ROOM.x, ROOM.y, ROOM.x, 960, 1, 0);
 piledRocks(ROOM.x, 1080, ROOM.x, BOTTOM, 1, 0);
 // The low roof gouged by something huge: the marks carry on down to the floor by the north wall
 for (const [x, lean] of [
-	[1672, 0.3],
-	[1688, 0.25],
-	[1704, 0.32]
+	[1712, 0.3],
+	[1728, 0.25],
+	[1744, 0.32]
 ]) {
 	stroke(
 		[
@@ -68,16 +74,17 @@ for (const [x, lean] of [
 	);
 }
 
-// --- Where the ogre drags its club: two grooves from the door to its bed
+// --- Where the ogre drags its club: two grooves from the door, through the passage, to its bed
 
 for (const offset of [0, 9]) {
 	stroke(
 		[
-			[1612, 1012 + offset],
-			[1680, 1030 + offset],
-			[1740, 1085 + offset],
-			[1745, 1150 + offset * 0.5],
-			[1730 + offset, 1200]
+			[1604, 1008 + offset],
+			[1652, 1012 + offset],
+			[1720, 1030 + offset],
+			[1780, 1085 + offset],
+			[1785, 1150 + offset * 0.5],
+			[1770 + offset, 1200]
 		],
 		{ w: 1.3, o: 0.5, j: 1.5, step: 12 }
 	);
@@ -87,12 +94,12 @@ for (const offset of [0, 9]) {
 
 {
 	const path = [
-		[1630, 1005],
-		[1668, 975],
-		[1702, 940],
-		[1728, 898],
-		[1752, 858],
-		[1772, 818]
+		[1670, 1005],
+		[1708, 975],
+		[1742, 940],
+		[1768, 898],
+		[1792, 858],
+		[1812, 818]
 	];
 	path.forEach(([x, y], i) => {
 		const [nx, ny] = path[Math.min(i + 1, path.length - 1)];
@@ -111,7 +118,7 @@ for (const offset of [0, 9]) {
 // --- The ogre's bed: a great hide on a heap of straw, flat on the floor
 
 {
-	const cx = 1765;
+	const cx = 1805;
 	const cy = 1255;
 	straw(cx, cy, 74, 52, 110);
 	const outline = [];
@@ -132,10 +139,10 @@ for (const offset of [0, 9]) {
 	}
 }
 
-// --- The pile of gnawed bones, an object at (1820, 780) with radius 35
+// --- The pile of gnawed bones, an object at (1860, 780) with radius 35
 
 {
-	const cx = 1820;
+	const cx = 1860;
 	const cy = 780;
 	stain(cx, cy, 36, 33, 0.11);
 	for (let i = 0; i < 26; i++) {
@@ -170,19 +177,19 @@ for (const offset of [0, 9]) {
 
 // Bones scattered about the den
 for (const [x, y] of [
-	[1680, 830],
-	[1745, 760],
-	[1850, 880],
-	[1660, 1150],
-	[1830, 1090],
-	[1700, 1300],
-	[1860, 1300],
-	[1790, 950],
-	[1650, 900]
+	[1720, 830],
+	[1785, 760],
+	[1890, 880],
+	[1700, 1150],
+	[1870, 1090],
+	[1740, 1300],
+	[1900, 1300],
+	[1830, 950],
+	[1690, 900]
 ]) {
 	bone(x, y, between(10, 18), rand() * Math.PI);
 }
-skull(1842, 1168, 4, 2);
-skull(1668, 1228, 3.6, 5);
+skull(1882, 1168, 4, 2);
+skull(1708, 1228, 3.6, 5);
 
 save('maps/den');

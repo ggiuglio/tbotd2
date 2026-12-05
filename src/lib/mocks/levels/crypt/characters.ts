@@ -147,7 +147,7 @@ export const characters: Character[] = [
 		description: 'a hulking ogre twice the height of a man, dragging a club made from a tree trunk',
 		type: 'PNG',
 		size: 'large',
-		position: { x: 1790, y: 1030 },
+		position: { x: 1830, y: 1030 },
 		level: 4,
 		abilities: { str: 19, dex: 8, con: 16, int: 5, wis: 7, cha: 7 },
 		hp: { current: 32, max: 32 },
