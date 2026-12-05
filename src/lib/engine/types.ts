@@ -16,10 +16,14 @@ export type Discovery = { dc: number; description: string; items?: Item[] };
 // Something special a character can do with an object, e.g. sit in a chair: the log tells what happens
 export type ObjectAction = { id: string; label: string; result: string };
 
-export type RoundObject = {
+// The footprint of a thing on the map: a circle, or a box with its sides along the axes of the map
+export type Circle = { center: Point; radius: number };
+export type Box = { center: Point; width: number; height: number };
+export type Shape = Circle | Box;
+
+// Round (center and radius), e.g. a table or a column, or rectangular (center, width and height), e.g. a bar counter
+export type MapObject = Shape & {
 	id: string;
-	center: Point;
-	radius: number;
 	description: string;
 	cover: Cover;
 	// Containers, e.g. a cabinet or a chest, can be opened to move items in and out
@@ -56,12 +60,18 @@ export type Door = {
 // Its areas must not overlap
 export type Section = { id: string; name: string; areas: Rect[]; revealed?: boolean };
 
+// A picture drawn under everything else on the map, stretched over its area, e.g. the floor of a room.
+// The source is a URL, e.g. '/maps/inn.svg' for a file in static/maps
+export type Background = { src: string; area: Rect };
+
 export type GameMap = {
 	width: number;
 	height: number;
 	walls: Wall[];
 	doors: Door[];
-	objects: RoundObject[];
+	objects: MapObject[];
+	// Hidden with the rest outside the revealed sections
+	backgrounds?: Background[];
 	// Without sections the whole map is revealed from the start
 	sections?: Section[];
 };
@@ -149,6 +159,9 @@ export type Character = {
 	type: CharacterType;
 	// What others see when looking at the character, e.g. "a scrawny goblin"
 	description: string;
+	// A round portrait shown on the map and in the turn order, e.g. '/tokens/goblin.svg' for a file
+	// in static/tokens; a plain circle on the map when omitted
+	token?: string;
 	size: CharacterSize;
 	position: Point;
 	level: number;

@@ -80,13 +80,10 @@ function routeToReach(
 	target: Character
 ): { route: Point[]; short: boolean } | null {
 	// The same way move() finds next to a character
-	const route = findPathNextTo(
-		state.map,
-		state.characters,
-		npc,
-		target.position,
-		characterRadius(target)
-	);
+	const route = findPathNextTo(state.map, state.characters, npc, {
+		center: target.position,
+		radius: characterRadius(target)
+	});
 	if (!route) return null;
 	const length = pathLength(npc.position, route);
 	for (let walked = REACH_STEP; walked < length; walked += REACH_STEP) {

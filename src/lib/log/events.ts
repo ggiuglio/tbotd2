@@ -8,7 +8,7 @@ import type {
 	Mood,
 	ObjectAction,
 	Point,
-	RoundObject,
+	MapObject,
 	Section
 } from '$lib/engine/types';
 import type { CheckResult } from '$lib/rules/checks';
@@ -75,20 +75,20 @@ export type LogEvent =
 	| {
 			type: 'searched';
 			actor: Character;
-			object: RoundObject;
+			object: MapObject;
 			kind: 'trap' | 'secret';
 			// What was found, nothing when there was nothing or the check failed
 			found?: Discovery;
 	  }
-	| { type: 'opened'; actor: Character; object: RoundObject }
-	| { type: 'objectLocked'; actor: Character; object: RoundObject }
-	| { type: 'objectUnlocked'; actor: Character; object: RoundObject; key: Item }
+	| { type: 'opened'; actor: Character; object: MapObject }
+	| { type: 'objectLocked'; actor: Character; object: MapObject }
+	| { type: 'objectUnlocked'; actor: Character; object: MapObject; key: Item }
 	// Hidden items found in an object, after the search that found them
-	| { type: 'revealed'; actor: Character; object: RoundObject; items: Item[] }
-	| { type: 'objectAction'; actor: Character; object: RoundObject; action: ObjectAction }
+	| { type: 'revealed'; actor: Character; object: MapObject; items: Item[] }
+	| { type: 'objectAction'; actor: Character; object: MapObject; action: ObjectAction }
 	| { type: 'itemGone'; actor: Character }
-	| { type: 'took'; actor: Character; item: Item; object: RoundObject }
-	| { type: 'stored'; actor: Character; item: Item; object: RoundObject }
+	| { type: 'took'; actor: Character; item: Item; object: MapObject }
+	| { type: 'stored'; actor: Character; item: Item; object: MapObject }
 	// Bodies
 	| { type: 'notDead'; actor: Character; target: Character }
 	| { type: 'searchedBody'; actor: Character; body: Character }

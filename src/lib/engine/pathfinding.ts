@@ -1,7 +1,7 @@
-import { distance, pointsAround } from './geometry';
+import { distance, pointsAroundShape, shapeGap } from './geometry';
 import { characterRadius } from './characters';
 import { fits, isPathClear } from './movement';
-import type { Character, GameMap, Point } from './types';
+import type { Character, GameMap, Point, Shape } from './types';
 
 // Size of a grid cell in pixels: smaller is more precise but slower
 const CELL_SIZE = 10;
@@ -160,20 +160,18 @@ class MinHeap {
 
 // Space left between the mover and the thing it stops next to
 const ADJACENT_GAP = 2;
-// How many spots around the thing are tried
+// How many spots around the thing are tried, more around a long box
 const ADJACENT_SPOTS = 24;
 
-// The path to the closest reachable spot right next to a round thing (an object or a character),
+// The path to the closest reachable spot right next to a thing (an object, a character or a door),
 // or null when no spot around it can be reached
 export function findPathNextTo(
 	map: GameMap,
 	characters: Character[],
 	mover: Character,
-	center: Point,
-	radius: number
+	shape: Shape
 ): Point[] | null {
-	const reach = radius + characterRadius(mover) + ADJACENT_GAP;
-	const spots = pointsAround(center, reach, ADJACENT_SPOTS)
+	const spots = pointsAroundShape(shape, characterRadius(mover) + ADJACENT_GAP, ADJACENT_SPOTS)
 		.map((p) => ({ x: Math.round(p.x), y: Math.round(p.y) }))
 		.filter((spot) => fits(map, characters, mover, spot));
 	spots.sort((a, b) => distance(mover.position, a) - distance(mover.position, b));
@@ -185,7 +183,7 @@ export function findPathNextTo(
 	return null;
 }
 
-// Already within the adjacent gap of the round thing, so no need to move
-export function isNextTo(mover: Character, center: Point, radius: number): boolean {
-	return distance(mover.position, center) - radius - characterRadius(mover) <= ADJACENT_GAP + 1;
+// Already within the adjacent gap of the thing, so no need to move
+export function isNextTo(mover: Character, shape: Shape): boolean {
+	return shapeGap(shape, mover.position) - characterRadius(mover) <= ADJACENT_GAP + 1;
 }

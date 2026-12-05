@@ -3,16 +3,13 @@ import { pointSegmentDistance } from '$lib/engine/geometry';
 import type { Character, Door, DoorState, Item } from '$lib/engine/types';
 import { log } from '$lib/log/logger';
 import { checkOpportunityAttack } from './attack';
-import { abilityModifier } from './characters';
+import { abilityModifier, REACH } from './characters';
 import { abilityCheck, check as checkAgainst } from './checks';
 import { revealBehind } from './sections';
 import { spendActionTime, spendQuickActionTime, type GameState } from './game';
 
 // What an action on a door did: the new state, and whether it was carried out
 export type DoorResult = { state: GameState; done: boolean };
-
-// How far from its edge a character can reach a door
-const REACH = 10;
 
 // Picking a lock takes a Dexterity check, breaking a door a hard Strength check
 const DEFAULT_LOCK_DC = 15;

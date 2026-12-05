@@ -1,3 +1,4 @@
+import { background as backgroundPicture, token as tokenPicture } from './pictures';
 import { characterRadius } from './characters';
 import { isPassable } from './doors';
 import { revealedAreas } from './sections';
@@ -17,6 +18,9 @@ export const MOOD_COLOR: Record<Mood, string> = {
 
 const ACTIVE_COLOR = '#f9a825';
 const DEAD_COLOR = '#9e9e9e';
+const DEAD_TOKEN_OPACITY = 0.4;
+const LABEL_COLOR = '#000';
+const LABEL_EDGE_COLOR = 'rgba(255, 255, 255, 0.85)';
 
 // A circle on the map, in pixels
 export type Area = { center: Point; radius: number };
@@ -47,6 +51,12 @@ export function render(
 	sightBand?: Point[],
 ) {
 	ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+
+	// Under everything else; a picture still loading is skipped
+	for (const background of map.backgrounds ?? []) {
+		const picture = backgroundPicture(background);
+		if (picture) ctx.drawImage(picture, background.area.x, background.area.y);
+	}
 
 	// Areas threatened by characters that are not friends of the one moving
 	for (const area of menaceAreas) {
@@ -101,9 +111,18 @@ export function render(
 	ctx.strokeStyle = '#4e342e';
 	ctx.lineWidth = 2;
 	for (const obj of map.objects) {
-		ctx.beginPath();
-		ctx.arc(obj.center.x, obj.center.y, obj.radius, 0, Math.PI * 2);
-		ctx.stroke();
+		if ('radius' in obj) {
+			ctx.beginPath();
+			ctx.arc(obj.center.x, obj.center.y, obj.radius, 0, Math.PI * 2);
+			ctx.stroke();
+		} else {
+			ctx.strokeRect(
+				obj.center.x - obj.width / 2,
+				obj.center.y - obj.height / 2,
+				obj.width,
+				obj.height
+			);
+		}
 	}
 
 	if (sightBand) {
@@ -129,6 +148,7 @@ export function render(
 
 	ctx.lineWidth = 3;
 	ctx.font = '12px sans-serif';
+	ctx.lineJoin = 'round';
 	ctx.textAlign = 'center';
 	ctx.textBaseline = 'top';
 	for (const character of characters) {
@@ -138,18 +158,26 @@ export function render(
 			: character.mood
 				? MOOD_COLOR[character.mood]
 				: TYPE_COLOR[character.type];
-		if (character.id === activeId) {
-			ctx.strokeStyle = ACTIVE_COLOR;
-			ctx.lineWidth = 4;
+		// The token fills the circle, faded for the dead; the colored ring goes around it
+		const picture = tokenPicture(character);
+		if (picture) {
+			ctx.save();
 			ctx.beginPath();
-			ctx.arc(character.position.x, character.position.y, radius + 6, 0, Math.PI * 2);
-			ctx.stroke();
-			ctx.lineWidth = 3;
+			ctx.arc(character.position.x, character.position.y, radius, 0, Math.PI * 2);
+			ctx.clip();
+			if (character.dead) ctx.globalAlpha = DEAD_TOKEN_OPACITY;
+			ctx.drawImage(picture, character.position.x - radius, character.position.y - radius, 2 * radius, 2 * radius);
+			ctx.restore();
 		}
-		ctx.strokeStyle = color;
+		// One ring: the active character's is in the active color instead of its own
+		const active = character.id === activeId;
+		ctx.strokeStyle = active ? ACTIVE_COLOR : color;
+		ctx.lineWidth = active ? 4 : 3;
 		ctx.beginPath();
 		ctx.arc(character.position.x, character.position.y, radius, 0, Math.PI * 2);
 		ctx.stroke();
+		ctx.strokeStyle = color;
+		ctx.lineWidth = 3;
 		// A cross over the dead
 		if (character.dead) {
 			const arm = radius * 0.6;
@@ -161,10 +189,13 @@ export function render(
 			ctx.lineTo(x - arm, y + arm);
 			ctx.stroke();
 		}
-		ctx.fillStyle = color;
-		const status = character.dead ? 'dead' : character.mood;
-		const label = status ? `${character.name} (${status})` : character.name;
-		ctx.fillText(label, character.position.x, character.position.y + radius + 4);
+		// The name in black over a light edge, to read on any background; the mood shows in the ring's color
+		const label = character.dead ? `${character.name} (dead)` : character.name;
+		const labelY = character.position.y + radius + 4;
+		ctx.strokeStyle = LABEL_EDGE_COLOR;
+		ctx.strokeText(label, character.position.x, labelY);
+		ctx.fillStyle = LABEL_COLOR;
+		ctx.fillText(label, character.position.x, labelY);
 	}
 
 	drawHidden(ctx, map);

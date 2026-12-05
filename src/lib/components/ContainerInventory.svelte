@@ -1,12 +1,12 @@
 <script lang="ts">
-	import type { Character, RoundObject } from '$lib/engine/types';
+	import type { Character, MapObject } from '$lib/engine/types';
 	import { putItem, takeItem } from '$lib/rules/objects';
 	import { dragStore } from '$lib/state/drag.svelte';
 	import { apply, game } from '$lib/state/game';
 
 	// An open container's contents: items drag out to the character's inventory (which takes them),
 	// and in from it
-	let { container, owner }: { container: RoundObject; owner: Character } = $props();
+	let { container, owner }: { container: MapObject; owner: Character } = $props();
 
 	let over = $state(false);
 	let dragged = $derived(dragStore.current);

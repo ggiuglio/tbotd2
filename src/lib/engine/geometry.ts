@@ -1,7 +1,10 @@
-import type { Point } from './types';
+import type { Box, Point, Shape } from './types';
 
 // Map scale: a medium character (0.75 m radius) is 37.5 pixels wide
 export const PIXELS_PER_METER = 25;
+
+// Most pixels between two spots around a box, see pointsAroundShape()
+const BOX_SPOT_SPACING = 15;
 
 export function distance(a: Point, b: Point): number {
 	return Math.hypot(b.x - a.x, b.y - a.y);
@@ -94,4 +97,100 @@ export function pointsAround(center: Point, radius: number, count: number): Poin
 		const angle = (i / count) * Math.PI * 2;
 		return { x: center.x + Math.cos(angle) * radius, y: center.y + Math.sin(angle) * radius };
 	});
+}
+
+// The four corners of a box, in drawing order from the top left
+function corners(box: Box): Point[] {
+	const left = box.center.x - box.width / 2;
+	const right = box.center.x + box.width / 2;
+	const top = box.center.y - box.height / 2;
+	const bottom = box.center.y + box.height / 2;
+	return [
+		{ x: left, y: top },
+		{ x: right, y: top },
+		{ x: right, y: bottom },
+		{ x: left, y: bottom }
+	];
+}
+
+// Gap between the point and the edge of the shape, negative inside it
+export function shapeGap(shape: Shape, p: Point): number {
+	if ('radius' in shape) return distance(p, shape.center) - shape.radius;
+	const dx = Math.abs(p.x - shape.center.x) - shape.width / 2;
+	const dy = Math.abs(p.y - shape.center.y) - shape.height / 2;
+	if (dx <= 0 && dy <= 0) return Math.max(dx, dy);
+	return Math.hypot(Math.max(dx, 0), Math.max(dy, 0));
+}
+
+// The segment passes through the inside of the shape; only touching its edge does not count
+export function segmentCrossesShape(shape: Shape, a: Point, b: Point): boolean {
+	if ('radius' in shape) return pointSegmentDistance(shape.center, a, b) < shape.radius;
+	// The stretch of the segment (from 0 at a to 1 at b) inside the box, clipped one axis at a time
+	let enter = 0;
+	let leave = 1;
+	const axes = [
+		{ from: a.x, delta: b.x - a.x, center: shape.center.x, half: shape.width / 2 },
+		{ from: a.y, delta: b.y - a.y, center: shape.center.y, half: shape.height / 2 }
+	];
+	for (const { from, delta, center, half } of axes) {
+		if (delta === 0) {
+			if (Math.abs(from - center) >= half) return false;
+			continue;
+		}
+		const t1 = (center - half - from) / delta;
+		const t2 = (center + half - from) / delta;
+		enter = Math.max(enter, Math.min(t1, t2));
+		leave = Math.min(leave, Math.max(t1, t2));
+	}
+	return enter < leave;
+}
+
+// Gap between the segment and the edge of the shape, 0 or less when it passes through it
+export function shapeSegmentGap(shape: Shape, a: Point, b: Point): number {
+	if ('radius' in shape) return pointSegmentDistance(shape.center, a, b) - shape.radius;
+	if (segmentCrossesShape(shape, a, b)) return 0;
+	const [c1, c2, c3, c4] = corners(shape);
+	return Math.min(
+		segmentDistance(a, b, c1, c2),
+		segmentDistance(a, b, c2, c3),
+		segmentDistance(a, b, c3, c4),
+		segmentDistance(a, b, c4, c1)
+	);
+}
+
+// Evenly spaced points all around the shape, at the given gap from its edge; at least the count,
+// more around a long box so they stay close to each other
+export function pointsAroundShape(shape: Shape, gap: number, count: number): Point[] {
+	if ('radius' in shape) return pointsAround(shape.center, shape.radius + gap, count);
+	const [c1, c2, c3, c4] = corners(shape);
+	const sides = [
+		[c1, c2],
+		[c2, c3],
+		[c3, c4],
+		[c4, c1]
+	];
+	const perimeter = 2 * (shape.width + shape.height);
+	const spacing = Math.min(perimeter / count, BOX_SPOT_SPACING);
+	const points: Point[] = [];
+	for (const [from, to] of sides) {
+		// Unit vectors along the side and out of the box
+		const length = distance(from, to);
+		const along = { x: (to.x - from.x) / length, y: (to.y - from.y) / length };
+		const out = { x: along.y, y: -along.x };
+		const steps = Math.max(1, Math.round(length / spacing));
+		for (let i = 0; i < steps; i++) {
+			const t = (i / steps) * length;
+			points.push({
+				x: from.x + along.x * t + out.x * gap,
+				y: from.y + along.y * t + out.y * gap
+			});
+		}
+		// Straight out of the corner at the end of the side, at the same gap
+		const diagonal = gap * Math.SQRT1_2;
+		points.push({
+			x: to.x + (along.x + out.x) * diagonal,
+			y: to.y + (along.y + out.y) * diagonal
+		});
+	}
+	return points;
 }

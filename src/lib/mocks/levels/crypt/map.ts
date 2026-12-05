@@ -123,33 +123,21 @@ export const map: GameMap = {
 		},
 		{ id: 'den', name: "the ogre's den", areas: [{ x: 1600, y: 700, width: 300, height: 650 }] }
 	],
+	// One per section, drawn by the scripts/draw-*.mjs to match its walls and objects. A picture covers
+	// the box around its section's areas, and is blank outside them
+	backgrounds: [
+		{ src: '/maps/inn.svg', area: { x: 100, y: 100, width: 700, height: 500 } },
+		{ src: '/maps/crypt.svg', area: { x: 200, y: 600, width: 800, height: 750 } },
+		{ src: '/maps/lair.svg', area: { x: 1000, y: 700, width: 600, height: 650 } },
+		{ src: '/maps/den.svg', area: { x: 1600, y: 700, width: 300, height: 650 } }
+	],
 	objects: [
 		// The inn
 		{
-			id: 'inn-bar-1',
-			center: { x: 560, y: 230 },
-			radius: 30,
-			cover: 2,
-			description: 'the bar counter, sticky with spilled ale'
-		},
-		{
-			id: 'inn-bar-2',
-			center: { x: 620, y: 230 },
-			radius: 30,
-			cover: 2,
-			description: 'the bar counter, sticky with spilled ale'
-		},
-		{
-			id: 'inn-bar-3',
-			center: { x: 680, y: 230 },
-			radius: 30,
-			cover: 2,
-			description: 'the bar counter, sticky with spilled ale'
-		},
-		{
-			id: 'inn-bar-4',
-			center: { x: 740, y: 230 },
-			radius: 30,
+			id: 'inn-bar',
+			center: { x: 650, y: 230 },
+			width: 240,
+			height: 60,
 			cover: 2,
 			description: 'the bar counter, sticky with spilled ale'
 		},

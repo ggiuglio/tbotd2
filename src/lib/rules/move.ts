@@ -3,7 +3,7 @@ import { pathLength, PIXELS_PER_METER, truncatePath } from '$lib/engine/geometry
 import { moveCharacter } from '$lib/engine/movement';
 import { findPath, findPathNextTo, isNextTo } from '$lib/engine/pathfinding';
 import type { Sighting } from '$lib/engine/sight';
-import type { Character, Point } from '$lib/engine/types';
+import type { Character, Point, Shape } from '$lib/engine/types';
 import { log } from '$lib/log/logger';
 import { checkOpportunityAttack } from './attack';
 import { movement } from './characters';
@@ -14,8 +14,8 @@ import { movementLeft, spendMovement } from './turns';
 // How far a door sticks out of its line, for stopping next to it
 const DOOR_HALF_THICKNESS = 4;
 
-// A round thing to walk next to: a character, an object, or the middle of a door
-type Thing = { name: string; center: Point; radius: number };
+// A thing to walk next to: a character, an object, or the middle of a door
+type Thing = { name: string; shape: Shape };
 
 // What a move did, and the path walked (null when the mover did not move) for the page to animate
 export type MoveResult = { state: GameState; path: Point[] | null };
@@ -94,19 +94,20 @@ export function checkMovementLeft(state: GameState, mover: Character): number | 
 function thingAt(sighting?: Sighting): Thing | null {
 	const character = sighting?.character;
 	if (character) {
-		return { name: character.name, center: character.position, radius: characterRadius(character) };
+		return {
+			name: character.name,
+			shape: { center: character.position, radius: characterRadius(character) }
+		};
 	}
 	if (sighting?.object) {
-		const { description, center, radius } = sighting.object;
-		return { name: description, center, radius };
+		return { name: sighting.object.description, shape: sighting.object };
 	}
 	// A door is walked up to from either side, at its middle
 	if (sighting?.door) {
 		const { description, from, to } = sighting.door;
 		return {
 			name: description,
-			center: { x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 },
-			radius: DOOR_HALF_THICKNESS
+			shape: { center: { x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 }, radius: DOOR_HALF_THICKNESS }
 		};
 	}
 	return null;
@@ -119,12 +120,12 @@ export function findRoute(
 	target: Point,
 	thing: Thing | null
 ): Point[] | null {
-	if (thing && isNextTo(mover, thing.center, thing.radius)) {
+	if (thing && isNextTo(mover, thing.shape)) {
 		log({ type: 'alreadyNextTo', actor: mover, name: thing.name });
 		return null;
 	}
 	const path = thing
-		? findPathNextTo(state.map, state.characters, mover, thing.center, thing.radius)
+		? findPathNextTo(state.map, state.characters, mover, thing.shape)
 		: findPath(state.map, state.characters, mover, target);
 	if (!path) log({ type: 'cannotGetThere', actor: mover, name: thing?.name });
 	return path;

@@ -5,6 +5,7 @@ import {
 	pathLength,
 	PIXELS_PER_METER,
 	pointSegmentDistance,
+	segmentCrossesShape,
 	truncatePath
 } from '$lib/engine/geometry';
 import { isRevealedAt } from '$lib/engine/sections';
@@ -70,7 +71,7 @@ function sightBlocked(map: GameMap, from: Point, to: Point): boolean {
 	return (
 		wallBetween(map, from, to) ||
 		map.objects.some(
-			(obj) => obj.cover === FULL_COVER && pointSegmentDistance(obj.center, from, to) < obj.radius
+			(obj) => obj.cover === FULL_COVER && segmentCrossesShape(obj, from, to)
 		)
 	);
 }
@@ -96,15 +97,14 @@ export function coverBetween(
 	].filter(Boolean).length;
 	if (blocked === 3) return FULL_COVER;
 
-	const crosses = (center: Point, radius: number) => pointSegmentDistance(center, from, to) < radius;
 	let quarters = blocked;
 	for (const obj of map.objects) {
-		if (obj.cover < FULL_COVER && crosses(obj.center, obj.radius)) quarters += obj.cover;
+		if (obj.cover < FULL_COVER && segmentCrossesShape(obj, from, to)) quarters += obj.cover;
 	}
 	// A body on the floor gives no cover
 	for (const other of characters) {
 		if (other.id === attacker.id || other.id === target.id || other.dead) continue;
-		if (crosses(other.position, characterRadius(other))) quarters += CHARACTER_COVER;
+		if (pointSegmentDistance(other.position, from, to) < characterRadius(other)) quarters += CHARACTER_COVER;
 	}
 	return Math.min(quarters, MAX_PARTIAL_COVER) as Cover;
 }

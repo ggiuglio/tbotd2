@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { RoundObject } from '$lib/engine/types';
+	import type { MapObject } from '$lib/engine/types';
 	import { logStore } from '$lib/log/store.svelte';
 	import { doObjectAction, inspect, open, searchForTraps, type ObjectResult } from '$lib/rules/objects';
 	import { animationStore } from '$lib/state/animation.svelte';
@@ -27,7 +27,7 @@
 	);
 
 	// Runs the rule and keeps its result; returns whether it was carried out
-	function run(action: (character: Character, object: RoundObject) => ObjectResult): boolean {
+	function run(action: (character: Character, object: MapObject) => ObjectResult): boolean {
 		if (!character || !object || !canAct) return false;
 		const { state, done } = action(character, object);
 		apply(state);

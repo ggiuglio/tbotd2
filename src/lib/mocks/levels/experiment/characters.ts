@@ -5,6 +5,7 @@ import { inventories } from './inventories';
 export const characters: Character[] = [
 	{
 		id: 'aria',
+		token: '/tokens/aria.svg',
 		name: 'Aria',
 		description: 'a lithe elf in a travel-stained green cloak, a bow slung across her back',
 		type: 'PG',
@@ -19,6 +20,7 @@ export const characters: Character[] = [
 	},
 	{
 		id: 'borin',
+		token: '/tokens/borin.svg',
 		name: 'Borin',
 		description: 'a stocky dwarf in dented chainmail, his beard braided with iron rings',
 		type: 'PG',
@@ -33,6 +35,7 @@ export const characters: Character[] = [
 	},
 	{
 		id: 'goblin',
+		token: '/tokens/goblin.svg',
 		name: 'Goblin',
 		description: 'a scrawny goblin with yellow eyes and a notched blade',
 		type: 'PNG',
@@ -61,6 +64,7 @@ export const characters: Character[] = [
 	},
 	{
 		id: 'goblin-pike',
+		token: '/tokens/goblin-pike.svg',
 		name: 'Pike Goblin',
 		description: 'a wiry goblin gripping a pike twice its own height',
 		type: 'PNG',
@@ -84,6 +88,7 @@ export const characters: Character[] = [
 	},
 	{
 		id: 'innkeeper',
+		token: '/tokens/innkeeper.svg',
 		name: 'Innkeeper',
 		description: 'a nervous, round-faced man wiping his hands on a stained apron',
 		type: 'PNG',

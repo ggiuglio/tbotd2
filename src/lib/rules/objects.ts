@@ -1,15 +1,16 @@
 import { characterRadius } from '$lib/engine/characters';
-import { distance } from '$lib/engine/geometry';
+import { shapeGap } from '$lib/engine/geometry';
 import type {
 	Character,
 	Discovery,
 	EquipmentSlot,
 	Item,
 	ObjectAction,
-	RoundObject
+	MapObject
 } from '$lib/engine/types';
 import { log } from '$lib/log/logger';
 import { checkOpportunityAttack } from './attack';
+import { REACH } from './characters';
 import { abilityCheck } from './checks';
 import { findCharacter, spendActionTime, spendQuickActionTime, updateCharacter, type GameState } from './game';
 import { fits, keys } from './doors';
@@ -18,15 +19,12 @@ import { addItem, isGold, removeItem, unequip } from './inventory';
 // What an action on an object did: the new state, and whether it was carried out
 export type ObjectResult = { state: GameState; done: boolean };
 
-// How far from its edge a character can reach into an object
-const REACH = 10;
-
-export function inReach(character: Character, obj: RoundObject): boolean {
-	return distance(character.position, obj.center) - obj.radius - characterRadius(character) <= REACH;
+export function inReach(character: Character, obj: MapObject): boolean {
+	return shapeGap(obj, character.position) - characterRadius(character) <= REACH;
 }
 
 // Every action on an object needs it within reach; logged when it is not
-export function checkReach(actor: Character, obj: RoundObject): boolean {
+export function checkReach(actor: Character, obj: MapObject): boolean {
 	if (inReach(actor, obj)) return true;
 	log({ type: 'outOfReach', actor, name: obj.description });
 	return false;
@@ -35,19 +33,19 @@ export function checkReach(actor: Character, obj: RoundObject): boolean {
 // A standard action: a Wisdom check against the trap's DC. Without a trap there is nothing to find,
 // and the log cannot tell the two apart. Searching within an enemy's reach gives it an opportunity attack
 // first, which may drop the actor. Parked: no object has a trap yet, and a found or missed trap has no effect
-export function searchForTraps(state: GameState, actor: Character, obj: RoundObject): ObjectResult {
+export function searchForTraps(state: GameState, actor: Character, obj: MapObject): ObjectResult {
 	return search(state, actor, obj, obj.trap, 'wis', 'trap', true);
 }
 
 // A standard action: an Intelligence check against the DC of what the object hides
-export function inspect(state: GameState, actor: Character, obj: RoundObject): ObjectResult {
+export function inspect(state: GameState, actor: Character, obj: MapObject): ObjectResult {
 	return search(state, actor, obj, obj.secret, 'int', 'secret', false);
 }
 
 function search(
 	state: GameState,
 	actor: Character,
-	obj: RoundObject,
+	obj: MapObject,
 	hidden: Discovery | undefined,
 	ability: 'wis' | 'int',
 	kind: 'trap' | 'secret',
@@ -72,7 +70,7 @@ function search(
 function revealItems(
 	state: GameState,
 	actor: Character,
-	obj: RoundObject,
+	obj: MapObject,
 	found: Discovery
 ): GameState {
 	const current = findObject(state, obj.id);
@@ -84,7 +82,7 @@ function revealItems(
 
 // A quick action: the object's contents and the actor's inventory are shown side by side.
 // A locked one needs a key that fits among the actor's things, which unlocks it for good
-export function open(state: GameState, actor: Character, obj: RoundObject): ObjectResult {
+export function open(state: GameState, actor: Character, obj: MapObject): ObjectResult {
 	if (!obj.openable || !checkReach(actor, obj)) return { state, done: false };
 	const key = obj.locked ? keys(actor).find((k) => fits(k, obj)) : undefined;
 	if (obj.locked && !key) {
@@ -105,7 +103,7 @@ export function open(state: GameState, actor: Character, obj: RoundObject): Obje
 export function doObjectAction(
 	state: GameState,
 	actor: Character,
-	obj: RoundObject,
+	obj: MapObject,
 	action: ObjectAction
 ): ObjectResult {
 	if (!checkReach(actor, obj)) return { state, done: false };
@@ -155,13 +153,13 @@ export function putItem(
 	return updateObject(state, { ...obj, contents: mergeInto(obj.contents ?? [], stack) });
 }
 
-export function findObject(state: GameState, id: string): RoundObject {
+export function findObject(state: GameState, id: string): MapObject {
 	const obj = state.map.objects.find((o) => o.id === id);
 	if (!obj) throw new Error(`No object ${id}`);
 	return obj;
 }
 
-function updateObject(state: GameState, obj: RoundObject): GameState {
+function updateObject(state: GameState, obj: MapObject): GameState {
 	return {
 		...state,
 		map: { ...state.map, objects: state.map.objects.map((o) => (o.id === obj.id ? obj : o)) }

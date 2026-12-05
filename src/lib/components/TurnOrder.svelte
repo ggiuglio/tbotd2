@@ -48,11 +48,14 @@
 				<li class="px-2 pt-1 text-xs text-neutral-500">Round {turns.round + 1}</li>
 			{/if}
 			<li
-				class="flex items-baseline justify-between gap-2 rounded px-2 py-1 text-sm shadow-sm {acting
+				class="flex items-center gap-2 rounded px-2 py-1 text-sm shadow-sm {acting
 					? 'bg-amber-400 font-semibold text-neutral-900'
 					: 'bg-white/90 text-neutral-700'}"
 			>
-				<span class="truncate">{character.name}</span>
+				{#if character.token}
+					<img class="h-7 w-7 shrink-0 rounded-full" src={character.token} alt="" />
+				{/if}
+				<span class="grow truncate">{character.name}</span>
 				<span
 					class="text-xs {character.type === 'PG' ? 'text-blue-600' : 'text-red-600'}"
 					style:color={character.mood && MOOD_COLOR[character.mood]}

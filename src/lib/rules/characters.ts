@@ -1,4 +1,5 @@
 import { sizeRadius } from '$lib/engine/characters';
+import { PIXELS_PER_METER } from '$lib/engine/geometry';
 import type { Character, Item } from '$lib/engine/types';
 
 const BASE_AC = 10;
@@ -82,3 +83,7 @@ function meleeStrength(character: Character, weapon: Item): number {
 export function movement(character: Character): number {
 	return character.baseMovement + sizeRadius(character.size);
 }
+
+// How far a character can reach an object, a door or a body: 1.5 meters from its own edge to the thing's,
+// the same as a medium melee weapon. In pixels
+export const REACH = 1.5 * PIXELS_PER_METER;

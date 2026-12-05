@@ -7,6 +7,7 @@ export const characters: Character[] = [
 	// The party
 	{
 		id: 'borin',
+		token: '/tokens/borin.svg',
 		name: 'Borin',
 		description: 'a broad-shouldered dwarf warrior in dented chain mail, longsword and shield ready',
 		type: 'PG',
@@ -21,6 +22,7 @@ export const characters: Character[] = [
 	},
 	{
 		id: 'aria',
+		token: '/tokens/aria.svg',
 		name: 'Aria',
 		description: 'a lithe elf thief in dark leathers, a blade at each hip and a bow across her back',
 		type: 'PG',
@@ -35,6 +37,7 @@ export const characters: Character[] = [
 	},
 	{
 		id: 'cedric',
+		token: '/tokens/cedric.svg',
 		name: 'Cedric',
 		description: 'a tall paladin in polished plate, a warhammer at his belt and a sunburst on his shield',
 		type: 'PG',
@@ -51,6 +54,7 @@ export const characters: Character[] = [
 	// The inn
 	{
 		id: 'innkeeper',
+		token: '/tokens/innkeeper.svg',
 		name: 'Innkeeper',
 		description: 'a nervous, round-faced man wiping his hands on a stained apron',
 		type: 'PNG',
@@ -93,6 +97,7 @@ export const characters: Character[] = [
 	// The crypt
 	{
 		id: 'hermit',
+		token: '/tokens/hermit.svg',
 		name: 'Mad Hermit',
 		description: 'a gaunt man in rags, muttering to the bones and waving a thighbone, his eyes wide and wild',
 		type: 'PNG',
@@ -137,6 +142,7 @@ export const characters: Character[] = [
 	// The ogre's den
 	{
 		id: 'ogre',
+		token: '/tokens/ogre.svg',
 		name: 'Ogre',
 		description: 'a hulking ogre twice the height of a man, dragging a club made from a tree trunk',
 		type: 'PNG',
@@ -167,6 +173,7 @@ function goblin(
 		id,
 		name,
 		description,
+		token: `/tokens/goblin-${id.includes('pike') ? 'pike' : 'archer'}.svg`,
 		type: 'PNG',
 		size: 'medium',
 		position,

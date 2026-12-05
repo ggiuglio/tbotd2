@@ -1,7 +1,7 @@
 import { characterRadius } from './characters';
 import { blockingWalls } from './doors';
-import { closestPointOnSegment, distance, segmentsCross } from './geometry';
-import type { Character, Door, GameMap, Point, RoundObject, Wall } from './types';
+import { closestPointOnSegment, distance, segmentsCross, shapeGap } from './geometry';
+import type { Character, Door, GameMap, Point, MapObject, Wall } from './types';
 
 // How far outside a wall, an object or a character a click still picks it
 const PICK_TOLERANCE = 8;
@@ -12,7 +12,7 @@ export type Sighting = {
 	point: Point;
 	wall?: Wall;
 	door?: Door;
-	object?: RoundObject;
+	object?: MapObject;
 	character?: Character;
 };
 
@@ -47,7 +47,7 @@ export function pick(
 		consider(distance(point, closest), { description: doorDescription(door), point: closest, door });
 	}
 	for (const obj of map.objects) {
-		consider(distance(point, obj.center) - obj.radius, {
+		consider(shapeGap(obj, point), {
 			description: obj.description,
 			point: obj.center,
 			object: obj

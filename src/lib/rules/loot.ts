@@ -2,14 +2,12 @@ import { characterRadius } from '$lib/engine/characters';
 import { distance } from '$lib/engine/geometry';
 import type { Character, EquipmentSlot, Item } from '$lib/engine/types';
 import { log } from '$lib/log/logger';
+import { REACH } from './characters';
 import { findCharacter, spendQuickActionTime, updateCharacter, type GameState } from './game';
 import { addItem, isGold, removeItem, unequip } from './inventory';
 
 // What an action on a body did: the new state, and whether it was carried out
 export type LootResult = { state: GameState; done: boolean };
-
-// How far from its edge a character can reach a body, the same as an object
-const REACH = 10;
 
 // Everything a body has on it, equipped first with its slot; a two-handed weapon is listed once
 export function bodyItems(body: Character): { item: Item; slot?: EquipmentSlot }[] {
@@ -23,7 +21,7 @@ export function bodyItems(body: Character): { item: Item; slot?: EquipmentSlot }
 	];
 }
 
-// Only dead characters can be searched, and only within reach; logged when they cannot
+// Only dead characters can be searched, and only within reach, the same as an object; logged when they cannot
 export function checkCanLoot(actor: Character, body: Character): boolean {
 	if (!body.dead) {
 		log({ type: 'notDead', actor, target: body });

@@ -24,6 +24,7 @@
 	import { mapStore } from '$lib/state/map.svelte';
 	import { logStore } from '$lib/log/store.svelte';
 	import { turnsStore } from '$lib/state/turns.svelte';
+	import { loadPictures } from '$lib/engine/pictures';
 	import { render } from '$lib/engine/render';
 	import { applyMove, isMoveFinished } from '$lib/engine/animation';
 	import { animationStore } from '$lib/state/animation.svelte';
@@ -129,10 +130,18 @@
 	// Shown around the active PG in attack mode, shaded by penalty
 	let attackRange = $derived(mode === 'attack' && active?.type === 'PG' ? attackAreas(active) : []);
 
+	// Counts the backgrounds and tokens as they finish loading, so the map is drawn again with them
+	let picturesLoaded = $state(0);
+
+	$effect(() => {
+		loadPictures(map.backgrounds ?? [], characters, () => picturesLoaded++);
+	});
+
 	// Characters hold their final position; while an animation runs, each frame draws the in-between one
 	$effect(() => {
 		const ctx = canvas.getContext('2d');
 		if (!ctx) return;
+		picturesLoaded;
 		const currentMap = map;
 		const current = animation;
 		const chars = characters;

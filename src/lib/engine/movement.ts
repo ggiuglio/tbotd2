@@ -1,6 +1,6 @@
 import { characterRadius } from './characters';
 import { blockingWalls } from './doors';
-import { distance, pointSegmentDistance, segmentDistance } from './geometry';
+import { distance, pointSegmentDistance, segmentDistance, shapeGap, shapeSegmentGap } from './geometry';
 import type { Character, GameMap, Point } from './types';
 
 // Half of the wall line width used in render
@@ -24,7 +24,7 @@ export function fits(map: GameMap, characters: Character[], mover: Character, po
 	}
 
 	for (const obj of map.objects) {
-		if (distance(obj.center, point) < radius + obj.radius) return false;
+		if (shapeGap(obj, point) < radius) return false;
 	}
 
 	// Bodies on the floor can be walked over
@@ -54,7 +54,7 @@ export function isPathClear(
 	}
 
 	for (const obj of map.objects) {
-		if (pointSegmentDistance(obj.center, from, to) < radius + obj.radius) return false;
+		if (shapeSegmentGap(obj, from, to) < radius) return false;
 	}
 
 	// Bodies on the floor can be walked over
