@@ -169,8 +169,9 @@ export function render(
 			ctx.drawImage(picture, character.position.x - radius, character.position.y - radius, 2 * radius, 2 * radius);
 			ctx.restore();
 		}
-		// One ring: the active character's is in the active color instead of its own
-		const active = character.id === activeId;
+		// One ring: the active player character's is in the active color instead of its own.
+		// An NPC keeps its own ring on its turn
+		const active = character.id === activeId && character.type === 'PG';
 		ctx.strokeStyle = active ? ACTIVE_COLOR : color;
 		ctx.lineWidth = active ? 4 : 3;
 		ctx.beginPath();
