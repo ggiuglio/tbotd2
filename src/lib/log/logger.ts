@@ -189,6 +189,8 @@ export function describe(event: LogEvent): LogEntry {
 			return entry('can only equip a weapon on their own turn');
 		case 'equipped':
 			return entry(`equips ${event.item.name}`);
+		case 'tooWeakToEquip':
+			return entry(`is not strong enough for ${event.item.name}: it needs Strength ${event.strength}`);
 	}
 }
 

@@ -1,7 +1,7 @@
-// Pencil sketch drawing for the map backgrounds and the character tokens, shared by the draw-*.mjs scripts:
+// Pencil sketch drawing for the map backgrounds, the character tokens and the items, shared by the draw-*.mjs scripts:
 // shaky lines gone over more than once, hatched shading and smudges of graphite, written out as an SVG
-// in static. Backgrounds are in map pixels, tokens in a box of 100. The random is seeded, so a picture comes out the same every time
-import { writeFileSync } from 'node:fs';
+// in static. Backgrounds are in map pixels, tokens and items in a box of 100. The random is seeded, so a picture comes out the same every time
+import { mkdirSync, writeFileSync } from 'node:fs';
 
 export const PENCIL = '#2b2b30';
 export const PAPER = '#f6f3ec';
@@ -23,6 +23,8 @@ let clips = 0;
 let box;
 // What is drawn on: outside these shapes the picture is blank
 let clipShapes;
+// Whether the picture is on its own sheet of paper, or only the lines, to lay over the page it is shown on
+let onPaper = true;
 
 // One pencil stroke through the points, rounded off at each of them
 export function emit(points, width, opacity) {
@@ -162,14 +164,20 @@ export function beginRound(pictureBox, pictureSeed) {
 	start(pictureBox, pictureSeed, [circleShape(pictureBox.x + r, pictureBox.y + r, r - 0.5)]);
 }
 
-function start(pictureBox, pictureSeed, shapes) {
+// Starts a new picture with nothing behind it: only what is drawn shows, e.g. an item
+export function beginBare(pictureBox, pictureSeed) {
+	start(pictureBox, pictureSeed, [rectShape(pictureBox.x, pictureBox.y, pictureBox.width, pictureBox.height)], false);
+}
+
+function start(pictureBox, pictureSeed, shapes, paper = true) {
 	box = pictureBox;
 	clipShapes = shapes;
+	onPaper = paper;
 	seed = pictureSeed;
 	defs.length = 0;
 	out.length = 0;
 	clips = 0;
-	for (const shape of clipShapes) fill(shape, PAPER);
+	if (paper) for (const shape of clipShapes) fill(shape, PAPER);
 }
 
 // Anything the helpers do not cover, as SVG
@@ -177,25 +185,76 @@ export function raw(svg) {
 	out.push(svg);
 }
 
-// Writes the picture to static, e.g. 'maps/inn' to static/maps/inn.svg, under a grain of paper
+// Writes the picture to static, e.g. 'maps/inn' to static/maps/inn.svg, under a grain of paper when it is on paper
 export function save(name) {
+	const grainFilter = onPaper
+		? `<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0.17 0 0 0 0 0.17 0 0 0 0 0.19 0.55 0 0 0 -0.2"/></filter>\n`
+		: '';
+	const grain = onPaper ? `<rect x="${box.x}" y="${box.y}" width="${box.width}" height="${box.height}" filter="url(#grain)"/>\n` : '';
 	const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box.x} ${box.y} ${box.width} ${box.height}" width="${box.width}" height="${box.height}">
 <defs>
-<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0.17 0 0 0 0 0.17 0 0 0 0 0.19 0.55 0 0 0 -0.2"/></filter>
-<clipPath id="areas">${clipShapes.join('')}</clipPath>
+${grainFilter}<clipPath id="areas">${clipShapes.join('')}</clipPath>
 ${defs.join('\n')}
 </defs>
 <g clip-path="url(#areas)">
 <g fill="none" stroke="${PENCIL}" stroke-linecap="round" stroke-linejoin="round">
 ${out.join('\n')}
 </g>
-<rect x="${box.x}" y="${box.y}" width="${box.width}" height="${box.height}" filter="url(#grain)"/>
-</g>
+${grain}</g>
 </svg>
 `;
 	const file = new URL(`../static/${name}.svg`, import.meta.url);
+	mkdirSync(new URL('.', file), { recursive: true });
 	writeFileSync(file, svg);
 	console.log(`${file.pathname}: ${(svg.length / 1024).toFixed(0)} KB`);
+}
+
+// --- Portraits and things in a box of 100: the lines are heavy and the shapes plain, so they still read when shown small
+
+export const INK = { w: 3, o: 0.9, j: 0.8, passes: 2, step: 10 };
+export const THIN = { w: 1.6, o: 0.75, j: 0.6, passes: 1, step: 10 };
+
+// The outline as a closed SVG path, rounded the way stroke() rounds it
+export function pathShape(points, step = INK.step) {
+	const dense = [];
+	const closed = [...points, points[0]];
+	for (let i = 0; i < closed.length - 1; i++) {
+		const [x1, y1] = closed[i];
+		const [x2, y2] = closed[i + 1];
+		const steps = Math.max(1, Math.ceil(Math.hypot(x2 - x1, y2 - y1) / step));
+		for (let s = i === 0 ? 0 : 1; s <= steps; s++) dense.push([x1 + ((x2 - x1) * s) / steps, y1 + ((y2 - y1) * s) / steps]);
+	}
+	let d = `M${dense[0][0].toFixed(1)} ${dense[0][1].toFixed(1)}`;
+	for (let i = 1; i < dense.length - 1; i++) {
+		const [x, y] = dense[i];
+		const [nx, ny] = dense[i + 1];
+		d += `Q${x.toFixed(1)} ${y.toFixed(1)} ${((x + nx) / 2).toFixed(1)} ${((y + ny) / 2).toFixed(1)}`;
+	}
+	return `<path d="${d}Z"/>`;
+}
+
+// A solid shape: paper, a tone of graphite over it, and its outline. Returns the shape, to shade inside it
+export function blob(points, tone = 0, options = {}) {
+	const shape = pathShape(points);
+	fill(shape, PAPER);
+	if (tone) fill(shape, PENCIL, tone);
+	stroke(points, { ...INK, closed: true, ...options });
+	return shape;
+}
+
+export function disc(cx, cy, r, tone = 0, options = {}) {
+	fill(circleShape(cx, cy, r), PAPER);
+	if (tone) fill(circleShape(cx, cy, r), PENCIL, tone);
+	circle(cx, cy, r, { w: INK.w, o: INK.o, j: 0.6, ...options });
+}
+
+// Hatching inside a shape, over the box given
+export function shade(shape, x, y, width, height, options = {}) {
+	hatch(x, y, width, height, { shape, gap: 4, w: 1.2, o: 0.5, j: 0.6, ...options });
+}
+
+export function curve(points, options = {}) {
+	stroke(points, { ...INK, step: 40, ...options });
 }
 
 // --- Things more than one room has

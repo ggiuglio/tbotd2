@@ -3,6 +3,7 @@
 	import { buy, declineOffer, itemsForSale, sell } from '$lib/rules/trade';
 	import { apply, game } from '$lib/state/game';
 	import { tradeStore } from '$lib/state/trade.svelte';
+	import ItemPicture from './ItemPicture.svelte';
 
 	// What an NPC has for sale, each with a Buy button, and its offer for an item the trader
 	// put up for sale from the inventory. Buttons work only when the trader can act
@@ -47,8 +48,9 @@
 
 	<ul class="space-y-1">
 		{#each items as item (item.id)}
-			<li class="flex justify-between gap-4">
+			<li class="flex items-center justify-between gap-4">
 				<span>
+					<ItemPicture {item} />
 					{item.name}
 					{#if item.quantity > 1}<span class="opacity-70">×{item.quantity}</span>{/if}
 				</span>

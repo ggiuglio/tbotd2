@@ -242,10 +242,12 @@ export const map: GameMap = {
 					id: 'dawnbringer',
 					name: 'Dawnbringer',
 					type: 'weapon',
+					kind: 'Longsword',
 					quantity: 1,
 					weight: 3,
 					attackBonus: 2,
 					damage: { count: 2, sides: 6 },
+					damageBonus: 2,
 					price: 500
 				}
 			]

@@ -37,7 +37,7 @@ const leatherArmor: Item = {
 	type: 'armor',
 	quantity: 1,
 	weight: 10,
-	armorClassBonus: 1
+	armor: 'leather'
 };
 
 const arrows = (quantity: number): Item => ({
@@ -63,7 +63,7 @@ export const inventories: Record<string, Inventory> = {
 		equipped: {
 			rightHand: { id: 'longsword', name: 'Longsword', type: 'weapon', quantity: 1, weight: 3, damage: { count: 1, sides: 8 } },
 			leftHand: { id: 'shield', name: 'Shield', type: 'shield', quantity: 1, weight: 6, armorClassBonus: 2 },
-			body: { id: 'chain-mail', name: 'Chain Mail', type: 'armor', quantity: 1, weight: 55, armorClassBonus: 6 }
+			body: { id: 'chain-mail', name: 'Chain Mail', type: 'armor', quantity: 1, weight: 55, armor: 'chainMail' }
 		},
 		carried: [
 			{ id: 'rations', name: 'Rations', type: 'miscellanea', quantity: 3, weight: 2 },
@@ -89,7 +89,7 @@ export const inventories: Record<string, Inventory> = {
 		equipped: {
 			rightHand: { id: 'warhammer', name: 'Warhammer', type: 'weapon', quantity: 1, weight: 2, damage: { count: 1, sides: 8 } },
 			leftHand: { id: 'shield', name: 'Shield', type: 'shield', quantity: 1, weight: 6, armorClassBonus: 2 },
-			body: { id: 'plate-armor', name: 'Plate Armor', type: 'armor', quantity: 1, weight: 65, armorClassBonus: 7 },
+			body: { id: 'plate-armor', name: 'Plate Armor', type: 'armor', quantity: 1, weight: 65, armor: 'plate' },
 			neck: { id: 'holy-symbol', name: 'Holy Symbol of the Dawn', type: 'amulet', quantity: 1, weight: 0 }
 		},
 		carried: [healingPotion(2)]
@@ -133,7 +133,7 @@ export const inventories: Record<string, Inventory> = {
 		equipped: {
 			rightHand: greatclub,
 			leftHand: greatclub,
-			body: { id: 'hide-armor', name: 'Hide Armor', type: 'armor', quantity: 1, weight: 12, armorClassBonus: 2 }
+			body: { id: 'hide-armor', name: 'Hide Armor', type: 'armor', quantity: 1, weight: 12, armor: 'hide' }
 		},
 		carried: []
 	}

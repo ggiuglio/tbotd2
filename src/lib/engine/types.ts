@@ -106,6 +106,9 @@ export type Dice = { count: number; sides: number };
 // How far a melee weapon hits: medium 1.5 m, long 3 m
 export type Reach = 'medium' | 'long';
 
+// The kinds of armor worn on the body: what each protects is in ARMOR_PROTECTION, in the rules
+export type Armor = 'leather' | 'hide' | 'chainMail' | 'plate';
+
 export type ItemType =
 	| 'weapon'
 	| 'twoHandedWeapon'
@@ -119,10 +122,15 @@ export type Item = {
 	id: string;
 	name: string;
 	type: ItemType;
+	// What kind of thing it is when its name does not say, e.g. 'Longsword' for a sword with a name of its own.
+	// Only shown in its details: the rules ignore it
+	kind?: string;
 	quantity: number;
 	// Pounds per unit
 	weight: number;
-	// Added to the armor class while equipped, e.g. by armor, shields, rings and amulets
+	// Armor only: its kind, which sets what it adds to the armor class while worn
+	armor?: Armor;
+	// Added to the armor class while equipped, e.g. by shields, rings and amulets; for an armor, on top of its kind's protection
 	armorClassBonus?: number;
 	// Weapons only: added to the attack, and whether it attacks at range rather than in melee
 	attackBonus?: number;
@@ -133,6 +141,8 @@ export type Item = {
 	range?: number;
 	// Weapons only: rolled on a hit
 	damage?: Dice;
+	// Weapons only: added to the damage rolled, e.g. by a magic blade
+	damageBonus?: number;
 	// Keys only: the ids of the doors and containers it unlocks, or any of them for a skeleton key
 	unlocks?: string[] | 'any';
 	// Tools only, e.g. thieves' tools: added to the check to pick a lock while carried

@@ -2,6 +2,7 @@
 	import type { Character, MapObject } from '$lib/engine/types';
 	import { putItem, takeItem } from '$lib/rules/objects';
 	import { dragStore } from '$lib/state/drag.svelte';
+	import ItemPicture from './ItemPicture.svelte';
 	import { apply, game } from '$lib/state/game';
 
 	// An open container's contents: items drag out to the character's inventory (which takes them),
@@ -39,7 +40,7 @@
 	<ul class="space-y-1">
 		{#each container.contents ?? [] as item (item.id)}
 			<li
-				class="flex cursor-grab justify-between gap-4"
+				class="flex cursor-grab items-center justify-between gap-4"
 				class:opacity-40={dragged?.item === item}
 				draggable="true"
 				ondragstart={(e) => {
@@ -50,6 +51,7 @@
 				ondragend={() => dragStore.end()}
 			>
 				<span>
+					<ItemPicture {item} />
 					{item.name}
 					{#if item.quantity > 1}<span class="opacity-70">×{item.quantity}</span>{/if}
 				</span>

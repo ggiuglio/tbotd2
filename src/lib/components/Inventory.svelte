@@ -2,6 +2,7 @@
 	import { canEquip, defaultSlot, equip, unequip } from '$lib/rules/inventory';
 	import type { Character, EquipmentSlot, Inventory, Item } from '$lib/engine/types';
 	import { itemDetails } from './itemDetails';
+	import ItemPicture from './ItemPicture.svelte';
 	import { dragStore } from '$lib/state/drag.svelte';
 
 	let {
@@ -24,7 +25,7 @@
 		onsell?: (item: Item, slot?: EquipmentSlot) => void;
 		// The character's gold coins, shown above the items
 		gold?: number;
-		// Whose inventory it is: clicking an item's name shows its details as this character uses it
+		// Whose inventory it is: with it, clicking an item's name shows the item's details
 		owner?: Character;
 	} = $props();
 
@@ -137,8 +138,8 @@
 					ondragleave={() => over === key && (over = null)}
 					ondrop={(e) => dropOnSlot(e, key)}
 				>
-					<span class="label">{label}</span>
 					{#if item}
+						<ItemPicture {item} size={40} />
 						<span class="name">{item.name}</span>
 						{#if item.type === 'twoHandedWeapon'}
 							<span class="label">two-handed</span>
@@ -151,6 +152,8 @@
 						>
 							×
 						</button>
+					{:else}
+						<span class="label">{label}</span>
 					{/if}
 				</div>
 			{/each}
@@ -172,13 +175,14 @@
 			{#each items as { item, slot }}
 				{@const key = itemKey(item, slot)}
 				<li
-					class="flex cursor-grab flex-wrap justify-between gap-x-4"
+					class="flex cursor-grab flex-wrap items-center justify-between gap-x-4"
 					class:opacity-40={dragged?.item === item}
 					draggable="true"
 					ondragstart={(e) => startDrag(e, item, slot)}
 					ondragend={endDrag}
 				>
 					<span>
+						<ItemPicture {item} />
 						{#if owner}
 							<button
 								class="item-name"
@@ -210,7 +214,7 @@
 					</span>
 					{#if owner && detailed === key}
 						<ul class="details basis-full">
-							{#each itemDetails(item, owner) as line}
+							{#each itemDetails(item) as line}
 								<li>{line}</li>
 							{/each}
 						</ul>
@@ -320,8 +324,14 @@
 		opacity: 0.6;
 	}
 
+	/* Under the item's picture: two lines at most */
 	.name {
 		font-weight: 700;
-		font-size: 0.9rem;
+		font-size: 0.75rem;
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
+		overflow: hidden;
 	}
 </style>

@@ -2,6 +2,7 @@
 	import type { Character } from '$lib/engine/types';
 	import { bodyItems, takeFromBody, takeGold } from '$lib/rules/loot';
 	import { dragStore } from '$lib/state/drag.svelte';
+	import ItemPicture from './ItemPicture.svelte';
 	import { apply, game } from '$lib/state/game';
 
 	// What a searched body has on it: items drag out to the looter's inventory (which takes them),
@@ -23,7 +24,7 @@
 	<ul class="space-y-1">
 		{#each items as { item, slot } (item.id)}
 			<li
-				class="flex cursor-grab justify-between gap-4"
+				class="flex cursor-grab items-center justify-between gap-4"
 				class:opacity-40={dragged?.item === item}
 				draggable="true"
 				ondragstart={(e) => {
@@ -34,6 +35,7 @@
 				ondragend={() => dragStore.end()}
 			>
 				<span>
+					<ItemPicture {item} />
 					{item.name}
 					{#if item.quantity > 1}<span class="opacity-70">×{item.quantity}</span>{/if}
 					{#if slot}<span class="text-sm opacity-60">worn</span>{/if}

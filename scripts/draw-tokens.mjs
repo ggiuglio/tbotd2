@@ -1,56 +1,11 @@
 // Draws the pencil sketch tokens of the characters and monsters: node scripts/draw-tokens.mjs
 // Each is a portrait in a disc, in a box of 100, shown about 38 pixels wide on the map and smaller
 // in the turn order: the lines are heavy and the shapes plain so they still read at that size
-import { PAPER, PENCIL, beginRound, between, circle, circleShape, dot, fill, hatch, jit, line, rand, raw, save, stroke } from './pencil.mjs';
+import { INK, PAPER, PENCIL, THIN, beginRound, between, blob, circle, circleShape, curve, disc, dot, fill, hatch, jit, line, raw, save, shade } from './pencil.mjs';
 
 const BOX = { x: 0, y: 0, width: 100, height: 100 };
-const INK = { w: 3, o: 0.9, j: 0.8, passes: 2, step: 10 };
-const THIN = { w: 1.6, o: 0.75, j: 0.6, passes: 1, step: 10 };
 
 const mirror = (points) => points.map(([x, y]) => [100 - x, y]);
-
-// The outline as a closed SVG path, rounded the way stroke() rounds it
-function pathShape(points) {
-	const dense = [];
-	const closed = [...points, points[0]];
-	for (let i = 0; i < closed.length - 1; i++) {
-		const [x1, y1] = closed[i];
-		const [x2, y2] = closed[i + 1];
-		const steps = Math.max(1, Math.ceil(Math.hypot(x2 - x1, y2 - y1) / INK.step));
-		for (let s = i === 0 ? 0 : 1; s <= steps; s++) dense.push([x1 + ((x2 - x1) * s) / steps, y1 + ((y2 - y1) * s) / steps]);
-	}
-	let d = `M${dense[0][0].toFixed(1)} ${dense[0][1].toFixed(1)}`;
-	for (let i = 1; i < dense.length - 1; i++) {
-		const [x, y] = dense[i];
-		const [nx, ny] = dense[i + 1];
-		d += `Q${x.toFixed(1)} ${y.toFixed(1)} ${((x + nx) / 2).toFixed(1)} ${((y + ny) / 2).toFixed(1)}`;
-	}
-	return `<path d="${d}Z"/>`;
-}
-
-// A solid shape: paper, a tone of graphite over it, and its outline. Returns the shape, to shade inside it
-function blob(points, tone = 0, options = {}) {
-	const shape = pathShape(points);
-	fill(shape, PAPER);
-	if (tone) fill(shape, PENCIL, tone);
-	stroke(points, { ...INK, closed: true, ...options });
-	return shape;
-}
-
-function disc(cx, cy, r, tone = 0, options = {}) {
-	fill(circleShape(cx, cy, r), PAPER);
-	if (tone) fill(circleShape(cx, cy, r), PENCIL, tone);
-	circle(cx, cy, r, { w: INK.w, o: INK.o, j: 0.6, ...options });
-}
-
-// Hatching inside a shape, over the box given
-function shade(shape, x, y, width, height, options = {}) {
-	hatch(x, y, width, height, { shape, gap: 4, w: 1.2, o: 0.5, j: 0.6, ...options });
-}
-
-function curve(points, options = {}) {
-	stroke(points, { ...INK, step: 40, ...options });
-}
 
 function token(name, seed, draw) {
 	beginRound(BOX, seed);

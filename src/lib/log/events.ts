@@ -132,4 +132,6 @@ export type LogEvent =
 	  }
 	// Equipment
 	| { type: 'notOwnTurn'; actor: Character }
-	| { type: 'equipped'; actor: Character; item: Item };
+	| { type: 'equipped'; actor: Character; item: Item }
+	// The item asks for the Strength score, more than the actor has
+	| { type: 'tooWeakToEquip'; actor: Character; item: Item; strength: number };

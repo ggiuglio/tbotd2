@@ -1,6 +1,7 @@
 import { sizeRadius } from '$lib/engine/characters';
 import { PIXELS_PER_METER } from '$lib/engine/geometry';
 import type { Character, Item } from '$lib/engine/types';
+import { armorRules, protection } from './armor';
 
 const BASE_AC = 10;
 
@@ -14,7 +15,10 @@ export function abilityModifier(score: number): number {
 // Each part of the armor class, for showing how it is calculated
 export type ArmorClass = {
 	base: number;
+	// The Dexterity modifier as it counts: no more than the armor worn lets through
 	dex: number;
+	// The most the armor worn lets the Dexterity modifier add, when it cuts it short
+	dexLimit?: number;
 	// Null when no armor is worn
 	armor: { item: Item; bonus: number } | null;
 	// Every other equipped item with a bonus, e.g. shields, rings and amulets
@@ -22,18 +26,21 @@ export type ArmorClass = {
 	total: number;
 };
 
-// 10 + Dexterity modifier + armor bonus + bonuses of the other equipped items
+// 10 + Dexterity modifier, up to what the armor worn allows + armor bonus + bonuses of the other equipped items
 export function armorClassBreakdown(character: Character): ArmorClass {
 	const { body, ...others } = character.inventory.equipped;
-	const dex = abilityModifier(character.abilities.dex);
-	const armor = body ? { item: body, bonus: body.armorClassBonus ?? 0 } : null;
+	const modifier = abilityModifier(character.abilities.dex);
+	const limit = armorRules(body)?.maxDexterity;
+	const limited = limit !== undefined && modifier > limit;
+	const dex = limited ? limit : modifier;
+	const armor = body ? { item: body, bonus: protection(body) } : null;
 	// A two-handed weapon fills two slots but counts once
 	const items = [...new Set(Object.values(others))]
-		.filter((item) => item.armorClassBonus)
-		.map((item) => ({ item, bonus: item.armorClassBonus ?? 0 }));
+		.filter((item) => protection(item))
+		.map((item) => ({ item, bonus: protection(item) }));
 	const total =
 		BASE_AC + dex + (armor?.bonus ?? 0) + items.reduce((sum, { bonus }) => sum + bonus, 0);
-	return { base: BASE_AC, dex, armor, items, total };
+	return { base: BASE_AC, dex, dexLimit: limited ? limit : undefined, armor, items, total };
 }
 
 export function armorClass(character: Character): number {
@@ -63,12 +70,13 @@ export function attacks(character: Character): Attacks {
 	};
 }
 
-// Ranged: Dexterity + weapon bonus; melee: Strength + weapon bonus. Damage adds the same ability modifier
+// Ranged: Dexterity + weapon bonus; melee: Strength + weapon bonus. Damage adds the same ability modifier,
+// and the weapon's own damage bonus
 export function weaponAttack(character: Character, weapon: Item): Attack {
 	const ability = weapon.ranged
 		? abilityModifier(character.abilities.dex)
 		: meleeStrength(character, weapon);
-	return { weapon, bonus: ability + (weapon.attackBonus ?? 0), damageBonus: ability };
+	return { weapon, bonus: ability + (weapon.attackBonus ?? 0), damageBonus: ability + (weapon.damageBonus ?? 0) };
 }
 
 // A penalty is not multiplied

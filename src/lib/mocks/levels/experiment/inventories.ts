@@ -28,7 +28,7 @@ export const inventories: Record<string, Inventory> = {
 			// A two-handed weapon fills both hands
 			rightHand: ariaShortbow,
 			leftHand: ariaShortbow,
-			body: { id: 'leather-armor', name: 'Leather Armor', type: 'armor', quantity: 1, weight: 10, armorClassBonus: 1 },
+			body: { id: 'leather-armor', name: 'Leather Armor', type: 'armor', quantity: 1, weight: 10, armor: 'leather' },
 			rightFinger: { id: 'ring-of-protection', name: 'Ring of Protection', type: 'ring', quantity: 1, weight: 0, armorClassBonus: 1 }
 		},
 		carried: [
@@ -41,7 +41,7 @@ export const inventories: Record<string, Inventory> = {
 		equipped: {
 			rightHand: { id: 'battleaxe', name: 'Battleaxe', type: 'weapon', quantity: 1, weight: 4, damage: { count: 1, sides: 8 } },
 			leftHand: { id: 'shield', name: 'Shield', type: 'shield', quantity: 1, weight: 6, armorClassBonus: 2 },
-			body: { id: 'chain-mail', name: 'Chain Mail', type: 'armor', quantity: 1, weight: 55, armorClassBonus: 6 },
+			body: { id: 'chain-mail', name: 'Chain Mail', type: 'armor', quantity: 1, weight: 55, armor: 'chainMail' },
 			neck: { id: 'amulet-of-health', name: 'Amulet of Health', type: 'amulet', quantity: 1, weight: 0 }
 		},
 		carried: [{ id: 'rations', name: 'Rations', type: 'miscellanea', quantity: 5, weight: 2 }]
@@ -50,7 +50,7 @@ export const inventories: Record<string, Inventory> = {
 		equipped: {
 			rightHand: { id: 'scimitar', name: 'Scimitar', type: 'weapon', quantity: 1, weight: 3, damage: { count: 1, sides: 6 } },
 			leftHand: { id: 'shield', name: 'Shield', type: 'shield', quantity: 1, weight: 6, armorClassBonus: 2 },
-			body: { id: 'leather-armor', name: 'Leather Armor', type: 'armor', quantity: 1, weight: 10, armorClassBonus: 1 }
+			body: { id: 'leather-armor', name: 'Leather Armor', type: 'armor', quantity: 1, weight: 10, armor: 'leather' }
 		},
 		carried: [
 			{ id: 'shortbow', name: 'Shortbow', type: 'twoHandedWeapon', quantity: 1, weight: 2, ranged: true, range: 9, damage: { count: 1, sides: 6 } },
@@ -62,7 +62,7 @@ export const inventories: Record<string, Inventory> = {
 			// A two-handed weapon fills both hands
 			rightHand: goblinPike,
 			leftHand: goblinPike,
-			body: { id: 'leather-armor', name: 'Leather Armor', type: 'armor', quantity: 1, weight: 10, armorClassBonus: 1 }
+			body: { id: 'leather-armor', name: 'Leather Armor', type: 'armor', quantity: 1, weight: 10, armor: 'leather' }
 		},
 		carried: []
 	},

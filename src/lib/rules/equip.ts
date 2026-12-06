@@ -1,11 +1,13 @@
 import type { Character, Inventory, Item } from '$lib/engine/types';
 import { log } from '$lib/log/logger';
+import { armorRules, strongEnough } from './armor';
 import { checkOpportunityAttack } from './attack';
 import { findCharacter, spendQuickActionTime, updateCharacter, type GameState } from './game';
 import { isWeapon } from './inventory';
 import { activeId } from './turns';
 
-// The owner's inventory rearranged, with the item just put in a slot if any. Equipping a weapon is a quick
+// The owner's inventory rearranged, with the item just put in a slot if any. An item that asks for more
+// Strength than the owner has, e.g. chain mail, is refused. Equipping a weapon is a quick
 // action, so only on the owner's own turn; anything else is free. Equipping anything within an enemy's reach
 // gives it an opportunity attack first, which may drop the owner before the item is in place
 export function equipItem(
@@ -15,6 +17,11 @@ export function equipItem(
 	equipped?: Item
 ): GameState {
 	if (!equipped) return updateInventory(state, owner, inventory);
+
+	if (!strongEnough(owner, equipped)) {
+		log({ type: 'tooWeakToEquip', actor: owner, item: equipped, strength: armorRules(equipped)?.minStrength ?? 0 });
+		return state;
+	}
 
 	if (isWeapon(equipped)) {
 		if (!checkOwnTurn(state, owner)) return state;

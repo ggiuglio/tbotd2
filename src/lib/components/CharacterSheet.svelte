@@ -80,7 +80,15 @@
 		<h3 class="mb-2 text-xl font-bold">Armor class</h3>
 		<ul class="space-y-1">
 			<li class="flex justify-between gap-4"><span>Base</span><span>{ac.base}</span></li>
-			<li class="flex justify-between gap-4"><span>Dexterity</span><span>{signed(ac.dex)}</span></li>
+			<li class="flex justify-between gap-4">
+				<span>
+					Dexterity
+					{#if ac.dexLimit !== undefined && ac.armor}
+						<span class="text-sm opacity-60">limited by {ac.armor.item.name}</span>
+					{/if}
+				</span>
+				<span>{signed(ac.dex)}</span>
+			</li>
 			<li class="flex justify-between gap-4">
 				<span>{ac.armor ? ac.armor.item.name : 'No armor'} <span class="text-sm opacity-60">armor</span></span>
 				<span>{signed(ac.armor?.bonus ?? 0)}</span>
