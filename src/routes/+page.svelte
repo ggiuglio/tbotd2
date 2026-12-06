@@ -9,6 +9,7 @@
 	} from '$lib/graphic-effects/overlays';
 	import CharacterSheet from '$lib/components/CharacterSheet.svelte';
 	import LifeGauge from '$lib/components/LifeGauge.svelte';
+	import ZoomControl from '$lib/components/ZoomControl.svelte';
 	import InventoryPanel from '$lib/components/Inventory.svelte';
 	import Panel from '$lib/components/Panel.svelte';
 	import Terminal from '$lib/components/Terminal.svelte';
@@ -62,6 +63,53 @@
 
 	let canvas: HTMLCanvasElement;
 	let mapView: HTMLDivElement;
+
+	// How large the map is shown: 1 is full size. The canvas is always drawn at full size and only shown
+	// larger or smaller, so the rules and the drawing never see the zoom
+	const MIN_ZOOM = 0.5;
+	const MAX_ZOOM = 2.5;
+	const ZOOM_STEP = 1.25;
+	let zoom = $state(1);
+
+	// The point of the map under the pointer, whatever the zoom
+	function mapPoint(event: MouseEvent): Point {
+		const shown = canvas.clientWidth / canvas.width;
+		return { x: event.offsetX / shown, y: event.offsetY / shown };
+	}
+
+	// Zooms to the level, keeping the point of the map under the anchor (in the window) where it is:
+	// the map scrolls sideways in its view and up and down with the page
+	function zoomTo(level: number, anchor: { x: number; y: number }) {
+		const next = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, level));
+		if (next === zoom) return;
+		const before = canvas.getBoundingClientRect();
+		const at = { x: (anchor.x - before.left) / before.width, y: (anchor.y - before.top) / before.height };
+		zoom = next;
+		tick().then(() => {
+			const after = canvas.getBoundingClientRect();
+			mapView.scrollBy({ left: after.left + at.x * after.width - anchor.x });
+			window.scrollBy({ top: after.top + at.y * after.height - anchor.y });
+		});
+	}
+
+	// The buttons zoom around the middle of the window
+	function zoomAtCenter(level: number) {
+		zoomTo(level, { x: window.innerWidth / 2, y: window.innerHeight / 2 });
+	}
+
+	// Pinching on a trackpad, or the wheel with Ctrl or Cmd held, zooms around the pointer; the wheel alone
+	// scrolls as ever. Listened to by hand: the browser's own zoom can only be stopped by a listener that is not passive
+	$effect(() => {
+		const onWheel = (event: WheelEvent) => {
+			if (!event.ctrlKey && !event.metaKey) return;
+			event.preventDefault();
+			// A mouse wheel turns in big notches, a pinch in small steps: neither should jump
+			const turn = Math.max(-20, Math.min(20, event.deltaY));
+			zoomTo(zoom * Math.exp(-turn * 0.01), { x: event.clientX, y: event.clientY });
+		};
+		mapView.addEventListener('wheel', onWheel, { passive: false });
+		return () => mapView.removeEventListener('wheel', onWheel);
+	});
 
 	// Containers change as they are opened and emptied
 	// Read-only views of the game state: changes go through the stores, or game() and apply()
@@ -211,7 +259,7 @@
 
 	function handleMapClick(event: MouseEvent) {
 		if (active?.type !== 'PG' || animation) return;
-		const target = { x: event.offsetX, y: event.offsetY };
+		const target = mapPoint(event);
 		// Any new action takes the last options and a trade away; looking or talking may open new ones
 		logStore.clearFocus();
 		panelsStore.closeTrade();
@@ -267,14 +315,24 @@
 				bind:this={canvas}
 				width={map.width}
 				height={map.height}
-				class="block border border-neutral-300 bg-white"
+				class="block box-content border border-neutral-300 bg-white"
+				style:width="{map.width * zoom}px"
+				style:height="{map.height * zoom}px"
 				style:cursor={cursor}
 				onclick={handleMapClick}
-				onmousemove={(event) => (hovered = { x: event.offsetX, y: event.offsetY })}
+				onmousemove={(event) => (hovered = mapPoint(event))}
 				onmouseleave={() => (hovered = null)}
 			></canvas>
 		</div>
 	</div>
+
+	<ZoomControl
+		{zoom}
+		min={MIN_ZOOM}
+		max={MAX_ZOOM}
+		onzoom={(direction) => zoomAtCenter(zoom * ZOOM_STEP ** direction)}
+		onreset={() => zoomAtCenter(1)}
+	/>
 
 	<TurnOrder
 		{turns}
