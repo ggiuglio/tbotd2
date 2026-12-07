@@ -53,6 +53,9 @@ export type Door = {
 	breakDC?: number;
 	// The sections revealed the first time the door is opened, see Section
 	reveals?: string[];
+	// The id of the level on the other side, e.g. 'crypt': the door is not opened but entered,
+	// which takes the whole party there. See leaveThrough()
+	leadsTo?: string;
 };
 
 // A part of the level, e.g. a floor of a dungeon with its rooms: until revealed it is hidden on the map,

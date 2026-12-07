@@ -24,3 +24,20 @@ Melee attacks are not affected: they already need no wall between the two center
 
 Example: in the crypt level the ogre's den has its own west wall 40 px east of the goblin lair's east
 wall, and a short passage joins the two at the plank door.
+
+## Doors to other levels
+
+A door with `leadsTo` set to the id of a level (see `src/lib/mocks/levels.ts`) is entered instead of
+opened: the whole party moves to that level, on its `partyStart` spots, keeping hit points, inventory
+and gold. Nobody can leave while a hostile NPC is in play. The level left is kept as it is (doors,
+containers, revealed sections, NPCs and bodies) and found that way when the party comes back, until the
+page is reloaded.
+
+- There is nothing behind such a door on its own map: close the gap it fills with walls on both sides,
+  and leave it `closed` (or `locked`, to be unlocked first), never `open`.
+- A level needs at least as many `partyStart` spots as there are party members.
+- For the way back, give the level `arrivals` from the other one: spots in front of the door that leads
+  there, used instead of `partyStart` when the party comes from it.
+
+Example: the street has the inn's door leading to the crypt and the manor's to the experiment; each has
+a front door leading back, and the party arrives in the street in front of the house it left.

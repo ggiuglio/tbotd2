@@ -1,10 +1,12 @@
 <script lang="ts">
+	import { goto } from '$app/navigation';
 	import type { Character, Door } from '$lib/engine/types';
 	import { logStore } from '$lib/log/store.svelte';
 	import {
 		breakDoor,
 		closeDoor,
 		keys,
+		leaveThrough,
 		openDoor,
 		pickLock,
 		unlockWithKey,
@@ -17,7 +19,8 @@
 	import { turnsStore } from '$lib/state/turns.svelte';
 
 	// The door last looked at, at the bottom of the log: open or close it, and when locked unlock it with
-	// a key, pick the lock or break it down. The options follow the door's state as it changes
+	// a key, pick the lock or break it down. The options follow the door's state as it changes.
+	// A door that leads to another level is entered rather than opened, once it is not locked
 
 	let examination = $derived(logStore.examination);
 	let character = $derived(charactersStore.find(examination?.characterId));
@@ -36,11 +39,20 @@
 		if (!character || !door || !canAct) return;
 		apply(action(character, door).state);
 	}
+
+	// The page loads the level in ?level=, see loadLevel()
+	function enter() {
+		if (!character || !door || !canAct) return;
+		const level = leaveThrough(game(), character, door);
+		if (level) goto(`?level=${encodeURIComponent(level)}`);
+	}
 </script>
 
-{#if character && door && door.state !== 'broken'}
+{#if character && door && (door.leadsTo || door.state !== 'broken')}
 	<div class="flex flex-wrap gap-x-4 pl-4" class:muted={!canAct}>
-		{#if door.state === 'open'}
+		{#if door.leadsTo && door.state !== 'locked'}
+			<button class="option" disabled={!canAct} onclick={enter}>› Enter</button>
+		{:else if door.state === 'open'}
 			<button class="option" disabled={!canAct} onclick={() => run((c, d) => closeDoor(game(), c, d))}>
 				› Close
 			</button>

@@ -5,6 +5,7 @@ import { log } from '$lib/log/logger';
 import { checkOpportunityAttack } from './attack';
 import { abilityModifier, REACH } from './characters';
 import { abilityCheck, check as checkAgainst } from './checks';
+import { inCombat } from './combat';
 import { revealBehind } from './sections';
 import { spendActionTime, spendQuickActionTime, type GameState } from './game';
 
@@ -49,6 +50,18 @@ export function closeDoor(state: GameState, actor: Character, door: Door): DoorR
 	if (!spent) return { state, done: false };
 	log({ type: 'doorClosed', actor, door });
 	return { state: setDoorState(spent, actor, door, 'closed'), done: true };
+}
+
+// Going through a door that leads to another level takes the whole party there: returns the id of that level,
+// or undefined when the actor cannot leave. The door must be within reach and not locked, and nobody leaves
+// in the middle of a fight. Loading the level is up to the caller, see loadLevel()
+export function leaveThrough(state: GameState, actor: Character, door: Door): string | undefined {
+	if (!door.leadsTo || door.state === 'locked' || !checkReach(actor, door)) return undefined;
+	if (inCombat(state.map, state.characters)) {
+		log({ type: 'cannotLeave', actor, door });
+		return undefined;
+	}
+	return door.leadsTo;
 }
 
 // The actor's items that can unlock some door: keys and skeleton keys

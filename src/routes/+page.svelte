@@ -8,6 +8,7 @@
 		sightBand
 	} from '$lib/graphic-effects/overlays';
 	import CharacterSheet from '$lib/components/CharacterSheet.svelte';
+	import GameMenu from '$lib/components/GameMenu.svelte';
 	import LifeGauge from '$lib/components/LifeGauge.svelte';
 	import ZoomControl from '$lib/components/ZoomControl.svelte';
 	import InventoryPanel from '$lib/components/Inventory.svelte';
@@ -49,13 +50,16 @@
 	import { talk } from '$lib/rules/talk';
 	import { activeId, endTurn, FULL_ACTIONS } from '$lib/rules/turns';
 
-	// The level played, from ?level= in the URL: 1 when missing
-	let levelNumber = $derived(Number(page.url.searchParams.get('level') ?? DEFAULT_LEVEL));
+	// The level played, from ?level= in the URL: the street when missing
+	let levelId = $derived(page.url.searchParams.get('level') ?? DEFAULT_LEVEL);
 
-	// Starts the level before anything is drawn, and again from scratch whenever the parameter changes
+	// Starts the level before anything is drawn, and the next one whenever the parameter changes,
+	// e.g. when the party goes through a door that leads to another level
+	// (after loading a saved game or restarting, the level is already in place and nothing happens):
+	// the party moves on as it is, and the level it leaves is kept as it was, see loadLevel()
 	$effect.pre(() => {
-		const number = levelNumber;
-		untrack(() => loadLevel(number));
+		const id = levelId;
+		untrack(() => loadLevel(id));
 	});
 
 	// Delay before an NPC acts, so its turn is visible
@@ -147,6 +151,8 @@
 
 	// Space between the panels and the edges of the page or the console
 	const PANEL_GAP = 16;
+	// Room for the menu button above the turn order
+	const MENU_HEIGHT = 60;
 
 	// The container whose contents are shown next to the inventory, if any
 	let openContainer = $derived(map.objects.find((o) => o.id === panelsStore.containerId));
@@ -334,10 +340,12 @@
 		onreset={() => zoomAtCenter(1)}
 	/>
 
+	<GameMenu canSave={active?.type === 'PG' && animation === null} />
+
 	<TurnOrder
 		{turns}
 		{characters}
-		top={PANEL_GAP}
+		top={PANEL_GAP + MENU_HEIGHT}
 		canEndTurn={active?.type === 'PG' && animation === null}
 		onendturn={handleEndTurn}
 	/>

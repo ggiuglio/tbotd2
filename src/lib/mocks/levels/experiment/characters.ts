@@ -1,38 +1,8 @@
-import type { Character } from '$lib/engine/types';
+import type { Character, Point } from '$lib/engine/types';
 import { inventories } from './inventories';
 
-// Temporary hardcoded characters, to be replaced by a real source
-export const characters: Character[] = [
-	{
-		id: 'aria',
-		token: '/tokens/aria.svg',
-		name: 'Aria',
-		description: 'a lithe elf in a travel-stained green cloak, a bow slung across her back',
-		type: 'PG',
-		size: 'medium',
-		position: { x: 150, y: 450 },
-		level: 3,
-		abilities: { str: 8, dex: 16, con: 12, int: 14, wis: 12, cha: 10 },
-		hp: { current: 20, max: 20 },
-		baseMovement: 9,
-		inventory: inventories.aria,
-		gold: 25
-	},
-	{
-		id: 'borin',
-		token: '/tokens/borin.svg',
-		name: 'Borin',
-		description: 'a stocky dwarf in dented chainmail, his beard braided with iron rings',
-		type: 'PG',
-		size: 'medium',
-		position: { x: 250, y: 470 },
-		level: 3,
-		abilities: { str: 16, dex: 10, con: 16, int: 8, wis: 13, cha: 10 },
-		hp: { current: 31, max: 31 },
-		baseMovement: 9,
-		inventory: inventories.borin,
-		gold: 40
-	},
+// Temporary hardcoded NPCs, to be replaced by a real source: the party comes from mocks/party.ts
+export const npcs: Character[] = [
 	{
 		id: 'goblin',
 		token: '/tokens/goblin.svg',
@@ -119,4 +89,11 @@ export const characters: Character[] = [
 			}
 		]
 	}
+];
+
+// Where the party stands when the level starts, in the great hall
+export const partyStart: Point[] = [
+	{ x: 250, y: 470 },
+	{ x: 150, y: 450 },
+	{ x: 200, y: 370 }
 ];

@@ -34,11 +34,10 @@ export const map: GameMap = {
 	width: 2000,
 	height: 1450,
 	walls: [
-		// The inn: common room, the front door west, the cellar door south
+		// The inn: common room, the front door west (back to the street), the cellar door south
 		wall(100, 100, 800, 100, 'a smoke-blackened wall hung with antlers and old lanterns'),
 		wall(800, 100, 800, 600, 'a wall of rough planks, creaking in the wind'),
 		wall(100, 100, 100, 250, 'a wide hearth, the fire burning low'),
-		wall(100, 250, 100, 470, "the inn's front door, barred against the rain behind you"),
 		wall(100, 470, 100, 600, 'a shuttered window rattling in its frame'),
 		wall(100, 600, 560, 600, 'a plank wall scratched with tally marks and initials'),
 		wall(640, 600, 800, 600, 'a plank wall with a faded notice pinned to it'),
@@ -78,6 +77,15 @@ export const map: GameMap = {
 		wall(1640, 1350, 1940, 1350, 'a cave wall stinking of rot')
 	],
 	doors: [
+		// Back to the street, see Door.leadsTo: both leaves, as wide as they are drawn
+		{
+			id: 'inn-front-door',
+			from: { x: 100, y: 250 },
+			to: { x: 100, y: 470 },
+			description: "the inn's front door, barred against the rain",
+			state: 'closed',
+			leadsTo: 'street'
+		},
 		{
 			id: 'cellar-door',
 			from: { x: 560, y: 600 },

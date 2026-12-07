@@ -129,6 +129,8 @@ export function describe(event: LogEvent): LogEntry {
 			return entry(`opens ${event.door.description}`);
 		case 'doorClosed':
 			return entry(`closes ${event.door.description}`);
+		case 'cannotLeave':
+			return entry(`cannot leave through ${event.door.description} with enemies about`);
 		case 'doorBlocked':
 			return entry(`cannot close ${event.door.description}: ${event.blocker.name} is in the way`);
 		case 'keyTried':

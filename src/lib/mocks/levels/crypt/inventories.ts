@@ -58,43 +58,6 @@ const healingPotion = (quantity: number): Item => ({
 
 // Temporary hardcoded inventories, keyed by character id
 export const inventories: Record<string, Inventory> = {
-	// The warrior: sword and board, in chain mail
-	borin: {
-		equipped: {
-			rightHand: { id: 'longsword', name: 'Longsword', type: 'weapon', quantity: 1, weight: 3, damage: { count: 1, sides: 8 } },
-			leftHand: { id: 'shield', name: 'Shield', type: 'shield', quantity: 1, weight: 6, armorClassBonus: 2 },
-			body: { id: 'chain-mail', name: 'Chain Mail', type: 'armor', quantity: 1, weight: 55, armor: 'chainMail' }
-		},
-		carried: [
-			{ id: 'rations', name: 'Rations', type: 'miscellanea', quantity: 3, weight: 2 },
-			healingPotion(1)
-		]
-	},
-	// The thief: a blade in each hand, light armor, a bow for range and the tools of the trade
-	aria: {
-		equipped: {
-			rightHand: { id: 'shortsword', name: 'Shortsword', type: 'weapon', quantity: 1, weight: 2, damage: { count: 1, sides: 6 } },
-			leftHand: { id: 'dagger', name: 'Dagger', type: 'weapon', quantity: 1, weight: 1, damage: { count: 1, sides: 4 } },
-			body: leatherArmor
-		},
-		carried: [
-			shortbow,
-			arrows(20),
-			{ id: 'thieves-tools', name: "Thieves' Tools", type: 'miscellanea', quantity: 1, weight: 1, lockpickBonus: 4 },
-			healingPotion(1)
-		]
-	},
-	// The paladin: hammer and shield, in plate, wearing a holy symbol
-	cedric: {
-		equipped: {
-			rightHand: { id: 'warhammer', name: 'Warhammer', type: 'weapon', quantity: 1, weight: 2, damage: { count: 1, sides: 8 } },
-			leftHand: { id: 'shield', name: 'Shield', type: 'shield', quantity: 1, weight: 6, armorClassBonus: 2 },
-			body: { id: 'plate-armor', name: 'Plate Armor', type: 'armor', quantity: 1, weight: 65, armor: 'plate' },
-			neck: { id: 'holy-symbol', name: 'Holy Symbol of the Dawn', type: 'amulet', quantity: 1, weight: 0 }
-		},
-		carried: [healingPotion(2)]
-	},
-
 	innkeeper: {
 		equipped: {},
 		carried: [

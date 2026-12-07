@@ -5,7 +5,7 @@ export const map: GameMap = {
 	width: 1600,
 	height: 1200,
 	walls: [
-		// Great Hall (north-west), doors east and south
+		// Great Hall (north-west), doors east and south, and the way back to the street west
 		{
 			from: { x: 100, y: 100 },
 			to: { x: 700, y: 100 },
@@ -13,9 +13,10 @@ export const map: GameMap = {
 		},
 		{
 			from: { x: 100, y: 100 },
-			to: { x: 100, y: 550 },
+			to: { x: 100, y: 390 },
 			description: 'a wide hearth, cold and full of old ashes'
 		},
+		{ from: { x: 100, y: 470 }, to: { x: 100, y: 550 }, description: 'a bare stone wall' },
 		{ from: { x: 700, y: 100 }, to: { x: 700, y: 300 }, description: 'a bare stone wall' },
 		{
 			from: { x: 700, y: 380 },
@@ -134,6 +135,15 @@ export const map: GameMap = {
 	],
 	// In the gaps left in the walls; the keys that open them are in mocks/inventories and the containers
 	doors: [
+		// Back to the street, see Door.leadsTo
+		{
+			id: 'manor-front-door',
+			from: { x: 100, y: 390 },
+			to: { x: 100, y: 470 },
+			description: 'the iron-bound front door of the manor',
+			state: 'closed',
+			leadsTo: 'street'
+		},
 		{
 			id: 'hall-east-door',
 			from: { x: 700, y: 300 },

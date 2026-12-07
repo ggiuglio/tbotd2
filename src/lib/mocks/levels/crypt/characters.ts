@@ -1,56 +1,9 @@
-import type { Character } from '$lib/engine/types';
+import type { Character, Point } from '$lib/engine/types';
 import { inventories } from './inventories';
 
-// Temporary hardcoded characters, to be replaced by a real source.
-// The party starts at the entrance of the inn; the enemies wait two levels down
-export const characters: Character[] = [
-	// The party
-	{
-		id: 'borin',
-		token: '/tokens/borin.svg',
-		name: 'Borin',
-		description: 'a broad-shouldered dwarf warrior in dented chain mail, longsword and shield ready',
-		type: 'PG',
-		size: 'medium',
-		position: { x: 170, y: 290 },
-		level: 1,
-		abilities: { str: 18, dex: 12, con: 16, int: 10, wis: 10, cha: 8 },
-		hp: { current: 20, max: 20 },
-		baseMovement: 9,
-		inventory: inventories.borin,
-		gold: 20
-	},
-	{
-		id: 'aria',
-		token: '/tokens/aria.svg',
-		name: 'Aria',
-		description: 'a lithe elf thief in dark leathers, a blade at each hip and a bow across her back',
-		type: 'PG',
-		size: 'medium',
-		position: { x: 170, y: 360 },
-		level: 1,
-		abilities: { str: 10, dex: 18, con: 12, int: 14, wis: 12, cha: 12 },
-		hp: { current: 13, max: 13 },
-		baseMovement: 9,
-		inventory: inventories.aria,
-		gold: 15
-	},
-	{
-		id: 'cedric',
-		token: '/tokens/cedric.svg',
-		name: 'Cedric',
-		description: 'a tall paladin in polished plate, a warhammer at his belt and a sunburst on his shield',
-		type: 'PG',
-		size: 'medium',
-		position: { x: 170, y: 430 },
-		level: 1,
-		abilities: { str: 16, dex: 10, con: 14, int: 10, wis: 12, cha: 16 },
-		hp: { current: 18, max: 18 },
-		baseMovement: 9,
-		inventory: inventories.cedric,
-		gold: 30
-	},
-
+// Temporary hardcoded NPCs, to be replaced by a real source: the party comes from mocks/party.ts.
+// The enemies wait two levels down
+export const npcs: Character[] = [
 	// The inn
 	{
 		id: 'innkeeper',
@@ -188,3 +141,10 @@ function goblin(
 		topics: [{ id: 'boss', question: 'Who leads you?', answer: 'Big Ogre! He eats talky ones like you.' }]
 	};
 }
+
+// Where the party stands when the level starts, at the entrance of the inn
+export const partyStart: Point[] = [
+	{ x: 170, y: 290 },
+	{ x: 170, y: 360 },
+	{ x: 170, y: 430 }
+];
