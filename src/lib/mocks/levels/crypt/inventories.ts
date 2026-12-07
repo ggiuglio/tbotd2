@@ -8,7 +8,8 @@ const shortbow: Item = {
 	weight: 2,
 	ranged: true,
 	range: 9,
-	damage: { count: 1, sides: 6 }
+	damage: { count: 1, sides: 6 },
+	strike: 'arrow'
 };
 
 const pike: Item = {
@@ -18,7 +19,8 @@ const pike: Item = {
 	quantity: 1,
 	weight: 18,
 	reach: 'long',
-	damage: { count: 1, sides: 10 }
+	damage: { count: 1, sides: 10 },
+	strike: 'poke'
 };
 
 const greatclub: Item = {
@@ -28,7 +30,8 @@ const greatclub: Item = {
 	quantity: 1,
 	weight: 40,
 	reach: 'long',
-	damage: { count: 2, sides: 8 }
+	damage: { count: 2, sides: 8 },
+	strike: 'smash'
 };
 
 const leatherArmor: Item = {
@@ -61,7 +64,7 @@ export const inventories: Record<string, Inventory> = {
 	innkeeper: {
 		equipped: {},
 		carried: [
-			{ id: 'club', name: 'Club', type: 'weapon', quantity: 1, weight: 2, damage: { count: 1, sides: 4 } },
+			{ id: 'club', name: 'Club', type: 'weapon', quantity: 1, weight: 2, damage: { count: 1, sides: 4 }, strike: 'smash' },
 			{ id: 'ale', name: 'Mug of Ale', type: 'miscellanea', quantity: 6, weight: 1, forSale: true, price: 1 },
 			{ id: 'rations', name: 'Rations', type: 'miscellanea', quantity: 5, weight: 2, forSale: true, price: 2 },
 			{ id: 'torch', name: 'Torch', type: 'miscellanea', quantity: 4, weight: 1, forSale: true, price: 1 },
@@ -76,7 +79,7 @@ export const inventories: Record<string, Inventory> = {
 	// He fights with a thighbone taken from the dead
 	hermit: {
 		equipped: {
-			rightHand: { id: 'femur-club', name: 'Femur Club', type: 'weapon', quantity: 1, weight: 1, damage: { count: 1, sides: 4 } }
+			rightHand: { id: 'femur-club', name: 'Femur Club', type: 'weapon', quantity: 1, weight: 1, damage: { count: 1, sides: 4 }, strike: 'smash' }
 		},
 		carried: [{ id: 'mouldy-bread', name: 'Mouldy Bread', type: 'miscellanea', quantity: 1, weight: 0.5 }]
 	},

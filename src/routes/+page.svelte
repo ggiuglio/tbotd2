@@ -9,6 +9,7 @@
 	} from '$lib/graphic-effects/overlays';
 	import CharacterSheet from '$lib/components/CharacterSheet.svelte';
 	import GameMenu from '$lib/components/GameMenu.svelte';
+	import MapEffects from '$lib/components/MapEffects.svelte';
 	import LifeGauge from '$lib/components/LifeGauge.svelte';
 	import ZoomControl from '$lib/components/ZoomControl.svelte';
 	import InventoryPanel from '$lib/components/Inventory.svelte';
@@ -316,19 +317,25 @@
 	     to clear the turn order list, and at the bottom to clear the console -->
 	<div bind:this={mapView} class="overflow-auto">
 		<div class="mx-auto w-max px-60 pt-40 pb-60">
-			<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
-			<canvas
-				bind:this={canvas}
-				width={map.width}
-				height={map.height}
-				class="block box-content border border-neutral-300 bg-white"
-				style:width="{map.width * zoom}px"
-				style:height="{map.height * zoom}px"
-				style:cursor={cursor}
-				onclick={handleMapClick}
-				onmousemove={(event) => (hovered = mapPoint(event))}
-				onmouseleave={() => (hovered = null)}
-			></canvas>
+			<!-- The effects lie over the canvas, inside its border -->
+			<div class="relative">
+				<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
+				<canvas
+					bind:this={canvas}
+					width={map.width}
+					height={map.height}
+					class="block box-content border border-neutral-300 bg-white"
+					style:width="{map.width * zoom}px"
+					style:height="{map.height * zoom}px"
+					style:cursor={cursor}
+					onclick={handleMapClick}
+					onmousemove={(event) => (hovered = mapPoint(event))}
+					onmouseleave={() => (hovered = null)}
+				></canvas>
+				<div class="pointer-events-none absolute inset-px">
+					<MapEffects {zoom} />
+				</div>
+			</div>
 		</div>
 	</div>
 

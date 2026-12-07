@@ -256,6 +256,7 @@ export const map: GameMap = {
 					attackBonus: 2,
 					damage: { count: 2, sides: 6 },
 					damageBonus: 2,
+					strike: 'slash',
 					price: 500
 				}
 			]
@@ -286,7 +287,7 @@ export const map: GameMap = {
 			openable: true,
 			contents: [
 				gold(7),
-				{ id: 'rusty-dagger', name: 'Rusty Dagger', type: 'weapon', quantity: 1, weight: 1, attackBonus: -1, damage: { count: 1, sides: 4 } }
+				{ id: 'rusty-dagger', name: 'Rusty Dagger', type: 'weapon', quantity: 1, weight: 1, attackBonus: -1, damage: { count: 1, sides: 4 }, strike: 'slash' }
 			]
 		},
 		{

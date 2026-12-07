@@ -216,7 +216,7 @@ export const map: GameMap = {
 			description: 'a small iron-bound chest',
 			openable: true,
 			contents: [
-				{ id: 'silver-dagger', name: 'Silver Dagger', type: 'weapon', quantity: 1, weight: 1, attackBonus: 1, damage: { count: 1, sides: 4 } },
+				{ id: 'silver-dagger', name: 'Silver Dagger', type: 'weapon', quantity: 1, weight: 1, attackBonus: 1, damage: { count: 1, sides: 4 }, strike: 'slash' },
 				{ id: 'ring-of-warding', name: 'Ring of Warding', type: 'ring', quantity: 1, weight: 0, armorClassBonus: 1 },
 				{ id: 'torch', name: 'Torch', type: 'miscellanea', quantity: 3, weight: 1 },
 				{ id: 'brass-key', name: 'Brass Key', type: 'miscellanea', quantity: 1, weight: 0, unlocks: ['library-west-door'] }

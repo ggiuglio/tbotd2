@@ -112,6 +112,10 @@ export type Reach = 'medium' | 'long';
 // The kinds of armor worn on the body: what each protects is in ARMOR_PROTECTION, in the rules
 export type Armor = 'leather' | 'hide' | 'chainMail' | 'plate';
 
+// The animation a weapon plays when it attacks: a blade slashes down across the target, a spear pokes it
+// from the attacker's side, a hammer or a club smashes down on it, an arrow flies to it from the attacker
+export type Strike = 'slash' | 'poke' | 'smash' | 'arrow';
+
 export type ItemType =
 	| 'weapon'
 	| 'twoHandedWeapon'
@@ -144,6 +148,8 @@ export type Item = {
 	range?: number;
 	// Weapons only: rolled on a hit
 	damage?: Dice;
+	// Weapons only: the animation played when it attacks, hit or miss; none when omitted
+	strike?: Strike;
 	// Weapons only: added to the damage rolled, e.g. by a magic blade
 	damageBonus?: number;
 	// Keys only: the ids of the doors and containers it unlocks, or any of them for a skeleton key

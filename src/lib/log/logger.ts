@@ -1,13 +1,18 @@
 import type { Point } from '$lib/engine/types';
 import type { LogEvent } from './events';
 import { formatCheck, healthCondition, itemLabel } from './format';
+import { effectsStore } from '$lib/state/effects.svelte';
 import { logStore } from './store.svelte';
 import type { LogEntry } from './types';
 
 // Writes what happened to the log. Talking to someone opens the conversation with them,
-// looking at an object, a door or a body offers what can be done with it
+// looking at an object, a door or a body offers what can be done with it, and an attack shows
+// the weapon's animation over the target, if it has one
 export function log(event: LogEvent) {
 	logStore.add(describe(event));
+	if (event.type === 'attackRolled' && event.attack.weapon.strike) {
+		effectsStore.strike(event.attack.weapon.strike, event.actor, event.target, event.check.success);
+	}
 	if (event.type === 'talkedTo') logStore.startConversation(event.actor.id, event.npc.id);
 	if (event.type === 'saw') {
 		const { object, door, character } = event.sighting;

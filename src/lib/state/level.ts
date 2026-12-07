@@ -7,6 +7,7 @@ import { revealedCharacters } from '$lib/rules/sections';
 import { startTurns, type TurnState } from '$lib/rules/turns';
 import { animationStore } from './animation.svelte';
 import { charactersStore } from './characters.svelte';
+import { effectsStore } from './effects.svelte';
 import { mapStore } from './map.svelte';
 import { panelsStore } from './panels.svelte';
 import { turnsStore } from './turns.svelte';
@@ -101,6 +102,7 @@ function enter(id: string, party: PartyMember[], from?: string) {
 // Nothing on screen belongs to the game that was there before: no walk under way, no options under the log, no panel
 function clearView() {
 	animationStore.stop();
+	effectsStore.clear();
 	logStore.clearFocus();
 	panelsStore.closeContainer();
 	panelsStore.closeBody();

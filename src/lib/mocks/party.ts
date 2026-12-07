@@ -11,7 +11,8 @@ const shortbow: Item = {
 	weight: 2,
 	ranged: true,
 	range: 9,
-	damage: { count: 1, sides: 6 }
+	damage: { count: 1, sides: 6 },
+	strike: 'arrow'
 };
 
 const leatherArmor: Item = {
@@ -44,7 +45,7 @@ const inventories: Record<string, Inventory> = {
 	// The warrior: sword and board, in chain mail
 	borin: {
 		equipped: {
-			rightHand: { id: 'longsword', name: 'Longsword', type: 'weapon', quantity: 1, weight: 3, damage: { count: 1, sides: 8 } },
+			rightHand: { id: 'longsword', name: 'Longsword', type: 'weapon', quantity: 1, weight: 3, damage: { count: 1, sides: 8 }, strike: 'slash' },
 			leftHand: { id: 'shield', name: 'Shield', type: 'shield', quantity: 1, weight: 6, armorClassBonus: 2 },
 			body: { id: 'chain-mail', name: 'Chain Mail', type: 'armor', quantity: 1, weight: 55, armor: 'chainMail' }
 		},
@@ -56,8 +57,8 @@ const inventories: Record<string, Inventory> = {
 	// The thief: a blade in each hand, light armor, a bow for range and the tools of the trade
 	aria: {
 		equipped: {
-			rightHand: { id: 'shortsword', name: 'Shortsword', type: 'weapon', quantity: 1, weight: 2, damage: { count: 1, sides: 6 } },
-			leftHand: { id: 'dagger', name: 'Dagger', type: 'weapon', quantity: 1, weight: 1, damage: { count: 1, sides: 4 } },
+			rightHand: { id: 'shortsword', name: 'Shortsword', type: 'weapon', quantity: 1, weight: 2, damage: { count: 1, sides: 6 }, strike: 'slash' },
+			leftHand: { id: 'dagger', name: 'Dagger', type: 'weapon', quantity: 1, weight: 1, damage: { count: 1, sides: 4 }, strike: 'slash' },
 			body: leatherArmor
 		},
 		carried: [
@@ -70,7 +71,7 @@ const inventories: Record<string, Inventory> = {
 	// The paladin: hammer and shield, in plate, wearing a holy symbol
 	cedric: {
 		equipped: {
-			rightHand: { id: 'warhammer', name: 'Warhammer', type: 'weapon', quantity: 1, weight: 2, damage: { count: 1, sides: 8 } },
+			rightHand: { id: 'warhammer', name: 'Warhammer', type: 'weapon', quantity: 1, weight: 2, damage: { count: 1, sides: 8 }, strike: 'smash' },
 			leftHand: { id: 'shield', name: 'Shield', type: 'shield', quantity: 1, weight: 6, armorClassBonus: 2 },
 			body: { id: 'plate-armor', name: 'Plate Armor', type: 'armor', quantity: 1, weight: 65, armor: 'plate' },
 			neck: { id: 'holy-symbol', name: 'Holy Symbol of the Dawn', type: 'amulet', quantity: 1, weight: 0 }
