@@ -82,8 +82,9 @@ export type GameMap = {
 
 export type CharacterType = 'PG' | 'PNG';
 
-// What a click on the map does
-export type ActionMode = 'look' | 'talk' | 'move' | 'attack';
+// What a click on the map does. Auto picks one of the others, or what is done with the thing clicked,
+// from what is under the mouse: see autoAction()
+export type ActionMode = 'auto' | 'look' | 'talk' | 'move' | 'attack';
 
 export type CharacterSize = 'medium' | 'large';
 

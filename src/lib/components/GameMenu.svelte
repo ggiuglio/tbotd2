@@ -3,9 +3,10 @@
 	import { level } from '$lib/mocks/levels';
 	import { restartGame, snapshot } from '$lib/state/level';
 	import { savesStore, type SavedGame } from '$lib/state/saves.svelte';
+	import { INTERACTIONS, settingsStore } from '$lib/state/settings.svelte';
 
 	// The game menu: a button in the top left corner opens a dialog in the middle of the view, which offers to save
-	// the game (as a new save or over an old one), load a save, or restart from the beginning.
+	// the game (as a new save or over an old one), load a save, change the settings, or restart from the beginning.
 	// Each is shown in that same dialog, with a way back to the options
 
 	let {
@@ -16,7 +17,7 @@
 	} = $props();
 
 	// What the dialog shows: the options, or one of them; null while it is closed
-	let dialog = $state<'menu' | 'save' | 'load' | 'restart' | null>(null);
+	let dialog = $state<'menu' | 'save' | 'load' | 'settings' | 'restart' | null>(null);
 	let name = $state('');
 	let failed = $state(false);
 	// The save about to be deleted, asked about once more
@@ -30,7 +31,7 @@
 		return `${level(game.levelId).name}, round ${game.turns.round}`;
 	}
 
-	function show(which: 'menu' | 'save' | 'load' | 'restart') {
+	function show(which: 'menu' | 'save' | 'load' | 'settings' | 'restart') {
 		name = '';
 		failed = false;
 		deleting = null;
@@ -123,7 +124,9 @@
 							? 'Save the game'
 							: dialog === 'load'
 								? 'Load a game'
-								: 'Restart the game'}
+								: dialog === 'settings'
+									? 'Settings'
+									: 'Restart the game'}
 				</h2>
 				<button class="px-2 text-2xl leading-none hover:opacity-60" aria-label="Close" onclick={close}>×</button>
 			</header>
@@ -142,8 +145,28 @@
 							Save
 						</button>
 						<button class="action option" onclick={() => show('load')}>Load</button>
+						<button class="action option" onclick={() => show('settings')}>Settings</button>
 						<button class="action option danger" onclick={() => show('restart')}>Restart</button>
 					</div>
+				{:else if dialog === 'settings'}
+					<fieldset class="flex flex-col gap-2">
+						<legend class="mb-2 font-bold">Acting on the map</legend>
+						{#each INTERACTIONS as { key, label, hint } (key)}
+							<label class="flex cursor-pointer items-baseline gap-3">
+								<input
+									type="radio"
+									name="interaction"
+									value={key}
+									checked={settingsStore.interaction === key}
+									onchange={() => (settingsStore.interaction = key)}
+								/>
+								<span>
+									{label}
+									<span class="block text-sm opacity-60">{hint}</span>
+								</span>
+							</label>
+						{/each}
+					</fieldset>
 				{:else if dialog === 'restart'}
 					<p>Start again from the street with a fresh party? The game being played is lost unless it was saved.</p>
 					<div class="flex justify-end gap-3">

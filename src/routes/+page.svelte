@@ -1,6 +1,7 @@
 <script lang="ts">
 	import ActionPanel from '$lib/components/ActionPanel.svelte';
-	import { mapCursor } from '$lib/graphic-effects/cursor';
+	import { autoIcon, mapCursor } from '$lib/graphic-effects/cursor';
+	import ActionOverlay from '$lib/components/ActionOverlay.svelte';
 	import {
 		attackAreas,
 		menaceAreas,
@@ -33,7 +34,7 @@
 	import { animationStore } from '$lib/state/animation.svelte';
 	import { log } from '$lib/log/logger';
 	import type { ActionMode, Character, Point } from '$lib/engine/types';
-	import { pick } from '$lib/engine/sight';
+	import { pick, type Sighting } from '$lib/engine/sight';
 	import { look } from '$lib/rules/look';
 	import { npcStep } from '$lib/rules/npc';
 	import { putItem, takeItem } from '$lib/rules/objects';
@@ -46,10 +47,16 @@
 	import { tradeStore } from '$lib/state/trade.svelte';
 	import { inCombat } from '$lib/rules/combat';
 	import { attack } from '$lib/rules/attack';
-	import { move, movementAvailable } from '$lib/rules/move';
+	import { move, movementAvailable, thingAt } from '$lib/rules/move';
 	import { equipItem } from '$lib/rules/equip';
 	import { talk } from '$lib/rules/talk';
 	import { activeId, endTurn, FULL_ACTIONS } from '$lib/rules/turns';
+	import { goto } from '$app/navigation';
+	import { actionLabel, autoAction, availableActions, type AutoAction } from '$lib/rules/auto';
+	import { closeDoor, leaveThrough, openDoor, unlockWithKey } from '$lib/rules/doors';
+	import { searchBody } from '$lib/rules/loot';
+	import { doObjectAction, open } from '$lib/rules/objects';
+	import { settingsStore } from '$lib/state/settings.svelte';
 
 	// The level played, from ?level= in the URL: the street when missing
 	let levelId = $derived(page.url.searchParams.get('level') ?? DEFAULT_LEVEL);
@@ -126,6 +133,18 @@
 
 	let mode = $state<ActionMode>('move');
 
+	// The auto action is only offered when the settings say so: picked as soon as it is, here and whenever
+	// the setting is switched on, and given up for a move when it is switched off
+	let autoOffered = $derived(settingsStore.interaction === 'autoAction');
+
+	$effect(() => {
+		const offered = autoOffered;
+		untrack(() => {
+			if (offered) mode = 'auto';
+			else if (mode === 'auto') mode = 'move';
+		});
+	});
+
 	// Where the mouse is on the map, null when it is off the map
 	let hovered = $state<Point | null>(null);
 
@@ -136,16 +155,94 @@
 			: undefined
 	);
 
-	let cursor = $derived(
-		hovered && active?.type === 'PG' && !animation
-			? mapCursor(game(), active, mode, hoveredSighting)
+	// What the auto action would do where the mouse is, only when the PG on turn can act
+	let hoveredAuto = $derived(
+		mode === 'auto' && hovered && active?.type === 'PG' && !animation
+			? autoAction(game(), active, hoveredSighting)
 			: undefined
 	);
 
-	// In attack mode, over an enemy: the line of sight to it
+	let cursor = $derived(
+		hovered && active?.type === 'PG' && !animation
+			? mapCursor(game(), active, mode, hoveredSighting, hoveredAuto)
+			: undefined
+	);
+
+	// With the action overlays: the thing the mouse is or was last over, whose actions show as icons above it.
+	// It stays while the mouse goes from the thing to the icons, see trackOverlay()
+	let overlaysOn = $derived(settingsStore.interaction === 'actionOverlays');
+	let overlay = $state.raw<Sighting | null>(null);
+	let overlayElement = $state<HTMLElement>();
+
+	// How far from the icons the mouse can stray over bare floor before they go, in pixels on the screen
+	const OVERLAY_SLACK = 24;
+	// Space between the thing and the icons above it, in pixels on the screen
+	const OVERLAY_GAP = 4;
+
+	// Where the icons go: just above the thing, in pixels from the corner of the map as shown
+	let overlaySpot = $derived.by(() => {
+		const shape = overlay && thingAt(overlay)?.shape;
+		if (!shape) return undefined;
+		const half = 'radius' in shape ? shape.radius : shape.height / 2;
+		return { x: shape.center.x * zoom, y: (shape.center.y - half) * zoom - OVERLAY_GAP };
+	});
+
+	let overlayActions = $derived.by(() => {
+		const sighting = overlay;
+		const actor = active;
+		if (!sighting || !overlaysOn || actor?.type !== 'PG' || animation) return [];
+		return availableActions(game(), actor, sighting).map((action) => ({
+			id: action.kind,
+			icon: autoIcon(action),
+			label: actionLabel(action),
+			run: () => {
+				overlay = null;
+				startAction();
+				perform(actor, action, sighting, sighting.point);
+			}
+		}));
+	});
+
+	// Follows the mouse over the map: a character, an object or a door under it takes the icons; over bare floor
+	// or a wall they stay while the mouse is close to them, on its way from the thing
+	function trackOverlay(event: MouseEvent) {
+		if (!overlaysOn || active?.type !== 'PG' || animation) {
+			overlay = null;
+			return;
+		}
+		const sighting = pick(map, characters, active, mapPoint(event));
+		if (sighting && thingAt(sighting)) {
+			if (!overlay || !sameThing(overlay, sighting)) overlay = sighting;
+			return;
+		}
+		if (!overlay || !overlayElement) return;
+		const box = overlayElement.getBoundingClientRect();
+		const away = Math.max(
+			box.left - event.clientX,
+			event.clientX - box.right,
+			box.top - event.clientY,
+			event.clientY - box.bottom
+		);
+		if (away > OVERLAY_SLACK) overlay = null;
+	}
+
+	function sameThing(a: Sighting, b: Sighting): boolean {
+		return (
+			a.character?.id === b.character?.id && a.object?.id === b.object?.id && a.door?.id === b.door?.id
+		);
+	}
+
+	// Leaving the map for the icons, or the icons for the map, keeps them; leaving for anywhere else does not
+	function leaveOverlay(event: MouseEvent, towards: Element | undefined) {
+		const next = event.relatedTarget;
+		if (!(next instanceof Node) || !towards?.contains(next)) overlay = null;
+	}
+
+	// In attack mode, or when the auto action would attack, over an enemy: the line of sight to it
 	let sight = $derived.by(() => {
 		const target = hoveredSighting?.character;
-		return mode === 'attack' && active && target ? sightBand(active, target) : undefined;
+		const attacking = mode === 'attack' || hoveredAuto?.kind === 'attack';
+		return attacking && active && target ? sightBand(active, target) : undefined;
 	});
 
 	let consoleHeight = $state(0);
@@ -174,9 +271,12 @@
 	// Meters the active character can still move this turn; unlimited outside combat
 	let moveLeft = $derived(active ? movementAvailable(game(), active) : Infinity);
 
-	// Shown around the active PG in move mode, only in combat where movement is limited
+	// Shown around the active PG in move mode, and with the auto action, which moves on bare floor;
+	// only in combat where movement is limited
 	let moveRange = $derived(
-		mode === 'move' && active?.type === 'PG' && timed ? moveRangeArea(active, moveLeft) : undefined
+		(mode === 'move' || mode === 'auto') && active?.type === 'PG' && timed
+			? moveRangeArea(active, moveLeft)
+			: undefined
 	);
 
 	// Shown with the move range: the areas threatened by the mover's enemies
@@ -264,44 +364,79 @@
 		return () => clearTimeout(timer);
 	});
 
+	// Any new action takes the last options and a trade away; looking or talking may open new ones
+	function startAction() {
+		logStore.clearFocus();
+		panelsStore.closeTrade();
+	}
+
+	// A click on the map: finds what is under it and does the selected action with it; the auto action
+	// lets autoAction() pick what to do
 	function handleMapClick(event: MouseEvent) {
 		if (active?.type !== 'PG' || animation) return;
 		const target = mapPoint(event);
-		// Any new action takes the last options and a trade away; looking or talking may open new ones
-		logStore.clearFocus();
-		panelsStore.closeTrade();
-		if (mode === 'look') lookAt(target);
-		else if (mode === 'talk') talkAt(target);
-		else if (mode === 'attack') attackAt(target);
-		else if (mode === 'move') moveTo(active, target);
+		const sighting = pick(map, characters, active, target);
+		startAction();
+		const action = mode === 'auto' ? autoAction(game(), active, sighting) : { kind: mode };
+		perform(active, action, sighting, target);
 	}
 
-	// The page only finds what is under the click: looking is a rule
-	function lookAt(target: Point) {
-		if (!active) return;
-		apply(look(game(), active, pick(map, characters, active, target)));
+	// Does the action with what was found on the map, at the point clicked
+	function perform(actor: Character, action: AutoAction, sighting: Sighting | undefined, target: Point) {
+		if (action.kind === 'move') moveTo(actor, target, sighting);
+		else if (action.kind === 'look') lookAt(sighting);
+		else if (action.kind === 'talk') talkAt(sighting);
+		else if (action.kind === 'attack') attackAt(sighting);
+		else use(actor, action);
 	}
 
-	// The page only finds who is under the click: talking is a rule
-	function talkAt(target: Point) {
+	// What the auto action does with a door, an object or a body within reach: each is a rule,
+	// and a container or a body that was opened shows what it holds
+	function use(actor: Character, auto: Exclude<AutoAction, { kind: 'move' | 'look' | 'talk' | 'attack' }>) {
+		if (auto.kind === 'openDoor') apply(openDoor(game(), actor, auto.door).state);
+		else if (auto.kind === 'closeDoor') apply(closeDoor(game(), actor, auto.door).state);
+		else if (auto.kind === 'unlockDoor') apply(unlockWithKey(game(), actor, auto.door, auto.key).state);
+		else if (auto.kind === 'enterDoor') {
+			// The page loads the level in ?level=, see loadLevel()
+			const level = leaveThrough(game(), actor, auto.door);
+			if (level) goto(`?level=${encodeURIComponent(level)}`);
+		} else if (auto.kind === 'openObject') {
+			const { state, done } = open(game(), actor, auto.object);
+			apply(state);
+			if (done) panelsStore.openContainer(auto.object.id);
+		} else if (auto.kind === 'objectAction') {
+			apply(doObjectAction(game(), actor, auto.object, auto.action).state);
+		} else if (auto.kind === 'searchBody') {
+			const { state, done } = searchBody(game(), actor, auto.body);
+			apply(state);
+			if (done) panelsStore.openBody(auto.body.id);
+		}
+	}
+
+	// The page only finds what to look at: looking is a rule
+	function lookAt(sighting: Sighting | undefined) {
 		if (!active) return;
-		apply(talk(game(), active, pick(map, characters, active, target)?.character));
+		apply(look(game(), active, sighting));
+	}
+
+	// The page only finds who to talk to: talking is a rule
+	function talkAt(sighting: Sighting | undefined) {
+		if (!active) return;
+		apply(talk(game(), active, sighting?.character));
 	}
 
 	// The page only finds the victim: the attack itself is a rule
-	function attackAt(target: Point) {
+	function attackAt(sighting: Sighting | undefined) {
 		if (!active) return;
-		const victim = pick(map, characters, active, target)?.character;
+		const victim = sighting?.character;
 		if (!victim) log({ type: 'noOneToAttack', actor: active });
 		else apply(attack(game(), active, victim));
 	}
 
-	// A click in move mode: finds what is under it, runs the move rule, and shows the walk.
+	// Runs the move rule to the point, or next to what was found there, and shows the walk.
 	// The mover is held on to: if it dies on the way, the turn passes and the active character changes
-	function moveTo(mover: Character, target: Point) {
-		const state = game();
-		const sighting = pick(state.map, state.characters, mover, target);
-		const result = move(state, mover, target, sighting);
+	function moveTo(mover: Character, target: Point, sighting: Sighting | undefined) {
+		const result = move(game(), mover, target, sighting);
 		apply(result.state);
 		if (result.path) animationStore.start(mover, result.path);
 	}
@@ -329,11 +464,28 @@
 					style:height="{map.height * zoom}px"
 					style:cursor={cursor}
 					onclick={handleMapClick}
-					onmousemove={(event) => (hovered = mapPoint(event))}
-					onmouseleave={() => (hovered = null)}
+					onmousemove={(event) => {
+						hovered = mapPoint(event);
+						trackOverlay(event);
+					}}
+					onmouseleave={(event) => {
+						hovered = null;
+						leaveOverlay(event, overlayElement);
+					}}
 				></canvas>
 				<div class="pointer-events-none absolute inset-px">
 					<MapEffects {zoom} />
+					{#if overlaySpot && overlayActions.length > 0}
+						<div class="pointer-events-auto">
+							<ActionOverlay
+								actions={overlayActions}
+								x={overlaySpot.x}
+								y={overlaySpot.y}
+								bind:element={overlayElement}
+								onleave={(event) => leaveOverlay(event, canvas)}
+							/>
+						</div>
+					{/if}
 				</div>
 			</div>
 		</div>
@@ -368,7 +520,7 @@
 			<!-- Outside its own turn the current character has no time -->
 			<TimeGauge actions={currentCharacter.id === active?.id ? available : null} />
 		{/if}
-		<ActionPanel bind:mode />
+		<ActionPanel bind:mode auto={autoOffered} />
 	</div>
 
 	{#if currentCharacter}

@@ -21,14 +21,18 @@ export function bodyItems(body: Character): { item: Item; slot?: EquipmentSlot }
 	];
 }
 
+// A body is reached like an object: up to REACH from the actor's edge to the body's
+export function inReachOfBody(actor: Character, body: Character): boolean {
+	return distance(actor.position, body.position) - characterRadius(actor) - characterRadius(body) <= REACH;
+}
+
 // Only dead characters can be searched, and only within reach, the same as an object; logged when they cannot
 export function checkCanLoot(actor: Character, body: Character): boolean {
 	if (!body.dead) {
 		log({ type: 'notDead', actor, target: body });
 		return false;
 	}
-	const gap = distance(actor.position, body.position) - characterRadius(actor) - characterRadius(body);
-	if (gap <= REACH) return true;
+	if (inReachOfBody(actor, body)) return true;
 	log({ type: 'outOfReach', actor, name: `${body.name}'s body` });
 	return false;
 }

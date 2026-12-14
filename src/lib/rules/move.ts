@@ -15,7 +15,7 @@ import { movementLeft, spendMovement } from './turns';
 const DOOR_HALF_THICKNESS = 4;
 
 // A thing to walk next to: a character, an object, or the middle of a door
-type Thing = { name: string; shape: Shape };
+export type Thing = { name: string; shape: Shape };
 
 // What a move did, and the path walked (null when the mover did not move) for the page to animate
 export type MoveResult = { state: GameState; path: Point[] | null };
@@ -91,7 +91,8 @@ export function checkMovementLeft(state: GameState, mover: Character): number | 
 	return null;
 }
 
-function thingAt(sighting?: Sighting): Thing | null {
+// What the sighting is to walk next to; null for a wall or bare floor
+export function thingAt(sighting?: Sighting): Thing | null {
 	const character = sighting?.character;
 	if (character) {
 		return {
