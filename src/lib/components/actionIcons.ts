@@ -19,7 +19,11 @@ export const ACTION_ICONS: Record<CursorIcon, string> = {
 	move: '<path d="M8 3h5v8l5 3c1.5.8 2 2 2 3v2H5V3z" /><path d="M5 19h15" />',
 	// Sword
 	attack:
-		'<path d="M19 3l-9.5 9.5" /><path d="M19 3h-3l-8 8" /><path d="M19 3v3l-8 8" /><path d="M6.5 13.5l4 4" /><path d="M8.5 15.5L5 19" />'
+		'<path d="M19 3l-9.5 9.5" /><path d="M19 3h-3l-8 8" /><path d="M19 3v3l-8 8" /><path d="M6.5 13.5l4 4" /><path d="M8.5 15.5L5 19" />',
+	// Wand with sparks
+	cast:
+		'<path d="M4 20L13 11" /><path d="M15 5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z" />' +
+		'<path d="M20 2v3M18.5 3.5h3M20 13v2M19 14h2M7 4v2M6 5h2" />'
 };
 
 const CURSOR_SIZE = 32;

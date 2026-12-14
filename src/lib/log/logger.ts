@@ -7,11 +7,15 @@ import type { LogEntry } from './types';
 
 // Writes what happened to the log. Talking to someone opens the conversation with them,
 // looking at an object, a door or a body offers what can be done with it, and an attack shows
-// the weapon's animation over the target, if it has one
+// the weapon's animation over the target, if it has one, as does a spell with an animation
 export function log(event: LogEvent) {
 	logStore.add(describe(event));
 	if (event.type === 'attackRolled' && event.attack.weapon.strike) {
 		effectsStore.strike(event.attack.weapon.strike, event.actor, event.target, event.check.success);
+	}
+	if (event.type === 'spellCast') {
+		if (event.cone && event.animation === 'fire') effectsStore.fire(event.cone);
+		if (event.target && event.animation === 'missile') effectsStore.missile(event.actor, event.target);
 	}
 	if (event.type === 'talkedTo') logStore.startConversation(event.actor.id, event.npc.id);
 	if (event.type === 'saw') {
@@ -71,10 +75,19 @@ export function describe(event: LogEvent): LogEntry {
 			return entry('finds no one to attack there');
 		case 'targetDead':
 			return entry(
-				event.action === 'attack'
-					? `leaves ${event.target.name} alone, already dead`
-					: `cannot talk to ${event.target.name}, who is dead`
+				event.action === 'talk'
+					? `cannot talk to ${event.target.name}, who is dead`
+					: `leaves ${event.target.name} alone, already dead`
 			);
+		case 'noOneToCastAt':
+			return entry(`finds no one to cast ${event.spell} at there`);
+		case 'spellUsedUp':
+			return entry(`has already cast ${event.spell}`);
+		case 'outOfSpellRange':
+			return entry(`is too far from ${event.target.name} to cast ${event.spell}`);
+		case 'spellCast':
+			if (event.target) return entry(`casts ${event.spell} at ${event.target.name}`);
+			return entry(`casts ${event.spell}${event.caught ? '' : ', catching no one'}`);
 		case 'noWeapon':
 			return entry('has no weapon to attack with');
 		case 'cannotReach':

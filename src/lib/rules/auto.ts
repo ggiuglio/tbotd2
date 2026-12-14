@@ -7,6 +7,7 @@ import type { GameState } from './game';
 import { inReachOfBody } from './loot';
 import { movementAvailable, thingAt } from './move';
 import { inReach } from './objects';
+import { canCastAt, knownSpells, SPELLS, type Spell } from './spells';
 
 // What can be done with what is under the mouse: picked by the auto action, or offered over the thing
 // by the action overlays
@@ -15,6 +16,7 @@ export type AutoAction =
 	| { kind: 'look' }
 	| { kind: 'talk' }
 	| { kind: 'attack' }
+	| { kind: 'cast'; spell: Spell }
 	| { kind: 'openDoor' | 'closeDoor' | 'enterDoor'; door: Door }
 	| { kind: 'unlockDoor'; door: Door; key: Item }
 	| { kind: 'openObject'; object: MapObject }
@@ -42,7 +44,8 @@ export function autoAction(state: GameState, actor: Character, sighting: Sightin
 
 // Everything the actor can do right now with the thing under the mouse, for the action overlays:
 // look at it when in sight, talk to a living NPC in sight, use it when within reach (see useAction()),
-// attack an NPC a held weapon can hit, and walk next to it when not there already
+// attack an NPC a held weapon can hit, cast each known spell that can be cast at it (a cone, aimed
+// straight at it), and walk next to it when not there already
 export function availableActions(state: GameState, actor: Character, sighting: Sighting): AutoAction[] {
 	const target = sighting.character;
 	const living = target && !target.dead ? target : undefined;
@@ -53,6 +56,10 @@ export function availableActions(state: GameState, actor: Character, sighting: S
 		living && canTalkTo(living) && canSeeCharacter(state.map, actor, living) && { kind: 'talk' },
 		use,
 		living?.type === 'PNG' && canAttack(state, actor, living) && { kind: 'attack' },
+		...knownSpells(actor).map(
+			(spell): AutoAction | false | undefined =>
+				living && canCastAt(state, actor, spell, living) && { kind: 'cast', spell }
+		),
 		thing && !isNextTo(actor, thing.shape) && movementAvailable(state, actor) > 0 && { kind: 'move' }
 	];
 	return actions.filter((action) => !!action);
@@ -83,6 +90,8 @@ export function actionLabel(auto: AutoAction): string {
 			return 'Talk';
 		case 'attack':
 			return 'Attack';
+		case 'cast':
+			return `Cast ${SPELLS[auto.spell].name}`;
 		case 'openDoor':
 		case 'openObject':
 			return 'Open';

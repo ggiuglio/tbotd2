@@ -1,4 +1,5 @@
 import type { Feat } from '$lib/rules/feats';
+import type { Spell } from '$lib/rules/spells';
 export type Point = { x: number; y: number };
 
 // A rectangle on the map, in pixels
@@ -84,7 +85,7 @@ export type CharacterType = 'PG' | 'PNG';
 
 // What a click on the map does. Auto picks one of the others, or what is done with the thing clicked,
 // from what is under the mouse: see autoAction()
-export type ActionMode = 'auto' | 'look' | 'talk' | 'move' | 'attack';
+export type ActionMode = 'auto' | 'look' | 'talk' | 'move' | 'attack' | 'cast';
 
 export type CharacterSize = 'medium' | 'large';
 
@@ -213,6 +214,10 @@ export type Character = {
 	skills?: SkillPoints;
 	// The feats taken, see FEATS
 	feats?: Feat[];
+	// The spells known, see SPELLS
+	spells?: Spell[];
+	// Those already cast: each spell can be cast only once
+	spellsUsed?: Spell[];
 	hp: HitPoints;
 	// Meters per move action before the size is added, see movement()
 	baseMovement: number;

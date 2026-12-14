@@ -78,13 +78,24 @@ function strike(
 		if (isDead(victim)) break;
 		const hit = checkHit(attacker, victim, attack, opportunity);
 		// An attacked NPC turns hostile, hit or miss
-		state = updateCharacter(state, { ...victim, mood: victim.mood && 'hostile' });
+		state = turnHostile(state, victimId);
 		if (!hit.success) continue;
 		state = provoke(state, victimId);
 		state = calculateDamage(state, attacker, victimId, attack);
 		state = checkVictimDead(state, victimId);
 	}
 	return state;
+}
+
+// An NPC turns hostile; party members have no mood to change
+function turnHostile(state: GameState, victimId: string): GameState {
+	const victim = findCharacter(state, victimId);
+	return updateCharacter(state, { ...victim, mood: victim.mood && 'hostile' });
+}
+
+// What being hit does to an NPC's temper, e.g. by a spell that cannot miss: it turns hostile and aggressive
+export function angerVictim(state: GameState, victimId: string): GameState {
+	return provoke(turnHostile(state, victimId), victimId);
 }
 
 // A hit NPC that was not aggressive becomes so: it goes after its enemies, see npcStep()
@@ -116,6 +127,16 @@ export function calculateDamage(
 	const victim = findCharacter(state, victimId);
 	const dice = attack.weapon.damage;
 	const damage = Math.max(0, (dice ? roll(dice.count, dice.sides) : 0) + attack.damageBonus);
+	return dealDamage(state, attacker, victim, damage);
+}
+
+// Takes the damage off the victim's HP, never below 0
+export function dealDamage(
+	state: GameState,
+	attacker: Character,
+	victim: Character,
+	damage: number
+): GameState {
 	const hp = { ...victim.hp, current: Math.max(0, victim.hp.current - damage) };
 	log({ type: 'damaged', actor: attacker, target: victim, damage, hp });
 	return updateCharacter(state, { ...victim, hp });

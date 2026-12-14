@@ -194,3 +194,41 @@ export function pointsAroundShape(shape: Shape, gap: number, count: number): Poi
 	}
 	return points;
 }
+
+// A cone on the map: from its apex, in a direction (radians, clockwise from east as the canvas turns),
+// as long as its length in pixels and opening by the angle in degrees
+export type Cone = { apex: Point; direction: number; length: number; angle: number };
+
+// The cone from the apex towards the point; undefined when the point is the apex, which gives no direction
+export function coneTowards(apex: Point, towards: Point, length: number, angle: number): Cone | undefined {
+	if (towards.x === apex.x && towards.y === apex.y) return undefined;
+	return { apex, direction: Math.atan2(towards.y - apex.y, towards.x - apex.x), length, angle };
+}
+
+// Whether a circle is at least partly inside the cone
+export function inCone(cone: Cone, center: Point, radius: number): boolean {
+	const far = distance(cone.apex, center);
+	if (far - radius > cone.length) return false;
+	if (far <= radius) return true;
+	const towards = Math.atan2(center.y - cone.apex.y, center.x - cone.apex.x);
+	// The smallest angle between the two directions
+	const off = Math.abs(Math.atan2(Math.sin(towards - cone.direction), Math.cos(towards - cone.direction)));
+	const half = (cone.angle * Math.PI) / 360;
+	return off <= half + Math.asin(Math.min(1, radius / far));
+}
+
+// The outline of the cone as an SVG path, scaled, e.g. by the zoom of the map
+export function conePath(cone: Cone, scale = 1): string {
+	const half = (cone.angle * Math.PI) / 360;
+	const corner = (turn: number) => ({
+		x: (cone.apex.x + Math.cos(cone.direction + turn) * cone.length) * scale,
+		y: (cone.apex.y + Math.sin(cone.direction + turn) * cone.length) * scale
+	});
+	const from = corner(-half);
+	const to = corner(half);
+	const radius = cone.length * scale;
+	return (
+		`M${cone.apex.x * scale} ${cone.apex.y * scale} L${from.x} ${from.y} ` +
+		`A${radius} ${radius} 0 0 1 ${to.x} ${to.y} Z`
+	);
+}

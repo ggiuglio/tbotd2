@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { distance } from '$lib/engine/geometry';
-	import { effectsStore, type MapEffect } from '$lib/state/effects.svelte';
+	import { effectsStore, MISSILE_BURST, type MapEffect } from '$lib/state/effects.svelte';
 
 	// The animations played over the map, see effectsStore: laid over the canvas, they follow its zoom
 	// and let the clicks through. A sword slashes down across its target, a spear pokes it from the attacker's
@@ -26,6 +26,78 @@
 	const MISS_ANGLE = 7;
 	const MISS_PAST = 2.5;
 
+	// A spell's dart and the burst where it lands, in map pixels
+	const MISSILE_LENGTH = 40;
+	const MISSILE_WIDTH = 16;
+	const MISSILE_BURST_SIZE = 44;
+
+	// A point of a drawing made around its origin: so far from it, at the angle in radians
+	function polar(radius: number, angle: number): string {
+		return `${(radius * Math.cos(angle)).toFixed(1)} ${(radius * Math.sin(angle)).toFixed(1)}`;
+	}
+
+	// The outline of a fan of flames, as an SVG path: it leaves the origin along the x axis and opens by the angle
+	// in degrees. Each reach is a tongue of flame and how far it gets, as a part of the length: the tongues bulge
+	// on one side and curl over at the tip, leaning one way then the other
+	function flames(length: number, angle: number, reaches: number[]): string {
+		const half = (angle * Math.PI) / 360;
+		const count = reaches.length;
+		const step = (2 * half) / count;
+		// The dip before the tongue: shallow next to a short one
+		const foot = (i: number) =>
+			length * Math.min(reaches[Math.max(0, i - 1)], reaches[Math.min(count - 1, i)]) * 0.58;
+		let path = `M0 0 Q${polar(foot(0) * 0.55, -half - 0.07)} ${polar(foot(0), -half)}`;
+		for (let i = 0; i < count; i++) {
+			const from = -half + i * step;
+			const lean = i % 2 === 0 ? 1 : -1;
+			const tip = length * reaches[i];
+			const middle = from + step * (0.5 + lean * 0.12);
+			const before = foot(i);
+			const after = foot(i + 1);
+			path +=
+				` C${polar(before + (tip - before) * 0.5, from - step * 0.12)}` +
+				` ${polar(tip * 0.9, middle - lean * step * 0.38)} ${polar(tip, middle + lean * step * 0.2)}`;
+			path +=
+				` C${polar(tip * 0.8, middle + lean * step * 0.02)}` +
+				` ${polar(after + (tip - after) * 0.35, from + step * 1.12)} ${polar(after, from + step)}`;
+		}
+		return `${path} Q${polar(foot(count) * 0.55, half + 0.07)} 0 0 Z`;
+	}
+
+	// Wavy pencil strokes near the hand, along the fan
+	function streaks(length: number, angle: number): string {
+		const half = (angle * Math.PI) / 360;
+		return [-0.62, -0.2, 0.18, 0.6]
+			.map((turn, i) => {
+				const at = half * turn;
+				const from = length * (0.16 + 0.05 * (i % 2));
+				return (
+					`M${polar(from, at)} Q${polar(from + length * 0.14, at + 0.07)} ` +
+					`${polar(from + length * 0.3, at - 0.03)}`
+				);
+			})
+			.join(' ');
+	}
+
+	// The flames waver between two drawings: how far the tongues of each get, outside and inside
+	const FLICKER = [
+		{ outer: [0.8, 0.98, 0.86, 1, 0.9, 0.78], inner: [0.5, 0.64, 0.56, 0.48] },
+		{ outer: [0.9, 0.82, 1, 0.84, 0.98, 0.86], inner: [0.58, 0.5, 0.62, 0.54] }
+	];
+
+	// Sparks thrown past the flames: where each is, as a part of half the angle and of the length
+	const SPARKS = [
+		[-0.7, 1.02],
+		[-0.1, 1.1],
+		[0.45, 1.06],
+		[0.85, 0.95]
+	];
+
+	function sparkAt(length: number, angle: number, [turn, reach]: number[]): { x: number; y: number } {
+		const at = ((angle * Math.PI) / 360) * turn;
+		return { x: length * reach * Math.cos(at), y: length * reach * Math.sin(at) };
+	}
+
 	// The square over the target, on the page
 	function box(effect: MapEffect): { left: number; top: number; size: number } {
 		const size = effect.radius * 2 * SPREAD * zoom;
@@ -44,6 +116,71 @@
 </script>
 
 <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+	<!-- A spell's flames, drawn in ink like the weapons: tongues of fire fanning out of the caster's hand
+	     to the end of the cone, curling at the tip, with smaller ones inside them and sparks beyond.
+	     They burst out, waver between two drawings, and die down -->
+	{#each effectsStore.fires as fire (fire.id)}
+		{@const length = fire.cone.length * zoom}
+		<svg class="flames" width="1" height="1">
+			<g
+				transform="translate({fire.cone.apex.x * zoom} {fire.cone.apex.y * zoom}) rotate({(fire.cone.direction * 180) /
+					Math.PI})"
+			>
+				<g class="burn" style:--duration="{fire.duration}ms">
+					{#each FLICKER as { outer, inner }, frame}
+						<g class="flicker" class:other={frame === 1}>
+							<path class="steel" d={flames(length, fire.cone.angle, outer)} />
+							<path class="steel" d={flames(length, fire.cone.angle * 0.66, inner)} />
+						</g>
+					{/each}
+					<path class="line" d={streaks(length, fire.cone.angle * 0.66)} />
+					{#each SPARKS as spark}
+						{@const { x, y } = sparkAt(length, fire.cone.angle, spark)}
+						<circle class="steel spark" cx={x} cy={y} r={2.2 * zoom} />
+					{/each}
+				</g>
+			</g>
+		</svg>
+	{/each}
+	<!-- A spell's dart: a glowing bolt slides along the line from the caster to the target, its tail trailing,
+	     then bursts there -->
+	{#each effectsStore.missiles as missile (missile.id)}
+		<div
+			class="path"
+			style:left="{missile.from.x * zoom}px"
+			style:top="{missile.from.y * zoom}px"
+			style:transform="rotate({missile.angle}deg)"
+		>
+			<svg
+				class="dart"
+				viewBox="0 0 40 16"
+				style:left="{-MISSILE_LENGTH * zoom}px"
+				style:top="{(-MISSILE_WIDTH * zoom) / 2}px"
+				style:width="{MISSILE_LENGTH * zoom}px"
+				style:height="{MISSILE_WIDTH * zoom}px"
+				style:--start="{missile.start * zoom}px"
+				style:--end="{missile.end * zoom}px"
+				style:--duration="{missile.duration - MISSILE_BURST}ms"
+			>
+				<path class="tail" d="M2 8 L30 4.5 L30 11.5 Z" />
+				<circle class="glow" cx="32" cy="8" r="7" />
+				<circle class="core" cx="32" cy="8" r="3.2" />
+			</svg>
+			<svg
+				class="pop"
+				viewBox="-20 -20 40 40"
+				style:left="{(missile.end - MISSILE_BURST_SIZE / 2) * zoom}px"
+				style:top="{(-MISSILE_BURST_SIZE / 2) * zoom}px"
+				style:width="{MISSILE_BURST_SIZE * zoom}px"
+				style:height="{MISSILE_BURST_SIZE * zoom}px"
+				style:--delay="{missile.duration - MISSILE_BURST}ms"
+				style:--duration="{MISSILE_BURST}ms"
+			>
+				<circle class="ring" r="12" />
+				<path class="rays" d="M0 -18 L0 -13 M0 18 L0 13 M-18 0 L-13 0 M18 0 L13 0 M-12 -12 L-9 -9 M12 12 L9 9 M-12 12 L-9 9 M12 -12 L9 -9" />
+			</svg>
+		</div>
+	{/each}
 	{#each effectsStore.current as effect (effect.id)}
 		{#if effect.kind === 'slash'}
 			{@const { left, top, size } = box(effect)}
@@ -375,6 +512,123 @@
 		}
 	}
 
+	/* The flames grow out of the caster's hand, at the origin of their drawing, waver and fade */
+	.flames {
+		position: absolute;
+		left: 0;
+		top: 0;
+		overflow: visible;
+	}
+	.burn {
+		transform-origin: 0 0;
+		animation: burn var(--duration) ease-out both;
+	}
+	.burn .line {
+		stroke-width: 1;
+		stroke-opacity: 0.6;
+		stroke-linecap: round;
+	}
+	.spark {
+		stroke-width: 1.2;
+	}
+	/* One drawing shows, then the other, a few times over */
+	.flicker {
+		animation: flicker 260ms steps(1) infinite;
+	}
+	.flicker.other {
+		animation-delay: -130ms;
+	}
+	@keyframes flicker {
+		0% {
+			opacity: 1;
+		}
+		50%,
+		100% {
+			opacity: 0;
+		}
+	}
+	@keyframes burn {
+		0% {
+			opacity: 1;
+			transform: scale(0.1);
+		}
+		30% {
+			opacity: 1;
+			transform: scale(1);
+		}
+		45% {
+			transform: scale(0.94, 1.04);
+		}
+		60% {
+			opacity: 1;
+			transform: scale(1.03, 0.97);
+		}
+		100% {
+			opacity: 0;
+			transform: scale(1);
+		}
+	}
+
+	/* The dart flies to the end of its line for its own time, its tip leading, and gives way to the burst */
+	.dart {
+		position: absolute;
+		overflow: visible;
+		opacity: 0;
+		animation: dart var(--duration) linear both;
+	}
+	.dart .tail {
+		fill: rgba(116, 143, 252, 0.55);
+	}
+	.dart .glow {
+		fill: rgba(116, 143, 252, 0.45);
+	}
+	.dart .core {
+		fill: #f1f3ff;
+		stroke: #4263eb;
+		stroke-width: 1.4;
+	}
+	@keyframes dart {
+		0% {
+			opacity: 1;
+			transform: translateX(var(--start));
+		}
+		99% {
+			opacity: 1;
+			transform: translateX(var(--end));
+		}
+		100% {
+			opacity: 0;
+			transform: translateX(var(--end));
+		}
+	}
+	.pop {
+		position: absolute;
+		overflow: visible;
+		opacity: 0;
+		animation: pop var(--duration) ease-out var(--delay) both;
+	}
+	.pop .ring {
+		fill: rgba(116, 143, 252, 0.3);
+		stroke: #4263eb;
+		stroke-width: 2;
+	}
+	.pop .rays {
+		fill: none;
+		stroke: #4263eb;
+		stroke-width: 2;
+		stroke-linecap: round;
+	}
+	@keyframes pop {
+		0% {
+			opacity: 1;
+			transform: scale(0.3);
+		}
+		100% {
+			opacity: 0;
+			transform: scale(1.2);
+		}
+	}
+
 	/* The arrow: it flies for all but the end of its time, then stays where it stuck and fades */
 	.path {
 		position: absolute;
@@ -425,6 +679,12 @@
 
 	/* No swinging for those who asked for less motion: only the mark of a hit, fading */
 	@media (prefers-reduced-motion: reduce) {
+		.flicker {
+			animation: none;
+		}
+		.flicker.other {
+			display: none;
+		}
 		.sword,
 		.spear,
 		.hammer,

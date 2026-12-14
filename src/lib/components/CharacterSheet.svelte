@@ -8,6 +8,7 @@
 	} from '$lib/rules/characters';
 	import { opportunityAttacksPerRound, weaponReach } from '$lib/rules/combat';
 	import { FEATS, featSkillBonus } from '$lib/rules/feats';
+	import { SPELLS, spellAreaLabel, spellDamageLabel, spellUsed } from '$lib/rules/spells';
 	import {
 		FIRST_LEVEL_SKILL_POINTS,
 		SKILLS,
@@ -233,6 +234,23 @@
 			{@render calculation(name, signed(skillBonus(character, key)), skillTerms(key), true)}
 		{/each}
 	</section>
+
+	{#if character.spells?.length}
+		<section>
+			<h3>Spells</h3>
+			<ul class="space-y-1">
+				{#each character.spells as spell}
+					<li>
+						<span class="font-bold">{SPELLS[spell].name}</span>
+						<span class="text-xs opacity-70">
+							{spellAreaLabel(spell)} · no saving throw · {spellDamageLabel(spell)} damage
+							{spellUsed(character, spell) ? '· already cast' : ''}
+						</span>
+					</li>
+				{/each}
+			</ul>
+		</section>
+	{/if}
 
 	{#if character.feats?.length}
 		<section>

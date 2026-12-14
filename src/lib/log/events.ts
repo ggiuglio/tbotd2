@@ -1,3 +1,5 @@
+import type { Cone } from '$lib/engine/geometry';
+import type { SpellAnimation } from '$lib/rules/spells';
 import type { Sighting } from '$lib/engine/sight';
 import type {
 	Character,
@@ -20,6 +22,7 @@ export type LogEvent =
 	| { type: 'turnEnded'; actor: Character }
 	| { type: 'noTime'; actor: Character; action:
 				| 'attack'
+				| 'cast a spell'
 				| 'talk'
 				| 'move'
 				| 'equip a weapon'
@@ -57,8 +60,22 @@ export type LogEvent =
 	  }
 	// Fighting
 	| { type: 'noOneToAttack'; actor: Character }
-	| { type: 'targetDead'; actor: Character; target: Character; action: 'attack' | 'talk' }
+	| { type: 'targetDead'; actor: Character; target: Character; action: 'attack' | 'talk' | 'cast' }
 	| { type: 'noWeapon'; actor: Character }
+	// Spells, by name
+	| { type: 'noOneToCastAt'; actor: Character; spell: string }
+	| { type: 'spellUsedUp'; actor: Character; spell: string }
+	| { type: 'outOfSpellRange'; actor: Character; target: Character; spell: string }
+	// Cast at a target, or as a cone that caught so many characters, shown with its animation if it has one
+	| {
+			type: 'spellCast';
+			actor: Character;
+			spell: string;
+			target?: Character;
+			cone?: Cone;
+			animation?: SpellAnimation;
+			caught?: number;
+	  }
 	| { type: 'cannotReach'; actor: Character; target: Character }
 	| {
 			type: 'attackRolled';

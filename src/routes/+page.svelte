@@ -57,6 +57,8 @@
 	import { searchBody } from '$lib/rules/loot';
 	import { doObjectAction, open } from '$lib/rules/objects';
 	import { settingsStore } from '$lib/state/settings.svelte';
+	import { cast, knownSpells, spellCone, unusedSpells, type Spell } from '$lib/rules/spells';
+	import { conePath } from '$lib/engine/geometry';
 
 	// The level played, from ?level= in the URL: the street when missing
 	let levelId = $derived(page.url.searchParams.get('level') ?? DEFAULT_LEVEL);
@@ -155,6 +157,28 @@
 			: undefined
 	);
 
+	// The spells of the PG on turn, cast with the cast action: it is only offered to a character that knows some.
+	// The spell selected is the one cast by a click on the map: one not cast yet, as each is cast only once
+	let spells = $derived(active?.type === 'PG' ? knownSpells(active) : []);
+	let unused = $derived(active?.type === 'PG' ? unusedSpells(active) : []);
+	let selectedSpell = $state<Spell | undefined>();
+	let spell = $derived(selectedSpell && unused.includes(selectedSpell) ? selectedSpell : unused[0]);
+
+	// The cast action is given up when the turn passes to a character without spells
+	$effect(() => {
+		const none = spells.length === 0;
+		untrack(() => {
+			if (none && mode === 'cast') mode = autoOffered ? 'auto' : 'move';
+		});
+	});
+
+	// With a cone spell selected: the cone it would fill, towards the mouse
+	let aimedCone = $derived(
+		mode === 'cast' && spell && hovered && active?.type === 'PG' && !animation
+			? spellCone(active, spell, hovered)
+			: undefined
+	);
+
 	// What the auto action would do where the mouse is, only when the PG on turn can act
 	let hoveredAuto = $derived(
 		mode === 'auto' && hovered && active?.type === 'PG' && !animation
@@ -164,7 +188,7 @@
 
 	let cursor = $derived(
 		hovered && active?.type === 'PG' && !animation
-			? mapCursor(game(), active, mode, hoveredSighting, hoveredAuto)
+			? mapCursor(game(), active, mode, hoveredSighting, hoveredAuto, spell)
 			: undefined
 	);
 
@@ -192,7 +216,7 @@
 		const actor = active;
 		if (!sighting || !overlaysOn || actor?.type !== 'PG' || animation) return [];
 		return availableActions(game(), actor, sighting).map((action) => ({
-			id: action.kind,
+			id: action.kind === 'cast' ? `cast:${action.spell}` : action.kind,
 			icon: autoIcon(action),
 			label: actionLabel(action),
 			run: () => {
@@ -377,8 +401,9 @@
 		const target = mapPoint(event);
 		const sighting = pick(map, characters, active, target);
 		startAction();
-		const action = mode === 'auto' ? autoAction(game(), active, sighting) : { kind: mode };
-		perform(active, action, sighting, target);
+		if (mode === 'auto') perform(active, autoAction(game(), active, sighting), sighting, target);
+		else if (mode !== 'cast') perform(active, { kind: mode }, sighting, target);
+		else if (spell) perform(active, { kind: 'cast', spell }, sighting, target);
 	}
 
 	// Does the action with what was found on the map, at the point clicked
@@ -387,12 +412,13 @@
 		else if (action.kind === 'look') lookAt(sighting);
 		else if (action.kind === 'talk') talkAt(sighting);
 		else if (action.kind === 'attack') attackAt(sighting);
+		else if (action.kind === 'cast') apply(cast(game(), actor, action.spell, target, sighting?.character));
 		else use(actor, action);
 	}
 
 	// What the auto action does with a door, an object or a body within reach: each is a rule,
 	// and a container or a body that was opened shows what it holds
-	function use(actor: Character, auto: Exclude<AutoAction, { kind: 'move' | 'look' | 'talk' | 'attack' }>) {
+	function use(actor: Character, auto: Exclude<AutoAction, { kind: 'move' | 'look' | 'talk' | 'attack' | 'cast' }>) {
 		if (auto.kind === 'openDoor') apply(openDoor(game(), actor, auto.door).state);
 		else if (auto.kind === 'closeDoor') apply(closeDoor(game(), actor, auto.door).state);
 		else if (auto.kind === 'unlockDoor') apply(unlockWithKey(game(), actor, auto.door, auto.key).state);
@@ -475,6 +501,17 @@
 				></canvas>
 				<div class="pointer-events-none absolute inset-px">
 					<MapEffects {zoom} />
+					{#if aimedCone}
+						<svg class="absolute left-0 top-0 overflow-visible" width="1" height="1" aria-hidden="true">
+							<path
+								d={conePath(aimedCone, zoom)}
+								fill="rgba(232, 89, 12, 0.18)"
+								stroke="#c92a2a"
+								stroke-width="1.5"
+								stroke-dasharray="6 4"
+							/>
+						</svg>
+					{/if}
 					{#if overlaySpot && overlayActions.length > 0}
 						<div class="pointer-events-auto">
 							<ActionOverlay
@@ -520,7 +557,7 @@
 			<!-- Outside its own turn the current character has no time -->
 			<TimeGauge actions={currentCharacter.id === active?.id ? available : null} />
 		{/if}
-		<ActionPanel bind:mode auto={autoOffered} />
+		<ActionPanel bind:mode auto={autoOffered} {spells} {unused} {spell} onspell={(picked) => (selectedSpell = picked)} />
 	</div>
 
 	{#if currentCharacter}
