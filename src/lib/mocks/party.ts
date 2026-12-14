@@ -1,4 +1,5 @@
 import type { Character, Inventory, Item } from '$lib/engine/types';
+import { featHitPoints } from '$lib/rules/feats';
 
 // A party member before a level places them on its map
 export type PartyMember = Omit<Character, 'position'>;
@@ -80,9 +81,11 @@ const inventories: Record<string, Inventory> = {
 	}
 };
 
-// Temporary hardcoded party, to be replaced by a real source: how it starts the game. Every level adds
+// Temporary hardcoded party, to be replaced by a real source: how it starts the game, each member with
+// the 6 skill points of the first level spent (FIRST_LEVEL_SKILL_POINTS) and one feat. Every level adds
 // its own NPCs and says where the party stands, see levelCharacters(); what happens to it carries over
-export const party: PartyMember[] = [
+// The hit points here are before the feats: withFeats() adds what those grant
+const members: PartyMember[] = [
 	{
 		id: 'borin',
 		token: '/tokens/borin.svg',
@@ -91,7 +94,12 @@ export const party: PartyMember[] = [
 		type: 'PG',
 		size: 'medium',
 		level: 1,
+		race: 'dwarf',
+		class: 'warrior',
+		gender: 'male',
 		abilities: { str: 18, dex: 12, con: 16, int: 10, wis: 10, cha: 8 },
+		skills: { endurance: 3, intimidation: 2, perception: 1 },
+		feats: ['toughness'],
 		hp: { current: 20, max: 20 },
 		baseMovement: 9,
 		inventory: inventories.borin,
@@ -105,7 +113,12 @@ export const party: PartyMember[] = [
 		type: 'PG',
 		size: 'medium',
 		level: 1,
+		race: 'elf',
+		class: 'thief',
+		gender: 'female',
 		abilities: { str: 10, dex: 18, con: 12, int: 14, wis: 12, cha: 12 },
+		skills: { stealth: 2, sleightOfHand: 2, perception: 1, investigation: 1 },
+		feats: ['stealthy'],
 		hp: { current: 13, max: 13 },
 		baseMovement: 9,
 		inventory: inventories.aria,
@@ -119,10 +132,23 @@ export const party: PartyMember[] = [
 		type: 'PG',
 		size: 'medium',
 		level: 1,
+		race: 'human',
+		class: 'paladin',
+		gender: 'male',
 		abilities: { str: 16, dex: 10, con: 14, int: 10, wis: 12, cha: 16 },
+		skills: { diplomacy: 3, insight: 2, endurance: 1 },
+		feats: ['negotiator'],
 		hp: { current: 18, max: 18 },
 		baseMovement: 9,
 		inventory: inventories.cedric,
 		gold: 30
 	}
 ];
+
+// The hit points a feat grants, e.g. Toughness, added to the member's own
+function withFeats(member: PartyMember): PartyMember {
+	const bonus = featHitPoints(member.feats);
+	return { ...member, hp: { current: member.hp.current + bonus, max: member.hp.max + bonus } };
+}
+
+export const party: PartyMember[] = members.map(withFeats);

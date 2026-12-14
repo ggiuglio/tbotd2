@@ -1,7 +1,8 @@
 import { canSeeCharacter } from '$lib/engine/sight';
 import type { Character, Mood, Topic } from '$lib/engine/types';
 import { log } from '$lib/log/logger';
-import { abilityCheck, type CheckResult } from './checks';
+import type { CheckResult } from './checks';
+import { skillCheck } from './skills';
 import { findCharacter, spendQuickActionTime, updateCharacter, type GameState } from './game';
 
 // From best to worst: taunting moves one step right, diplomacy one step left
@@ -53,7 +54,7 @@ export function taunt(state: GameState, speaker: Character, npc: Character): Tal
 	return { state: setMood(spent, npc.id, mood), done: true };
 }
 
-// A quick action: a Charisma check against the NPC's diplomacy DC, on a success its mood improves one step.
+// A quick action: a Diplomacy check against the NPC's diplomacy DC, on a success its mood improves one step.
 // An NPC already friendly needs no convincing, and it takes no time
 export function diplomacy(state: GameState, speaker: Character, npc: Character): TalkResult {
 	if (!checkCanTalkTo(state, speaker, npc)) return { state, done: false };
@@ -102,10 +103,10 @@ export function diplomacyDC(npc: Character): number {
 	return DIPLOMACY_BASE_DC + npc.hp.max - npc.hp.current;
 }
 
-// Charisma check against the NPC's diplomacy DC: on a success the mood improves one step
+// Diplomacy check against the NPC's diplomacy DC: on a success the mood improves one step
 export function diplomacyCheck(speaker: Character, npc: Character): { mood: Mood; check: CheckResult } {
 	const mood = npc.mood ?? 'neutral';
-	const check = abilityCheck(speaker, 'cha', diplomacyDC(npc));
+	const check = skillCheck(speaker, 'diplomacy', diplomacyDC(npc));
 	return { mood: check.success ? shift(mood, -1) : mood, check };
 }
 

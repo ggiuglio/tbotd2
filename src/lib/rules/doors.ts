@@ -5,6 +5,7 @@ import { log } from '$lib/log/logger';
 import { checkOpportunityAttack } from './attack';
 import { abilityModifier, REACH } from './characters';
 import { abilityCheck, check as checkAgainst } from './checks';
+import { featLockpickBonus } from './feats';
 import { inCombat } from './combat';
 import { revealBehind } from './sections';
 import { spendActionTime, spendQuickActionTime, type GameState } from './game';
@@ -91,7 +92,7 @@ export function unlockWithKey(state: GameState, actor: Character, door: Door, ke
 	return { state: fit ? setDoorState(spent, actor, door, 'open') : spent, done: fit };
 }
 
-// A standard action: a Dexterity check against the lock, helped by lockpicking tools; on a success the door opens.
+// A standard action: a Dexterity check against the lock, helped by lockpicking tools and feats; on a success the door opens.
 // Picking a lock within an enemy's reach gives it an opportunity attack first, which may drop the actor
 export function pickLock(state: GameState, actor: Character, door: Door): DoorResult {
 	if (door.state !== 'locked' || !checkReach(actor, door)) return { state, done: false };
@@ -99,7 +100,7 @@ export function pickLock(state: GameState, actor: Character, door: Door): DoorRe
 	if (!spent) return { state, done: false };
 	const { state: struck, fatal } = checkOpportunityAttack(spent, actor);
 	if (fatal) return { state: struck, done: false };
-	const modifier = abilityModifier(actor.abilities.dex) + lockpickBonus(actor);
+	const modifier = abilityModifier(actor.abilities.dex) + lockpickBonus(actor) + featLockpickBonus(actor);
 	const check = checkAgainst(modifier, door.lockDC ?? DEFAULT_LOCK_DC, 'DC');
 	log({ type: 'lockPicked', actor, door, check });
 	return { state: check.success ? setDoorState(struck, actor, door, 'open') : struck, done: check.success };

@@ -48,7 +48,18 @@ export function armorClass(character: Character): number {
 }
 
 // The bonus is added to the attack roll, the damage bonus to the damage dice
-export type Attack = { weapon: Item; bonus: number; damageBonus: number };
+export type Attack = {
+	weapon: Item;
+	bonus: number;
+	damageBonus: number;
+	// The ability behind both bonuses, and what it adds to each: for a two-handed melee weapon,
+	// the Strength modifier already multiplied
+	ability: 'str' | 'dex';
+	abilityBonus: number;
+	// Everything else added to the attack roll and to the damage, see miscAttackBonus() and miscDamageBonus()
+	miscBonus: number;
+	miscDamageBonus: number;
+};
 
 // Null where nothing to attack with is held: a two-handed weapon fills twoHands and leaves the single hands empty
 export type Attacks = {
@@ -70,13 +81,34 @@ export function attacks(character: Character): Attacks {
 	};
 }
 
-// Ranged: Dexterity + weapon bonus; melee: Strength + weapon bonus. Damage adds the same ability modifier,
-// and the weapon's own damage bonus
+// Ranged: Dexterity + weapon bonus + misc; melee: Strength + weapon bonus + misc. Damage adds the same
+// ability modifier, the weapon's own damage bonus and its own misc
 export function weaponAttack(character: Character, weapon: Item): Attack {
-	const ability = weapon.ranged
+	const abilityBonus = weapon.ranged
 		? abilityModifier(character.abilities.dex)
 		: meleeStrength(character, weapon);
-	return { weapon, bonus: ability + (weapon.attackBonus ?? 0), damageBonus: ability + (weapon.damageBonus ?? 0) };
+	const miscBonus = miscAttackBonus(character, weapon);
+	const miscDamage = miscDamageBonus(character, weapon);
+	return {
+		weapon,
+		bonus: abilityBonus + (weapon.attackBonus ?? 0) + miscBonus,
+		damageBonus: abilityBonus + (weapon.damageBonus ?? 0) + miscDamage,
+		ability: weapon.ranged ? 'dex' : 'str',
+		abilityBonus,
+		miscBonus,
+		miscDamageBonus: miscDamage
+	};
+}
+
+// Everything added to the attack roll besides the ability and the weapon, summed: spells, feats and
+// whatever else comes. Nothing grants any yet
+export function miscAttackBonus(character: Character, weapon: Item): number {
+	return 0;
+}
+
+// The same for the damage
+export function miscDamageBonus(character: Character, weapon: Item): number {
+	return 0;
 }
 
 // A penalty is not multiplied

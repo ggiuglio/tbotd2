@@ -1,3 +1,4 @@
+import type { Feat } from '$lib/rules/feats';
 export type Point = { x: number; y: number };
 
 // A rectangle on the map, in pixels
@@ -101,6 +102,23 @@ export type Ability = 'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha';
 
 export type AbilityScores = Record<Ability, number>;
 
+// What a character can be trained in: each skill is checked with one ability, see SKILLS in the rules
+export type Skill =
+	| 'diplomacy'
+	| 'intimidation'
+	| 'investigation'
+	| 'arcana'
+	| 'perception'
+	| 'insight'
+	| 'sleightOfHand'
+	| 'stealth'
+	| 'endurance';
+
+// The points put in each skill; the skills left out have none
+export type SkillPoints = Partial<Record<Skill, number>>;
+
+export type Gender = 'male' | 'female';
+
 export type HitPoints = { current: number; max: number };
 
 // e.g. { count: 2, sides: 6 } for 2d6
@@ -184,7 +202,15 @@ export type Character = {
 	size: CharacterSize;
 	position: Point;
 	level: number;
+	// Shown on the character sheet, e.g. 'dwarf', 'warrior'; the rules ignore them
+	race?: string;
+	class?: string;
+	gender?: Gender;
 	abilities: AbilityScores;
+	// The points put in each skill, see skillBonus()
+	skills?: SkillPoints;
+	// The feats taken, see FEATS
+	feats?: Feat[];
 	hp: HitPoints;
 	// Meters per move action before the size is added, see movement()
 	baseMovement: number;
