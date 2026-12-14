@@ -3,16 +3,9 @@ import type { Character, Skill } from '$lib/engine/types';
 export type FeatInfo = { name: string; description: string };
 
 // The feats a character can take, with what each one grants. The description is only shown on the character
-// sheet: what the rules apply is in FEAT_EFFECTS. The feats about skills name the game's own skills (SKILLS);
-// some still name checks the game does not have, e.g. Jump or Ride
+// sheet: what the rules apply is in FEAT_EFFECTS. The feats about skills name the game's own skills (SKILLS)
 export const FEATS = {
-	acrobatic: { name: 'Acrobatic', description: 'Grants a +2 bonus on Jump and Tumble checks.' },
-	agile: { name: 'Agile', description: 'Grants a +2 bonus on Balance and Escape Artist checks.' },
 	alertness: { name: 'Alertness', description: 'Grants a +2 bonus on Perception checks.' },
-	animalAffinity: {
-		name: 'Animal Affinity',
-		description: 'Grants a +2 bonus on Handle Animal and Ride checks.'
-	},
 	armorProficiencyHeavy: {
 		name: 'Armor Proficiency (Heavy)',
 		description:
@@ -28,7 +21,6 @@ export const FEATS = {
 		description:
 			'Removes the -4 nonproficiency penalty on attack rolls and checks while wearing medium armor.'
 	},
-	athletic: { name: 'Athletic', description: 'Grants a +2 bonus on Climb and Swim checks.' },
 	augmentSummoning: {
 		name: 'Augment Summoning',
 		description: 'Summoned creatures gain a +4 enhancement bonus to Strength and Constitution.'
@@ -74,10 +66,6 @@ export const FEATS = {
 		name: 'Craft Wondrous Item',
 		description: 'Allows creating miscellaneous magic items.'
 	},
-	deceitful: {
-		name: 'Deceitful',
-		description: 'Grants a +2 bonus on Disguise and Forgery checks.'
-	},
 	deflectArrows: {
 		name: 'Deflect Arrows',
 		description: 'Deflect 1 ranged attack per round automatically when you have a free hand.'
@@ -90,10 +78,6 @@ export const FEATS = {
 		name: 'Diehard',
 		description:
 			'Automatically stabilize at negative hit points and remain conscious (disabled) rather than unconscious.'
-	},
-	diligent: {
-		name: 'Diligent',
-		description: 'Grants a +2 bonus on Appraise and Decipher Script checks.'
 	},
 	dodge: {
 		name: 'Dodge',
@@ -280,16 +264,6 @@ export const FEATS = {
 		description:
 			'Grants a +4 dodge bonus to AC against attacks of opportunity provoked by moving out of threatened squares.'
 	},
-	mountedArchery: {
-		name: 'Mounted Archery',
-		description:
-			'Reduces ranged attack penalties while mounted by 50% (-2 instead of -4 when moving, -4 instead of -8 when running).'
-	},
-	mountedCombat: {
-		name: 'Mounted Combat',
-		description:
-			"Once per round, negate a hit on your mount if your Ride check beats the opponent's attack roll."
-	},
 	naturalSpell: {
 		name: 'Natural Spell',
 		description:
@@ -340,23 +314,14 @@ export const FEATS = {
 		description:
 			'Gain 1 extra ranged attack per round at your highest bonus, taking a -2 penalty on all attacks that round.'
 	},
-	rideByAttack: {
-		name: 'Ride-By Attack',
-		description:
-			'Move both before and after a mounted charge without provoking an attack of opportunity from the target.'
-	},
 	run: {
 		name: 'Run',
 		description:
-			'Run at 5x speed (instead of 4x), keep your Dexterity bonus to AC while running, and gain a +4 bonus on running Jump checks.'
+			'Run at 5x speed (instead of 4x) and keep your Dexterity bonus to AC while running.'
 	},
 	scribeScroll: {
 		name: 'Scribe Scroll',
 		description: 'Allows creating magic scrolls of any spell you know.'
-	},
-	selfSufficient: {
-		name: 'Self-Sufficient',
-		description: 'Grants a +2 bonus on Heal and Survival checks.'
 	},
 	shieldProficiency: {
 		name: 'Shield Proficiency',
@@ -400,11 +365,6 @@ export const FEATS = {
 		name: 'Spell Penetration',
 		description: 'Grants a +2 bonus on caster level checks to overcome spell resistance.'
 	},
-	spiritedCharge: {
-		name: 'Spirited Charge',
-		description:
-			'Deals double damage (2x)—or triple damage (3x) with a lance—on a mounted charge.'
-	},
 	springAttack: {
 		name: 'Spring Attack',
 		description:
@@ -432,16 +392,6 @@ export const FEATS = {
 		name: 'Tower Shield Proficiency',
 		description:
 			'Eliminates the -4 nonproficiency penalty on attack rolls and checks when using a tower shield.'
-	},
-	track: {
-		name: 'Track',
-		description:
-			'Allows using the Survival skill to follow tracks across difficult surfaces or higher DCs.'
-	},
-	trample: {
-		name: 'Trample',
-		description:
-			"Prevents targets from avoiding your mount's overrun and grants your mount 1 hoof attack at +4 against prone targets."
 	},
 	twoWeaponDefense: {
 		name: 'Two-Weapon Defense',

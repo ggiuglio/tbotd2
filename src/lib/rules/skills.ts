@@ -16,7 +16,8 @@ export const SKILLS: { key: Skill; name: string; ability: Ability }[] = [
 	{ key: 'insight', name: 'Insight', ability: 'wis' },
 	{ key: 'sleightOfHand', name: 'Sleight of Hand', ability: 'dex' },
 	{ key: 'stealth', name: 'Stealth', ability: 'dex' },
-	{ key: 'endurance', name: 'Endurance', ability: 'con' }
+	{ key: 'endurance', name: 'Endurance', ability: 'con' },
+	{ key: 'concentration', name: 'Concentration', ability: 'con' }
 ];
 
 export function skillPoints(character: Character, skill: Skill): number {

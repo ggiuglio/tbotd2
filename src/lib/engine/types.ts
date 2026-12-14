@@ -112,7 +112,8 @@ export type Skill =
 	| 'insight'
 	| 'sleightOfHand'
 	| 'stealth'
-	| 'endurance';
+	| 'endurance'
+	| 'concentration';
 
 // The points put in each skill; the skills left out have none
 export type SkillPoints = Partial<Record<Skill, number>>;
