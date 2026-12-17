@@ -1,6 +1,7 @@
 import { characterRadius } from '$lib/engine/characters';
-import { distance, type Cone } from '$lib/engine/geometry';
+import { distance, type AreaShape } from '$lib/engine/geometry';
 import type { Character, Point, Strike } from '$lib/engine/types';
+import type { SpellElement } from '$lib/rules/spells';
 
 // A short animation played over the map: so far the strike of a weapon on its target.
 // Only for show: the rules have already decided what happened
@@ -30,10 +31,15 @@ const ARROW_SPEED = 1100;
 const ARROW_MIN_FLIGHT_MS = 140;
 const ARROW_STUCK_MS = 260;
 
-// Flames filling the cone of a spell
-export type FireEffect = { id: number; cone: Cone; duration: number };
+// A spell's element filling its area: a cone or a square from the caster, or a full circle (angle 360)
+// around where it lands or its target
+export type ElementEffect = { id: number; element: SpellElement; area: AreaShape; duration: number };
 
-const FIRE_MS = 800;
+const ELEMENT_MS: Record<SpellElement, number> = { fire: 900, lightning: 750, ice: 1100, wind: 950, acid: 1000 };
+
+// Around a single target the element fills a circle this many times its radius, and at least so many map pixels
+const AROUND_TARGET = 2;
+const AROUND_MIN = 30;
 
 // A dart of force flying from the caster's edge to the middle of its target, where it bursts
 export type MissileEffect = {
@@ -57,7 +63,7 @@ export const MISSILE_BURST = MISSILE_BURST_MS;
 // The effects playing now, each taken away when it is over
 class EffectsStore {
 	current = $state.raw<MapEffect[]>([]);
-	fires = $state.raw<FireEffect[]>([]);
+	elements = $state.raw<ElementEffect[]>([]);
 	missiles = $state.raw<MissileEffect[]>([]);
 	#next = 0;
 	// When the last strike queued starts
@@ -89,13 +95,19 @@ class EffectsStore {
 		}, effect.delay + effect.duration);
 	}
 
-	// A spell's flames: they burst out of the apex of the cone, fill it and die down
-	fire(cone: Cone) {
-		const effect: FireEffect = { id: this.#next++, cone, duration: FIRE_MS };
-		this.fires = [...this.fires, effect];
+	// A spell's element over its area: it bursts out of the apex of the cone (or the middle of a circle), fills it and dies down
+	element(element: SpellElement, area: AreaShape) {
+		const effect: ElementEffect = { id: this.#next++, element, area, duration: ELEMENT_MS[element] };
+		this.elements = [...this.elements, effect];
 		setTimeout(() => {
-			this.fires = this.fires.filter((e) => e.id !== effect.id);
+			this.elements = this.elements.filter((e) => e.id !== effect.id);
 		}, effect.duration);
+	}
+
+	// A spell's element on a single target: a circle around it
+	elementOn(element: SpellElement, target: Character) {
+		const length = Math.max(AROUND_MIN, characterRadius(target) * AROUND_TARGET);
+		this.element(element, { apex: target.position, direction: -Math.PI / 2, length, angle: 360 });
 	}
 
 	// A spell's dart, from the caster to the target it cannot miss
@@ -120,7 +132,7 @@ class EffectsStore {
 	// e.g. when another level or a saved game takes the place of the map
 	clear() {
 		this.current = [];
-		this.fires = [];
+		this.elements = [];
 		this.missiles = [];
 		this.#lastStart = 0;
 	}

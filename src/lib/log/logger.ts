@@ -14,8 +14,12 @@ export function log(event: LogEvent) {
 		effectsStore.strike(event.attack.weapon.strike, event.actor, event.target, event.check.success);
 	}
 	if (event.type === 'spellCast') {
-		if (event.cone && event.animation === 'fire') effectsStore.fire(event.cone);
-		if (event.target && event.animation === 'missile') effectsStore.missile(event.actor, event.target);
+		const { animation, area, target } = event;
+		if (animation === 'missile' && target) effectsStore.missile(event.actor, target);
+		if (animation && animation !== 'missile') {
+			if (area) effectsStore.element(animation, area);
+			else if (target) effectsStore.elementOn(animation, target);
+		}
 	}
 	if (event.type === 'talkedTo') logStore.startConversation(event.actor.id, event.npc.id);
 	if (event.type === 'saw') {
@@ -85,6 +89,12 @@ export function describe(event: LogEvent): LogEntry {
 			return entry(`has already cast ${event.spell}`);
 		case 'outOfSpellRange':
 			return entry(`is too far from ${event.target.name} to cast ${event.spell}`);
+		case 'cannotBurstThere':
+			return entry(`cannot cast ${event.spell} there: too far, or out of sight`);
+		case 'pushed':
+			return entry(event.meters > 0 ? `is pushed back ${event.meters} m` : 'is pushed against something and stays put');
+		case 'spellSave':
+			return entry(`rolls a ${event.ability} save against ${event.spell}: ${formatCheck(event.check)}`);
 		case 'spellCast':
 			if (event.target) return entry(`casts ${event.spell} at ${event.target.name}`);
 			return entry(`casts ${event.spell}${event.caught ? '' : ', catching no one'}`);

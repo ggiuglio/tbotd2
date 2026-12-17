@@ -119,7 +119,7 @@ const members: PartyMember[] = [
 		abilities: { str: 10, dex: 18, con: 12, int: 14, wis: 12, cha: 12 },
 		skills: { stealth: 2, sleightOfHand: 2, perception: 1, investigation: 1 },
 		feats: ['stealthy'],
-		spells: ['magicMissile', 'burningHands'],
+		spells: ['magicMissile', 'burningHands', 'acidSplash', 'iceKnife', 'thunderwave'],
 		hp: { current: 13, max: 13 },
 		baseMovement: 9,
 		inventory: inventories.aria,

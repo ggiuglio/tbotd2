@@ -8,7 +8,15 @@
 	} from '$lib/rules/characters';
 	import { opportunityAttacksPerRound, weaponReach } from '$lib/rules/combat';
 	import { FEATS, featSkillBonus } from '$lib/rules/feats';
-	import { SPELLS, spellAreaLabel, spellDamageLabel, spellUsed } from '$lib/rules/spells';
+	import {
+		SPELLS,
+		spellAreaLabel,
+		spellDamageLabel,
+		spellDC,
+		spellLevelLabel,
+		spellSaveLabel,
+		spellUsed
+	} from '$lib/rules/spells';
 	import {
 		FIRST_LEVEL_SKILL_POINTS,
 		SKILLS,
@@ -243,7 +251,9 @@
 					<li>
 						<span class="font-bold">{SPELLS[spell].name}</span>
 						<span class="text-xs opacity-70">
-							{spellAreaLabel(spell)} · no saving throw · {spellDamageLabel(spell)} damage
+							{spellLevelLabel(spell) ? `${spellLevelLabel(spell)} · ` : ''}{spellAreaLabel(spell)} ·
+							{spellSaveLabel(spell)}{SPELLS[spell].save ? ` (DC ${spellDC(character, spell)})` : ''} ·
+							{spellDamageLabel(spell)} damage
 							{spellUsed(character, spell) ? '· already cast' : ''}
 						</span>
 					</li>

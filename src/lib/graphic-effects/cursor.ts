@@ -2,15 +2,15 @@ import { actionCursor, type CursorIcon } from '$lib/components/actionIcons';
 import type { AutoAction } from '$lib/rules/auto';
 import { usableAttacks } from '$lib/rules/combat';
 import type { GameState } from '$lib/rules/game';
-import { canCastAt, SPELLS, type Spell } from '$lib/rules/spells';
+import { canBurstAt, canCastAt, SPELLS, type Spell } from '$lib/rules/spells';
 import type { Sighting } from '$lib/engine/sight';
-import type { ActionMode, Character } from '$lib/engine/types';
+import type { ActionMode, Character, Point } from '$lib/engine/types';
 
 // The CSS cursor over the map for what is under the mouse: the selected action's icon where it applies.
 // Look and move work on characters, objects and doors; talk only on living characters, with the not-allowed cursor
 // anywhere else; attack only on characters the actor can hit, with the not-allowed cursor over the others;
-// a cone spell is cast anywhere, another only on characters it can be cast at, with the not-allowed cursor
-// anywhere else.
+// a cone or cube spell is cast anywhere, a burst wherever it can land, another only on characters it can be cast at,
+// with the not-allowed cursor anywhere else.
 // The auto action shows the icon of what it picked, everywhere on the map: the hand when it uses what is
 // under the mouse, e.g. opens a door.
 // Undefined leaves the default arrow
@@ -20,13 +20,20 @@ export function mapCursor(
 	mode: ActionMode,
 	sighting: Sighting | undefined,
 	auto?: AutoAction,
-	spell?: Spell
+	spell?: Spell,
+	// Where the mouse is on the map, for a burst
+	point?: Point
 ): string | undefined {
 	if (mode === 'auto') return auto && actionCursor(autoIcon(auto));
 	const target = sighting?.character;
 	if (mode === 'cast') {
 		if (!spell) return 'not-allowed';
-		if (SPELLS[spell].area.shape === 'cone') return actionCursor(mode);
+		const { shape } = SPELLS[spell].area;
+		if (shape === 'cone' || shape === 'cube') return actionCursor(mode);
+		if (shape === 'burst') {
+			const at = point ?? sighting?.point;
+			return at && canBurstAt(state, actor, spell, at) ? actionCursor(mode) : 'not-allowed';
+		}
 		return target && canCastAt(state, actor, spell, target) ? actionCursor(mode) : 'not-allowed';
 	}
 	if (mode === 'attack') {

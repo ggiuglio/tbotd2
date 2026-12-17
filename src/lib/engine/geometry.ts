@@ -217,8 +217,58 @@ export function inCone(cone: Cone, center: Point, radius: number): boolean {
 	return off <= half + Math.asin(Math.min(1, radius / far));
 }
 
-// The outline of the cone as an SVG path, scaled, e.g. by the zoom of the map
+// A square on the map: the middle of one side at the apex, reaching away from it in the direction
+// (radians, clockwise from east as the canvas turns) by its side in pixels
+export type Square = { apex: Point; direction: number; side: number };
+
+// Where a spell's area lies on the map
+export type AreaShape = Cone | Square;
+
+export function isSquare(area: AreaShape): area is Square {
+	return 'side' in area;
+}
+
+// The square from the apex towards the point; undefined when the point is the apex, which gives no direction
+export function squareTowards(apex: Point, towards: Point, side: number): Square | undefined {
+	if (towards.x === apex.x && towards.y === apex.y) return undefined;
+	return { apex, direction: Math.atan2(towards.y - apex.y, towards.x - apex.x), side };
+}
+
+// Whether a circle is at least partly inside the square
+export function inSquare(square: Square, center: Point, radius: number): boolean {
+	const dx = center.x - square.apex.x;
+	const dy = center.y - square.apex.y;
+	const cos = Math.cos(square.direction);
+	const sin = Math.sin(square.direction);
+	// Along the square, away from the apex, and across it
+	const along = dx * cos + dy * sin;
+	const across = -dx * sin + dy * cos;
+	const half = square.side / 2;
+	const nearAlong = Math.max(0, Math.min(square.side, along));
+	const nearAcross = Math.max(-half, Math.min(half, across));
+	return Math.hypot(along - nearAlong, across - nearAcross) <= radius;
+}
+
+// The outline of a cone or a square as an SVG path, scaled, e.g. by the zoom of the map
+export function areaPath(area: AreaShape, scale = 1): string {
+	if (!isSquare(area)) return conePath(area, scale);
+	const { apex, direction, side } = area;
+	const corner = (along: number, across: number) => {
+		const x = (apex.x + Math.cos(direction) * along - Math.sin(direction) * across) * scale;
+		const y = (apex.y + Math.sin(direction) * along + Math.cos(direction) * across) * scale;
+		return `${x} ${y}`;
+	};
+	const half = side / 2;
+	return `M${corner(0, -half)} L${corner(side, -half)} L${corner(side, half)} L${corner(0, half)} Z`;
+}
+
+// The outline of the cone as an SVG path, scaled, e.g. by the zoom of the map: a circle for one opening all the way round
 export function conePath(cone: Cone, scale = 1): string {
+	if (cone.angle >= 360) {
+		const r = cone.length * scale;
+		const { x, y } = { x: cone.apex.x * scale, y: cone.apex.y * scale };
+		return `M${x - r} ${y} A${r} ${r} 0 1 0 ${x + r} ${y} A${r} ${r} 0 1 0 ${x - r} ${y} Z`;
+	}
 	const half = (cone.angle * Math.PI) / 360;
 	const corner = (turn: number) => ({
 		x: (cone.apex.x + Math.cos(cone.direction + turn) * cone.length) * scale,

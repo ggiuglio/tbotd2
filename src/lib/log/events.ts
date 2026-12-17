@@ -1,4 +1,4 @@
-import type { Cone } from '$lib/engine/geometry';
+import type { AreaShape } from '$lib/engine/geometry';
 import type { SpellAnimation } from '$lib/rules/spells';
 import type { Sighting } from '$lib/engine/sight';
 import type {
@@ -66,13 +66,19 @@ export type LogEvent =
 	| { type: 'noOneToCastAt'; actor: Character; spell: string }
 	| { type: 'spellUsedUp'; actor: Character; spell: string }
 	| { type: 'outOfSpellRange'; actor: Character; target: Character; spell: string }
-	// Cast at a target, or as a cone that caught so many characters, shown with its animation if it has one
+	// A burst aimed too far away or out of sight
+	| { type: 'cannotBurstThere'; actor: Character; spell: string }
+	// Thrown back by a spell so many meters, 0 when something was in the way
+	| { type: 'pushed'; actor: Character; meters: number }
+	// Whoever was hit rolls against the spell, by the ability's name
+	| { type: 'spellSave'; actor: Character; spell: string; ability: string; check: CheckResult }
+	// Cast at a target, or over an area (a cone, or a circle for a burst) that caught so many characters, shown with its animation if it has one
 	| {
 			type: 'spellCast';
 			actor: Character;
 			spell: string;
 			target?: Character;
-			cone?: Cone;
+			area?: AreaShape;
 			animation?: SpellAnimation;
 			caught?: number;
 	  }

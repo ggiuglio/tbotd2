@@ -57,8 +57,8 @@
 	import { searchBody } from '$lib/rules/loot';
 	import { doObjectAction, open } from '$lib/rules/objects';
 	import { settingsStore } from '$lib/state/settings.svelte';
-	import { cast, knownSpells, spellCone, unusedSpells, type Spell } from '$lib/rules/spells';
-	import { conePath } from '$lib/engine/geometry';
+	import { canBurstAt, cast, knownSpells, spellArea, unusedSpells, type Spell } from '$lib/rules/spells';
+	import { areaPath } from '$lib/engine/geometry';
 
 	// The level played, from ?level= in the URL: the street when missing
 	let levelId = $derived(page.url.searchParams.get('level') ?? DEFAULT_LEVEL);
@@ -172,11 +172,21 @@
 		});
 	});
 
-	// With a cone spell selected: the cone it would fill, towards the mouse
-	let aimedCone = $derived(
+	// With a cone or burst spell selected: the cone it would fill towards the mouse, or the circle it would
+	// fill where the mouse is, greyed out where the burst cannot land
+	let aimedArea = $derived(
 		mode === 'cast' && spell && hovered && active?.type === 'PG' && !animation
-			? spellCone(active, spell, hovered)
+			? spellArea(active, spell, hovered)
 			: undefined
+	);
+	let aimedAreaBlocked = $derived(
+		!!aimedArea &&
+			'angle' in aimedArea &&
+			aimedArea.angle >= 360 &&
+			!!spell &&
+			!!hovered &&
+			!!active &&
+			!canBurstAt(game(), active, spell, hovered)
 	);
 
 	// What the auto action would do where the mouse is, only when the PG on turn can act
@@ -188,7 +198,7 @@
 
 	let cursor = $derived(
 		hovered && active?.type === 'PG' && !animation
-			? mapCursor(game(), active, mode, hoveredSighting, hoveredAuto, spell)
+			? mapCursor(game(), active, mode, hoveredSighting, hoveredAuto, spell, hovered)
 			: undefined
 	);
 
@@ -501,12 +511,12 @@
 				></canvas>
 				<div class="pointer-events-none absolute inset-px">
 					<MapEffects {zoom} />
-					{#if aimedCone}
+					{#if aimedArea}
 						<svg class="absolute left-0 top-0 overflow-visible" width="1" height="1" aria-hidden="true">
 							<path
-								d={conePath(aimedCone, zoom)}
-								fill="rgba(232, 89, 12, 0.18)"
-								stroke="#c92a2a"
+								d={areaPath(aimedArea, zoom)}
+								fill={aimedAreaBlocked ? 'rgba(134, 142, 150, 0.15)' : 'rgba(232, 89, 12, 0.18)'}
+								stroke={aimedAreaBlocked ? '#868e96' : '#c92a2a'}
 								stroke-width="1.5"
 								stroke-dasharray="6 4"
 							/>
