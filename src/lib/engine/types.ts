@@ -58,6 +58,9 @@ export type Door = {
 	// The id of the level on the other side, e.g. 'crypt': the door is not opened but entered,
 	// which takes the whole party there. See leaveThrough()
 	leadsTo?: string;
+	// Not a door but a way on, e.g. where a street runs off the edge of the map into the next level: there is
+	// nothing to open, only to go through (it has leadsTo, and stays closed). Described and drawn as such
+	passage?: boolean;
 };
 
 // A part of the level, e.g. a floor of a dungeon with its rooms: until revealed it is hidden on the map,

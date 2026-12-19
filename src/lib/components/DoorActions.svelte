@@ -15,6 +15,7 @@
 	import { animationStore } from '$lib/state/animation.svelte';
 	import { charactersStore } from '$lib/state/characters.svelte';
 	import { apply, game } from '$lib/state/game';
+	import { levelUrl } from '$lib/state/level';
 	import { mapStore } from '$lib/state/map.svelte';
 	import { turnsStore } from '$lib/state/turns.svelte';
 
@@ -44,14 +45,14 @@
 	function enter() {
 		if (!character || !door || !canAct) return;
 		const level = leaveThrough(game(), character, door);
-		if (level) goto(`?level=${encodeURIComponent(level)}`);
+		if (level) goto(levelUrl(level, door.id));
 	}
 </script>
 
 {#if character && door && (door.leadsTo || door.state !== 'broken')}
 	<div class="flex flex-wrap gap-x-4 pl-4" class:muted={!canAct}>
 		{#if door.leadsTo && door.state !== 'locked'}
-			<button class="option" disabled={!canAct} onclick={enter}>› Enter</button>
+			<button class="option" disabled={!canAct} onclick={enter}>› {door.passage ? 'Go on' : 'Enter'}</button>
 		{:else if door.state === 'open'}
 			<button class="option" disabled={!canAct} onclick={() => run((c, d) => closeDoor(game(), c, d))}>
 				› Close

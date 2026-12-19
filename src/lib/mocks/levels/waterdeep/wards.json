@@ -1,0 +1,1220 @@
+{
+	"about": "The wards (neighbourhoods) of Waterdeep and its landmarks, read from the map of the city that the tiles were traced from. The ward borders are approximate, drawn by hand along the main streets; the summaries are for describing places and setting scenes. The places the party can go into are in places.json, listed here by ward; open-air places of the guide to the wards that the map does not mark are guessed.",
+	"coordinates": "Pixels of the picture of the city (3560 x 7256), as in labels.json. On the tiles: tile column floor(x / 890) (a to d), row floor(y / 453.5) + 1; inside the tile x * 8 - column * 7120, y * 8 - (row - 1) * 3628.",
+	"wards": [
+		{
+			"id": "field",
+			"name": "the Field Ward",
+			"label": [
+				2052,
+				704
+			],
+			"summary": "The newest and poorest ward, squeezed between the city's outer north wall and the old wall inside it. Crowded shacks, lean-tos and animal pens, mud lanes, refugees, day labourers and the people the rest of the city would rather not see. Little watch, much petty crime.",
+			"outline": [
+				[
+					1000,
+					250
+				],
+				[
+					1500,
+					375
+				],
+				[
+					2100,
+					515
+				],
+				[
+					2500,
+					725
+				],
+				[
+					2750,
+					925
+				],
+				[
+					2960,
+					1125
+				],
+				[
+					2900,
+					1160
+				],
+				[
+					2500,
+					1000
+				],
+				[
+					2075,
+					890
+				],
+				[
+					1800,
+					840
+				],
+				[
+					1580,
+					720
+				],
+				[
+					1300,
+					550
+				],
+				[
+					1050,
+					330
+				]
+			],
+			"tiles": {
+				"waterdeep-b1": 0.16,
+				"waterdeep-b2": 0.3,
+				"waterdeep-c2": 0.64,
+				"waterdeep-c3": 0.09,
+				"waterdeep-d3": 0.09
+			},
+			"places": [
+				"endshift-tavern",
+				"butchers-slaughterhouse"
+			]
+		},
+		{
+			"id": "sea",
+			"name": "the Sea Ward",
+			"label": [
+				1072,
+				1946
+			],
+			"summary": "The richest ward, along the western wall above the sea: the villas of the old noble families, grand temples, gardens and quiet, clean streets, well patrolled by the watch. Holds the Field of Triumph, the city's arena, by the West Gate.",
+			"outline": [
+				[
+					750,
+					240
+				],
+				[
+					1000,
+					250
+				],
+				[
+					1050,
+					330
+				],
+				[
+					1300,
+					550
+				],
+				[
+					1580,
+					720
+				],
+				[
+					1580,
+					2500
+				],
+				[
+					1400,
+					2440
+				],
+				[
+					1250,
+					2320
+				],
+				[
+					900,
+					2312
+				],
+				[
+					500,
+					2330
+				],
+				[
+					330,
+					2250
+				],
+				[
+					400,
+					1750
+				],
+				[
+					520,
+					1650
+				],
+				[
+					600,
+					1000
+				],
+				[
+					650,
+					600
+				]
+			],
+			"tiles": {
+				"waterdeep-a1": 0.09,
+				"waterdeep-b1": 0.1,
+				"waterdeep-a2": 0.28,
+				"waterdeep-b2": 0.64,
+				"waterdeep-a3": 0.34,
+				"waterdeep-b3": 0.78,
+				"waterdeep-a4": 0.44,
+				"waterdeep-b4": 0.78,
+				"waterdeep-a5": 0.6,
+				"waterdeep-b5": 0.78,
+				"waterdeep-a6": 0.06,
+				"waterdeep-b6": 0.18
+			},
+			"places": [
+				"golden-harp-inn",
+				"fiery-flagon",
+				"gounars-tavern",
+				"broken-lance",
+				"aurora-sea",
+				"halazars-fine-gems",
+				"tammerbunds-glasswares",
+				"melvars-chapbooks",
+				"field-of-triumph",
+				"house-of-wonder",
+				"temple-of-beauty",
+				"blue-alley"
+			]
+		},
+		{
+			"id": "north",
+			"name": "the North Ward",
+			"label": [
+				2200,
+				2045
+			],
+			"summary": "A quiet, well-to-do residential ward: the houses of lesser nobles and of merchants who have made their fortune, with walled gardens, festhalls and taverns for the comfortable. Safe and respectable; gossip travels fast.",
+			"outline": [
+				[
+					1580,
+					720
+				],
+				[
+					1800,
+					840
+				],
+				[
+					2075,
+					890
+				],
+				[
+					2500,
+					1000
+				],
+				[
+					2900,
+					1160
+				],
+				[
+					2975,
+					1200
+				],
+				[
+					2975,
+					2950
+				],
+				[
+					2725,
+					2950
+				],
+				[
+					2400,
+					2780
+				],
+				[
+					2075,
+					2700
+				],
+				[
+					2075,
+					2500
+				],
+				[
+					1580,
+					2500
+				]
+			],
+			"tiles": {
+				"waterdeep-b2": 0.07,
+				"waterdeep-c2": 0.03,
+				"waterdeep-b3": 0.22,
+				"waterdeep-c3": 0.91,
+				"waterdeep-d3": 0.17,
+				"waterdeep-b4": 0.22,
+				"waterdeep-c4": 1.0,
+				"waterdeep-d4": 0.34,
+				"waterdeep-b5": 0.22,
+				"waterdeep-c5": 1.0,
+				"waterdeep-d5": 0.34,
+				"waterdeep-b6": 0.12,
+				"waterdeep-c6": 0.84,
+				"waterdeep-d6": 0.34,
+				"waterdeep-c7": 0.1,
+				"waterdeep-d7": 0.17
+			},
+			"places": [
+				"trollskull-tavern",
+				"grinning-lion",
+				"misty-beard",
+				"maidens-tears",
+				"lady-monsters-menagerie",
+				"book-wyrms-treasure",
+				"steam-and-steel",
+				"holyhands-house",
+				"hospice-of-st-laupsenn",
+				"cassalanter-villa"
+			]
+		},
+		{
+			"id": "castle",
+			"name": "the Castle Ward",
+			"label": [
+				1840,
+				3400
+			],
+			"summary": "The heart of the city and of its government, at the foot of Mount Waterdeep: Castle Waterdeep, the palace, courts and offices, barracks of the guard and the watch, and the Market, the great open square where anything can be bought. Officials, clerks, soldiers and traders by day; tall narrow houses along long straight streets.",
+			"outline": [
+				[
+					1580,
+					2500
+				],
+				[
+					2075,
+					2500
+				],
+				[
+					2075,
+					2700
+				],
+				[
+					2075,
+					4060
+				],
+				[
+					2000,
+					4250
+				],
+				[
+					1900,
+					4400
+				],
+				[
+					1650,
+					4400
+				],
+				[
+					1400,
+					4300
+				],
+				[
+					1100,
+					4150
+				],
+				[
+					900,
+					4000
+				],
+				[
+					750,
+					3500
+				],
+				[
+					700,
+					2900
+				],
+				[
+					560,
+					2500
+				],
+				[
+					500,
+					2330
+				],
+				[
+					900,
+					2312
+				],
+				[
+					1250,
+					2320
+				],
+				[
+					1400,
+					2440
+				]
+			],
+			"tiles": {
+				"waterdeep-a6": 0.32,
+				"waterdeep-b6": 0.71,
+				"waterdeep-c6": 0.16,
+				"waterdeep-a7": 0.22,
+				"waterdeep-b7": 1.0,
+				"waterdeep-c7": 0.33,
+				"waterdeep-a8": 0.16,
+				"waterdeep-b8": 1.0,
+				"waterdeep-c8": 0.33,
+				"waterdeep-a9": 0.04,
+				"waterdeep-b9": 0.99,
+				"waterdeep-c9": 0.33,
+				"waterdeep-b10": 0.38,
+				"waterdeep-c10": 0.17
+			},
+			"places": [
+				"yawning-portal",
+				"crawling-spider",
+				"elfstone-tavern",
+				"house-of-gems",
+				"map-house",
+				"castle-waterdeep",
+				"piergeirons-palace",
+				"blackstaff-tower",
+				"spires-of-the-morning",
+				"font-of-knowledge"
+			]
+		},
+		{
+			"id": "dead",
+			"name": "the City of the Dead",
+			"label": [
+				2651,
+				3497
+			],
+			"summary": "The city's walled graveyard, kept as a park: lawns, trees, tombs and mausoleums of the great families. Open to strollers by day; its gates are shut and guarded at night, and no one is to be buried, or to stay, inside after dark.",
+			"outline": [
+				[
+					2410,
+					3400
+				],
+				[
+					2475,
+					3175
+				],
+				[
+					2600,
+					3040
+				],
+				[
+					2725,
+					2950
+				],
+				[
+					2975,
+					2990
+				],
+				[
+					2975,
+					3700
+				],
+				[
+					2850,
+					4025
+				],
+				[
+					2650,
+					3950
+				],
+				[
+					2420,
+					3850
+				]
+			],
+			"tiles": {
+				"waterdeep-c7": 0.05,
+				"waterdeep-d7": 0.15,
+				"waterdeep-c8": 0.27,
+				"waterdeep-d8": 0.34,
+				"waterdeep-c9": 0.17,
+				"waterdeep-d9": 0.23
+			},
+			"places": [
+				"lords-respite",
+				"cassalanter-crypt",
+				"brandath-crypt"
+			]
+		},
+		{
+			"id": "trades",
+			"name": "the Trades Ward",
+			"label": [
+				2540,
+				4343
+			],
+			"summary": "The ward of crafts and commerce: guildhalls, workshops, shops and warehouses, merchants' houses and inns, busy and noisy all day. Wagons come in from the River Gate along River Street.",
+			"outline": [
+				[
+					2075,
+					2700
+				],
+				[
+					2400,
+					2780
+				],
+				[
+					2725,
+					2950
+				],
+				[
+					2600,
+					3040
+				],
+				[
+					2475,
+					3175
+				],
+				[
+					2410,
+					3400
+				],
+				[
+					2420,
+					3850
+				],
+				[
+					2650,
+					3950
+				],
+				[
+					2850,
+					4025
+				],
+				[
+					2975,
+					4400
+				],
+				[
+					2440,
+					4405
+				],
+				[
+					2175,
+					4405
+				],
+				[
+					2100,
+					4150
+				],
+				[
+					2075,
+					4060
+				]
+			],
+			"tiles": {
+				"waterdeep-c7": 0.52,
+				"waterdeep-c8": 0.4,
+				"waterdeep-c9": 0.5,
+				"waterdeep-d9": 0.04,
+				"waterdeep-c10": 0.43,
+				"waterdeep-d10": 0.2
+			},
+			"places": [
+				"dripping-dagger",
+				"felzouns-folly",
+				"bowels-of-the-earth",
+				"unicorns-horn",
+				"grey-serpent",
+				"aurora-trades",
+				"house-of-fine-carvers",
+				"the-plinth"
+			]
+		},
+		{
+			"id": "dock",
+			"name": "the Dock Ward",
+			"label": [
+				2150,
+				5130
+			],
+			"summary": "The harbour ward: piers, shipyards and warehouses, sailors' taverns, festhalls and flophouses in a maze of crooked lanes. Rough, crowded and smelling of fish and tar; smugglers, press gangs and thieves' guilds, and the watch only in pairs.",
+			"outline": [
+				[
+					2075,
+					4060
+				],
+				[
+					2100,
+					4150
+				],
+				[
+					2175,
+					4405
+				],
+				[
+					2440,
+					4405
+				],
+				[
+					2470,
+					4600
+				],
+				[
+					2525,
+					4950
+				],
+				[
+					2560,
+					5300
+				],
+				[
+					2650,
+					5775
+				],
+				[
+					2725,
+					5860
+				],
+				[
+					2850,
+					6080
+				],
+				[
+					2700,
+					6000
+				],
+				[
+					2400,
+					5875
+				],
+				[
+					2000,
+					5750
+				],
+				[
+					1750,
+					5375
+				],
+				[
+					1500,
+					5000
+				],
+				[
+					825,
+					5000
+				],
+				[
+					825,
+					4675
+				],
+				[
+					1000,
+					4550
+				],
+				[
+					1400,
+					4300
+				],
+				[
+					1650,
+					4400
+				],
+				[
+					1900,
+					4400
+				],
+				[
+					2000,
+					4250
+				]
+			],
+			"tiles": {
+				"waterdeep-b10": 0.27,
+				"waterdeep-c10": 0.33,
+				"waterdeep-a11": 0.05,
+				"waterdeep-b11": 0.98,
+				"waterdeep-c11": 0.8,
+				"waterdeep-b12": 0.17,
+				"waterdeep-c12": 0.87,
+				"waterdeep-c13": 0.7,
+				"waterdeep-c14": 0.03,
+				"waterdeep-d14": 0.04
+			},
+			"places": [
+				"blushing-mermaid",
+				"skewered-serpent",
+				"bloody-fist",
+				"hanged-man",
+				"muleskull-tavern",
+				"xoblob-shop",
+				"felhaurs-fine-fish",
+				"shipwrights-house",
+				"shippers-hall",
+				"three-pearls"
+			]
+		},
+		{
+			"id": "southern",
+			"name": "the Southern Ward",
+			"label": [
+				2800,
+				5775
+			],
+			"summary": "The working ward by the South Gate, where the overland caravans come in: caravan yards, stables, wagon makers, warehouses and cheap inns for drovers and guards, and the homes of the people who load, haul and carry for the rest of the city. Poor but hardworking and close-knit.",
+			"outline": [
+				[
+					2440,
+					4405
+				],
+				[
+					2975,
+					4400
+				],
+				[
+					3050,
+					4800
+				],
+				[
+					3137,
+					5250
+				],
+				[
+					3100,
+					5600
+				],
+				[
+					3075,
+					5950
+				],
+				[
+					3000,
+					6050
+				],
+				[
+					2850,
+					6080
+				],
+				[
+					2725,
+					5860
+				],
+				[
+					2650,
+					5775
+				],
+				[
+					2560,
+					5300
+				],
+				[
+					2525,
+					4950
+				],
+				[
+					2470,
+					4600
+				]
+			],
+			"tiles": {
+				"waterdeep-c10": 0.07,
+				"waterdeep-d10": 0.11,
+				"waterdeep-c11": 0.2,
+				"waterdeep-d11": 0.42,
+				"waterdeep-c12": 0.13,
+				"waterdeep-d12": 0.5,
+				"waterdeep-c13": 0.04,
+				"waterdeep-d13": 0.47,
+				"waterdeep-d14": 0.11
+			},
+			"places": [
+				"jade-dancer",
+				"full-cup",
+				"spouting-fish",
+				"swords-rest",
+				"bellisters-hand"
+			]
+		}
+	],
+	"landmarks": [
+		{
+			"name": "The Sahuagin Humbled",
+			"kind": "statue",
+			"x": 583,
+			"y": 2450,
+			"ward": "the Castle Ward",
+			"tile": "waterdeep-a6"
+		},
+		{
+			"name": "The God Catcher",
+			"kind": "statue",
+			"x": 1575,
+			"y": 2400,
+			"ward": "the Sea Ward",
+			"tile": "waterdeep-b6"
+		},
+		{
+			"name": "The Swordmaiden",
+			"kind": "statue",
+			"x": 2620,
+			"y": 2175,
+			"ward": "the North Ward",
+			"tile": "waterdeep-c5"
+		},
+		{
+			"name": "The Great Drunkard",
+			"kind": "statue",
+			"x": 1850,
+			"y": 2955,
+			"ward": "the Castle Ward",
+			"tile": "waterdeep-c7"
+		},
+		{
+			"name": "The Lady Dreaming",
+			"kind": "statue",
+			"x": 950,
+			"y": 3088,
+			"ward": "the Castle Ward",
+			"tile": "waterdeep-b7"
+		},
+		{
+			"name": "The Hawk Man",
+			"kind": "statue",
+			"x": 1770,
+			"y": 3795,
+			"ward": "the Castle Ward",
+			"tile": "waterdeep-b9"
+		},
+		{
+			"name": "The Griffon",
+			"kind": "statue",
+			"x": 980,
+			"y": 4105,
+			"ward": null,
+			"tile": "waterdeep-b10"
+		},
+		{
+			"name": "The Honorable Knight",
+			"kind": "statue",
+			"x": 2345,
+			"y": 4692,
+			"ward": "the Dock Ward",
+			"tile": "waterdeep-c11"
+		},
+		{
+			"name": "The Market",
+			"kind": "place",
+			"x": 1692,
+			"y": 2707,
+			"ward": "the Castle Ward",
+			"tile": "waterdeep-b6"
+		},
+		{
+			"name": "Castle Waterdeep",
+			"kind": "place",
+			"x": 1800,
+			"y": 4275,
+			"ward": "the Castle Ward",
+			"tile": "waterdeep-c10"
+		},
+		{
+			"name": "Heroes' Garden",
+			"kind": "place",
+			"x": 1430,
+			"y": 835,
+			"ward": "the Sea Ward",
+			"tile": "waterdeep-b2"
+		},
+		{
+			"name": "The Field of Triumph (the arena)",
+			"kind": "place",
+			"x": 612,
+			"y": 2250,
+			"ward": "the Sea Ward",
+			"tile": "waterdeep-a5"
+		},
+		{
+			"name": "The Trollyard",
+			"kind": "place",
+			"x": 887,
+			"y": 312,
+			"ward": "the Sea Ward",
+			"tile": "waterdeep-a1"
+		},
+		{
+			"name": "Northyard",
+			"kind": "place",
+			"x": 2133,
+			"y": 635,
+			"ward": "the Field Ward",
+			"tile": "waterdeep-c2"
+		},
+		{
+			"name": "Fetlock Court",
+			"kind": "place",
+			"x": 1085,
+			"y": 3590,
+			"ward": "the Castle Ward",
+			"tile": "waterdeep-b8"
+		},
+		{
+			"name": "Hillock Court",
+			"kind": "place",
+			"x": 1935,
+			"y": 4213,
+			"ward": "the Castle Ward",
+			"tile": "waterdeep-c10"
+		},
+		{
+			"name": "Court of the White Bull",
+			"kind": "place",
+			"x": 2789,
+			"y": 4210,
+			"ward": "the Trades Ward",
+			"tile": "waterdeep-d10"
+		},
+		{
+			"name": "Virgin's Square",
+			"kind": "place",
+			"x": 2300,
+			"y": 4280,
+			"ward": "the Trades Ward",
+			"tile": "waterdeep-c10"
+		},
+		{
+			"name": "Caravan Court",
+			"kind": "place",
+			"x": 2915,
+			"y": 4728,
+			"ward": "the Southern Ward",
+			"tile": "waterdeep-d11"
+		},
+		{
+			"name": "Fishgut Court",
+			"kind": "place",
+			"x": 1667,
+			"y": 4936,
+			"ward": "the Dock Ward",
+			"tile": "waterdeep-b11"
+		},
+		{
+			"name": "Troll Gate",
+			"kind": "gate",
+			"x": 830,
+			"y": 290,
+			"ward": "the Sea Ward",
+			"tile": "waterdeep-a1"
+		},
+		{
+			"name": "North Gate",
+			"kind": "gate",
+			"x": 2160,
+			"y": 550,
+			"ward": "the Field Ward",
+			"tile": "waterdeep-c2"
+		},
+		{
+			"name": "West Gate",
+			"kind": "gate",
+			"x": 425,
+			"y": 1745,
+			"ward": "the Sea Ward",
+			"tile": "waterdeep-a4"
+		},
+		{
+			"name": "River Gate",
+			"kind": "gate",
+			"x": 2946,
+			"y": 4393,
+			"ward": "the Trades Ward",
+			"tile": "waterdeep-d10"
+		},
+		{
+			"name": "South Gate",
+			"kind": "gate",
+			"x": 3020,
+			"y": 5990,
+			"ward": "the Southern Ward",
+			"tile": "waterdeep-d14"
+		},
+		{
+			"name": "Dancing Court and the Moon Sphere",
+			"kind": "place",
+			"x": 2850,
+			"y": 5150,
+			"ward": "the Southern Ward",
+			"tile": "waterdeep-d12"
+		},
+		{
+			"name": "The Waymoot",
+			"kind": "place",
+			"x": 2850,
+			"y": 5650,
+			"ward": "the Southern Ward",
+			"tile": "waterdeep-d13"
+		},
+		{
+			"name": "The Warriors' Monument",
+			"kind": "monument",
+			"x": 2680,
+			"y": 3450,
+			"ward": "the City of the Dead",
+			"tile": "waterdeep-d8"
+		},
+		{
+			"name": "Ahghairon's Statue",
+			"kind": "monument",
+			"x": 2620,
+			"y": 3250,
+			"ward": "the City of the Dead",
+			"tile": "waterdeep-c8"
+		},
+		{
+			"name": "Mistshore",
+			"kind": "place",
+			"x": 1350,
+			"y": 5050,
+			"ward": null,
+			"tile": "waterdeep-b12"
+		},
+		{
+			"name": "Queenspire Beach",
+			"kind": "place",
+			"x": 1000,
+			"y": 5060,
+			"ward": null,
+			"tile": "waterdeep-b12"
+		},
+		{
+			"name": "The Great Harbor",
+			"kind": "outside",
+			"x": 1600,
+			"y": 5550,
+			"ward": null,
+			"tile": "waterdeep-b13"
+		},
+		{
+			"name": "The Trollwall",
+			"kind": "wall",
+			"x": 1800,
+			"y": 450,
+			"ward": "the Field Ward",
+			"tile": "waterdeep-c1"
+		},
+		{
+			"name": "The Breezeway",
+			"kind": "place",
+			"x": 2400,
+			"y": 800,
+			"ward": "the Field Ward",
+			"tile": "waterdeep-c2"
+		},
+		{
+			"name": "Mud Flats",
+			"kind": "outside",
+			"x": 466,
+			"y": 970,
+			"ward": null,
+			"tile": "waterdeep-a3"
+		},
+		{
+			"name": "Amendsfarm",
+			"kind": "outside",
+			"x": 2994,
+			"y": 645,
+			"ward": null,
+			"tile": "waterdeep-d2"
+		},
+		{
+			"name": "Cliffwatch",
+			"kind": "outside",
+			"x": 3042,
+			"y": 2505,
+			"ward": null,
+			"tile": "waterdeep-d6"
+		},
+		{
+			"name": "The slopes of Mount Waterdeep",
+			"kind": "outside",
+			"x": 700,
+			"y": 4300,
+			"ward": null,
+			"tile": "waterdeep-a10"
+		},
+		{
+			"name": "Stormhaven Island",
+			"kind": "outside",
+			"x": 380,
+			"y": 5850,
+			"ward": null,
+			"tile": "waterdeep-a13"
+		},
+		{
+			"name": "Deepwater Isle",
+			"kind": "outside",
+			"x": 1300,
+			"y": 6800,
+			"ward": null,
+			"tile": "waterdeep-b15"
+		}
+	],
+	"tileWards": {
+		"waterdeep-a1": [
+			"sea"
+		],
+		"waterdeep-a11": [
+			"dock"
+		],
+		"waterdeep-a2": [
+			"sea"
+		],
+		"waterdeep-a3": [
+			"sea"
+		],
+		"waterdeep-a4": [
+			"sea"
+		],
+		"waterdeep-a5": [
+			"sea"
+		],
+		"waterdeep-a6": [
+			"castle",
+			"sea"
+		],
+		"waterdeep-a7": [
+			"castle"
+		],
+		"waterdeep-a8": [
+			"castle"
+		],
+		"waterdeep-a9": [
+			"castle"
+		],
+		"waterdeep-b1": [
+			"field",
+			"sea"
+		],
+		"waterdeep-b10": [
+			"castle",
+			"dock"
+		],
+		"waterdeep-b11": [
+			"dock"
+		],
+		"waterdeep-b12": [
+			"dock"
+		],
+		"waterdeep-b2": [
+			"sea",
+			"field",
+			"north"
+		],
+		"waterdeep-b3": [
+			"sea",
+			"north"
+		],
+		"waterdeep-b4": [
+			"sea",
+			"north"
+		],
+		"waterdeep-b5": [
+			"sea",
+			"north"
+		],
+		"waterdeep-b6": [
+			"castle",
+			"sea",
+			"north"
+		],
+		"waterdeep-b7": [
+			"castle"
+		],
+		"waterdeep-b8": [
+			"castle"
+		],
+		"waterdeep-b9": [
+			"castle"
+		],
+		"waterdeep-c10": [
+			"trades",
+			"dock",
+			"castle",
+			"southern"
+		],
+		"waterdeep-c11": [
+			"dock",
+			"southern"
+		],
+		"waterdeep-c12": [
+			"dock",
+			"southern"
+		],
+		"waterdeep-c13": [
+			"dock",
+			"southern"
+		],
+		"waterdeep-c14": [
+			"dock"
+		],
+		"waterdeep-c2": [
+			"field",
+			"north"
+		],
+		"waterdeep-c3": [
+			"north",
+			"field"
+		],
+		"waterdeep-c4": [
+			"north"
+		],
+		"waterdeep-c5": [
+			"north"
+		],
+		"waterdeep-c6": [
+			"north",
+			"castle"
+		],
+		"waterdeep-c7": [
+			"trades",
+			"castle",
+			"north",
+			"dead"
+		],
+		"waterdeep-c8": [
+			"trades",
+			"castle",
+			"dead"
+		],
+		"waterdeep-c9": [
+			"trades",
+			"castle",
+			"dead"
+		],
+		"waterdeep-d10": [
+			"trades",
+			"southern"
+		],
+		"waterdeep-d11": [
+			"southern"
+		],
+		"waterdeep-d12": [
+			"southern"
+		],
+		"waterdeep-d13": [
+			"southern"
+		],
+		"waterdeep-d14": [
+			"southern",
+			"dock"
+		],
+		"waterdeep-d3": [
+			"north",
+			"field"
+		],
+		"waterdeep-d4": [
+			"north"
+		],
+		"waterdeep-d5": [
+			"north"
+		],
+		"waterdeep-d6": [
+			"north"
+		],
+		"waterdeep-d7": [
+			"north",
+			"dead"
+		],
+		"waterdeep-d8": [
+			"dead"
+		],
+		"waterdeep-d9": [
+			"dead",
+			"trades"
+		]
+	}
+}

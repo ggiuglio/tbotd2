@@ -19,8 +19,8 @@
 	});
 </script>
 
-<!-- Leaves room for the toolbar, the gauges and the action panel around it -->
-<div class="paper w-[min(640px,calc(100vw-384px))]">
+<!-- Takes the room the controls around it leave, up to 640px, and shrinks as the window does -->
+<div class="paper pointer-events-auto min-w-0 max-w-[640px] flex-1">
 	<div bind:this={output} class="ruled h-48 overflow-y-auto px-5">
 		{#each entries as entry}
 			<div>{entry.character} - {entry.action}</div>

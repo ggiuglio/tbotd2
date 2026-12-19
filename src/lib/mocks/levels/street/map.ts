@@ -1,8 +1,9 @@
 import type { GameMap, Wall } from '$lib/engine/types';
+import { streetOf } from '../waterdeep/places/place';
 
 // Temporary hardcoded map, to be replaced by a real map source.
-// Where the game starts: an empty street between two rows of houses, shut at both ends. Two of the houses
-// have a door that leads to another level: the inn (north) to the crypt, the old manor (south) to the experiment.
+// An empty street between two rows of houses, shut at both ends. Two of the houses have a door that leads to another
+// level: the inn (north) out to Waterdeep, by the Drunken Calf, the old manor (south) to the experiment.
 // The other houses and the alleys between them are only walls: there is nothing behind them
 
 const wall = (x1: number, y1: number, x2: number, y2: number, description: string): Wall => ({
@@ -54,9 +55,10 @@ export const map: GameMap = {
 			id: 'inn-door',
 			from: { x: 300, y: NORTH },
 			to: { x: 380, y: NORTH },
-			description: "the front door of the Stag's Rest inn",
+			description: "a door through the Stag's Rest inn, out to the Southern Ward of Waterdeep",
 			state: 'closed',
-			leadsTo: 'crypt'
+			// The tile of the city the Drunken Calf is on: the party comes out in front of it
+			leadsTo: streetOf('drunken-calf')
 		},
 		{
 			id: 'manor-door',

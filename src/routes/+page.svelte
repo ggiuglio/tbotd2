@@ -10,6 +10,7 @@
 	} from '$lib/graphic-effects/overlays';
 	import CharacterSheet from '$lib/components/CharacterSheet.svelte';
 	import GameMenu from '$lib/components/GameMenu.svelte';
+	import Minimap from '$lib/components/Minimap.svelte';
 	import MapEffects from '$lib/components/MapEffects.svelte';
 	import LifeGauge from '$lib/components/LifeGauge.svelte';
 	import ZoomControl from '$lib/components/ZoomControl.svelte';
@@ -22,7 +23,7 @@
 	import { tick, untrack } from 'svelte';
 	import { page } from '$app/state';
 	import { DEFAULT_LEVEL } from '$lib/mocks/levels';
-	import { loadLevel } from '$lib/state/level';
+	import { levelUrl, loadLevel } from '$lib/state/level';
 	import { charactersStore } from '$lib/state/characters.svelte';
 	import { apply, game } from '$lib/state/game';
 	import { mapStore } from '$lib/state/map.svelte';
@@ -60,7 +61,7 @@
 	import { canBurstAt, cast, knownSpells, spellArea, unusedSpells, type Spell } from '$lib/rules/spells';
 	import { areaPath } from '$lib/engine/geometry';
 
-	// The level played, from ?level= in the URL: the street when missing
+	// The level played, from ?level= in the URL: the default one (in Waterdeep) when missing
 	let levelId = $derived(page.url.searchParams.get('level') ?? DEFAULT_LEVEL);
 
 	// Starts the level before anything is drawn, and the next one whenever the parameter changes,
@@ -69,7 +70,7 @@
 	// the party moves on as it is, and the level it leaves is kept as it was, see loadLevel()
 	$effect.pre(() => {
 		const id = levelId;
-		untrack(() => loadLevel(id));
+		untrack(() => loadLevel(id, page.url.searchParams.get('via') ?? undefined));
 	});
 
 	// Delay before an NPC acts, so its turn is visible
@@ -92,7 +93,7 @@
 	}
 
 	// Zooms to the level, keeping the point of the map under the anchor (in the window) where it is:
-	// the map scrolls sideways in its view and up and down with the page
+	// the map scrolls in its view, which fills the window
 	function zoomTo(level: number, anchor: { x: number; y: number }) {
 		const next = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, level));
 		if (next === zoom) return;
@@ -101,8 +102,7 @@
 		zoom = next;
 		tick().then(() => {
 			const after = canvas.getBoundingClientRect();
-			mapView.scrollBy({ left: after.left + at.x * after.width - anchor.x });
-			window.scrollBy({ top: after.top + at.y * after.height - anchor.y });
+			mapView.scrollBy({ left: after.left + at.x * after.width - anchor.x, top: after.top + at.y * after.height - anchor.y });
 		});
 	}
 
@@ -123,6 +123,61 @@
 		};
 		mapView.addEventListener('wheel', onWheel, { passive: false });
 		return () => mapView.removeEventListener('wheel', onWheel);
+	});
+
+	// Pinching or Ctrl/Cmd and the wheel over the panels would zoom the whole page, panels and all, and leave it to be
+	// scrolled about to find them: only the map zooms, see above
+	$effect(() => {
+		const stop = (event: Event) => {
+			if (event instanceof WheelEvent && !event.ctrlKey && !event.metaKey) return;
+			event.preventDefault();
+		};
+		window.addEventListener('wheel', stop, { passive: false });
+		// Safari pinches with gestures of its own
+		window.addEventListener('gesturestart', stop);
+		return () => {
+			window.removeEventListener('wheel', stop);
+			window.removeEventListener('gesturestart', stop);
+		};
+	});
+
+	// The map has no scroll bars: dragging it moves it in its view, as do the wheel and the trackpad.
+	// Only a drag farther than a few pixels moves it, and the click that ends it is not a click on the map
+	const DRAG_THRESHOLD = 6;
+	$effect(() => {
+		let start: { x: number; y: number; left: number; top: number } | undefined;
+		let dragged = false;
+		const down = (event: PointerEvent) => {
+			if (event.button !== 0) return;
+			start = { x: event.clientX, y: event.clientY, left: mapView.scrollLeft, top: mapView.scrollTop };
+			dragged = false;
+		};
+		const move = (event: PointerEvent) => {
+			if (!start || !(event.buttons & 1)) return;
+			const dx = event.clientX - start.x;
+			const dy = event.clientY - start.y;
+			if (!dragged && Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
+			dragged = true;
+			mapView.scrollLeft = start.left - dx;
+			mapView.scrollTop = start.top - dy;
+		};
+		const up = () => (start = undefined);
+		const click = (event: MouseEvent) => {
+			if (!dragged) return;
+			dragged = false;
+			event.stopPropagation();
+			event.preventDefault();
+		};
+		mapView.addEventListener('pointerdown', down);
+		window.addEventListener('pointermove', move);
+		window.addEventListener('pointerup', up);
+		mapView.addEventListener('click', click, true);
+		return () => {
+			mapView.removeEventListener('pointerdown', down);
+			window.removeEventListener('pointermove', move);
+			window.removeEventListener('pointerup', up);
+			mapView.removeEventListener('click', click, true);
+		};
 	});
 
 	// Containers change as they are opened and emptied
@@ -284,7 +339,6 @@
 	// Space between the panels and the edges of the page or the console
 	const PANEL_GAP = 16;
 	// Room for the menu button above the turn order
-	const MENU_HEIGHT = 60;
 
 	// The container whose contents are shown next to the inventory, if any
 	let openContainer = $derived(map.objects.find((o) => o.id === panelsStore.containerId));
@@ -379,8 +433,7 @@
 			const y = rect.top + position.y * scale;
 			const visibleTop = 0;
 			const visibleBottom = window.innerHeight - consoleHeight - PANEL_GAP;
-			mapView.scrollBy({ left: x - window.innerWidth / 2, behavior: 'smooth' });
-			window.scrollBy({ top: y - (visibleTop + visibleBottom) / 2, behavior: 'smooth' });
+			mapView.scrollBy({ left: x - window.innerWidth / 2, top: y - (visibleTop + visibleBottom) / 2, behavior: 'smooth' });
 		});
 	});
 
@@ -435,7 +488,7 @@
 		else if (auto.kind === 'enterDoor') {
 			// The page loads the level in ?level=, see loadLevel()
 			const level = leaveThrough(game(), actor, auto.door);
-			if (level) goto(`?level=${encodeURIComponent(level)}`);
+			if (level) goto(levelUrl(level, auto.door.id));
 		} else if (auto.kind === 'openObject') {
 			const { state, done } = open(game(), actor, auto.object);
 			apply(state);
@@ -486,7 +539,7 @@
 <div class="min-h-screen bg-neutral-100">
 	<!-- A margin around the map lets it scroll past its edges: wide enough on the sides
 	     to clear the turn order list, and at the bottom to clear the console -->
-	<div bind:this={mapView} class="overflow-auto">
+	<div bind:this={mapView} class="no-scrollbar fixed inset-0 overflow-auto">
 		<div class="mx-auto w-max px-60 pt-40 pb-60">
 			<!-- The effects lie over the canvas, inside its border -->
 			<div class="relative">
@@ -538,36 +591,50 @@
 		</div>
 	</div>
 
-	<ZoomControl
-		{zoom}
-		min={MIN_ZOOM}
-		max={MAX_ZOOM}
-		onzoom={(direction) => zoomAtCenter(zoom * ZOOM_STEP ** direction)}
-		onreset={() => zoomAtCenter(1)}
-	/>
+	<!-- Every control lives in this layer, exactly the size of the window: the menu and the turn order in the top
+	     left corner, the city map in the top right one, and the bottom bar along the bottom edge. Nothing in it is
+	     placed by pixels, so nothing can end up outside the window whatever its size; where the room runs out the
+	     turn order scrolls and the bottom bar wraps. The layer lets clicks through to the map: its controls take
+	     them themselves. -->
+	<div class="pointer-events-none fixed inset-0 z-20 flex flex-col gap-3 p-4">
+		<div class="flex min-h-0 flex-1 items-start justify-between gap-3">
+			<div class="flex max-h-full min-h-0 flex-col gap-3">
+				<GameMenu canSave={active?.type === 'PG' && animation === null} />
+				<TurnOrder
+					{turns}
+					{characters}
+					canEndTurn={active?.type === 'PG' && animation === null}
+					onendturn={handleEndTurn}
+				/>
+			</div>
+			<Minimap {levelId} />
+		</div>
 
-	<GameMenu canSave={active?.type === 'PG' && animation === null} />
-
-	<TurnOrder
-		{turns}
-		{characters}
-		top={PANEL_GAP + MENU_HEIGHT}
-		canEndTurn={active?.type === 'PG' && animation === null}
-		onendturn={handleEndTurn}
-	/>
-
-	<div
-		bind:clientHeight={consoleHeight}
-		class="fixed bottom-4 left-1/2 z-40 flex -translate-x-1/2 gap-3"
-	>
-		<Toolbar bind:sheetOpen={panelsStore.sheetOpen} bind:inventoryOpen={panelsStore.inventoryOpen} />
-		<Terminal />
-		{#if currentCharacter}
-			<LifeGauge hp={currentCharacter.hp} />
-			<!-- Outside its own turn the current character has no time -->
-			<TimeGauge actions={currentCharacter.id === active?.id ? available : null} />
-		{/if}
-		<ActionPanel bind:mode auto={autoOffered} {spells} {unused} {spell} onspell={(picked) => (selectedSpell = picked)} />
+		<!-- The zoom control at the left edge, the actions at the right one, the log between them taking the room left;
+		     on a narrow window the log takes a row of its own, above the rest -->
+		<div bind:clientHeight={consoleHeight} class="flex flex-wrap items-end gap-3">
+			<div class="pointer-events-auto">
+				<ZoomControl
+					{zoom}
+					min={MIN_ZOOM}
+					max={MAX_ZOOM}
+					onzoom={(direction) => zoomAtCenter(zoom * ZOOM_STEP ** direction)}
+					onreset={() => zoomAtCenter(1)}
+				/>
+			</div>
+			<div class="flex min-w-0 flex-1 basis-80 justify-center gap-3 max-md:order-first max-md:basis-full">
+				<Toolbar bind:sheetOpen={panelsStore.sheetOpen} bind:inventoryOpen={panelsStore.inventoryOpen} />
+				<Terminal />
+			</div>
+			<div class="pointer-events-auto ml-auto flex gap-3">
+				{#if currentCharacter}
+					<LifeGauge hp={currentCharacter.hp} />
+					<!-- Outside its own turn the current character has no time -->
+					<TimeGauge actions={currentCharacter.id === active?.id ? available : null} />
+				{/if}
+				<ActionPanel bind:mode auto={autoOffered} {spells} {unused} {spell} onspell={(picked) => (selectedSpell = picked)} />
+			</div>
+		</div>
 	</div>
 
 	{#if currentCharacter}

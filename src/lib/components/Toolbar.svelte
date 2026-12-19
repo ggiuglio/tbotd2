@@ -5,7 +5,7 @@
 	}: { sheetOpen: boolean; inventoryOpen: boolean } = $props();
 </script>
 
-<nav class="paper flex w-16 flex-col overflow-visible items-center justify-around py-2">
+<nav class="paper pointer-events-auto flex w-16 flex-col overflow-visible items-center justify-around py-2">
 	<button
 		class="icon-button"
 		class:selected={sheetOpen}

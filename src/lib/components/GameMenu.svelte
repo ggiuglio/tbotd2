@@ -85,7 +85,8 @@
 
 <svelte:window onkeydown={handleKey} />
 
-<nav class="paper ink fixed left-4 top-4 z-20 overflow-visible" aria-label="Game menu">
+<!-- Placed by the page, in the top left corner -->
+<nav class="paper ink pointer-events-auto w-max shrink-0 overflow-visible" aria-label="Game menu">
 	<button
 		class="icon-button"
 		aria-label="Menu"
@@ -102,7 +103,7 @@
 </nav>
 
 {#if dialog}
-	<div class="fixed inset-0 z-50 flex items-center justify-center bg-[#2b2b3a]/40 p-4">
+	<div class="pointer-events-auto fixed inset-0 z-50 flex items-center justify-center bg-[#2b2b3a]/40 p-4">
 		<!-- Anywhere outside the dialog closes it -->
 		<button class="absolute inset-0 cursor-default" aria-label="Close" tabindex="-1" onclick={close}></button>
 		<div

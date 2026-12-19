@@ -6,14 +6,11 @@
 	let {
 		turns,
 		characters,
-		top,
 		canEndTurn,
 		onendturn
 	}: {
 		turns: TurnState;
 		characters: Character[];
-		// Distance in pixels from the top of the viewport
-		top: number;
 		// Only a PG ends its own turn, and not while walking
 		canEndTurn: boolean;
 		onendturn: () => void;
@@ -37,7 +34,8 @@
 	);
 </script>
 
-<section class="paper ink fixed left-4 z-20 flex w-52 flex-col gap-2 p-2" style:top="{top}px">
+<!-- Placed by the page, under the game menu; it scrolls when the window is too short for the whole party -->
+<section class="paper ink pointer-events-auto flex min-h-0 w-52 flex-col gap-2 overflow-y-auto p-2">
 	<header class="flex items-center justify-between gap-2 px-1">
 		<span class="font-bold">Round {turns.round}</span>
 		<button class="end-turn" disabled={!canEndTurn} onclick={onendturn}>End turn</button>

@@ -1,5 +1,5 @@
 import { characterRadius } from './characters';
-import { blockingWalls } from './doors';
+import { blockingWallsNear } from './doors';
 import { closestPointOnSegment, distance, segmentsCross, shapeGap } from './geometry';
 import type { Character, Door, GameMap, Point, MapObject, Wall } from './types';
 
@@ -16,8 +16,9 @@ export type Sighting = {
 	character?: Character;
 };
 
-// What the door looks like from where it is: open, closed, locked or broken
+// What the door looks like from where it is: open, closed, locked or broken. A way on is only the way it goes
 export function doorDescription(door: Door): string {
+	if (door.passage) return door.description;
 	return `${door.description}, ${door.state === 'broken' ? 'broken open' : door.state}`;
 }
 
@@ -92,7 +93,7 @@ export function wallBetween(
 	to: Point,
 	except?: { from: Point; to: Point }
 ): boolean {
-	return blockingWalls(map).some(
+	return blockingWallsNear(map, from, to, 0).some(
 		(wall) => !sameSegment(wall, except) && segmentsCross(from, to, wall.from, wall.to)
 	);
 }

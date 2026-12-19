@@ -1,0 +1,5 @@
+import type { Level } from '$lib/mocks/levels';
+import { npcs, partyStart } from './characters';
+import { map } from './map';
+
+export const level: Level = { name: "Gounar's Tavern", map, npcs, partyStart };

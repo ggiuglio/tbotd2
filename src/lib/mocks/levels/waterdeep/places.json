@@ -1,0 +1,2933 @@
+{
+	"places": [
+		{
+			"id": "yawning-portal",
+			"name": "The Yawning Portal",
+			"ward": "castle",
+			"kind": "tavern",
+			"about": "Famous adventurers' tavern, built over the entrance to Undermountain: a well in the middle of the common room goes down into the dungeon.",
+			"tile": "waterdeep-b7",
+			"door": {
+				"id": "yawning-portal-door",
+				"from": {
+					"x": 4628,
+					"y": 1876
+				},
+				"to": {
+					"x": 4604,
+					"y": 1936
+				},
+				"description": "the heavy oak door of the Yawning Portal, a gaping well painted on its sign"
+			},
+			"arrivals": [
+				{
+					"x": 4574,
+					"y": 1890
+				},
+				{
+					"x": 4589,
+					"y": 1851
+				},
+				{
+					"x": 4559,
+					"y": 1929
+				},
+				{
+					"x": 4535,
+					"y": 1875
+				}
+			],
+			"label": {
+				"x": 4681,
+				"y": 1931,
+				"angle": -68.8
+			},
+			"city": {
+				"x": 11736,
+				"y": 23674
+			},
+			"off": 155
+		},
+		{
+			"id": "crawling-spider",
+			"name": "The Crawling Spider",
+			"ward": "castle",
+			"kind": "tavern",
+			"about": "A dim tavern.",
+			"tile": "waterdeep-b8",
+			"door": {
+				"id": "crawling-spider-door",
+				"from": {
+					"x": 3307,
+					"y": 798
+				},
+				"to": {
+					"x": 3309,
+					"y": 862
+				},
+				"description": "the low door of the Crawling Spider, a black iron spider hanging over it"
+			},
+			"arrivals": [
+				{
+					"x": 3263,
+					"y": 831
+				},
+				{
+					"x": 3262,
+					"y": 789
+				},
+				{
+					"x": 3264,
+					"y": 873
+				},
+				{
+					"x": 3221,
+					"y": 833
+				}
+			],
+			"label": {
+				"x": 3378,
+				"y": 828,
+				"angle": 88.2
+			},
+			"city": {
+				"x": 10428,
+				"y": 26226
+			},
+			"off": 176
+		},
+		{
+			"id": "elfstone-tavern",
+			"name": "The Elfstone Tavern",
+			"ward": "castle",
+			"kind": "tavern",
+			"about": "A tavern.",
+			"tile": "waterdeep-c8",
+			"door": {
+				"id": "elfstone-tavern-door",
+				"from": {
+					"x": 1513,
+					"y": 3280
+				},
+				"to": {
+					"x": 1519,
+					"y": 3216
+				},
+				"description": "the door of the Elfstone Tavern, a green stone set in its lintel"
+			},
+			"arrivals": [
+				{
+					"x": 1561,
+					"y": 3253
+				},
+				{
+					"x": 1556,
+					"y": 3294
+				},
+				{
+					"x": 1565,
+					"y": 3211
+				},
+				{
+					"x": 1603,
+					"y": 3257
+				}
+			],
+			"label": {
+				"x": 1446,
+				"y": 3241,
+				"angle": -84.0
+			},
+			"city": {
+				"x": 15756,
+				"y": 28644
+			},
+			"off": 221
+		},
+		{
+			"id": "house-of-gems",
+			"name": "The House of Gems",
+			"ward": "castle",
+			"kind": "guild",
+			"about": "The hall of the Jewelers' Guild.",
+			"tile": "waterdeep-c7",
+			"door": {
+				"id": "house-of-gems-door",
+				"from": {
+					"x": 1187,
+					"y": 2218
+				},
+				"to": {
+					"x": 1193,
+					"y": 2154
+				},
+				"description": "the iron-bound door of the House of Gems, the Jewelers' Guild"
+			},
+			"arrivals": [
+				{
+					"x": 1235,
+					"y": 2190
+				},
+				{
+					"x": 1231,
+					"y": 2232
+				},
+				{
+					"x": 1238,
+					"y": 2148
+				},
+				{
+					"x": 1277,
+					"y": 2194
+				}
+			],
+			"label": {
+				"x": 1120,
+				"y": 2180,
+				"angle": -85.0
+			},
+			"city": {
+				"x": 15430,
+				"y": 23954
+			},
+			"off": 235
+		},
+		{
+			"id": "map-house",
+			"name": "The Map House",
+			"ward": "castle",
+			"kind": "guild",
+			"about": "The hall of the Surveyors' and Mapmakers' Guild.",
+			"tile": "waterdeep-b8",
+			"door": {
+				"id": "map-house-door",
+				"from": {
+					"x": 5639,
+					"y": 1880
+				},
+				"to": {
+					"x": 5629,
+					"y": 1816
+				},
+				"description": "the door of the Map House, a compass rose carved above it"
+			},
+			"arrivals": [
+				{
+					"x": 5678,
+					"y": 1841
+				},
+				{
+					"x": 5685,
+					"y": 1882
+				},
+				{
+					"x": 5671,
+					"y": 1799
+				},
+				{
+					"x": 5720,
+					"y": 1834
+				}
+			],
+			"label": {
+				"x": 5565,
+				"y": 1860,
+				"angle": 80.5
+			},
+			"city": {
+				"x": 12754,
+				"y": 27244
+			},
+			"off": 64
+		},
+		{
+			"id": "castle-waterdeep",
+			"name": "Castle Waterdeep",
+			"ward": "castle",
+			"kind": "fortress",
+			"about": "The fortress on the flank of Mount Waterdeep, home of the city guard and its armouries.",
+			"tile": "waterdeep-c10",
+			"door": {
+				"id": "castle-waterdeep-door",
+				"from": {
+					"x": 393,
+					"y": 1705
+				},
+				"to": {
+					"x": 339,
+					"y": 1671
+				},
+				"description": "the gate of Castle Waterdeep, guarded day and night"
+			},
+			"arrivals": [
+				{
+					"x": 390,
+					"y": 1650
+				},
+				{
+					"x": 425,
+					"y": 1672
+				},
+				{
+					"x": 354,
+					"y": 1628
+				},
+				{
+					"x": 412,
+					"y": 1614
+				}
+			],
+			"label": {
+				"x": 329,
+				"y": 1747,
+				"angle": 31.8
+			},
+			"city": {
+				"x": 14606,
+				"y": 34340
+			},
+			"off": 249
+		},
+		{
+			"id": "piergeirons-palace",
+			"name": "Piergeiron's Palace",
+			"ward": "castle",
+			"kind": "palace",
+			"about": "The Palace of Waterdeep, seat of the Lords of Waterdeep: halls of audience, offices and courts.",
+			"tile": "waterdeep-b9",
+			"door": {
+				"id": "piergeirons-palace-door",
+				"from": {
+					"x": 6335,
+					"y": 2270
+				},
+				"to": {
+					"x": 6329,
+					"y": 2206
+				},
+				"description": "the great bronze doors of Piergeiron's Palace, seat of the Lords"
+			},
+			"arrivals": [
+				{
+					"x": 6377,
+					"y": 2233
+				},
+				{
+					"x": 6381,
+					"y": 2275
+				},
+				{
+					"x": 6372,
+					"y": 2191
+				},
+				{
+					"x": 6418,
+					"y": 2229
+				}
+			],
+			"label": {
+				"x": 6262,
+				"y": 2246,
+				"angle": 83.7
+			},
+			"city": {
+				"x": 13452,
+				"y": 31262
+			},
+			"off": 160
+		},
+		{
+			"id": "blackstaff-tower",
+			"name": "Blackstaff Tower",
+			"ward": "castle",
+			"kind": "tower",
+			"about": "The tower of the Blackstaff, the city's archmage, in a walled courtyard. Its walls have no doors to the uninvited.",
+			"tile": "waterdeep-b7",
+			"door": {
+				"id": "blackstaff-tower-door",
+				"from": {
+					"x": 2137,
+					"y": 2982
+				},
+				"to": {
+					"x": 2195,
+					"y": 3010
+				},
+				"description": "the gate of the courtyard of Blackstaff Tower, a black stone tower behind it"
+			},
+			"arrivals": [
+				{
+					"x": 2146,
+					"y": 3036
+				},
+				{
+					"x": 2109,
+					"y": 3018
+				},
+				{
+					"x": 2184,
+					"y": 3055
+				},
+				{
+					"x": 2128,
+					"y": 3074
+				}
+			],
+			"label": {
+				"x": 2197,
+				"y": 2933,
+				"angle": 25.9
+			},
+			"city": {
+				"x": 9286,
+				"y": 24764
+			},
+			"off": 93
+		},
+		{
+			"id": "spires-of-the-morning",
+			"name": "The Spires of the Morning",
+			"ward": "castle",
+			"kind": "temple",
+			"about": "The temple of Lathander, god of the dawn: rose and gold, its spires catching the first light.",
+			"tile": "waterdeep-b7",
+			"door": {
+				"id": "spires-of-the-morning-door",
+				"from": {
+					"x": 2880,
+					"y": 186
+				},
+				"to": {
+					"x": 2936,
+					"y": 218
+				},
+				"description": "the gilded doors of the Spires of the Morning, temple of Lathander"
+			},
+			"arrivals": [
+				{
+					"x": 2885,
+					"y": 241
+				},
+				{
+					"x": 2849,
+					"y": 219
+				},
+				{
+					"x": 2921,
+					"y": 262
+				},
+				{
+					"x": 2864,
+					"y": 277
+				}
+			],
+			"label": {
+				"x": 2944,
+				"y": 142,
+				"angle": 30.7
+			},
+			"city": {
+				"x": 10028,
+				"y": 21970
+			},
+			"off": 41
+		},
+		{
+			"id": "font-of-knowledge",
+			"name": "The Font of Knowledge",
+			"ward": "castle",
+			"kind": "temple",
+			"about": "The temple of Oghma, god of knowledge, with its great library.",
+			"tile": "waterdeep-c8",
+			"door": {
+				"id": "font-of-knowledge-door",
+				"from": {
+					"x": 1143,
+					"y": 1289
+				},
+				"to": {
+					"x": 1169,
+					"y": 1231
+				},
+				"description": "the doors of the Font of Knowledge, temple of Oghma, an open book carved over them"
+			},
+			"arrivals": [
+				{
+					"x": 1197,
+					"y": 1279
+				},
+				{
+					"x": 1179,
+					"y": 1317
+				},
+				{
+					"x": 1214,
+					"y": 1241
+				},
+				{
+					"x": 1235,
+					"y": 1296
+				}
+			],
+			"label": {
+				"x": 1092,
+				"y": 1231,
+				"angle": -65.2
+			},
+			"city": {
+				"x": 15396,
+				"y": 26656
+			},
+			"off": 322
+		},
+		{
+			"id": "golden-harp-inn",
+			"name": "The Golden Harp Inn",
+			"ward": "sea",
+			"kind": "inn",
+			"about": "An inn whose magical harp plays by itself.",
+			"tile": "waterdeep-b4",
+			"door": {
+				"id": "golden-harp-inn-door",
+				"from": {
+					"x": 3306,
+					"y": 2513
+				},
+				"to": {
+					"x": 3250,
+					"y": 2483
+				},
+				"description": "the door of the Golden Harp Inn, a golden harp on its sign"
+			},
+			"arrivals": [
+				{
+					"x": 3299,
+					"y": 2458
+				},
+				{
+					"x": 3336,
+					"y": 2477
+				},
+				{
+					"x": 3261,
+					"y": 2439
+				},
+				{
+					"x": 3318,
+					"y": 2421
+				}
+			],
+			"label": {
+				"x": 3246,
+				"y": 2560,
+				"angle": 27.3
+			},
+			"city": {
+				"x": 10398,
+				"y": 13382
+			},
+			"off": 218
+		},
+		{
+			"id": "fiery-flagon",
+			"name": "The Fiery Flagon",
+			"ward": "sea",
+			"kind": "tavern",
+			"about": "An upscale nautical tavern.",
+			"tile": "waterdeep-b4",
+			"door": {
+				"id": "fiery-flagon-door",
+				"from": {
+					"x": 271,
+					"y": 1188
+				},
+				"to": {
+					"x": 301,
+					"y": 1244
+				},
+				"description": "the door of the Fiery Flagon, a flaming tankard on its sign"
+			},
+			"arrivals": [
+				{
+					"x": 246,
+					"y": 1237
+				},
+				{
+					"x": 227,
+					"y": 1200
+				},
+				{
+					"x": 266,
+					"y": 1274
+				},
+				{
+					"x": 209,
+					"y": 1257
+				}
+			],
+			"label": {
+				"x": 348,
+				"y": 1183,
+				"angle": 62.2
+			},
+			"city": {
+				"x": 7406,
+				"y": 12100
+			},
+			"off": 229
+		},
+		{
+			"id": "gounars-tavern",
+			"name": "Gounar's Tavern",
+			"ward": "sea",
+			"kind": "tavern",
+			"about": "A tavern where high society comes to be seen.",
+			"tile": "waterdeep-b3",
+			"door": {
+				"id": "gounars-tavern-door",
+				"from": {
+					"x": 2960,
+					"y": 1846
+				},
+				"to": {
+					"x": 2984,
+					"y": 1786
+				},
+				"description": "the polished door of Gounar's Tavern"
+			},
+			"arrivals": [
+				{
+					"x": 3014,
+					"y": 1833
+				},
+				{
+					"x": 2998,
+					"y": 1872
+				},
+				{
+					"x": 3029,
+					"y": 1794
+				},
+				{
+					"x": 3053,
+					"y": 1849
+				}
+			],
+			"label": {
+				"x": 2907,
+				"y": 1790,
+				"angle": -67.9
+			},
+			"city": {
+				"x": 10092,
+				"y": 9072
+			},
+			"off": 158
+		},
+		{
+			"id": "broken-lance",
+			"name": "The Broken Lance",
+			"ward": "sea",
+			"kind": "tavern",
+			"about": "A tavern by the Field of Triumph.",
+			"tile": "waterdeep-a5",
+			"door": {
+				"id": "broken-lance-door",
+				"from": {
+					"x": 5800,
+					"y": 2307
+				},
+				"to": {
+					"x": 5816,
+					"y": 2245
+				},
+				"description": "the door of the Broken Lance, a splintered lance over it"
+			},
+			"arrivals": [
+				{
+					"x": 5851,
+					"y": 2288
+				},
+				{
+					"x": 5840,
+					"y": 2328
+				},
+				{
+					"x": 5862,
+					"y": 2247
+				},
+				{
+					"x": 5892,
+					"y": 2299
+				}
+			],
+			"label": {
+				"x": 5740,
+				"y": 2258,
+				"angle": -74.8
+			},
+			"city": {
+				"x": 5808,
+				"y": 16788
+			},
+			"off": 208
+		},
+		{
+			"id": "aurora-sea",
+			"name": "Aurora's Realms Shop",
+			"ward": "sea",
+			"kind": "shop",
+			"about": "A shop of Aurora's Realms on the Street of the Singing Dolphin: a counter where anything can be ordered from the catalogue.",
+			"tile": "waterdeep-a3",
+			"door": {
+				"id": "aurora-sea-door",
+				"from": {
+					"x": 6512,
+					"y": 2934
+				},
+				"to": {
+					"x": 6456,
+					"y": 2902
+				},
+				"description": "the door of Aurora's Realms Shop, its window full of catalogues"
+			},
+			"arrivals": [
+				{
+					"x": 6506,
+					"y": 2879
+				},
+				{
+					"x": 6543,
+					"y": 2900
+				},
+				{
+					"x": 6470,
+					"y": 2858
+				},
+				{
+					"x": 6527,
+					"y": 2842
+				}
+			],
+			"label": {
+				"x": 6449,
+				"y": 2979,
+				"angle": 29.5
+			},
+			"city": {
+				"x": 6484,
+				"y": 10174
+			},
+			"off": 190
+		},
+		{
+			"id": "halazars-fine-gems",
+			"name": "Halazar's Fine Gems",
+			"ward": "sea",
+			"kind": "shop",
+			"about": "A jeweller.",
+			"tile": "waterdeep-b3",
+			"door": {
+				"id": "halazars-fine-gems-door",
+				"from": {
+					"x": 4277,
+					"y": 3340
+				},
+				"to": {
+					"x": 4276,
+					"y": 3404
+				},
+				"description": "the barred door of Halazar's Fine Gems"
+			},
+			"arrivals": [
+				{
+					"x": 4232,
+					"y": 3371
+				},
+				{
+					"x": 4233,
+					"y": 3329
+				},
+				{
+					"x": 4230,
+					"y": 3413
+				},
+				{
+					"x": 4190,
+					"y": 3369
+				}
+			],
+			"label": {
+				"x": 4346,
+				"y": 3374,
+				"angle": -88.3
+			},
+			"city": {
+				"x": 11396,
+				"y": 10628
+			},
+			"off": 266
+		},
+		{
+			"id": "tammerbunds-glasswares",
+			"name": "Tammerbund's Glasswares",
+			"ward": "sea",
+			"kind": "shop",
+			"about": "A glassware shop.",
+			"tile": "waterdeep-b5",
+			"door": {
+				"id": "tammerbunds-glasswares-door",
+				"from": {
+					"x": 1721,
+					"y": 1411
+				},
+				"to": {
+					"x": 1767,
+					"y": 1365
+				},
+				"description": "the door of Tammerbund's Glasswares, coloured glass in its windows"
+			},
+			"arrivals": [
+				{
+					"x": 1776,
+					"y": 1420
+				},
+				{
+					"x": 1746,
+					"y": 1450
+				},
+				{
+					"x": 1806,
+					"y": 1390
+				},
+				{
+					"x": 1806,
+					"y": 1450
+				}
+			],
+			"label": {
+				"x": 1695,
+				"y": 1339,
+				"angle": -45.0
+			},
+			"city": {
+				"x": 8864,
+				"y": 15900
+			},
+			"off": 119
+		},
+		{
+			"id": "melvars-chapbooks",
+			"name": "Melvar's Chapbooks and Folios",
+			"ward": "sea",
+			"kind": "shop",
+			"about": "A bookshop.",
+			"tile": "waterdeep-b5",
+			"door": {
+				"id": "melvars-chapbooks-door",
+				"from": {
+					"x": 4097,
+					"y": 2182
+				},
+				"to": {
+					"x": 4103,
+					"y": 2118
+				},
+				"description": "the door of Melvar's Chapbooks and Folios"
+			},
+			"arrivals": [
+				{
+					"x": 4145,
+					"y": 2154
+				},
+				{
+					"x": 4141,
+					"y": 2196
+				},
+				{
+					"x": 4149,
+					"y": 2112
+				},
+				{
+					"x": 4187,
+					"y": 2158
+				}
+			],
+			"label": {
+				"x": 4030,
+				"y": 2143,
+				"angle": -84.6
+			},
+			"city": {
+				"x": 11220,
+				"y": 16662
+			},
+			"off": 139
+		},
+		{
+			"id": "field-of-triumph",
+			"name": "The Field of Triumph",
+			"ward": "sea",
+			"kind": "arena",
+			"about": "The grand stadium of gladiator fights and tournaments.",
+			"tile": "waterdeep-a5",
+			"door": {
+				"id": "field-of-triumph-door",
+				"from": {
+					"x": 4646,
+					"y": 2998
+				},
+				"to": {
+					"x": 4702,
+					"y": 2966
+				},
+				"description": "the arched gate of the Field of Triumph"
+			},
+			"arrivals": [
+				{
+					"x": 4697,
+					"y": 3021
+				},
+				{
+					"x": 4661,
+					"y": 3042
+				},
+				{
+					"x": 4733,
+					"y": 3000
+				},
+				{
+					"x": 4718,
+					"y": 3057
+				}
+			],
+			"label": {
+				"x": 4639,
+				"y": 2922,
+				"angle": -30.4
+			},
+			"city": {
+				"x": 4674,
+				"y": 17494
+			},
+			"off": 553
+		},
+		{
+			"id": "house-of-wonder",
+			"name": "The House of Wonder",
+			"ward": "sea",
+			"kind": "temple",
+			"about": "The temple of Mystra, goddess of magic.",
+			"tile": "waterdeep-b5",
+			"door": {
+				"id": "house-of-wonder-door",
+				"from": {
+					"x": 468,
+					"y": 1981
+				},
+				"to": {
+					"x": 528,
+					"y": 1959
+				},
+				"description": "the doors of the House of Wonder, temple of Mystra, stars carved on them"
+			},
+			"arrivals": [
+				{
+					"x": 514,
+					"y": 2012
+				},
+				{
+					"x": 474,
+					"y": 2027
+				},
+				{
+					"x": 553,
+					"y": 1998
+				},
+				{
+					"x": 528,
+					"y": 2052
+				}
+			],
+			"label": {
+				"x": 474,
+				"y": 1904,
+				"angle": -20.3
+			},
+			"city": {
+				"x": 7618,
+				"y": 16482
+			},
+			"off": 84
+		},
+		{
+			"id": "temple-of-beauty",
+			"name": "The Temple of Beauty",
+			"ward": "sea",
+			"kind": "temple",
+			"about": "The temple of Sune, goddess of love and beauty.",
+			"tile": "waterdeep-b2",
+			"door": {
+				"id": "temple-of-beauty-door",
+				"from": {
+					"x": 1775,
+					"y": 2674
+				},
+				"to": {
+					"x": 1773,
+					"y": 2738
+				},
+				"description": "the rose-red doors of the Temple of Beauty, temple of Sune"
+			},
+			"arrivals": [
+				{
+					"x": 1729,
+					"y": 2705
+				},
+				{
+					"x": 1730,
+					"y": 2663
+				},
+				{
+					"x": 1728,
+					"y": 2747
+				},
+				{
+					"x": 1687,
+					"y": 2704
+				}
+			],
+			"label": {
+				"x": 1844,
+				"y": 2708,
+				"angle": -88.5
+			},
+			"city": {
+				"x": 8894,
+				"y": 6334
+			},
+			"off": 115
+		},
+		{
+			"id": "blue-alley",
+			"name": "Blue Alley",
+			"ward": "sea",
+			"kind": "maze",
+			"about": "A blue-painted alley that is in truth a deadly maze of traps and tricks, with a prize at its end.",
+			"tile": "waterdeep-b4",
+			"door": {
+				"id": "blue-alley-door",
+				"from": {
+					"x": 2375,
+					"y": 1198
+				},
+				"to": {
+					"x": 2433,
+					"y": 1222
+				},
+				"description": "the narrow entrance of Blue Alley, its walls painted blue"
+			},
+			"arrivals": [
+				{
+					"x": 2386,
+					"y": 1251
+				},
+				{
+					"x": 2348,
+					"y": 1235
+				},
+				{
+					"x": 2425,
+					"y": 1268
+				},
+				{
+					"x": 2370,
+					"y": 1290
+				}
+			],
+			"label": {
+				"x": 2431,
+				"y": 1146,
+				"angle": 22.9
+			},
+			"city": {
+				"x": 9524,
+				"y": 12094
+			},
+			"off": 121
+		},
+		{
+			"id": "trollskull-tavern",
+			"name": "Trollskull Tavern",
+			"ward": "north",
+			"kind": "tavern",
+			"about": "A haunted tavern on Trollskull Alley, abandoned and being reclaimed.",
+			"tile": "waterdeep-c4",
+			"door": {
+				"id": "trollskull-tavern-door",
+				"from": {
+					"x": 4976,
+					"y": 2817
+				},
+				"to": {
+					"x": 5036,
+					"y": 2795
+				},
+				"description": "the door of Trollskull Tavern, a troll skull nailed over it"
+			},
+			"arrivals": [
+				{
+					"x": 5021,
+					"y": 2848
+				},
+				{
+					"x": 4982,
+					"y": 2863
+				},
+				{
+					"x": 5061,
+					"y": 2834
+				},
+				{
+					"x": 5035,
+					"y": 2888
+				}
+			],
+			"label": {
+				"x": 4982,
+				"y": 2740,
+				"angle": -19.8
+			},
+			"city": {
+				"x": 19246,
+				"y": 13690
+			},
+			"off": 101
+		},
+		{
+			"id": "grinning-lion",
+			"name": "The Grinning Lion",
+			"ward": "north",
+			"kind": "tavern",
+			"about": "A tavern.",
+			"tile": "waterdeep-c3",
+			"door": {
+				"id": "grinning-lion-door",
+				"from": {
+					"x": 1068,
+					"y": 3364
+				},
+				"to": {
+					"x": 1064,
+					"y": 3300
+				},
+				"description": "the door of the Grinning Lion, a grinning lion painted on its sign"
+			},
+			"arrivals": [
+				{
+					"x": 1111,
+					"y": 3329
+				},
+				{
+					"x": 1113,
+					"y": 3371
+				},
+				{
+					"x": 1108,
+					"y": 3287
+				},
+				{
+					"x": 1153,
+					"y": 3327
+				}
+			],
+			"label": {
+				"x": 996,
+				"y": 3336,
+				"angle": 86.5
+			},
+			"city": {
+				"x": 15306,
+				"y": 10588
+			},
+			"off": 216
+		},
+		{
+			"id": "misty-beard",
+			"name": "The Misty Beard",
+			"ward": "north",
+			"kind": "tavern",
+			"about": "A tavern.",
+			"tile": "waterdeep-c4",
+			"door": {
+				"id": "misty-beard-door",
+				"from": {
+					"x": 6064,
+					"y": 441
+				},
+				"to": {
+					"x": 6088,
+					"y": 499
+				},
+				"description": "the door of the Misty Beard"
+			},
+			"arrivals": [
+				{
+					"x": 6035,
+					"y": 488
+				},
+				{
+					"x": 6018,
+					"y": 449
+				},
+				{
+					"x": 6051,
+					"y": 526
+				},
+				{
+					"x": 5996,
+					"y": 504
+				}
+			],
+			"label": {
+				"x": 6140,
+				"y": 443,
+				"angle": 67.0
+			},
+			"city": {
+				"x": 20316,
+				"y": 11354
+			},
+			"off": 897
+		},
+		{
+			"id": "maidens-tears",
+			"name": "A Maiden's Tears",
+			"ward": "north",
+			"kind": "tavern",
+			"about": "A tavern.",
+			"tile": "waterdeep-c6",
+			"door": {
+				"id": "maidens-tears-door",
+				"from": {
+					"x": 2575,
+					"y": 454
+				},
+				"to": {
+					"x": 2573,
+					"y": 518
+				},
+				"description": "the door of A Maiden's Tears"
+			},
+			"arrivals": [
+				{
+					"x": 2529,
+					"y": 485
+				},
+				{
+					"x": 2530,
+					"y": 443
+				},
+				{
+					"x": 2528,
+					"y": 527
+				},
+				{
+					"x": 2487,
+					"y": 483
+				}
+			],
+			"label": {
+				"x": 2644,
+				"y": 488,
+				"angle": -88.2
+			},
+			"city": {
+				"x": 16814,
+				"y": 18626
+			},
+			"off": 226
+		},
+		{
+			"id": "lady-monsters-menagerie",
+			"name": "Lady Monster's Menagerie",
+			"ward": "north",
+			"kind": "shop",
+			"about": "Exotic creatures and monster parts for sale.",
+			"tile": "waterdeep-c6",
+			"door": {
+				"id": "lady-monsters-menagerie-door",
+				"from": {
+					"x": 5683,
+					"y": 1917
+				},
+				"to": {
+					"x": 5621,
+					"y": 1899
+				},
+				"description": "the door of Lady Monster's Menagerie, growls behind it"
+			},
+			"arrivals": [
+				{
+					"x": 5664,
+					"y": 1865
+				},
+				{
+					"x": 5705,
+					"y": 1876
+				},
+				{
+					"x": 5624,
+					"y": 1853
+				},
+				{
+					"x": 5676,
+					"y": 1824
+				}
+			],
+			"label": {
+				"x": 5633,
+				"y": 1975,
+				"angle": 15.9
+			},
+			"city": {
+				"x": 19892,
+				"y": 20048
+			},
+			"off": 118
+		},
+		{
+			"id": "book-wyrms-treasure",
+			"name": "Book Wyrm's Treasure",
+			"ward": "north",
+			"kind": "shop",
+			"about": "A bookshop.",
+			"tile": "waterdeep-b5",
+			"door": {
+				"id": "book-wyrms-treasure-door",
+				"from": {
+					"x": 6931,
+					"y": 719
+				},
+				"to": {
+					"x": 6877,
+					"y": 753
+				},
+				"description": "the door of Book Wyrm's Treasure, a dragon curled round a book on its sign"
+			},
+			"arrivals": [
+				{
+					"x": 6880,
+					"y": 698
+				},
+				{
+					"x": 6916,
+					"y": 676
+				},
+				{
+					"x": 6845,
+					"y": 720
+				},
+				{
+					"x": 6858,
+					"y": 662
+				}
+			],
+			"label": {
+				"x": 6941,
+				"y": 796,
+				"angle": -31.6
+			},
+			"city": {
+				"x": 14024,
+				"y": 15248
+			},
+			"off": 54
+		},
+		{
+			"id": "steam-and-steel",
+			"name": "Steam and Steel",
+			"ward": "north",
+			"kind": "shop",
+			"about": "A smithy.",
+			"tile": "waterdeep-d5",
+			"door": {
+				"id": "steam-and-steel-door",
+				"from": {
+					"x": 1087,
+					"y": 1474
+				},
+				"to": {
+					"x": 1089,
+					"y": 1410
+				},
+				"description": "the door of Steam and Steel, the sound of hammers behind it"
+			},
+			"arrivals": [
+				{
+					"x": 1133,
+					"y": 1443
+				},
+				{
+					"x": 1132,
+					"y": 1485
+				},
+				{
+					"x": 1134,
+					"y": 1401
+				},
+				{
+					"x": 1175,
+					"y": 1444
+				}
+			],
+			"label": {
+				"x": 1018,
+				"y": 1441,
+				"angle": -88.9
+			},
+			"city": {
+				"x": 22448,
+				"y": 15954
+			},
+			"off": 66
+		},
+		{
+			"id": "holyhands-house",
+			"name": "Holyhands House",
+			"ward": "north",
+			"kind": "temple",
+			"about": "A temple open to all the gods.",
+			"tile": "waterdeep-c3",
+			"door": {
+				"id": "holyhands-house-door",
+				"from": {
+					"x": 4077,
+					"y": 2308
+				},
+				"to": {
+					"x": 4027,
+					"y": 2268
+				},
+				"description": "the doors of Holyhands House"
+			},
+			"arrivals": [
+				{
+					"x": 4080,
+					"y": 2252
+				},
+				{
+					"x": 4113,
+					"y": 2278
+				},
+				{
+					"x": 4046,
+					"y": 2227
+				},
+				{
+					"x": 4105,
+					"y": 2219
+				}
+			],
+			"label": {
+				"x": 4009,
+				"y": 2343,
+				"angle": 37.9
+			},
+			"city": {
+				"x": 18292,
+				"y": 9544
+			},
+			"off": 122
+		},
+		{
+			"id": "hospice-of-st-laupsenn",
+			"name": "The Hospice of St. Laupsenn",
+			"ward": "north",
+			"kind": "temple",
+			"about": "A hospice of Ilmater, god of endurance, where the sick and hurt are tended.",
+			"tile": "waterdeep-c7",
+			"door": {
+				"id": "hospice-of-st-laupsenn-door",
+				"from": {
+					"x": 6335,
+					"y": 242
+				},
+				"to": {
+					"x": 6389,
+					"y": 206
+				},
+				"description": "the door of the Hospice of St. Laupsenn, bound hands carved above it"
+			},
+			"arrivals": [
+				{
+					"x": 6387,
+					"y": 261
+				},
+				{
+					"x": 6352,
+					"y": 285
+				},
+				{
+					"x": 6422,
+					"y": 238
+				},
+				{
+					"x": 6410,
+					"y": 296
+				}
+			],
+			"label": {
+				"x": 6323,
+				"y": 166,
+				"angle": -33.7
+			},
+			"city": {
+				"x": 20602,
+				"y": 21992
+			},
+			"off": 198
+		},
+		{
+			"id": "cassalanter-villa",
+			"name": "The Cassalanter Villa",
+			"ward": "north",
+			"kind": "villa",
+			"about": "The villa of the noble Cassalanter family.",
+			"tile": "waterdeep-c6",
+			"door": {
+				"id": "cassalanter-villa-door",
+				"from": {
+					"x": 3414,
+					"y": 2670
+				},
+				"to": {
+					"x": 3466,
+					"y": 2634
+				},
+				"description": "the gate of the Cassalanter Villa, the family crest on it"
+			},
+			"arrivals": [
+				{
+					"x": 3466,
+					"y": 2689
+				},
+				{
+					"x": 3432,
+					"y": 2713
+				},
+				{
+					"x": 3500,
+					"y": 2664
+				},
+				{
+					"x": 3490,
+					"y": 2723
+				}
+			],
+			"label": {
+				"x": 3400,
+				"y": 2595,
+				"angle": -35.3
+			},
+			"city": {
+				"x": 17680,
+				"y": 20792
+			},
+			"off": 80
+		},
+		{
+			"id": "dripping-dagger",
+			"name": "The Inn of the Dripping Dagger",
+			"ward": "trades",
+			"kind": "inn",
+			"about": "An inn.",
+			"tile": "waterdeep-c7",
+			"door": {
+				"id": "dripping-dagger-door",
+				"from": {
+					"x": 3450,
+					"y": 2187
+				},
+				"to": {
+					"x": 3390,
+					"y": 2209
+				},
+				"description": "the door of the Inn of the Dripping Dagger, a bloody dagger on its sign"
+			},
+			"arrivals": [
+				{
+					"x": 3405,
+					"y": 2156
+				},
+				{
+					"x": 3444,
+					"y": 2141
+				},
+				{
+					"x": 3365,
+					"y": 2170
+				},
+				{
+					"x": 3390,
+					"y": 2116
+				}
+			],
+			"label": {
+				"x": 3444,
+				"y": 2264,
+				"angle": -19.9
+			},
+			"city": {
+				"x": 17660,
+				"y": 23966
+			},
+			"off": 69
+		},
+		{
+			"id": "felzouns-folly",
+			"name": "Felzoun's Folly",
+			"ward": "trades",
+			"kind": "tavern",
+			"about": "A tavern.",
+			"tile": "waterdeep-c8",
+			"door": {
+				"id": "felzouns-folly-door",
+				"from": {
+					"x": 4205,
+					"y": 3372
+				},
+				"to": {
+					"x": 4247,
+					"y": 3324
+				},
+				"description": "the door of Felzoun's Folly"
+			},
+			"arrivals": [
+				{
+					"x": 4260,
+					"y": 3378
+				},
+				{
+					"x": 4231,
+					"y": 3409
+				},
+				{
+					"x": 4288,
+					"y": 3347
+				},
+				{
+					"x": 4291,
+					"y": 3406
+				}
+			],
+			"label": {
+				"x": 4174,
+				"y": 3301,
+				"angle": -48.1
+			},
+			"city": {
+				"x": 18466,
+				"y": 28744
+			},
+			"off": 87
+		},
+		{
+			"id": "bowels-of-the-earth",
+			"name": "The Bowels of the Earth",
+			"ward": "trades",
+			"kind": "tavern",
+			"about": "A cellar tavern where mercenaries meet.",
+			"tile": "waterdeep-c10",
+			"door": {
+				"id": "bowels-of-the-earth-door",
+				"from": {
+					"x": 5722,
+					"y": 496
+				},
+				"to": {
+					"x": 5730,
+					"y": 432
+				},
+				"description": "the steps down to the Bowels of the Earth"
+			},
+			"arrivals": [
+				{
+					"x": 5771,
+					"y": 469
+				},
+				{
+					"x": 5766,
+					"y": 511
+				},
+				{
+					"x": 5775,
+					"y": 427
+				},
+				{
+					"x": 5812,
+					"y": 474
+				}
+			],
+			"label": {
+				"x": 5656,
+				"y": 456,
+				"angle": -83.6
+			},
+			"city": {
+				"x": 19966,
+				"y": 33116
+			},
+			"off": 91
+		},
+		{
+			"id": "unicorns-horn",
+			"name": "The Unicorn's Horn",
+			"ward": "trades",
+			"kind": "inn",
+			"about": "A luxury inn.",
+			"tile": "waterdeep-c10",
+			"door": {
+				"id": "unicorns-horn-door",
+				"from": {
+					"x": 3418,
+					"y": 1683
+				},
+				"to": {
+					"x": 3374,
+					"y": 1729
+				},
+				"description": "the carved door of the Unicorn's Horn, a silver horn on its sign"
+			},
+			"arrivals": [
+				{
+					"x": 3363,
+					"y": 1675
+				},
+				{
+					"x": 3392,
+					"y": 1645
+				},
+				{
+					"x": 3334,
+					"y": 1705
+				},
+				{
+					"x": 3333,
+					"y": 1646
+				}
+			],
+			"label": {
+				"x": 3447,
+				"y": 1754,
+				"angle": -46.4
+			},
+			"city": {
+				"x": 17636,
+				"y": 34358
+			},
+			"off": 55
+		},
+		{
+			"id": "grey-serpent",
+			"name": "The Grey Serpent",
+			"ward": "trades",
+			"kind": "tavern",
+			"about": "A tavern.",
+			"tile": "waterdeep-d10",
+			"door": {
+				"id": "grey-serpent-door",
+				"from": {
+					"x": 1101,
+					"y": 1484
+				},
+				"to": {
+					"x": 1079,
+					"y": 1424
+				},
+				"description": "the door of the Grey Serpent, a grey snake coiled on its sign"
+			},
+			"arrivals": [
+				{
+					"x": 1132,
+					"y": 1438
+				},
+				{
+					"x": 1147,
+					"y": 1478
+				},
+				{
+					"x": 1118,
+					"y": 1399
+				},
+				{
+					"x": 1172,
+					"y": 1424
+				}
+			],
+			"label": {
+				"x": 1024,
+				"y": 1478,
+				"angle": 69.6
+			},
+			"city": {
+				"x": 22450,
+				"y": 34106
+			},
+			"off": 117
+		},
+		{
+			"id": "aurora-trades",
+			"name": "Aurora's Realms Shop",
+			"ward": "trades",
+			"kind": "shop",
+			"about": "A shop of Aurora's Realms on the High Road.",
+			"tile": "waterdeep-c8",
+			"door": {
+				"id": "aurora-trades-door",
+				"from": {
+					"x": 2698,
+					"y": 892
+				},
+				"to": {
+					"x": 2694,
+					"y": 828
+				},
+				"description": "the door of Aurora's Realms Shop on the High Road"
+			},
+			"arrivals": [
+				{
+					"x": 2741,
+					"y": 857
+				},
+				{
+					"x": 2744,
+					"y": 898
+				},
+				{
+					"x": 2738,
+					"y": 815
+				},
+				{
+					"x": 2783,
+					"y": 853
+				}
+			],
+			"label": {
+				"x": 2626,
+				"y": 865,
+				"angle": 85.6
+			},
+			"city": {
+				"x": 16936,
+				"y": 26256
+			},
+			"off": 146
+		},
+		{
+			"id": "house-of-fine-carvers",
+			"name": "The House of the Fine Carvers",
+			"ward": "trades",
+			"kind": "guild",
+			"about": "The hall of the carvers' guild.",
+			"tile": "waterdeep-c9",
+			"door": {
+				"id": "house-of-fine-carvers-door",
+				"from": {
+					"x": 4563,
+					"y": 2267
+				},
+				"to": {
+					"x": 4621,
+					"y": 2241
+				},
+				"description": "the carved doors of the House of the Fine Carvers"
+			},
+			"arrivals": [
+				{
+					"x": 4611,
+					"y": 2295
+				},
+				{
+					"x": 4573,
+					"y": 2312
+				},
+				{
+					"x": 4649,
+					"y": 2277
+				},
+				{
+					"x": 4628,
+					"y": 2333
+				}
+			],
+			"label": {
+				"x": 4563,
+				"y": 2190,
+				"angle": -24.6
+			},
+			"city": {
+				"x": 18832,
+				"y": 31278
+			},
+			"off": 84
+		},
+		{
+			"id": "the-plinth",
+			"name": "The Plinth",
+			"ward": "trades",
+			"kind": "temple",
+			"about": "A towering temple open to all the faiths.",
+			"tile": "waterdeep-c10",
+			"door": {
+				"id": "the-plinth-door",
+				"from": {
+					"x": 6853,
+					"y": 1800
+				},
+				"to": {
+					"x": 6859,
+					"y": 1864
+				},
+				"description": "the doors of the Plinth, its tower rising above"
+			},
+			"arrivals": [
+				{
+					"x": 6811,
+					"y": 1836
+				},
+				{
+					"x": 6807,
+					"y": 1795
+				},
+				{
+					"x": 6815,
+					"y": 1878
+				},
+				{
+					"x": 6769,
+					"y": 1841
+				}
+			],
+			"label": {
+				"x": 6926,
+				"y": 1825,
+				"angle": 84.3
+			},
+			"city": {
+				"x": 21096,
+				"y": 34484
+			},
+			"off": 134
+		},
+		{
+			"id": "jade-dancer",
+			"name": "The Jade Dancer",
+			"ward": "southern",
+			"kind": "tavern",
+			"about": "A tavern and festhall with a magical statue that dances.",
+			"tile": "waterdeep-d11",
+			"door": {
+				"id": "jade-dancer-door",
+				"from": {
+					"x": 343,
+					"y": 3049
+				},
+				"to": {
+					"x": 369,
+					"y": 3107
+				},
+				"description": "the door of the Jade Dancer"
+			},
+			"arrivals": [
+				{
+					"x": 315,
+					"y": 3097
+				},
+				{
+					"x": 298,
+					"y": 3059
+				},
+				{
+					"x": 333,
+					"y": 3135
+				},
+				{
+					"x": 277,
+					"y": 3114
+				}
+			],
+			"label": {
+				"x": 420,
+				"y": 3049,
+				"angle": 65.4
+			},
+			"city": {
+				"x": 21716,
+				"y": 39358
+			},
+			"off": 196
+		},
+		{
+			"id": "full-cup",
+			"name": "The Full Cup",
+			"ward": "southern",
+			"kind": "tavern",
+			"about": "A rowdy haulers' tavern.",
+			"tile": "waterdeep-d12",
+			"door": {
+				"id": "full-cup-door",
+				"from": {
+					"x": 1716,
+					"y": 2512
+				},
+				"to": {
+					"x": 1776,
+					"y": 2492
+				},
+				"description": "the door of the Full Cup"
+			},
+			"arrivals": [
+				{
+					"x": 1760,
+					"y": 2545
+				},
+				{
+					"x": 1720,
+					"y": 2558
+				},
+				{
+					"x": 1800,
+					"y": 2531
+				},
+				{
+					"x": 1774,
+					"y": 2585
+				}
+			],
+			"label": {
+				"x": 1724,
+				"y": 2436,
+				"angle": -18.4
+			},
+			"city": {
+				"x": 23106,
+				"y": 42410
+			},
+			"off": 95
+		},
+		{
+			"id": "spouting-fish",
+			"name": "The Spouting Fish",
+			"ward": "southern",
+			"kind": "tavern",
+			"about": "A tavern.",
+			"tile": "waterdeep-d13",
+			"door": {
+				"id": "spouting-fish-door",
+				"from": {
+					"x": 624,
+					"y": 1080
+				},
+				"to": {
+					"x": 560,
+					"y": 1072
+				},
+				"description": "the door of the Spouting Fish, a carved fish spouting over it"
+			},
+			"arrivals": [
+				{
+					"x": 598,
+					"y": 1031
+				},
+				{
+					"x": 640,
+					"y": 1037
+				},
+				{
+					"x": 556,
+					"y": 1026
+				},
+				{
+					"x": 603,
+					"y": 990
+				}
+			],
+			"label": {
+				"x": 583,
+				"y": 1145,
+				"angle": 7.6
+			},
+			"city": {
+				"x": 21952,
+				"y": 44612
+			},
+			"off": 194
+		},
+		{
+			"id": "swords-rest",
+			"name": "The Sword's Rest",
+			"ward": "southern",
+			"kind": "inn",
+			"about": "An inn.",
+			"tile": "waterdeep-d13",
+			"door": {
+				"id": "swords-rest-door",
+				"from": {
+					"x": 2177,
+					"y": 3307
+				},
+				"to": {
+					"x": 2211,
+					"y": 3361
+				},
+				"description": "the door of the Sword's Rest"
+			},
+			"arrivals": [
+				{
+					"x": 2156,
+					"y": 3358
+				},
+				{
+					"x": 2134,
+					"y": 3323
+				},
+				{
+					"x": 2178,
+					"y": 3394
+				},
+				{
+					"x": 2120,
+					"y": 3381
+				}
+			],
+			"label": {
+				"x": 2253,
+				"y": 3297,
+				"angle": 57.7
+			},
+			"city": {
+				"x": 23554,
+				"y": 46870
+			},
+			"off": 84
+		},
+		{
+			"id": "bellisters-hand",
+			"name": "Bellister's Hand",
+			"ward": "southern",
+			"kind": "shop",
+			"about": "A shop.",
+			"tile": "waterdeep-c12",
+			"door": {
+				"id": "bellisters-hand-door",
+				"from": {
+					"x": 6691,
+					"y": 1824
+				},
+				"to": {
+					"x": 6689,
+					"y": 1760
+				},
+				"description": "the door of Bellister's Hand"
+			},
+			"arrivals": [
+				{
+					"x": 6735,
+					"y": 1790
+				},
+				{
+					"x": 6737,
+					"y": 1832
+				},
+				{
+					"x": 6733,
+					"y": 1748
+				},
+				{
+					"x": 6777,
+					"y": 1789
+				}
+			],
+			"label": {
+				"x": 6620,
+				"y": 1795,
+				"angle": 87.8
+			},
+			"city": {
+				"x": 20930,
+				"y": 41700
+			},
+			"off": 288
+		},
+		{
+			"id": "blushing-mermaid",
+			"name": "The Blushing Mermaid",
+			"ward": "dock",
+			"kind": "tavern",
+			"about": "A notorious inn and festhall.",
+			"tile": "waterdeep-c12",
+			"door": {
+				"id": "blushing-mermaid-door",
+				"from": {
+					"x": 773,
+					"y": 1075
+				},
+				"to": {
+					"x": 835,
+					"y": 1093
+				},
+				"description": "the door of the Blushing Mermaid, a mermaid painted on its sign"
+			},
+			"arrivals": [
+				{
+					"x": 791,
+					"y": 1127
+				},
+				{
+					"x": 751,
+					"y": 1115
+				},
+				{
+					"x": 831,
+					"y": 1139
+				},
+				{
+					"x": 779,
+					"y": 1167
+				}
+			],
+			"label": {
+				"x": 824,
+				"y": 1017,
+				"angle": 16.9
+			},
+			"city": {
+				"x": 15044,
+				"y": 40992
+			},
+			"off": 247
+		},
+		{
+			"id": "skewered-serpent",
+			"name": "The Skewered Serpent",
+			"ward": "dock",
+			"kind": "tavern",
+			"about": "A tavern.",
+			"tile": "waterdeep-b11",
+			"door": {
+				"id": "skewered-serpent-door",
+				"from": {
+					"x": 4826,
+					"y": 2099
+				},
+				"to": {
+					"x": 4770,
+					"y": 2069
+				},
+				"description": "the door of the Skewered Serpent"
+			},
+			"arrivals": [
+				{
+					"x": 4820,
+					"y": 2045
+				},
+				{
+					"x": 4857,
+					"y": 2065
+				},
+				{
+					"x": 4783,
+					"y": 2024
+				},
+				{
+					"x": 4840,
+					"y": 2008
+				}
+			],
+			"label": {
+				"x": 4764,
+				"y": 2145,
+				"angle": 28.9
+			},
+			"city": {
+				"x": 11918,
+				"y": 38364
+			},
+			"off": 90
+		},
+		{
+			"id": "bloody-fist",
+			"name": "The Bloody Fist",
+			"ward": "dock",
+			"kind": "tavern",
+			"about": "A tavern.",
+			"tile": "waterdeep-c13",
+			"door": {
+				"id": "bloody-fist-door",
+				"from": {
+					"x": 3257,
+					"y": 575
+				},
+				"to": {
+					"x": 3291,
+					"y": 521
+				},
+				"description": "the door of the Bloody Fist, a red fist on its sign"
+			},
+			"arrivals": [
+				{
+					"x": 3312,
+					"y": 572
+				},
+				{
+					"x": 3290,
+					"y": 607
+				},
+				{
+					"x": 3334,
+					"y": 536
+				},
+				{
+					"x": 3348,
+					"y": 594
+				}
+			],
+			"label": {
+				"x": 3214,
+				"y": 511,
+				"angle": -58.3
+			},
+			"city": {
+				"x": 17514,
+				"y": 44084
+			},
+			"off": 120
+		},
+		{
+			"id": "hanged-man",
+			"name": "The Hanged Man",
+			"ward": "dock",
+			"kind": "tavern",
+			"about": "A tavern.",
+			"tile": "waterdeep-b11",
+			"door": {
+				"id": "hanged-man-door",
+				"from": {
+					"x": 2050,
+					"y": 1607
+				},
+				"to": {
+					"x": 2090,
+					"y": 1657
+				},
+				"description": "the door of the Hanged Man, a noose hanging from its sign"
+			},
+			"arrivals": [
+				{
+					"x": 2035,
+					"y": 1660
+				},
+				{
+					"x": 2009,
+					"y": 1628
+				},
+				{
+					"x": 2061,
+					"y": 1693
+				},
+				{
+					"x": 2002,
+					"y": 1687
+				}
+			],
+			"label": {
+				"x": 2124,
+				"y": 1588,
+				"angle": 51.0
+			},
+			"city": {
+				"x": 9190,
+				"y": 37912
+			},
+			"off": 89
+		},
+		{
+			"id": "muleskull-tavern",
+			"name": "Muleskull Tavern",
+			"ward": "dock",
+			"kind": "tavern",
+			"about": "A tavern, home of the Dungsweepers' Guild.",
+			"tile": "waterdeep-c11",
+			"door": {
+				"id": "muleskull-tavern-door",
+				"from": {
+					"x": 4491,
+					"y": 3081
+				},
+				"to": {
+					"x": 4477,
+					"y": 3019
+				},
+				"description": "the door of Muleskull Tavern, a mule skull over it"
+			},
+			"arrivals": [
+				{
+					"x": 4528,
+					"y": 3040
+				},
+				{
+					"x": 4537,
+					"y": 3081
+				},
+				{
+					"x": 4519,
+					"y": 2999
+				},
+				{
+					"x": 4569,
+					"y": 3031
+				}
+			],
+			"label": {
+				"x": 4416,
+				"y": 3065,
+				"angle": 77.2
+			},
+			"city": {
+				"x": 18724,
+				"y": 39330
+			},
+			"off": 349
+		},
+		{
+			"id": "xoblob-shop",
+			"name": "The Xoblob Shop",
+			"ward": "dock",
+			"kind": "shop",
+			"about": "A purple curiosity shop.",
+			"tile": "waterdeep-b11",
+			"door": {
+				"id": "xoblob-shop-door",
+				"from": {
+					"x": 6318,
+					"y": 604
+				},
+				"to": {
+					"x": 6322,
+					"y": 540
+				},
+				"description": "the purple door of the Xoblob Shop"
+			},
+			"arrivals": [
+				{
+					"x": 6365,
+					"y": 575
+				},
+				{
+					"x": 6362,
+					"y": 617
+				},
+				{
+					"x": 6368,
+					"y": 533
+				},
+				{
+					"x": 6407,
+					"y": 578
+				}
+			],
+			"label": {
+				"x": 6250,
+				"y": 567,
+				"angle": -86.2
+			},
+			"city": {
+				"x": 13440,
+				"y": 36852
+			},
+			"off": 168
+		},
+		{
+			"id": "felhaurs-fine-fish",
+			"name": "Felhaur's Fine Fish",
+			"ward": "dock",
+			"kind": "shop",
+			"about": "A fishmonger.",
+			"tile": "waterdeep-b12",
+			"door": {
+				"id": "felhaurs-fine-fish-door",
+				"from": {
+					"x": 6442,
+					"y": 1417
+				},
+				"to": {
+					"x": 6466,
+					"y": 1359
+				},
+				"description": "the door of Felhaur's Fine Fish, reeking of the catch"
+			},
+			"arrivals": [
+				{
+					"x": 6495,
+					"y": 1406
+				},
+				{
+					"x": 6479,
+					"y": 1444
+				},
+				{
+					"x": 6512,
+					"y": 1367
+				},
+				{
+					"x": 6534,
+					"y": 1422
+				}
+			],
+			"label": {
+				"x": 6390,
+				"y": 1361,
+				"angle": -67.1
+			},
+			"city": {
+				"x": 13574,
+				"y": 41296
+			},
+			"off": 305
+		},
+		{
+			"id": "shipwrights-house",
+			"name": "The Shipwrights' House",
+			"ward": "dock",
+			"kind": "guild",
+			"about": "The hall of the shipwrights' guild.",
+			"tile": "waterdeep-b11",
+			"door": {
+				"id": "shipwrights-house-door",
+				"from": {
+					"x": 1306,
+					"y": 2788
+				},
+				"to": {
+					"x": 1310,
+					"y": 2852
+				},
+				"description": "the door of the Shipwrights' House"
+			},
+			"arrivals": [
+				{
+					"x": 1263,
+					"y": 2823
+				},
+				{
+					"x": 1260,
+					"y": 2781
+				},
+				{
+					"x": 1266,
+					"y": 2865
+				},
+				{
+					"x": 1221,
+					"y": 2826
+				}
+			],
+			"label": {
+				"x": 1378,
+				"y": 2815,
+				"angle": 86.2
+			},
+			"city": {
+				"x": 8428,
+				"y": 39100
+			},
+			"off": 104
+		},
+		{
+			"id": "shippers-hall",
+			"name": "Shippers' Hall",
+			"ward": "dock",
+			"kind": "guild",
+			"about": "The hall of the shippers' guild.",
+			"tile": "waterdeep-c11",
+			"door": {
+				"id": "shippers-hall-door",
+				"from": {
+					"x": 1554,
+					"y": 1419
+				},
+				"to": {
+					"x": 1570,
+					"y": 1481
+				},
+				"description": "the door of Shippers' Hall"
+			},
+			"arrivals": [
+				{
+					"x": 1518,
+					"y": 1461
+				},
+				{
+					"x": 1508,
+					"y": 1420
+				},
+				{
+					"x": 1529,
+					"y": 1502
+				},
+				{
+					"x": 1478,
+					"y": 1472
+				}
+			],
+			"label": {
+				"x": 1630,
+				"y": 1433,
+				"angle": 75.7
+			},
+			"city": {
+				"x": 15802,
+				"y": 37730
+			},
+			"off": 237
+		},
+		{
+			"id": "three-pearls",
+			"name": "The Three Pearls",
+			"ward": "dock",
+			"kind": "tavern",
+			"about": "A nightclub.",
+			"tile": "waterdeep-c13",
+			"door": {
+				"id": "three-pearls-door",
+				"from": {
+					"x": 5016,
+					"y": 2007
+				},
+				"to": {
+					"x": 4984,
+					"y": 2061
+				},
+				"description": "the door of the Three Pearls, three pearls painted on it"
+			},
+			"arrivals": [
+				{
+					"x": 4961,
+					"y": 2011
+				},
+				{
+					"x": 4983,
+					"y": 1975
+				},
+				{
+					"x": 4940,
+					"y": 2047
+				},
+				{
+					"x": 4925,
+					"y": 1989
+				}
+			],
+			"label": {
+				"x": 5060,
+				"y": 2070,
+				"angle": -59.2
+			},
+			"city": {
+				"x": 19240,
+				"y": 45570
+			},
+			"off": 50
+		},
+		{
+			"id": "lords-respite",
+			"name": "Lord's Respite",
+			"ward": "dead",
+			"kind": "crypt",
+			"about": "A tomb of the Lords of Waterdeep.",
+			"tile": "waterdeep-d8",
+			"door": {
+				"id": "lords-respite-door",
+				"from": {
+					"x": 467,
+					"y": 399
+				},
+				"to": {
+					"x": 501,
+					"y": 345
+				},
+				"description": "the bronze door of Lord's Respite"
+			},
+			"arrivals": [
+				{
+					"x": 522,
+					"y": 395
+				},
+				{
+					"x": 500,
+					"y": 431
+				},
+				{
+					"x": 544,
+					"y": 360
+				},
+				{
+					"x": 558,
+					"y": 417
+				}
+			],
+			"label": {
+				"x": 424,
+				"y": 335,
+				"angle": -58.6
+			},
+			"city": {
+				"x": 21844,
+				"y": 25768
+			},
+			"off": 296
+		},
+		{
+			"id": "cassalanter-crypt",
+			"name": "The Cassalanter Crypt",
+			"ward": "dead",
+			"kind": "crypt",
+			"about": "The mausoleum of the Cassalanter family, its crypts in a space of their own beyond the door.",
+			"tile": "waterdeep-c8",
+			"door": {
+				"id": "cassalanter-crypt-door",
+				"from": {
+					"x": 6649,
+					"y": 2551
+				},
+				"to": {
+					"x": 6635,
+					"y": 2613
+				},
+				"description": "the door of the Cassalanter mausoleum, the family crest over it"
+			},
+			"arrivals": [
+				{
+					"x": 6598,
+					"y": 2572
+				},
+				{
+					"x": 6607,
+					"y": 2531
+				},
+				{
+					"x": 6589,
+					"y": 2613
+				},
+				{
+					"x": 6557,
+					"y": 2563
+				}
+			],
+			"label": {
+				"x": 6710,
+				"y": 2597,
+				"angle": -77.3
+			},
+			"city": {
+				"x": 20882,
+				"y": 27978
+			},
+			"off": 826
+		},
+		{
+			"id": "brandath-crypt",
+			"name": "The Brandath Crypt",
+			"ward": "dead",
+			"kind": "crypt",
+			"about": "The mausoleum of the Brandath family, its crypts in a space of their own beyond the door.",
+			"tile": "waterdeep-d9",
+			"door": {
+				"id": "brandath-crypt-door",
+				"from": {
+					"x": 1030,
+					"y": 1562
+				},
+				"to": {
+					"x": 1090,
+					"y": 1582
+				},
+				"description": "the door of the Brandath mausoleum"
+			},
+			"arrivals": [
+				{
+					"x": 1046,
+					"y": 1615
+				},
+				{
+					"x": 1006,
+					"y": 1601
+				},
+				{
+					"x": 1086,
+					"y": 1628
+				},
+				{
+					"x": 1032,
+					"y": 1655
+				}
+			],
+			"label": {
+				"x": 1082,
+				"y": 1506,
+				"angle": 18.4
+			},
+			"city": {
+				"x": 22420,
+				"y": 30596
+			},
+			"off": 428
+		},
+		{
+			"id": "endshift-tavern",
+			"name": "The Endshift Tavern",
+			"ward": "field",
+			"kind": "tavern",
+			"about": "A rough tavern where off-duty guards drink cheap ale.",
+			"tile": "waterdeep-c2",
+			"door": {
+				"id": "endshift-tavern-door",
+				"from": {
+					"x": 4570,
+					"y": 1316
+				},
+				"to": {
+					"x": 4506,
+					"y": 1316
+				},
+				"description": "the door of the Endshift Tavern"
+			},
+			"arrivals": [
+				{
+					"x": 4538,
+					"y": 1271
+				},
+				{
+					"x": 4580,
+					"y": 1271
+				},
+				{
+					"x": 4496,
+					"y": 1271
+				},
+				{
+					"x": 4538,
+					"y": 1229
+				}
+			],
+			"label": {
+				"x": 4538,
+				"y": 1386,
+				"angle": 0.0
+			},
+			"city": {
+				"x": 18778,
+				"y": 4944
+			},
+			"off": 757
+		},
+		{
+			"id": "butchers-slaughterhouse",
+			"name": "The Slaughterhouse",
+			"ward": "field",
+			"kind": "guild",
+			"about": "A slaughterhouse of the Guild of Butchers, with its smokehouse and tannery.",
+			"tile": "waterdeep-d2",
+			"door": {
+				"id": "butchers-slaughterhouse-door",
+				"from": {
+					"x": 320,
+					"y": 3314
+				},
+				"to": {
+					"x": 288,
+					"y": 3258
+				},
+				"description": "the wide door of the slaughterhouse, reeking of blood"
+			},
+			"arrivals": [
+				{
+					"x": 343,
+					"y": 3263
+				},
+				{
+					"x": 364,
+					"y": 3300
+				},
+				{
+					"x": 322,
+					"y": 3227
+				},
+				{
+					"x": 379,
+					"y": 3242
+				}
+			],
+			"label": {
+				"x": 243,
+				"y": 3321,
+				"angle": 60.0
+			},
+			"city": {
+				"x": 21664,
+				"y": 6914
+			},
+			"off": 293
+		},
+		{
+			"id": "drunken-calf",
+			"name": "The Drunken Calf",
+			"ward": "southern",
+			"kind": "inn",
+			"about": "An inn of the Southern Ward, with an old crypt under its cellar. Where a new game starts, at its door.",
+			"tile": "waterdeep-d13",
+			"level": "crypt",
+			"door": {
+				"id": "drunken-calf-door",
+				"from": {
+					"x": 1814,
+					"y": 2858
+				},
+				"to": {
+					"x": 1806,
+					"y": 2794
+				},
+				"description": "the front door of the Drunken Calf, a calf with a tankard painted on its sign"
+			},
+			"arrivals": [
+				{
+					"x": 1855,
+					"y": 2820
+				},
+				{
+					"x": 1860,
+					"y": 2862
+				},
+				{
+					"x": 1850,
+					"y": 2779
+				},
+				{
+					"x": 1896,
+					"y": 2815
+				}
+			],
+			"label": {
+				"x": 1741,
+				"y": 2835,
+				"angle": 83.0
+			},
+			"city": {
+				"x": 23170,
+				"y": 46362
+			},
+			"off": 213
+		}
+	]
+}

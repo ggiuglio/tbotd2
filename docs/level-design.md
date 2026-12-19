@@ -39,5 +39,61 @@ page is reloaded.
 - For the way back, give the level `arrivals` from the other one: spots in front of the door that leads
   there, used instead of `partyStart` when the party comes from it.
 
-Example: the street has the inn's door leading to the crypt and the manor's to the experiment; each has
-a front door leading back, and the party arrives in the street in front of the house it left.
+Example: the street has the manor's door leading to the experiment, whose front door leads back, and the
+party arrives in the street in front of the manor. The Drunken Calf, in Waterdeep, does the same for the crypt.
+
+## Waterdeep
+
+`waterdeep-a1` (north-west) to `waterdeep-d16` (south-east) are the city cut into 4 × 16 levels of 7120 × 3628 px,
+traced from a picture of the map of Waterdeep rather than drawn by hand. Do not edit the tiles: change the tracer and
+run it again.
+
+    python3 scripts/waterdeep/labels.py scripts/waterdeep/waterdeep.jpg # the names on the map: macOS text recognition
+    python3 scripts/waterdeep/trace.py scripts/waterdeep/waterdeep.jpg # needs numpy, opencv-python-headless, shapely
+    node scripts/waterdeep/draw.mjs                             # the pencil backgrounds, from what trace.py left
+
+The picture is kept as scripts/waterdeep/waterdeep.jpg.
+
+src/lib/mocks/levels/waterdeep/wards.json holds the wards (neighbourhoods) of the city: for each, a short description
+of what it is like, its border, and the tiles it covers (`tileWards` lists the wards on each tile, largest first). It also
+holds the landmarks: the Walking Statues, squares and courts, the gates and what lies outside the walls, each with its
+ward and tile. The borders are approximate, read by hand off the map: change them in scripts/waterdeep/wards.py and run
+it again. Nothing uses it yet.
+
+labels.py only needs running again when the picture changes; its result, scripts/waterdeep/labels.json, is kept.
+Names it reads wrong are put right in its FIXES.
+
+- Light ground in the picture is open, roofs, trees and the sea are walls. The whole city is traced at once and then
+  cut, so a street leaving one tile meets the same street in the next.
+- The lettering of the names is wiped off before tracing, and each name is written back in the background at the same
+  place and angle, in the middle of its street. The minimap shows them too when zoomed in.
+- Blocks are traced with straight fronts, and drawn as a row of houses along each front, each with its roof, and a
+  yard behind.
+- Every street is widened by a little: as drawn, most are too narrow to walk down. Gaps too narrow for a character
+  (and for the 10 px grid of pathfinding) are closed.
+- Where open ground crosses the edge between two tiles, each side gets a way on: a door with `passage` and `leadsTo`,
+  stretched along the edge. Arriving through one, the party stands on the spots the other tile has under that way's
+  id in `arrivals` (see `?via=` in the page URL).
+- Some things the picture does not say are written in the tracer by hand: the roads through the gates, and where
+  the names of the wards are lettered over the roofs.
+- Tiles that are only sea are left out. A few parts are not reachable from the city on foot: Deepwater Isle,
+  Stormhaven, the cliff tops west of the Castle Ward and some of the piers.
+
+### Places in the city
+
+The taverns, shops, temples and other places of the city the party can go into are listed in
+scripts/waterdeep/places.py, with where each stands on the map of the city. Run after trace.py, it puts a door for
+each on the front of the nearest house of its tile, with spots in the street in front of it, and writes
+src/lib/mocks/levels/waterdeep/places.json; draw.mjs then writes each place's name on its building.
+
+    python3 scripts/waterdeep/places.py
+    node scripts/waterdeep/check-places.mjs [place ids...]   # checks the places' own levels
+
+Each place's own level is in src/lib/mocks/levels/waterdeep/places/<id>/index.ts, exporting `level`: it is found
+on its own, and only then does its door appear in the city. Its front door has `leadsTo: streetOf('<id>')`; coming
+back out, the party stands in front of the place's door in the city. Its ids are prefixed with the place's id. The
+pencil backgrounds of the places are drawn by scripts/waterdeep/places/draw-<ward>.mjs.
+
+A place can lead to an older level instead of one of its own (LEVELS in places.py): the Drunken Calf, in the
+Southern Ward, is the inn of the crypt level, whose front door leads back out to it. A new game starts at its door
+(DEFAULT_LEVEL in src/lib/mocks/levels.ts).

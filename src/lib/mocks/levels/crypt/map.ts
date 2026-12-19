@@ -1,9 +1,10 @@
 import type { GameMap, Item, Wall } from '$lib/engine/types';
+import { streetOf } from '../waterdeep/places/place';
 
 // Temporary hardcoded map, to be replaced by a real map source.
 // The three levels of the adventure share one map, joined by stairs. Each is a section, revealed
 // when the door leading into it is first opened:
-// - the inn (north-west), where the party starts by the front door
+// - the inn (north-west), the Drunken Calf in the Southern Ward of Waterdeep, its front door opening on its street
 // - the crypt under the cellar (south-west), with the mad hermit and the locked chest
 // - the goblin lair (south-east) behind a hard lock, and the ogre's den beyond it
 
@@ -34,7 +35,7 @@ export const map: GameMap = {
 	width: 2000,
 	height: 1450,
 	walls: [
-		// The inn: common room, the front door west (back to the street), the cellar door south
+		// The inn: common room, the front door west (out to its street in Waterdeep), the cellar door south
 		wall(100, 100, 800, 100, 'a smoke-blackened wall hung with antlers and old lanterns'),
 		wall(800, 100, 800, 600, 'a wall of rough planks, creaking in the wind'),
 		wall(100, 100, 100, 250, 'a wide hearth, the fire burning low'),
@@ -77,14 +78,14 @@ export const map: GameMap = {
 		wall(1640, 1350, 1940, 1350, 'a cave wall stinking of rot')
 	],
 	doors: [
-		// Back to the street, see Door.leadsTo: both leaves, as wide as they are drawn
+		// Out to the street of Waterdeep the Drunken Calf is on, see Door.leadsTo: both leaves, as wide as they are drawn
 		{
 			id: 'inn-front-door',
 			from: { x: 100, y: 250 },
 			to: { x: 100, y: 470 },
 			description: "the inn's front door, barred against the rain",
 			state: 'closed',
-			leadsTo: 'street'
+			leadsTo: streetOf('drunken-calf')
 		},
 		{
 			id: 'cellar-door',

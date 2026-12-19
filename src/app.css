@@ -74,3 +74,11 @@
 		color: #1f2a5c;
 	}
 }
+
+/* A view that scrolls without showing scroll bars: the map, moved with the wheel, the trackpad or by dragging */
+.no-scrollbar {
+	scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+	display: none;
+}

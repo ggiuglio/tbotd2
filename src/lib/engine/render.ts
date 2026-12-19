@@ -96,15 +96,16 @@ export function render(
 		ctx.setLineDash([]);
 	}
 
+	// All in one path: a level of Waterdeep has over a thousand
 	ctx.strokeStyle = '#333';
 	ctx.lineWidth = 4;
 	ctx.lineCap = 'round';
+	ctx.beginPath();
 	for (const wall of map.walls) {
-		ctx.beginPath();
 		ctx.moveTo(wall.from.x, wall.from.y);
 		ctx.lineTo(wall.to.x, wall.to.y);
-		ctx.stroke();
 	}
+	ctx.stroke();
 
 	for (const door of map.doors) drawDoor(ctx, door);
 
@@ -245,7 +246,12 @@ function drawDoor(ctx: CanvasRenderingContext2D, door: Door) {
 	ctx.save();
 	ctx.strokeStyle = DOOR_COLOR;
 	ctx.lineCap = 'butt';
-	if (isPassable(door)) {
+	if (door.passage) {
+		// A way on, along the edge of the map: a light dashed band
+		ctx.globalAlpha = 0.6;
+		ctx.lineWidth = 6;
+		ctx.setLineDash([14, 10]);
+	} else if (isPassable(door)) {
 		ctx.lineWidth = 1.5;
 		ctx.setLineDash([4, 4]);
 	} else {

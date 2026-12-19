@@ -17,7 +17,8 @@
 	} = $props();
 </script>
 
-<nav class="paper fixed bottom-4 left-4 z-20 flex items-center overflow-visible px-1" aria-label="Map zoom">
+<!-- Placed by the page, in the bottom left corner of the window -->
+<nav class="paper flex shrink-0 items-center overflow-visible px-1" aria-label="Map zoom">
 	<button
 		class="icon-button"
 		data-tooltip="Zoom out"

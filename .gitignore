@@ -34,3 +34,6 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 .idea
+
+# Shapes traced from the map of Waterdeep, to draw from: see scripts/waterdeep/trace.py
+scripts/waterdeep/shapes/

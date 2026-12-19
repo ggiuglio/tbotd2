@@ -1,4 +1,4 @@
-import type { Character, GameMap } from '$lib/engine/types';
+import type { Character, GameMap, Wall } from '$lib/engine/types';
 import { logStore } from '$lib/log/store.svelte';
 import type { LogEntry } from '$lib/log/types';
 import { DEFAULT_LEVEL, level, levelCharacters, levelId } from '$lib/mocks/levels';
@@ -16,15 +16,19 @@ import { turnsStore } from './turns.svelte';
 // the dead included, as they were
 type LeftLevel = { map: GameMap; npcs: Character[] };
 
+// A map as saved: without its walls, which never change and come back from the level. A level of Waterdeep
+// has over a thousand, too many to write out in every save
+type SavedMap = Omit<GameMap, 'walls'> & { walls?: Wall[] };
+
 // The whole game at one moment, as plain data that can be written as JSON: the level being played with
 // everyone on it, whose turn it is, the log, and the levels left behind. See snapshot() and restore()
 export type GameSnapshot = {
 	levelId: string;
-	map: GameMap;
+	map: SavedMap;
 	characters: Character[];
 	turns: TurnState;
 	log: LogEntry[];
-	left: Record<string, LeftLevel>;
+	left: Record<string, { map: SavedMap; npcs: Character[] }>;
 };
 
 // The levels left so far, by id, to find them as they were when coming back.
@@ -38,16 +42,22 @@ let currentId: string | undefined;
 // as it is; nothing happens when it is the level already being played. A level starts from scratch
 // the first time, and is found as it was left after that: its map and its NPCs, joined by the playing party.
 // The party arrives as it is, with its hit points, inventory and gold: the starting one the first time,
-// then whoever played the level before. Coming from another level it stands where that level's door is,
-// see Level.arrivals
-export function loadLevel(id: string) {
+// then whoever played the level before. Coming from another level it stands where the door it came through
+// leads, given by that door's id, see Level.arrivals
+export function loadLevel(id: string, through?: string) {
 	id = levelId(id);
 	if (id === currentId) return;
 	const from = currentId;
 	if (from !== undefined) {
 		left.set(from, { map: mapStore.current, npcs: charactersStore.npcs });
 	}
-	enter(id, charactersStore.party, from);
+	enter(id, charactersStore.party, from, through);
+}
+
+// The address of the page playing the level, coming through the door with this id when given: see loadLevel()
+export function levelUrl(id: string, through?: string): string {
+	const url = `?level=${encodeURIComponent(id)}`;
+	return through === undefined ? url : `${url}&via=${encodeURIComponent(through)}`;
 }
 
 // Throws away the game being played and starts a new one: the starting party in the first level, and every
@@ -62,12 +72,22 @@ export function restartGame(): string {
 export function snapshot(): GameSnapshot {
 	return {
 		levelId: currentId ?? DEFAULT_LEVEL,
-		map: mapStore.current,
+		map: withoutWalls(mapStore.current),
 		characters: charactersStore.current,
 		turns: turnsStore.current,
 		log: logStore.entries,
-		left: Object.fromEntries(left)
+		left: Object.fromEntries([...left].map(([id, { map, npcs }]) => [id, { map: withoutWalls(map), npcs }]))
 	};
+}
+
+function withoutWalls(map: GameMap): SavedMap {
+	const { walls: _, ...rest } = map;
+	return rest;
+}
+
+// The saved map with its walls back, from the level; a game saved before they were left out has its own
+function withWalls(id: string, map: SavedMap): GameMap {
+	return { ...map, walls: map.walls ?? level(id).map.walls };
 }
 
 // Throws away the game being played and puts a saved one in its place, exactly as it was: the turn order
@@ -75,10 +95,10 @@ export function snapshot(): GameSnapshot {
 export function restore(saved: GameSnapshot): string {
 	left.clear();
 	for (const [id, { map, npcs }] of Object.entries(saved.left)) {
-		left.set(id, { map, npcs: npcs.map(relinked) });
+		left.set(id, { map: withWalls(id, map), npcs: npcs.map(relinked) });
 	}
 	currentId = saved.levelId;
-	mapStore.current = saved.map;
+	mapStore.current = withWalls(saved.levelId, saved.map);
 	charactersStore.current = saved.characters.map(relinked);
 	turnsStore.current = saved.turns;
 	logStore.entries = saved.log;
@@ -86,11 +106,11 @@ export function restore(saved: GameSnapshot): string {
 	return saved.levelId;
 }
 
-// The party walks into the level, from another one when given: those alive in the revealed sections
-// roll initiative, and the log starts empty
-function enter(id: string, party: PartyMember[], from?: string) {
+// The party walks into the level, from another one when given, through the door with the id given: those alive
+// in the revealed sections roll initiative, and the log starts empty
+function enter(id: string, party: PartyMember[], from?: string, through?: string) {
 	const next = { ...level(id), ...left.get(id) };
-	const characters = levelCharacters(next, party, from);
+	const characters = levelCharacters(next, party, from, through);
 	currentId = id;
 	mapStore.current = next.map;
 	charactersStore.current = characters;
