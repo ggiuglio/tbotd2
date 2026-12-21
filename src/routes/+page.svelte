@@ -29,7 +29,7 @@
 	import { mapStore } from '$lib/state/map.svelte';
 	import { logStore } from '$lib/log/store.svelte';
 	import { turnsStore } from '$lib/state/turns.svelte';
-	import { loadPictures } from '$lib/engine/pictures';
+	import { loadPictures, mapResolution } from '$lib/engine/pictures';
 	import { render } from '$lib/engine/render';
 	import { applyMove, isMoveFinished } from '$lib/engine/animation';
 	import { animationStore } from '$lib/state/animation.svelte';
@@ -88,7 +88,7 @@
 
 	// The point of the map under the pointer, whatever the zoom
 	function mapPoint(event: MouseEvent): Point {
-		const shown = canvas.clientWidth / canvas.width;
+		const shown = canvas.clientWidth / map.width;
 		return { x: event.offsetX / shown, y: event.offsetY / shown };
 	}
 
@@ -373,11 +373,14 @@
 	// Shown around the active PG in attack mode, shaded by penalty
 	let attackRange = $derived(mode === 'attack' && active?.type === 'PG' ? attackAreas(active) : []);
 
+	// How many pixels the canvas has for each unit of the map: fewer on a phone, see mapResolution()
+	let resolution = $derived(mapResolution(map));
+
 	// Counts the backgrounds and tokens as they finish loading, so the map is drawn again with them
 	let picturesLoaded = $state(0);
 
 	$effect(() => {
-		loadPictures(map.backgrounds ?? [], characters, () => picturesLoaded++);
+		loadPictures(map.backgrounds ?? [], resolution, characters, () => picturesLoaded++);
 	});
 
 	// Characters hold their final position; while an animation runs, each frame draws the in-between one
@@ -428,7 +431,7 @@
 		if (!position) return;
 		tick().then(() => {
 			const rect = canvas.getBoundingClientRect();
-			const scale = rect.width / canvas.width;
+			const scale = rect.width / map.width;
 			const x = rect.left + position.x * scale;
 			const y = rect.top + position.y * scale;
 			const visibleTop = 0;
@@ -546,8 +549,8 @@
 				<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
 				<canvas
 					bind:this={canvas}
-					width={map.width}
-					height={map.height}
+					width={Math.round(map.width * resolution)}
+					height={Math.round(map.height * resolution)}
 					class="block box-content border border-neutral-300 bg-white"
 					style:width="{map.width * zoom}px"
 					style:height="{map.height * zoom}px"

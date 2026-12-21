@@ -1,4 +1,4 @@
-import { background as backgroundPicture, token as tokenPicture } from './pictures';
+import { background as backgroundPicture, mapResolution, token as tokenPicture } from './pictures';
 import { characterRadius } from './characters';
 import { isPassable } from './doors';
 import { revealedAreas } from './sections';
@@ -50,12 +50,16 @@ export function render(
 	// The line of sight from a ranged attacker to the enemy under the mouse: the corners of the strip
 	sightBand?: Point[],
 ) {
+	ctx.setTransform(1, 0, 0, 1, 0, 0);
 	ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+	// The canvas may have fewer pixels than the map has units (see mapResolution): everything is drawn in map units
+	const resolution = mapResolution(map);
+	ctx.setTransform(resolution, 0, 0, resolution, 0, 0);
 
 	// Under everything else; a picture still loading is skipped
 	for (const background of map.backgrounds ?? []) {
-		const picture = backgroundPicture(background);
-		if (picture) ctx.drawImage(picture, background.area.x, background.area.y);
+		const picture = backgroundPicture(background, resolution);
+		if (picture) ctx.drawImage(picture, background.area.x, background.area.y, background.area.width, background.area.height);
 	}
 
 	// Areas threatened by characters that are not friends of the one moving
@@ -214,9 +218,12 @@ const REVEALED_MARGIN = 3;
 function drawHidden(ctx: CanvasRenderingContext2D, map: GameMap) {
 	const revealed = revealedAreas(map);
 	if (!revealed) return;
-	const cover = coverCanvas(map.width, map.height);
+	// At the resolution of the map, like the canvas, see mapResolution()
+	const resolution = mapResolution(map);
+	const cover = coverCanvas(Math.round(map.width * resolution), Math.round(map.height * resolution));
 	const coverCtx = cover.getContext('2d');
 	if (!coverCtx) return;
+	coverCtx.setTransform(resolution, 0, 0, resolution, 0, 0);
 	coverCtx.fillStyle = HIDDEN_COLOR;
 	coverCtx.fillRect(0, 0, map.width, map.height);
 	for (const { x, y, width, height } of revealed) {
@@ -227,7 +234,7 @@ function drawHidden(ctx: CanvasRenderingContext2D, map: GameMap) {
 			height + 2 * REVEALED_MARGIN
 		);
 	}
-	ctx.drawImage(cover, 0, 0);
+	ctx.drawImage(cover, 0, 0, map.width, map.height);
 }
 
 // One canvas for the cover, kept between frames
