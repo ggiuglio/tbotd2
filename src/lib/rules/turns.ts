@@ -121,6 +121,14 @@ export function removeFromTurns(state: TurnState, id: string): TurnState {
 	return { ...state, order, current: 0, ...fresh, ...newRound(state) };
 }
 
+// Outside combat the player picks who acts: the character with this id becomes the active one, with its time whole.
+// Nothing changes for an id not in the order
+export function makeActive(state: TurnState, id: string): TurnState {
+	const index = state.order.indexOf(id);
+	if (index === -1 || index === state.current) return state;
+	return { ...state, current: index, actions: FULL_ACTIONS, movement: 0 };
+}
+
 export function activeId(state: TurnState): string | undefined {
 	return state.order[state.current];
 }

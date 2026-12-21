@@ -6,25 +6,35 @@
 	let {
 		turns,
 		characters,
+		timed,
 		canEndTurn,
-		onendturn
+		onendturn,
+		canSelect,
+		onselect
 	}: {
 		turns: TurnState;
 		characters: Character[];
+		// In combat, where turns and time count. Outside it there are no rounds and no turn to end:
+		// the player picks the PG who acts by clicking it
+		timed: boolean;
 		// Only a PG ends its own turn, and not while walking
 		canEndTurn: boolean;
 		onendturn: () => void;
+		// Not while walking
+		canSelect: boolean;
+		onselect: (id: string) => void;
 	} = $props();
 
-	// The acting character first, then the ones still to act this round, then next round's first ones.
+	// In combat the acting character first, then the ones still to act this round, then next round's first ones.
+	// Outside combat the order stays put, so the list does not move under the mouse as another PG is picked
 	let upcoming = $derived(
 		turns.order
 			.map((_, i) => {
-				const index = (turns.current + i) % turns.order.length;
+				const index = timed ? (turns.current + i) % turns.order.length : i;
 				return {
 					character: characters.find((c) => c.id === turns.order[index]),
-					nextRound: i > 0 && index <= turns.current,
-					acting: i === 0
+					nextRound: timed && i > 0 && index <= turns.current,
+					acting: index === turns.current
 				};
 			})
 			.filter(
@@ -37,19 +47,34 @@
 <!-- Placed by the page, under the game menu; it scrolls when the window is too short for the whole party -->
 <section class="paper ink pointer-events-auto flex min-h-0 w-52 flex-col gap-2 overflow-y-auto p-2">
 	<header class="flex items-center justify-between gap-2 px-1">
-		<span class="font-bold">Round {turns.round}</span>
-		<button class="end-turn" disabled={!canEndTurn} onclick={onendturn}>End turn</button>
+		{#if timed}
+			<span class="font-bold">Round {turns.round}</span>
+			<button class="end-turn" disabled={!canEndTurn} onclick={onendturn}>End turn</button>
+		{:else}
+			<span class="font-bold">Party</span>
+		{/if}
 	</header>
 	<ol class="flex flex-col gap-1" aria-label="Turn order">
 		{#each upcoming as { character, nextRound, acting }, i (character.id)}
 			{#if nextRound && !upcoming[i - 1]?.nextRound}
 				<li class="px-2 pt-1 text-xs text-neutral-500">Round {turns.round + 1}</li>
 			{/if}
+			{@const selectable = !timed && !acting && character.type === 'PG' && !character.dead}
 			<li
 				class="flex items-center gap-2 rounded px-2 py-1 text-sm shadow-sm {acting
 					? 'bg-amber-400 font-semibold text-neutral-900'
 					: 'bg-white/90 text-neutral-700'}"
+				class:selectable
 			>
+				{#if selectable}
+					<!-- Covers the whole row: the row itself is the button -->
+					<button
+						class="absolute inset-0 rounded"
+						aria-label="Play {character.name}"
+						disabled={!canSelect}
+						onclick={() => onselect(character.id)}
+					></button>
+				{/if}
 				{#if character.token}
 					<img class="h-7 w-7 shrink-0 rounded-full" src={character.token} alt="" />
 				{/if}
@@ -65,6 +90,16 @@
 </section>
 
 <style>
+	.selectable {
+		position: relative;
+		cursor: pointer;
+	}
+	.selectable:hover:has(button:not(:disabled)) {
+		background: #fde68a;
+	}
+	.selectable:has(button:disabled) {
+		cursor: default;
+	}
 	.end-turn {
 		padding: 2px 10px;
 		font-size: 0.85rem;

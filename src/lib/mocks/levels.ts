@@ -7,6 +7,7 @@ import { arrivals as streetArrivals, npcs as streetNpcs, partyStart as streetPar
 import { map as streetMap } from './levels/street/map';
 import { placeLevels, waterdeep } from './levels/waterdeep';
 import { place } from './levels/waterdeep/places/place';
+import { npcs as southernWardNpcs } from './levels/waterdeep/street/southern-ward';
 import type { PartyMember } from './party';
 
 // What a level starts with: its name, the map, the NPCs on it and where the party stands, one spot per member
@@ -35,8 +36,10 @@ export const levels: Record<string, Level> = {
 	...Object.fromEntries(
 		waterdeep.map(({ id, name, map, partyStart, arrivals }) => [
 			id,
-			// The tile a new game starts on: the party stands at the door of the inn
-			{ name, map, npcs: [], partyStart: id === START.tile ? START.arrivals : partyStart, arrivals }
+			// The tile a new game starts on: the party stands at the door of the inn, with folk about on the street
+			id === START.tile
+				? { name, map, npcs: southernWardNpcs, partyStart: START.arrivals, arrivals }
+				: { name, map, npcs: [], partyStart, arrivals }
 		])
 	),
 	...placeLevels

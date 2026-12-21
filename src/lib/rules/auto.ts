@@ -27,7 +27,8 @@ const LOOK: AutoAction = { kind: 'look' };
 
 // Picks the action from what is under the mouse:
 // - nothing: move there
-// - a door, an object or a body out of reach: look at it
+// - a door to another level out of reach: walk up to it, when there is movement left; entered once within reach
+// - another door, an object or a body out of reach: look at it
 // - one within reach: what is done with it, when that is plain, see doorAction() and objectAction();
 //   a look otherwise, which offers everything that can be done with it
 // - a friendly or neutral NPC: talk to it
@@ -36,6 +37,8 @@ const LOOK: AutoAction = { kind: 'look' };
 export function autoAction(state: GameState, actor: Character, sighting: Sighting | undefined): AutoAction {
 	if (!sighting) return { kind: 'move' };
 	const target = sighting.character;
+	const door = sighting.door;
+	if (door?.leadsTo && !inReachOfDoor(actor, door) && movementAvailable(state, actor) > 0) return { kind: 'move' };
 	if (!target || target.dead) return useAction(actor, sighting) ?? LOOK;
 	if (!canTalkTo(target)) return LOOK;
 	if (target.mood !== 'hostile') return { kind: 'talk' };

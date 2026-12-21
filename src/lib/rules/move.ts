@@ -1,6 +1,6 @@
 import { characterRadius } from '$lib/engine/characters';
-import { pathLength, PIXELS_PER_METER, truncatePath } from '$lib/engine/geometry';
-import { moveCharacter } from '$lib/engine/movement';
+import { distance, pathLength, PIXELS_PER_METER, truncatePath } from '$lib/engine/geometry';
+import { fits, isPathClear, moveCharacter } from '$lib/engine/movement';
 import { findPath, findPathNextTo, isNextTo } from '$lib/engine/pathfinding';
 import type { Sighting } from '$lib/engine/sight';
 import type { Character, Point, Shape } from '$lib/engine/types';
@@ -162,4 +162,45 @@ export function spendMovementTime(state: GameState, mover: Character, meters: nu
 		...state,
 		turns: spendMovement(state.turns, movement(mover), meters) ?? state.turns
 	};
+}
+
+// Space left between party members walking in a line, in pixels
+const FOLLOW_GAP = 6;
+
+// Outside combat the party keeps together: when a PG has walked the path from where it started, the other living
+// PGs follow it in a line, nearest first, each stopping a step behind the one before along the same path.
+// Each takes the leader's route (to where it started, then along its path) when it can walk straight to its start,
+// and finds its own way otherwise; one that finds none, or no room to stand, stays where it is.
+// Returns the state with them where they stop, the path each walks to get there and how far behind the leader
+// it keeps along the path, in pixels
+export function follow(
+	state: GameState,
+	leader: Character,
+	start: Point,
+	path: Point[]
+): { state: GameState; paths: { character: Character; path: Point[]; behind: number }[] } {
+	if (leader.type !== 'PG' || inCombat(state.map, state.characters)) return { state, paths: [] };
+	const destination = path[path.length - 1];
+	const followers = state.characters
+		.filter((c) => c.type === 'PG' && !c.dead && c.id !== leader.id)
+		.sort((a, b) => distance(a.position, destination) - distance(b.position, destination));
+	const length = pathLength(start, path);
+	const paths: { character: Character; path: Point[]; behind: number }[] = [];
+	let behind = 0;
+	let ahead = leader;
+	for (const follower of followers) {
+		behind += characterRadius(ahead) + characterRadius(follower) + FOLLOW_GAP;
+		ahead = follower;
+		if (behind >= length) break;
+		const trail = truncatePath(start, path, length - behind);
+		const spot = trail[trail.length - 1];
+		if (!fits(state.map, state.characters, follower, spot)) continue;
+		const route = isPathClear(state.map, state.characters, follower, follower.position, start)
+			? [start, ...trail]
+			: findPath(state.map, state.characters, follower, spot);
+		if (!route) continue;
+		state = { ...state, characters: moveCharacter(state.characters, follower.id, spot) };
+		paths.push({ character: follower, path: route, behind });
+	}
+	return { state, paths };
 }

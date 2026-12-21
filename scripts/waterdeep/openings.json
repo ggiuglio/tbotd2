@@ -1,0 +1,199 @@
+[
+  {
+    "note": "North Gate, the High Road: the gatehouses are drawn like any building and would shut the city off from the land around it",
+    "points": [
+      [
+        2190,
+        400
+      ],
+      [
+        2160,
+        550
+      ],
+      [
+        2140,
+        640
+      ]
+    ]
+  },
+  {
+    "note": "Troll Gate",
+    "points": [
+      [
+        830,
+        140
+      ],
+      [
+        830,
+        290
+      ]
+    ]
+  },
+  {
+    "note": "West Gate",
+    "points": [
+      [
+        560,
+        1790
+      ],
+      [
+        495,
+        1785
+      ],
+      [
+        425,
+        1745
+      ],
+      [
+        330,
+        1745
+      ]
+    ]
+  },
+  {
+    "note": "River Gate, River Street",
+    "points": [
+      [
+        2640,
+        4412
+      ],
+      [
+        2840,
+        4405
+      ],
+      [
+        2946,
+        4393
+      ],
+      [
+        3100,
+        4380
+      ]
+    ]
+  },
+  {
+    "note": "South Gate, from the city into the walled yard",
+    "points": [
+      [
+        2985,
+        5960
+      ],
+      [
+        3020,
+        5990
+      ],
+      [
+        3070,
+        6020
+      ]
+    ]
+  },
+  {
+    "note": "South Gate, out of the yard",
+    "points": [
+      [
+        3290,
+        6095
+      ],
+      [
+        3430,
+        6112
+      ]
+    ]
+  },
+  {
+    "note": "Not a gate: where a street of the Southern Ward meets River Street",
+    "points": [
+      [
+        2655,
+        4405
+      ],
+      [
+        2655,
+        4465
+      ]
+    ]
+  },
+  {
+    "note": "waterdeep-d14: Nag Street, joined to the street on its north across the top of its name",
+    "points": [
+      [
+        2817,
+        5902
+      ],
+      [
+        2817,
+        5995
+      ],
+      [
+        2809,
+        6015
+      ],
+      [
+        2806,
+        6048
+      ]
+    ],
+    "width": 12
+  },
+  {
+    "note": "waterdeep-d14: Sambril Lane, joined to the street on its north across the top of its name",
+    "points": [
+      [
+        2883,
+        5902
+      ],
+      [
+        2885,
+        5960
+      ],
+      [
+        2905,
+        5990
+      ],
+      [
+        2918,
+        6000
+      ]
+    ],
+    "width": 9
+  },
+  {
+    "note": "waterdeep-d14: Smuggler's Run, from the road through the South Gate down along its name, then west between the houses to the open ground",
+    "points": [
+      [
+        2993,
+        5966
+      ],
+      [
+        2993,
+        6020
+      ],
+      [
+        2985,
+        6040
+      ],
+      [
+        2915,
+        6118
+      ],
+      [
+        2890,
+        6134
+      ],
+      [
+        2860,
+        6138
+      ],
+      [
+        2830,
+        6137
+      ],
+      [
+        2795,
+        6132
+      ]
+    ],
+    "width": 9
+  }
+]

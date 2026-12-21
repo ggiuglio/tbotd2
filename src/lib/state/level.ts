@@ -5,6 +5,7 @@ import { DEFAULT_LEVEL, level, levelCharacters, levelId } from '$lib/mocks/level
 import { party as startingParty, type PartyMember } from '$lib/mocks/party';
 import { revealedCharacters } from '$lib/rules/sections';
 import { startTurns, type TurnState } from '$lib/rules/turns';
+import { ambientStore } from './ambient.svelte';
 import { animationStore } from './animation.svelte';
 import { charactersStore } from './characters.svelte';
 import { effectsStore } from './effects.svelte';
@@ -49,7 +50,7 @@ export function loadLevel(id: string, through?: string) {
 	if (id === currentId) return;
 	const from = currentId;
 	if (from !== undefined) {
-		left.set(from, { map: mapStore.current, npcs: charactersStore.npcs });
+		left.set(from, { map: mapStore.current, npcs: [...charactersStore.npcs, ...ambientStore.awayCharacters()] });
 	}
 	enter(id, charactersStore.party, from, through);
 }
@@ -73,7 +74,8 @@ export function snapshot(): GameSnapshot {
 	return {
 		levelId: currentId ?? DEFAULT_LEVEL,
 		map: withoutWalls(mapStore.current),
-		characters: charactersStore.current,
+		// Those gone inside somewhere come back out when the game is loaded
+		characters: [...charactersStore.current, ...ambientStore.awayCharacters()],
 		turns: turnsStore.current,
 		log: logStore.entries,
 		left: Object.fromEntries([...left].map(([id, { map, npcs }]) => [id, { map: withoutWalls(map), npcs }]))
@@ -122,6 +124,7 @@ function enter(id: string, party: PartyMember[], from?: string, through?: string
 // Nothing on screen belongs to the game that was there before: no walk under way, no options under the log, no panel
 function clearView() {
 	animationStore.stop();
+	ambientStore.clear();
 	effectsStore.clear();
 	logStore.clearFocus();
 	panelsStore.closeContainer();

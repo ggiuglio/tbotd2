@@ -12,6 +12,7 @@
 	import GameMenu from '$lib/components/GameMenu.svelte';
 	import Minimap from '$lib/components/Minimap.svelte';
 	import MapEffects from '$lib/components/MapEffects.svelte';
+	import DoorMarkers from '$lib/components/DoorMarkers.svelte';
 	import LifeGauge from '$lib/components/LifeGauge.svelte';
 	import ZoomControl from '$lib/components/ZoomControl.svelte';
 	import InventoryPanel from '$lib/components/Inventory.svelte';
@@ -33,9 +34,10 @@
 	import { render } from '$lib/engine/render';
 	import { applyMove, isMoveFinished } from '$lib/engine/animation';
 	import { animationStore } from '$lib/state/animation.svelte';
+	import { AMBIENT_TICK_MS, ambientStore } from '$lib/state/ambient.svelte';
 	import { log } from '$lib/log/logger';
-	import type { ActionMode, Character, Point } from '$lib/engine/types';
-	import { pick, type Sighting } from '$lib/engine/sight';
+	import type { ActionMode, Character, Door, Point } from '$lib/engine/types';
+	import { doorDescription, pick, type Sighting } from '$lib/engine/sight';
 	import { look } from '$lib/rules/look';
 	import { npcStep } from '$lib/rules/npc';
 	import { putItem, takeItem } from '$lib/rules/objects';
@@ -48,13 +50,13 @@
 	import { tradeStore } from '$lib/state/trade.svelte';
 	import { inCombat } from '$lib/rules/combat';
 	import { attack } from '$lib/rules/attack';
-	import { move, movementAvailable, thingAt } from '$lib/rules/move';
+	import { follow, move, movementAvailable, thingAt } from '$lib/rules/move';
 	import { equipItem } from '$lib/rules/equip';
 	import { talk } from '$lib/rules/talk';
-	import { activeId, endTurn, FULL_ACTIONS } from '$lib/rules/turns';
+	import { activeId, endTurn, FULL_ACTIONS, makeActive } from '$lib/rules/turns';
 	import { goto } from '$app/navigation';
 	import { actionLabel, autoAction, availableActions, type AutoAction } from '$lib/rules/auto';
-	import { closeDoor, leaveThrough, openDoor, unlockWithKey } from '$lib/rules/doors';
+	import { closeDoor, inReachOfDoor, leaveThrough, openDoor, unlockWithKey } from '$lib/rules/doors';
 	import { searchBody } from '$lib/rules/loot';
 	import { doObjectAction, open } from '$lib/rules/objects';
 	import { settingsStore } from '$lib/state/settings.svelte';
@@ -390,22 +392,36 @@
 		picturesLoaded;
 		const currentMap = map;
 		const current = animation;
+		const followers = animationStore.followers;
+		const strolls = ambientStore.walks;
 		const chars = characters;
 		const id = active?.id;
 		const range = moveRange;
 		const threats = menace;
 		const attack = attackRange;
 		const band = sight;
-		if (!current) {
+		if (!current && strolls.length === 0) {
 			render(ctx, currentMap, chars, id, range, threats, attack, band);
 			return;
 		}
+		// The NPCs going about their routines walk at the same time as the party, see ambientStore
 		let frame = requestAnimationFrame(function tick(now) {
-			render(ctx, currentMap, applyMove(chars, current, now), id);
-			if (isMoveFinished(current, now)) animationStore.stop();
+			const walks = current ? [current, ...followers] : [];
+			const shown = [...walks, ...strolls].reduce((all, walk) => applyMove(all, walk, now), chars);
+			if (current) render(ctx, currentMap, shown, id);
+			else render(ctx, currentMap, shown, id, range, threats, attack, band);
+			if (current && walks.every((walk) => isMoveFinished(walk, now))) animationStore.stop();
+			else if (!current && strolls.some((walk) => isMoveFinished(walk, now))) ambientStore.prune(now);
 			else frame = requestAnimationFrame(tick);
 		});
 		return () => cancelAnimationFrame(frame);
+	});
+
+	// Outside combat the NPCs with a routine go about it, see ambientStore
+	$effect(() => {
+		if (timed) return;
+		const timer = setInterval(() => ambientStore.tick(performance.now()), AMBIENT_TICK_MS);
+		return () => clearInterval(timer);
 	});
 
 	// Changes only when a new turn starts, not when the order shrinks around the same character
@@ -528,9 +544,31 @@
 	// Runs the move rule to the point, or next to what was found there, and shows the walk.
 	// The mover is held on to: if it dies on the way, the turn passes and the active character changes
 	function moveTo(mover: Character, target: Point, sighting: Sighting | undefined) {
+		const start = mover.position;
 		const result = move(game(), mover, target, sighting);
-		apply(result.state);
-		if (result.path) animationStore.start(mover, result.path);
+		if (!result.path) {
+			apply(result.state);
+			return;
+		}
+		// Outside combat the rest of the party walks along, see follow()
+		const followed = follow(result.state, mover, start, result.path);
+		apply(followed.state);
+		animationStore.start(mover, result.path, followed.paths);
+	}
+
+	// A door marker was clicked, see DoorMarkers: within reach the party goes through it. Out of reach, the auto
+	// action (or moving, as the marker covers the door) walks the active PG up to it, to be entered with another click;
+	// any other action says it is out of reach
+	function enterDoor(door: Door) {
+		const actor = active;
+		if (actor?.type !== 'PG' || animation) return;
+		startAction();
+		const middle = { x: (door.from.x + door.to.x) / 2, y: (door.from.y + door.to.y) / 2 };
+		if ((mode === 'auto' || mode === 'move') && !inReachOfDoor(actor, door)) {
+			moveTo(actor, middle, { description: doorDescription(door), point: middle, door });
+		} else {
+			use(actor, { kind: 'enterDoor', door });
+		}
 	}
 
 	function handleEndTurn() {
@@ -567,6 +605,7 @@
 				></canvas>
 				<div class="pointer-events-none absolute inset-px">
 					<MapEffects {zoom} />
+					<DoorMarkers {map} {zoom} disabled={active?.type !== 'PG' || !!animation} onenter={enterDoor} />
 					{#if aimedArea}
 						<svg class="absolute left-0 top-0 overflow-visible" width="1" height="1" aria-hidden="true">
 							<path
@@ -606,8 +645,11 @@
 				<TurnOrder
 					{turns}
 					{characters}
+					{timed}
 					canEndTurn={active?.type === 'PG' && animation === null}
 					onendturn={handleEndTurn}
+					canSelect={animation === null}
+					onselect={(id) => (turnsStore.current = makeActive(turns, id))}
 				/>
 			</div>
 			<Minimap {levelId} />

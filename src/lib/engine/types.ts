@@ -236,4 +236,13 @@ export type Character = {
 	// Set when the HP reach 0: the body stays on the map, out of the turn order, and can no longer act,
 	// be attacked or be talked to
 	dead?: boolean;
+	// NPCs only: what they do over and over outside combat, at the same time as the party moves, see ambientStore.
+	// With the index of the step they are on
+	routine?: RoutineStep[];
+	routineStep?: number;
 };
+
+// A step of an NPC's routine: walk straight to a point (waiting while someone stands in the way), stand still for
+// some seconds, or go through the door with this id and stay inside for some seconds, then come back out where it
+// went in. The points must be in straight sight of one another: no way is looked for around the walls
+export type RoutineStep = { to: Point } | { wait: number } | { inside: string; wait: number };

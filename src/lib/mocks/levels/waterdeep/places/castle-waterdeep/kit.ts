@@ -149,6 +149,7 @@ type Person = {
 	mood?: Character['mood'];
 	inventory?: Inventory;
 	gold?: number;
+	routine?: Character['routine'];
 };
 
 // Shopkeepers, staff, priests and patrons: not fighters

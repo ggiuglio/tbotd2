@@ -48,18 +48,11 @@ MIN_WAY, MAX_WAY = 45, 300
 
 disk = lambda d: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (d, d))
 
-# The roads through the gates of the city, and a street that the tracing cuts short, in picture pixels: the gatehouses are drawn like any building,
-# and would shut the city off from the land around it
-GATES = [
-    [(2190, 400), (2160, 550), (2140, 640)],  # North Gate, the High Road
-    [(830, 140), (830, 290)],  # Troll Gate
-    [(560, 1790), (495, 1785), (425, 1745), (330, 1745)],  # West Gate
-    [(2640, 4412), (2840, 4405), (2946, 4393), (3100, 4380)],  # River Gate, River Street
-    [(2985, 5960), (3020, 5990), (3070, 6020)],  # South Gate, from the city into the walled yard
-    [(3290, 6095), (3430, 6112)],  # South Gate, out of the yard
-    [(2655, 4405), (2655, 4465)],  # Not a gate: where a street of the Southern Ward meets River Street
-]
-# Wide enough for a cart, in picture pixels
+# Streets to open by hand, in picture pixels, each a line with a note saying what it is: the roads through the gates
+# of the city (the gatehouses are drawn like any building) and streets the tracing cuts short, e.g. where a name
+# written over a street hides where it joins another. See openings.json, and preview.py to find where they go
+# An opening is as wide as its width, in picture pixels, or wide enough for a cart
+OPENINGS = json.loads((Path(__file__).resolve().parent / 'openings.json').read_text())
 GATE_WIDTH = 16
 
 # Where the names of the wards are written, in picture pixels: left, top, right, bottom
@@ -115,8 +108,9 @@ def masks(picture):
     for x0, y0, x1, y1 in WARD_LABELS:
         under = walk[y0:y1, x0:x1]
         walk[y0:y1, x0:x1] = cv2.morphologyEx(under, cv2.MORPH_OPEN, disk(15))
-    for road in GATES:
-        cv2.polylines(walk, [np.array(road, np.int32)], False, 1, thickness=GATE_WIDTH)
+    for opening in OPENINGS:
+        points = np.array(opening['points'], np.int32)
+        cv2.polylines(walk, [points], False, 1, thickness=opening.get('width', GATE_WIDTH))
     # Courtyards shut in by houses are filled, then every street is widened by a pixel on each side: most are drawn
     # too narrow for anyone to walk down, even at this scale
     walk = keep_large(walk, 1500, 4)
@@ -660,7 +654,9 @@ def main(picture_path):
                 if len(coords) < 2:
                     continue
                 mx, my = part.interpolate(0.5, normalized=True).coords[0]
-                text = description(k, ward_at(mx / SCALE, my / SCALE), i)
+                # Picked by where the wall is, not by its place among all the walls of the city: a fix to the streets
+                # in one place leaves the descriptions everywhere else as they were
+                text = description(k, ward_at(mx / SCALE, my / SCALE), int(mx) // 50 * 7 + int(my) // 50 * 13)
                 if text not in descriptions:
                     descriptions.append(text)
                 walls.append([descriptions.index(text)] + [v for c in coords for v in c])
