@@ -1,0 +1,18 @@
+[
+  {
+    "note": "waterdeep-d13: the street in front of the Drunken Calf, unnamed on the map",
+    "text": "Drover's Row", "x": 2890, "y": 5722, "angle": 75, "length": 76, "height": 16, "show": true
+  },
+  {
+    "note": "waterdeep-d13: the street in front of the Spouting Fish, under the name of the ward",
+    "text": "Spout Lane", "x": 2760, "y": 5566, "angle": 1, "length": 63, "height": 16, "show": true
+  },
+  {
+    "note": "waterdeep-d13: the lane south-east of the Spouting Fish, under the name of the ward",
+    "text": "Lamplighter's Alley", "x": 2765, "y": 5656, "angle": 3, "length": 120, "height": 16, "show": true
+  },
+  {
+    "note": "waterdeep-d13: the street east of Drover's Row, from Coachlamp Lane up to Coach Street",
+    "text": "Cooper's Way", "x": 2994, "y": 5560, "angle": -86, "length": 76, "height": 16, "show": true
+  }
+]

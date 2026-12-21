@@ -31,6 +31,9 @@ LEVELS = ROOT / 'src/lib/mocks/levels/waterdeep/tiles'
 OVERVIEW = ROOT / 'static/maps/waterdeep/overview.svg'
 # The names written on the map, read by labels.py
 LABELS = json.loads((Path(__file__).resolve().parent / 'labels.json').read_text())
+# Names given by hand to streets the map leaves unnamed, in the same form: written on the tiles and on the minimap
+# like the others, but not wiped off the picture, where nothing is written
+NAMES = LABELS + json.loads((Path(__file__).resolve().parent / 'names-added.json').read_text())
 SHAPES = Path(__file__).resolve().parent / 'shapes'
 
 COLS, ROWS = 4, 16
@@ -55,7 +58,9 @@ disk = lambda d: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (d, d))
 OPENINGS = json.loads((Path(__file__).resolve().parent / 'openings.json').read_text())
 GATE_WIDTH = 16
 
-# Where the names of the wards are written, in picture pixels: left, top, right, bottom
+# Where the names of the wards are written, in picture pixels: left, top, right, bottom, and whether to clear it all.
+# Under a name only what is wider than a letter's stroke is kept; where the letters are too thick for that, the box
+# is cleared and the streets under it are laid again by openings.json
 WARD_LABELS = [
     (1785, 570, 2360, 840),  # Field Ward, slanting
     (925, 1825, 1220, 2050),  # Sea Ward
@@ -64,7 +69,8 @@ WARD_LABELS = [
     (2460, 3320, 2870, 3675),  # City of the Dead
     (2350, 4225, 2755, 4475),  # Trades Ward
     (1995, 5015, 2305, 5240),  # Dock Ward
-    (2575, 5650, 3025, 5900),  # Southern Ward
+    (2615, 5505, 3085, 5585, True),  # Southern Ward: SOUTHERN
+    (2715, 5615, 2970, 5695, True),  # Southern Ward: WARD
 ]
 
 
@@ -105,9 +111,9 @@ def masks(picture):
     walk[water == 1] = 0
     # The names of the wards are big pale letters over the roofs, which would read as open ground: under them
     # only what is wider than a letter's stroke is kept
-    for x0, y0, x1, y1 in WARD_LABELS:
+    for x0, y0, x1, y1, *clear in WARD_LABELS:
         under = walk[y0:y1, x0:x1]
-        walk[y0:y1, x0:x1] = cv2.morphologyEx(under, cv2.MORPH_OPEN, disk(15))
+        walk[y0:y1, x0:x1] = 0 if clear else cv2.morphologyEx(under, cv2.MORPH_OPEN, disk(15))
     for opening in OPENINGS:
         points = np.array(opening['points'], np.int32)
         cv2.polylines(walk, [points], False, 1, thickness=opening.get('width', GATE_WIDTH))
@@ -369,7 +375,7 @@ def tile_labels(tbox):
     """The names to write on a tile, in its own map pixels: every one that reaches into it"""
     ox, oy = tbox.bounds[:2]
     result = []
-    for label in LABELS:
+    for label in NAMES:
         if not label['show']:
             continue
         x, y, half = label['x'] * SCALE, label['y'] * SCALE, label['length'] * SCALE / 2 + 40
@@ -447,7 +453,7 @@ def main(picture_path):
     # The names, for the minimap, in map pixels of the whole city
     names = [
         {'text': l['text'], 'x': round(l['x'] * SCALE), 'y': round(l['y'] * SCALE), 'angle': l['angle']}
-        for l in LABELS
+        for l in NAMES
         if l['show']
     ]
     (LEVELS.parent / 'names.json').write_text(json.dumps(names, separators=(',', ':'), ensure_ascii=False))

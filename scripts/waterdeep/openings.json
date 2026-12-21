@@ -195,5 +195,149 @@
       ]
     ],
     "width": 9
+  },
+  {
+    "note": "waterdeep-d13: the street of the Drunken Calf, on north under the name of the ward to the street that leads up to Coach Street",
+    "points": [
+      [
+        2895,
+        5730
+      ],
+      [
+        2880,
+        5670
+      ],
+      [
+        2860,
+        5600
+      ],
+      [
+        2850,
+        5540
+      ],
+      [
+        2843,
+        5468
+      ]
+    ],
+    "width": 20
+  },
+  {
+    "note": "waterdeep-d13: the street in front of the Spouting Fish, under the name of the ward, from the curved street on its west to the street of the Drunken Calf",
+    "points": [
+      [
+        2660,
+        5598
+      ],
+      [
+        2690,
+        5572
+      ],
+      [
+        2745,
+        5565
+      ],
+      [
+        2800,
+        5567
+      ],
+      [
+        2852,
+        5570
+      ]
+    ],
+    "width": 12
+  },
+  {
+    "note": "waterdeep-d13: the lane south-east of the Spouting Fish, joined to the curved street on its west and to the street of the Drunken Calf on its east",
+    "points": [
+      [
+        2668,
+        5655
+      ],
+      [
+        2720,
+        5655
+      ],
+      [
+        2760,
+        5650
+      ],
+      [
+        2810,
+        5660
+      ],
+      [
+        2860,
+        5668
+      ],
+      [
+        2885,
+        5692
+      ]
+    ],
+    "width": 12
+  },
+  {
+    "note": "waterdeep-d13: the street east of the street of the Drunken Calf, on north under the name of the ward to Coach Street",
+    "points": [
+      [
+        2990,
+        5650
+      ],
+      [
+        2993,
+        5588
+      ],
+      [
+        2998,
+        5530
+      ],
+      [
+        3005,
+        5486
+      ]
+    ],
+    "width": 12
+  },
+  {
+    "note": "waterdeep-c13 and d13: the curved street at the top of Slop Street, on north under the name of the ward to Coach Street",
+    "points": [
+      [
+        2638,
+        5608
+      ],
+      [
+        2640,
+        5550
+      ],
+      [
+        2662,
+        5502
+      ],
+      [
+        2692,
+        5490
+      ]
+    ],
+    "width": 12
+  },
+  {
+    "note": "waterdeep-d13: Coach Street, west of Carter's Way, on to the street north of Drover's Row",
+    "points": [
+      [
+        2905,
+        5465
+      ],
+      [
+        2875,
+        5466
+      ],
+      [
+        2842,
+        5470
+      ]
+    ],
+    "width": 12
   }
 ]
