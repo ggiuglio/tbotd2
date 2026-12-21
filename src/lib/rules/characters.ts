@@ -61,7 +61,19 @@ export type Attack = {
 	miscDamageBonus: number;
 };
 
-// Null where nothing to attack with is held: a two-handed weapon fills twoHands and leaves the single hands empty
+// Fighting with nothing in hand: a punch, 1d2 and the Strength modifier, like any melee weapon
+export const UNARMED: Item = {
+	id: 'unarmed',
+	name: 'Fists',
+	type: 'weapon',
+	quantity: 1,
+	weight: 0,
+	damage: { count: 1, sides: 2 },
+	strike: 'smash'
+};
+
+// Null where nothing to attack with is held: a two-handed weapon fills twoHands and leaves the single hands empty.
+// Holding no weapon at all, anyone can still punch, in the right hand: see UNARMED
 export type Attacks = {
 	leftHand: Attack | null;
 	rightHand: Attack | null;
@@ -74,11 +86,10 @@ export function attacks(character: Character): Attacks {
 	if (twoHanded) {
 		return { leftHand: null, rightHand: null, twoHands: weaponAttack(character, twoHanded) };
 	}
-	return {
-		leftHand: leftHand?.type === 'weapon' ? weaponAttack(character, leftHand) : null,
-		rightHand: rightHand?.type === 'weapon' ? weaponAttack(character, rightHand) : null,
-		twoHands: null
-	};
+	const left = leftHand?.type === 'weapon' ? weaponAttack(character, leftHand) : null;
+	const right = rightHand?.type === 'weapon' ? weaponAttack(character, rightHand) : null;
+	if (!left && !right) return { leftHand: null, rightHand: weaponAttack(character, UNARMED), twoHands: null };
+	return { leftHand: left, rightHand: right, twoHands: null };
 }
 
 // Ranged: Dexterity + weapon bonus + misc; melee: Strength + weapon bonus + misc. Damage adds the same
