@@ -1,0 +1,1313 @@
+{
+	"id": "crypt",
+	"name": "The Drunken Calf and its crypt",
+	"description": "An inn of the Southern Ward, with an old crypt under its cellar. Where a new game starts, at its door.",
+	"map": {
+		"width": 2000,
+		"height": 1450,
+		"doors": [
+			{
+				"id": "inn-front-door",
+				"from": {
+					"x": 100,
+					"y": 250
+				},
+				"to": {
+					"x": 100,
+					"y": 470
+				},
+				"description": "the inn's front door, barred against the rain",
+				"state": "closed",
+				"leadsTo": "waterdeep-d13"
+			},
+			{
+				"id": "cellar-door",
+				"from": {
+					"x": 560,
+					"y": 600
+				},
+				"to": {
+					"x": 640,
+					"y": 600
+				},
+				"description": "the cellar door, scratched deep on this side",
+				"state": "closed",
+				"reveals": [
+					"crypt"
+				]
+			},
+			{
+				"id": "lair-door",
+				"from": {
+					"x": 1000,
+					"y": 1040
+				},
+				"to": {
+					"x": 1000,
+					"y": 1120
+				},
+				"description": "a heavy iron door with a complicated lock",
+				"state": "locked",
+				"lockDC": 18,
+				"breakDC": 23,
+				"reveals": [
+					"lair"
+				]
+			},
+			{
+				"id": "den-door",
+				"from": {
+					"x": 1600,
+					"y": 960
+				},
+				"to": {
+					"x": 1600,
+					"y": 1080
+				},
+				"description": "a crude door of lashed planks, gnawed at the edges",
+				"state": "closed",
+				"reveals": [
+					"den"
+				]
+			}
+		],
+		"sections": [
+			{
+				"id": "inn",
+				"name": "the inn",
+				"revealed": true,
+				"areas": [
+					{
+						"x": 100,
+						"y": 100,
+						"width": 700,
+						"height": 500
+					}
+				]
+			},
+			{
+				"id": "crypt",
+				"name": "the crypt",
+				"areas": [
+					{
+						"x": 560,
+						"y": 600,
+						"width": 80,
+						"height": 200
+					},
+					{
+						"x": 200,
+						"y": 800,
+						"width": 800,
+						"height": 550
+					}
+				]
+			},
+			{
+				"id": "lair",
+				"name": "the goblin lair",
+				"areas": [
+					{
+						"x": 1000,
+						"y": 1040,
+						"width": 150,
+						"height": 80
+					},
+					{
+						"x": 1150,
+						"y": 700,
+						"width": 450,
+						"height": 650
+					}
+				]
+			},
+			{
+				"id": "den",
+				"name": "the ogre's den",
+				"areas": [
+					{
+						"x": 1600,
+						"y": 960,
+						"width": 40,
+						"height": 120
+					},
+					{
+						"x": 1640,
+						"y": 700,
+						"width": 300,
+						"height": 650
+					}
+				]
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/inn.svg",
+				"area": {
+					"x": 100,
+					"y": 100,
+					"width": 700,
+					"height": 500
+				}
+			},
+			{
+				"src": "/maps/crypt.svg",
+				"area": {
+					"x": 200,
+					"y": 600,
+					"width": 800,
+					"height": 750
+				}
+			},
+			{
+				"src": "/maps/lair.svg",
+				"area": {
+					"x": 1000,
+					"y": 700,
+					"width": 600,
+					"height": 650
+				}
+			},
+			{
+				"src": "/maps/den.svg",
+				"area": {
+					"x": 1600,
+					"y": 700,
+					"width": 340,
+					"height": 650
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "inn-bar",
+				"center": {
+					"x": 650,
+					"y": 230
+				},
+				"width": 240,
+				"height": 60,
+				"cover": 2,
+				"description": "the bar counter, sticky with spilled ale"
+			},
+			{
+				"id": "inn-table-1",
+				"center": {
+					"x": 330,
+					"y": 230
+				},
+				"radius": 35,
+				"cover": 1,
+				"description": "a round table with three empty tankards",
+				"actions": [
+					{
+						"id": "drink",
+						"label": "Finish a tankard",
+						"result": "drains the dregs: warm, flat, and very welcome"
+					}
+				]
+			},
+			{
+				"id": "inn-table-2",
+				"center": {
+					"x": 380,
+					"y": 460
+				},
+				"radius": 35,
+				"cover": 1,
+				"description": "a long table carved with dice games",
+				"secret": {
+					"dc": 13,
+					"description": "a pouch wedged under the tabletop",
+					"items": [
+						{
+							"id": "gold-coin",
+							"name": "Gold Coin",
+							"type": "miscellanea",
+							"quantity": 6,
+							"weight": 0.02
+						}
+					]
+				}
+			},
+			{
+				"id": "inn-hearthstone",
+				"center": {
+					"x": 125,
+					"y": 170
+				},
+				"radius": 15,
+				"cover": 0,
+				"description": "a cracked hearthstone, warm from the fire",
+				"secret": {
+					"dc": 15,
+					"description": "the stone lifts: someone hid their savings beneath it",
+					"items": [
+						{
+							"id": "gold-coin",
+							"name": "Gold Coin",
+							"type": "miscellanea",
+							"quantity": 10,
+							"weight": 0.02
+						},
+						{
+							"id": "silver-ring",
+							"name": "Silver Ring",
+							"type": "ring",
+							"quantity": 1,
+							"weight": 0,
+							"price": 20
+						}
+					]
+				}
+			},
+			{
+				"id": "inn-crate",
+				"center": {
+					"x": 740,
+					"y": 550
+				},
+				"radius": 25,
+				"cover": 2,
+				"description": "a crate of supplies by the cellar door",
+				"openable": true,
+				"contents": [
+					{
+						"id": "torch",
+						"name": "Torch",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 1
+					},
+					{
+						"id": "rations",
+						"name": "Rations",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 2
+					}
+				]
+			},
+			{
+				"id": "inn-notice",
+				"center": {
+					"x": 700,
+					"y": 585
+				},
+				"radius": 10,
+				"cover": 0,
+				"description": "a notice pinned to the wall",
+				"actions": [
+					{
+						"id": "read",
+						"label": "Read the notice",
+						"result": "reads: \"CELLAR CLOSED. Do NOT open, whatever you hear. — The Management\""
+					}
+				]
+			},
+			{
+				"id": "crypt-sarcophagus",
+				"center": {
+					"x": 400,
+					"y": 950
+				},
+				"radius": 45,
+				"cover": 3,
+				"description": "a stone sarcophagus with a knight carved on the lid",
+				"secret": {
+					"dc": 15,
+					"description": "a ring slipped into a crack by the knight's carved hand",
+					"items": [
+						{
+							"id": "ring-of-warding",
+							"name": "Ring of Warding",
+							"type": "ring",
+							"quantity": 1,
+							"weight": 0,
+							"armorClassBonus": 1
+						}
+					]
+				},
+				"actions": [
+					{
+						"id": "read",
+						"label": "Read the inscription",
+						"result": "reads: \"Sir Aldous of the Dawn. His blade waits for a worthy hand.\""
+					}
+				]
+			},
+			{
+				"id": "crypt-chest",
+				"center": {
+					"x": 900,
+					"y": 880
+				},
+				"radius": 22,
+				"cover": 2,
+				"description": "an iron-bound chest marked with a sunburst, its lock green with age",
+				"openable": true,
+				"locked": true,
+				"contents": [
+					{
+						"id": "dawnbringer",
+						"name": "Dawnbringer",
+						"type": "weapon",
+						"kind": "Longsword",
+						"quantity": 1,
+						"weight": 3,
+						"attackBonus": 2,
+						"damage": {
+							"count": 2,
+							"sides": 6
+						},
+						"damageBonus": 2,
+						"strike": "slash",
+						"price": 500
+					}
+				]
+			},
+			{
+				"id": "crypt-niche-1",
+				"center": {
+					"x": 290,
+					"y": 1330
+				},
+				"radius": 18,
+				"cover": 0,
+				"description": "a burial niche sealed with a stone slab"
+			},
+			{
+				"id": "crypt-niche-2",
+				"center": {
+					"x": 380,
+					"y": 1330
+				},
+				"radius": 18,
+				"cover": 0,
+				"description": "a burial niche sealed with a stone slab"
+			},
+			{
+				"id": "crypt-niche-3",
+				"center": {
+					"x": 470,
+					"y": 1330
+				},
+				"radius": 18,
+				"cover": 0,
+				"description": "a burial niche whose stone slab sits crooked, unlike the others",
+				"secret": {
+					"dc": 10,
+					"description": "a key tucked under the slab, beside the bones",
+					"items": [
+						{
+							"id": "sunburst-key",
+							"name": "Sunburst Key",
+							"type": "miscellanea",
+							"quantity": 1,
+							"weight": 0,
+							"unlocks": [
+								"crypt-chest"
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "crypt-niche-4",
+				"center": {
+					"x": 560,
+					"y": 1330
+				},
+				"radius": 18,
+				"cover": 0,
+				"description": "a burial niche sealed with a stone slab"
+			},
+			{
+				"id": "crypt-niche-5",
+				"center": {
+					"x": 650,
+					"y": 1330
+				},
+				"radius": 18,
+				"cover": 0,
+				"description": "a burial niche sealed with a stone slab"
+			},
+			{
+				"id": "crypt-bones",
+				"center": {
+					"x": 290,
+					"y": 1220
+				},
+				"radius": 22,
+				"cover": 0,
+				"description": "a heap of bones and rotten grave goods",
+				"openable": true,
+				"contents": [
+					{
+						"id": "gold-coin",
+						"name": "Gold Coin",
+						"type": "miscellanea",
+						"quantity": 7,
+						"weight": 0.02
+					},
+					{
+						"id": "rusty-dagger",
+						"name": "Rusty Dagger",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 1,
+						"attackBonus": -1,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "slash"
+					}
+				]
+			},
+			{
+				"id": "hermit-bedroll",
+				"center": {
+					"x": 870,
+					"y": 1170
+				},
+				"radius": 25,
+				"cover": 0,
+				"description": "a filthy bedroll surrounded by neatly arranged skulls",
+				"openable": true,
+				"contents": [
+					{
+						"id": "candle",
+						"name": "Candle Stub",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 0.1
+					}
+				]
+			},
+			{
+				"id": "crypt-column-1",
+				"center": {
+					"x": 600,
+					"y": 1150
+				},
+				"radius": 28,
+				"cover": 4,
+				"description": "a squat column carved with skulls"
+			},
+			{
+				"id": "crypt-column-2",
+				"center": {
+					"x": 750,
+					"y": 900
+				},
+				"radius": 28,
+				"cover": 4,
+				"description": "a squat column carved with skulls"
+			},
+			{
+				"id": "lair-crate-1",
+				"center": {
+					"x": 1420,
+					"y": 940
+				},
+				"radius": 28,
+				"cover": 3,
+				"description": "a stack of stolen crates"
+			},
+			{
+				"id": "lair-crate-2",
+				"center": {
+					"x": 1420,
+					"y": 1200
+				},
+				"radius": 28,
+				"cover": 3,
+				"description": "a barrel of stolen ale on its side"
+			},
+			{
+				"id": "lair-hoard",
+				"center": {
+					"x": 1210,
+					"y": 760
+				},
+				"radius": 25,
+				"cover": 1,
+				"description": "a sack bulging with goblin loot",
+				"openable": true,
+				"contents": [
+					{
+						"id": "gold-coin",
+						"name": "Gold Coin",
+						"type": "miscellanea",
+						"quantity": 18,
+						"weight": 0.02
+					},
+					{
+						"id": "ham",
+						"name": "The Innkeeper's Ham",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 8
+					},
+					{
+						"id": "healing-potion",
+						"name": "Potion of Healing",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.5
+					}
+				]
+			},
+			{
+				"id": "lair-fire",
+				"center": {
+					"x": 1300,
+					"y": 1075
+				},
+				"radius": 22,
+				"cover": 0,
+				"description": "a smoky fire pit with a rat roasting on a spit",
+				"actions": [
+					{
+						"id": "taste",
+						"label": "Taste the rat",
+						"result": "regrets it immediately"
+					}
+				]
+			},
+			{
+				"id": "den-bones",
+				"center": {
+					"x": 1860,
+					"y": 780
+				},
+				"radius": 35,
+				"cover": 2,
+				"description": "a pile of gnawed bones, some of them goblin",
+				"openable": true,
+				"contents": [
+					{
+						"id": "gold-coin",
+						"name": "Gold Coin",
+						"type": "miscellanea",
+						"quantity": 40,
+						"weight": 0.02
+					},
+					{
+						"id": "amulet-of-health",
+						"name": "Amulet of Health",
+						"type": "amulet",
+						"quantity": 1,
+						"weight": 0,
+						"armorClassBonus": 1
+					}
+				],
+				"secret": {
+					"dc": 14,
+					"description": "a gem stuck in a cracked skull",
+					"items": [
+						{
+							"id": "ruby",
+							"name": "Ruby",
+							"type": "miscellanea",
+							"quantity": 1,
+							"weight": 0,
+							"price": 100
+						}
+					]
+				}
+			}
+		],
+		"descriptions": [
+			"a smoke-blackened wall hung with antlers and old lanterns",
+			"a wall of rough planks, creaking in the wind",
+			"a wide hearth, the fire burning low",
+			"a shuttered window rattling in its frame",
+			"a plank wall scratched with tally marks and initials",
+			"a plank wall with a faded notice pinned to it",
+			"worn stone steps going down into the dark",
+			"a rough-hewn wall carved with the names of the dead",
+			"a damp stone wall slick with moss",
+			"a row of burial niches in the south wall, each holding a shrouded body",
+			"a cold stone wall, scratched by something with claws",
+			"a cold stone wall",
+			"steep steps, slick with something dark",
+			"a cave wall daubed with crude goblin paintings",
+			"a cave wall black with soot",
+			"a cave wall hung with stolen pots and pans",
+			"a wall of piled rocks",
+			"the rock of a short passage, worn smooth by a huge shoulder",
+			"a low cave roof, the rock gouged by something huge",
+			"a cave wall streaked with old blood",
+			"a cave wall stinking of rot"
+		],
+		"walls": [
+			[0, 100, 100, 800, 100],
+			[1, 800, 100, 800, 600],
+			[2, 100, 100, 100, 250],
+			[3, 100, 470, 100, 600],
+			[4, 100, 600, 560, 600],
+			[5, 640, 600, 800, 600],
+			[6, 560, 600, 560, 800],
+			[6, 640, 600, 640, 800],
+			[7, 200, 800, 560, 800],
+			[7, 640, 800, 1000, 800],
+			[8, 200, 800, 200, 1350],
+			[9, 200, 1350, 1000, 1350],
+			[10, 1000, 800, 1000, 1040],
+			[11, 1000, 1120, 1000, 1350],
+			[12, 1000, 1040, 1150, 1040],
+			[12, 1000, 1120, 1150, 1120],
+			[13, 1150, 700, 1600, 700],
+			[14, 1150, 700, 1150, 1040],
+			[14, 1150, 1120, 1150, 1350],
+			[15, 1150, 1350, 1600, 1350],
+			[16, 1600, 700, 1600, 960],
+			[16, 1600, 1080, 1600, 1350],
+			[17, 1600, 960, 1640, 960],
+			[17, 1600, 1080, 1640, 1080],
+			[16, 1640, 700, 1640, 960],
+			[16, 1640, 1080, 1640, 1350],
+			[18, 1640, 700, 1940, 700],
+			[19, 1940, 700, 1940, 1350],
+			[20, 1640, 1350, 1940, 1350]
+		]
+	},
+	"npcs": [
+		{
+			"id": "innkeeper",
+			"token": "/tokens/innkeeper.svg",
+			"name": "Innkeeper",
+			"description": "a nervous, round-faced man wiping his hands on a stained apron",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 650,
+				"y": 160
+			},
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "club",
+						"name": "Club",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 2,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "smash"
+					},
+					{
+						"id": "ale",
+						"name": "Mug of Ale",
+						"type": "miscellanea",
+						"quantity": 6,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "rations",
+						"name": "Rations",
+						"type": "miscellanea",
+						"quantity": 5,
+						"weight": 2,
+						"forSale": true,
+						"price": 2
+					},
+					{
+						"id": "torch",
+						"name": "Torch",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "rope",
+						"name": "Rope, 15 m",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 10,
+						"forSale": true,
+						"price": 2
+					},
+					{
+						"id": "holy-water",
+						"name": "Flask of Holy Water",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 1,
+						"forSale": true,
+						"price": 15
+					},
+					{
+						"id": "healing-potion",
+						"name": "Potion of Healing",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 25
+					},
+					{
+						"id": "shortbow",
+						"name": "Shortbow",
+						"type": "twoHandedWeapon",
+						"quantity": 1,
+						"weight": 2,
+						"ranged": true,
+						"range": 9,
+						"damage": {
+							"count": 1,
+							"sides": 6
+						},
+						"strike": "arrow",
+						"forSale": true,
+						"price": 25
+					},
+					{
+						"id": "arrow",
+						"name": "Arrow",
+						"type": "miscellanea",
+						"quantity": 20,
+						"weight": 0.05,
+						"forSale": true,
+						"price": 1
+					}
+				]
+			},
+			"gold": 80,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "haunted",
+					"question": "They say this inn is haunted.",
+					"answer": "That is what I told folk too. Scratching under the floor, howls at night. But ghosts do not steal hams."
+				},
+				{
+					"id": "infestation",
+					"question": "What is under the floor, then?",
+					"answer": "Goblins! In the old crypt beneath my cellar. A whole nest of them, and something big down there with them: I hear it roar when the moon is up."
+				},
+				{
+					"id": "cellar",
+					"question": "How do we get down there?",
+					"answer": "The cellar door, at the back of the room. Steps go down to the crypt, and the crypt goes further down still. A madman lives in the crypt, mind him."
+				},
+				{
+					"id": "reward",
+					"question": "What is in it for us?",
+					"answer": "Whatever you find down there is yours, and drinks on the house for a year. Supplies at a fair price, too."
+				}
+			]
+		},
+		{
+			"id": "hermit",
+			"token": "/tokens/hermit.svg",
+			"name": "Mad Hermit",
+			"description": "a gaunt man in rags, muttering to the bones and waving a thighbone, his eyes wide and wild",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 760,
+				"y": 1060
+			},
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 12,
+				"con": 10,
+				"int": 12,
+				"wis": 6,
+				"cha": 10
+			},
+			"hp": {
+				"current": 6,
+				"max": 6
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "femur-club",
+						"name": "Femur Club",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 1,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "smash"
+					}
+				},
+				"carried": [
+					{
+						"id": "mouldy-bread",
+						"name": "Mouldy Bread",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.5
+					}
+				]
+			},
+			"gold": 0,
+			"mood": "hostile",
+			"attitude": "aggressive",
+			"topics": [
+				{
+					"id": "who",
+					"question": "Who are you?",
+					"answer": "Keeper of the dead! Somebody has to listen to them, now the green ones are below."
+				},
+				{
+					"id": "below",
+					"question": "What is below?",
+					"answer": "Goblins, behind the iron door. And the big one, the one that eats them when they are slow. Thump, thump!"
+				},
+				{
+					"id": "chest",
+					"question": "What is in that chest?",
+					"friendlyOnly": true,
+					"answer": "The knight's blade, the one that shines! Its key sleeps with the dead: count the niches along the south wall from the west, the third one, with the crooked slab. Inspect it closely, the key is under the slab!"
+				}
+			]
+		},
+		{
+			"id": "goblin-pike-1",
+			"name": "Pike Goblin",
+			"description": "a wiry goblin gripping a pike twice its own height",
+			"token": "/tokens/goblin-pike.svg",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 1300,
+				"y": 900
+			},
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 14,
+				"con": 10,
+				"int": 8,
+				"wis": 8,
+				"cha": 8
+			},
+			"hp": {
+				"current": 7,
+				"max": 7
+			},
+			"baseMovement": 6,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "pike",
+						"name": "Pike",
+						"type": "twoHandedWeapon",
+						"quantity": 1,
+						"weight": 18,
+						"reach": "long",
+						"damage": {
+							"count": 1,
+							"sides": 10
+						},
+						"strike": "poke"
+					},
+					"leftHand": {
+						"id": "pike",
+						"name": "Pike",
+						"type": "twoHandedWeapon",
+						"quantity": 1,
+						"weight": 18,
+						"reach": "long",
+						"damage": {
+							"count": 1,
+							"sides": 10
+						},
+						"strike": "poke"
+					},
+					"body": {
+						"id": "leather-armor",
+						"name": "Leather Armor",
+						"type": "armor",
+						"quantity": 1,
+						"weight": 10,
+						"armor": "leather"
+					}
+				},
+				"carried": []
+			},
+			"gold": 2,
+			"mood": "hostile",
+			"attitude": "aggressive",
+			"topics": [
+				{
+					"id": "boss",
+					"question": "Who leads you?",
+					"answer": "Big Ogre! He eats talky ones like you."
+				}
+			]
+		},
+		{
+			"id": "goblin-pike-2",
+			"name": "Pike Goblin",
+			"description": "a snarling goblin with a pike and a necklace of teeth",
+			"token": "/tokens/goblin-pike.svg",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 1300,
+				"y": 1250
+			},
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 14,
+				"con": 10,
+				"int": 8,
+				"wis": 8,
+				"cha": 8
+			},
+			"hp": {
+				"current": 7,
+				"max": 7
+			},
+			"baseMovement": 6,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "pike",
+						"name": "Pike",
+						"type": "twoHandedWeapon",
+						"quantity": 1,
+						"weight": 18,
+						"reach": "long",
+						"damage": {
+							"count": 1,
+							"sides": 10
+						},
+						"strike": "poke"
+					},
+					"leftHand": {
+						"id": "pike",
+						"name": "Pike",
+						"type": "twoHandedWeapon",
+						"quantity": 1,
+						"weight": 18,
+						"reach": "long",
+						"damage": {
+							"count": 1,
+							"sides": 10
+						},
+						"strike": "poke"
+					},
+					"body": {
+						"id": "leather-armor",
+						"name": "Leather Armor",
+						"type": "armor",
+						"quantity": 1,
+						"weight": 10,
+						"armor": "leather"
+					}
+				},
+				"carried": []
+			},
+			"gold": 2,
+			"mood": "hostile",
+			"attitude": "aggressive",
+			"topics": [
+				{
+					"id": "boss",
+					"question": "Who leads you?",
+					"answer": "Big Ogre! He eats talky ones like you."
+				}
+			]
+		},
+		{
+			"id": "goblin-bow-1",
+			"name": "Goblin Archer",
+			"description": "a squinting goblin with a shortbow, arrow already nocked",
+			"token": "/tokens/goblin-archer.svg",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 1540,
+				"y": 820
+			},
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 14,
+				"con": 10,
+				"int": 8,
+				"wis": 8,
+				"cha": 8
+			},
+			"hp": {
+				"current": 7,
+				"max": 7
+			},
+			"baseMovement": 6,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "shortbow",
+						"name": "Shortbow",
+						"type": "twoHandedWeapon",
+						"quantity": 1,
+						"weight": 2,
+						"ranged": true,
+						"range": 9,
+						"damage": {
+							"count": 1,
+							"sides": 6
+						},
+						"strike": "arrow"
+					},
+					"leftHand": {
+						"id": "shortbow",
+						"name": "Shortbow",
+						"type": "twoHandedWeapon",
+						"quantity": 1,
+						"weight": 2,
+						"ranged": true,
+						"range": 9,
+						"damage": {
+							"count": 1,
+							"sides": 6
+						},
+						"strike": "arrow"
+					},
+					"body": {
+						"id": "leather-armor",
+						"name": "Leather Armor",
+						"type": "armor",
+						"quantity": 1,
+						"weight": 10,
+						"armor": "leather"
+					}
+				},
+				"carried": [
+					{
+						"id": "arrow",
+						"name": "Arrow",
+						"type": "miscellanea",
+						"quantity": 12,
+						"weight": 0.05
+					},
+					{
+						"id": "gold-coin",
+						"name": "Gold Coin",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 0.02
+					}
+				]
+			},
+			"gold": 2,
+			"mood": "hostile",
+			"attitude": "defensive",
+			"topics": [
+				{
+					"id": "boss",
+					"question": "Who leads you?",
+					"answer": "Big Ogre! He eats talky ones like you."
+				}
+			]
+		},
+		{
+			"id": "goblin-bow-2",
+			"name": "Goblin Archer",
+			"description": "a hunched goblin archer behind a crate",
+			"token": "/tokens/goblin-archer.svg",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 1540,
+				"y": 1280
+			},
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 14,
+				"con": 10,
+				"int": 8,
+				"wis": 8,
+				"cha": 8
+			},
+			"hp": {
+				"current": 7,
+				"max": 7
+			},
+			"baseMovement": 6,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "shortbow",
+						"name": "Shortbow",
+						"type": "twoHandedWeapon",
+						"quantity": 1,
+						"weight": 2,
+						"ranged": true,
+						"range": 9,
+						"damage": {
+							"count": 1,
+							"sides": 6
+						},
+						"strike": "arrow"
+					},
+					"leftHand": {
+						"id": "shortbow",
+						"name": "Shortbow",
+						"type": "twoHandedWeapon",
+						"quantity": 1,
+						"weight": 2,
+						"ranged": true,
+						"range": 9,
+						"damage": {
+							"count": 1,
+							"sides": 6
+						},
+						"strike": "arrow"
+					},
+					"body": {
+						"id": "leather-armor",
+						"name": "Leather Armor",
+						"type": "armor",
+						"quantity": 1,
+						"weight": 10,
+						"armor": "leather"
+					}
+				},
+				"carried": [
+					{
+						"id": "arrow",
+						"name": "Arrow",
+						"type": "miscellanea",
+						"quantity": 9,
+						"weight": 0.05
+					}
+				]
+			},
+			"gold": 2,
+			"mood": "hostile",
+			"attitude": "defensive",
+			"topics": [
+				{
+					"id": "boss",
+					"question": "Who leads you?",
+					"answer": "Big Ogre! He eats talky ones like you."
+				}
+			]
+		},
+		{
+			"id": "ogre",
+			"token": "/tokens/ogre.svg",
+			"name": "Ogre",
+			"description": "a hulking ogre twice the height of a man, dragging a club made from a tree trunk",
+			"type": "PNG",
+			"size": "large",
+			"position": {
+				"x": 1830,
+				"y": 1030
+			},
+			"level": 4,
+			"abilities": {
+				"str": 19,
+				"dex": 8,
+				"con": 16,
+				"int": 5,
+				"wis": 7,
+				"cha": 7
+			},
+			"hp": {
+				"current": 32,
+				"max": 32
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "ogre-club",
+						"name": "Ogre Club",
+						"type": "twoHandedWeapon",
+						"quantity": 1,
+						"weight": 40,
+						"reach": "long",
+						"damage": {
+							"count": 2,
+							"sides": 8
+						},
+						"strike": "smash"
+					},
+					"leftHand": {
+						"id": "ogre-club",
+						"name": "Ogre Club",
+						"type": "twoHandedWeapon",
+						"quantity": 1,
+						"weight": 40,
+						"reach": "long",
+						"damage": {
+							"count": 2,
+							"sides": 8
+						},
+						"strike": "smash"
+					},
+					"body": {
+						"id": "hide-armor",
+						"name": "Hide Armor",
+						"type": "armor",
+						"quantity": 1,
+						"weight": 12,
+						"armor": "hide"
+					}
+				},
+				"carried": []
+			},
+			"gold": 25,
+			"mood": "hostile",
+			"attitude": "aggressive",
+			"topics": [
+				{
+					"id": "talk",
+					"question": "Can we talk about this?",
+					"answer": "OGRE SMASH TALKY ONES!"
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 170,
+			"y": 290
+		},
+		{
+			"x": 170,
+			"y": 360
+		},
+		{
+			"x": 170,
+			"y": 430
+		}
+	]
+}

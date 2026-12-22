@@ -1,0 +1,207 @@
+{
+	"id": "ub",
+	"name": "UB",
+	"characters": [
+		{
+			"id": "rondel",
+			"name": "Rondel lo Scuro",
+			"description": "an alchemist of Darkhold with a strange idea of fair competition",
+			"type": "PG",
+			"size": "medium",
+			"level": 1,
+			"class": "wizard",
+			"gender": "male",
+			"abilities": {
+				"str": 12,
+				"dex": 16,
+				"con": 18,
+				"int": 18,
+				"wis": 13,
+				"cha": 14
+			},
+			"spells": [
+				"magicMissile",
+				"burningHands"
+			],
+			"hp": {
+				"current": 12,
+				"max": 12
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"gold": 0
+		},
+		{
+			"id": "azeem",
+			"name": "Azeem",
+			"description": "Rondel's bodyguard",
+			"type": "PG",
+			"size": "medium",
+			"level": 1,
+			"class": "ranger",
+			"abilities": {
+				"str": 16,
+				"dex": 16,
+				"con": 14,
+				"int": 12,
+				"wis": 14,
+				"cha": 10
+			},
+			"hp": {
+				"current": 16,
+				"max": 16
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "scimitar",
+						"name": "Scimitar",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 3,
+						"damage": {
+							"count": 1,
+							"sides": 6
+						},
+						"strike": "slash"
+					},
+					"body": {
+						"id": "leather-armor",
+						"name": "Leather Armor",
+						"type": "armor",
+						"quantity": 1,
+						"weight": 10,
+						"armor": "leather"
+					}
+				},
+				"carried": [
+					{
+						"id": "shortbow",
+						"name": "Shortbow",
+						"type": "twoHandedWeapon",
+						"quantity": 1,
+						"weight": 2,
+						"ranged": true,
+						"range": 9,
+						"damage": {
+							"count": 1,
+							"sides": 6
+						},
+						"strike": "arrow"
+					},
+					{
+						"id": "arrow",
+						"name": "Arrow",
+						"type": "miscellanea",
+						"quantity": 20,
+						"weight": 0.05
+					}
+				]
+			},
+			"gold": 0
+		},
+		{
+			"id": "tzel",
+			"name": "Tzel",
+			"description": "a prosecutor of Darkhold, out of a job",
+			"type": "PG",
+			"size": "medium",
+			"level": 1,
+			"gender": "male",
+			"abilities": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"hp": {
+				"current": 10,
+				"max": 10
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"gold": 0
+		},
+		{
+			"id": "morgan",
+			"name": "Morgan",
+			"description": "a native of Darkhold",
+			"type": "PG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"hp": {
+				"current": 10,
+				"max": 10
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"gold": 0
+		}
+	],
+	"chapters": [
+		{
+			"id": "darkhold",
+			"name": "Home Sweet Home, Darkhold",
+			"intro": "Darkhold is not a nice place, but the characters in this story aren't either, and with all its defects they call it home.\n\nBut you know, home is the place where they don't hang you in the public street, so when it looks like this is going to be the future, our friends immediately start feeling hungry for adventures far, far away.",
+			"team": [
+				"rondel",
+				"azeem",
+				"tzel",
+				"morgan"
+			],
+			"scenes": [
+				{
+					"id": "rondel-vs-the-free-market",
+					"name": "Rondel vs the free market",
+					"description": "Rondel has always had a strange concept of free market and fair competition, and when a fellow alchemist finally collects evidence that he spent the last 2 years blackmailing, robbing, murdering and in one case apparently eating the competition, Rondel thinks that it is the right time to visit his colleague for an open exchange of ideas about fair competition.\n\nOf course he does that in the middle of the night, bringing his bodyguard along.",
+					"characters": [
+						"rondel",
+						"azeem"
+					],
+					"level": "darkhold-alchemist"
+				},
+				{
+					"id": "tzel-gets-fired",
+					"name": "Tzel gets fired",
+					"description": "One of the big problems of working as a prosecutor for an evil and corrupt regime that runs the city with an iron fist is that an even more evil and more corrupt regime might take its place.\n\nAnd they don't send you a notification.\n\nSo one day Tzel gets a visit from the local guard, who says that he will be fired, and decapitated, effective immediately.",
+					"characters": [
+						"tzel"
+					],
+					"level": "darkhold-tzel"
+				},
+				{
+					"id": "so-long-darkhold",
+					"name": "So long, Darkhold",
+					"description": "Work in progress.",
+					"characters": [
+						"tzel",
+						"rondel",
+						"azeem",
+						"morgan"
+					],
+					"level": "darkhold-gate"
+				}
+			]
+		}
+	]
+}

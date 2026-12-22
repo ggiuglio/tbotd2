@@ -1,0 +1,493 @@
+{
+	"id": "holyhands-house",
+	"description": "A temple open to all the gods.",
+	"name": "Holyhands House",
+	"map": {
+		"width": 1200,
+		"height": 800,
+		"doors": [
+			{
+				"id": "holyhands-house-exit",
+				"from": {
+					"x": 410,
+					"y": 700
+				},
+				"to": {
+					"x": 490,
+					"y": 700
+				},
+				"description": "the temple doors, never locked, their bronze handles shaped like open hands",
+				"state": "closed",
+				"leadsTo": "waterdeep-c3"
+			},
+			{
+				"id": "holyhands-house-vestry-door",
+				"from": {
+					"x": 840,
+					"y": 200
+				},
+				"to": {
+					"x": 840,
+					"y": 280
+				},
+				"description": "the vestry door, standing open",
+				"state": "open"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/holyhands-house.svg",
+				"area": {
+					"x": 100,
+					"y": 100,
+					"width": 1000,
+					"height": 600
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "holyhands-house-altar",
+				"center": {
+					"x": 450,
+					"y": 150
+				},
+				"width": 200,
+				"height": 50,
+				"cover": 2,
+				"description": "a long altar of white stone, bare of any god's sign: whoever prays here, prays to their own"
+			},
+			{
+				"id": "holyhands-house-shrine-lathander",
+				"center": {
+					"x": 125,
+					"y": 220
+				},
+				"width": 40,
+				"height": 60,
+				"cover": 2,
+				"description": "a shrine of Lathander, the Morninglord: a rose-coloured sun on a gilded disc"
+			},
+			{
+				"id": "holyhands-house-shrine-chauntea",
+				"center": {
+					"x": 125,
+					"y": 380
+				},
+				"width": 40,
+				"height": 60,
+				"cover": 2,
+				"description": "a shrine of Chauntea, the Grain Goddess: a sheaf of wheat and a bowl of fresh bread"
+			},
+			{
+				"id": "holyhands-house-shrine-tymora",
+				"center": {
+					"x": 125,
+					"y": 560
+				},
+				"width": 40,
+				"height": 60,
+				"cover": 2,
+				"description": "a shrine of Tymora, Lady Luck: a silver coin balanced on its edge, never falling"
+			},
+			{
+				"id": "holyhands-house-shrine-oghma",
+				"center": {
+					"x": 775,
+					"y": 380
+				},
+				"width": 40,
+				"height": 60,
+				"cover": 2,
+				"description": "a shrine of Oghma, the Lord of Knowledge: a blank scroll and a quill"
+			},
+			{
+				"id": "holyhands-house-shrine-selune",
+				"center": {
+					"x": 775,
+					"y": 560
+				},
+				"width": 40,
+				"height": 60,
+				"cover": 2,
+				"description": "a shrine of Selûne, the Moonmaiden: a pale disc and seven silver stars"
+			},
+			{
+				"id": "holyhands-house-pew-1",
+				"center": {
+					"x": 280,
+					"y": 300
+				},
+				"width": 180,
+				"height": 24,
+				"cover": 1,
+				"description": "a long wooden pew"
+			},
+			{
+				"id": "holyhands-house-pew-2",
+				"center": {
+					"x": 280,
+					"y": 380
+				},
+				"width": 180,
+				"height": 24,
+				"cover": 1,
+				"description": "a long wooden pew, a prayer book left on it"
+			},
+			{
+				"id": "holyhands-house-pew-3",
+				"center": {
+					"x": 280,
+					"y": 460
+				},
+				"width": 180,
+				"height": 24,
+				"cover": 1,
+				"description": "a long wooden pew"
+			},
+			{
+				"id": "holyhands-house-pew-4",
+				"center": {
+					"x": 280,
+					"y": 540
+				},
+				"width": 180,
+				"height": 24,
+				"cover": 1,
+				"description": "a long wooden pew"
+			},
+			{
+				"id": "holyhands-house-pew-5",
+				"center": {
+					"x": 620,
+					"y": 300
+				},
+				"width": 180,
+				"height": 24,
+				"cover": 1,
+				"description": "a long wooden pew"
+			},
+			{
+				"id": "holyhands-house-pew-6",
+				"center": {
+					"x": 620,
+					"y": 380
+				},
+				"width": 180,
+				"height": 24,
+				"cover": 1,
+				"description": "a long wooden pew"
+			},
+			{
+				"id": "holyhands-house-pew-7",
+				"center": {
+					"x": 620,
+					"y": 460
+				},
+				"width": 180,
+				"height": 24,
+				"cover": 1,
+				"description": "a long wooden pew, a child's wooden horse under it"
+			},
+			{
+				"id": "holyhands-house-pew-8",
+				"center": {
+					"x": 620,
+					"y": 540
+				},
+				"width": 180,
+				"height": 24,
+				"cover": 1,
+				"description": "a long wooden pew"
+			},
+			{
+				"id": "holyhands-house-offering-box",
+				"center": {
+					"x": 620,
+					"y": 650
+				},
+				"width": 30,
+				"height": 24,
+				"cover": 2,
+				"description": "an offering box, its slot worn smooth by coins",
+				"openable": true,
+				"locked": true,
+				"contents": [
+					{
+						"id": "gold-coin",
+						"name": "Gold Coin",
+						"type": "miscellanea",
+						"quantity": 14,
+						"weight": 0.02
+					}
+				]
+			},
+			{
+				"id": "holyhands-house-basin",
+				"center": {
+					"x": 250,
+					"y": 650
+				},
+				"radius": 18,
+				"cover": 1,
+				"description": "a stone basin of holy water",
+				"actions": [
+					{
+						"id": "bless",
+						"label": "Wet your brow",
+						"result": "touches the cool water to the brow, and feels a little lighter"
+					}
+				]
+			},
+			{
+				"id": "holyhands-house-chest",
+				"center": {
+					"x": 1060,
+					"y": 150
+				},
+				"width": 50,
+				"height": 70,
+				"cover": 1,
+				"description": "a chest of vestments and temple supplies",
+				"openable": true,
+				"contents": [
+					{
+						"id": "holy-water",
+						"name": "Flask of Holy Water",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 1
+					},
+					{
+						"id": "candle",
+						"name": "Candle",
+						"type": "miscellanea",
+						"quantity": 12,
+						"weight": 0.2
+					},
+					{
+						"id": "incense",
+						"name": "Stick of Incense",
+						"type": "miscellanea",
+						"quantity": 5,
+						"weight": 0.1
+					}
+				]
+			},
+			{
+				"id": "holyhands-house-desk",
+				"center": {
+					"x": 960,
+					"y": 330
+				},
+				"width": 100,
+				"height": 50,
+				"cover": 1,
+				"description": "a desk with the rota of the shrines: which priest of which faith tends them on which day"
+			},
+			{
+				"id": "holyhands-house-washing-basin",
+				"center": {
+					"x": 900,
+					"y": 150
+				},
+				"radius": 18,
+				"cover": 1,
+				"description": "a washing basin and a jug"
+			}
+		],
+		"descriptions": [
+			"a white wall under a round window of clear glass, without the sign of any one god",
+			"a white limestone wall, niches cut in it for the shrines",
+			"the front of the temple, a pair of open hands carved over the door",
+			"a short passage, its walls covered in prayers scratched in many tongues",
+			"a plain wall hung with vestments in every colour of every faith",
+			"a plain wall with a narrow window",
+			"a plain wall"
+		],
+		"walls": [
+			[0, 100, 100, 800, 100],
+			[1, 100, 100, 100, 700],
+			[2, 100, 700, 410, 700],
+			[2, 490, 700, 800, 700],
+			[1, 800, 100, 800, 200],
+			[1, 800, 280, 800, 700],
+			[3, 800, 200, 840, 200],
+			[3, 800, 280, 840, 280],
+			[4, 840, 100, 1100, 100],
+			[5, 1100, 100, 1100, 400],
+			[6, 840, 400, 1100, 400],
+			[6, 840, 100, 840, 200],
+			[6, 840, 280, 840, 400]
+		]
+	},
+	"npcs": [
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 2,
+			"abilities": {
+				"str": 9,
+				"dex": 10,
+				"con": 11,
+				"int": 12,
+				"wis": 15,
+				"cha": 13
+			},
+			"hp": {
+				"current": 8,
+				"max": 8
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "offering-key",
+						"name": "Small Bronze Key",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.1,
+						"unlocks": [
+							"holyhands-house-offering-box"
+						]
+					},
+					{
+						"id": "holy-water",
+						"name": "Flask of Holy Water",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 1,
+						"forSale": true,
+						"price": 15
+					},
+					{
+						"id": "healing-potion",
+						"name": "Potion of Healing",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 30
+					},
+					{
+						"id": "candle",
+						"name": "Votive Candle",
+						"type": "miscellanea",
+						"quantity": 20,
+						"weight": 0.2,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "holy-symbol",
+						"name": "Wooden Holy Symbol",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 2
+					}
+				]
+			},
+			"gold": 30,
+			"mood": "friendly",
+			"id": "holyhands-house-priestess",
+			"name": "Mother Saevel Dunn",
+			"description": "a white-haired priestess in a plain undyed robe, the holy symbols of a dozen gods on a cord at her neck",
+			"race": "human",
+			"class": "priest",
+			"gender": "female",
+			"position": {
+				"x": 300,
+				"y": 220
+			},
+			"topics": [
+				{
+					"id": "temple",
+					"question": "Which god is this temple for?",
+					"answer": "All of them, child, or any of them. Holyhands House was built by folk who could not agree whose god should have it, so now everyone's does. The shrines are tended in turn by priests of each faith. I am only the one who sweeps."
+				},
+				{
+					"id": "shrines",
+					"question": "Whose shrines are these?",
+					"answer": "Lathander for new beginnings, Chauntea for the harvest, Tymora for luck, Oghma for knowledge, Selûne for those who travel by night. If yours is missing, pray at the altar: it listens to anyone."
+				},
+				{
+					"id": "healing",
+					"question": "Can you heal us?",
+					"answer": "I have holy water and a few potions, at what they cost us. For wounds that need tending in a bed, go to the Hospice of St. Laupsenn, south through the ward. The Ilmatari ask nothing but that you rest."
+				},
+				{
+					"id": "cassalanters",
+					"question": "Do the nobles come here?",
+					"friendlyOnly": true,
+					"answer": "Some. The Cassalanters used to come every tenday, to Lathander's shrine, praying for their sick twins. Then the twins were well, and the Cassalanters stopped coming. Gratitude is rarer than prayer, but that was very sudden."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 9,
+				"con": 10,
+				"int": 10,
+				"wis": 12,
+				"cha": 11
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"gold": 1,
+			"mood": "neutral",
+			"id": "holyhands-house-acolyte",
+			"name": "Brother Tam",
+			"description": "a round-faced young acolyte with a taper, lighting candles one by one and losing count",
+			"race": "human",
+			"gender": "male",
+			"position": {
+				"x": 450,
+				"y": 420
+			},
+			"topics": [
+				{
+					"id": "god",
+					"question": "Which god do you serve?",
+					"answer": "I have not decided yet. Mother Saevel says that is the best reason to be here. This tenday I am leaning towards Oghma. Last tenday it was Tymora, but I lost at dice."
+				},
+				{
+					"id": "ward",
+					"question": "What is around here?",
+					"answer": "The Grinning Lion, just up the street, for after prayers. Book Wyrm's Treasure if you want holy books, or any books. And the nobles' villas further south, but they do not want visitors."
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 390,
+			"y": 655
+		},
+		{
+			"x": 435,
+			"y": 655
+		},
+		{
+			"x": 480,
+			"y": 655
+		},
+		{
+			"x": 525,
+			"y": 655
+		}
+	]
+}

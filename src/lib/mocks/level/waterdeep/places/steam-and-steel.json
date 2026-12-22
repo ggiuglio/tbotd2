@@ -1,0 +1,476 @@
+{
+	"id": "steam-and-steel",
+	"description": "A smithy.",
+	"name": "Steam and Steel",
+	"map": {
+		"width": 1100,
+		"height": 550,
+		"doors": [
+			{
+				"id": "steam-and-steel-exit",
+				"from": {
+					"x": 260,
+					"y": 450
+				},
+				"to": {
+					"x": 340,
+					"y": 450
+				},
+				"description": "the shop door, its iron handle shaped like a hammer",
+				"state": "closed",
+				"leadsTo": "waterdeep-d5"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/steam-and-steel.svg",
+				"area": {
+					"x": 100,
+					"y": 100,
+					"width": 900,
+					"height": 350
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "steam-and-steel-counter",
+				"center": {
+					"x": 300,
+					"y": 200
+				},
+				"width": 220,
+				"height": 40,
+				"cover": 2,
+				"description": "a counter of oak bound in iron, a tray of rings, buckles and nails on it"
+			},
+			{
+				"id": "steam-and-steel-rack-weapons",
+				"center": {
+					"x": 120,
+					"y": 320
+				},
+				"width": 30,
+				"height": 160,
+				"cover": 2,
+				"description": "a rack of swords, axes and spears, each tagged with a price in a neat hand"
+			},
+			{
+				"id": "steam-and-steel-armor-stand",
+				"center": {
+					"x": 440,
+					"y": 350
+				},
+				"radius": 20,
+				"cover": 2,
+				"description": "an armour stand wearing a gleaming breastplate, a lion etched on it"
+			},
+			{
+				"id": "steam-and-steel-chest",
+				"center": {
+					"x": 160,
+					"y": 140
+				},
+				"width": 60,
+				"height": 36,
+				"cover": 1,
+				"description": "a chest of odds and ends from the forge",
+				"openable": true,
+				"contents": [
+					{
+						"id": "horseshoe",
+						"name": "Horseshoe",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 1
+					},
+					{
+						"id": "iron-spikes",
+						"name": "Iron Spikes",
+						"type": "miscellanea",
+						"quantity": 10,
+						"weight": 0.5
+					},
+					{
+						"id": "gold-coin",
+						"name": "Gold Coin",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 0.02
+					}
+				]
+			},
+			{
+				"id": "steam-and-steel-forge",
+				"center": {
+					"x": 770,
+					"y": 140
+				},
+				"width": 140,
+				"height": 60,
+				"cover": 3,
+				"description": "the forge, its coals glowing white under the bellows",
+				"actions": [
+					{
+						"id": "warm",
+						"label": "Warm yourself",
+						"result": "stands by the forge; the heat is fierce enough to dry a cloak in moments"
+					}
+				]
+			},
+			{
+				"id": "steam-and-steel-anvil",
+				"center": {
+					"x": 770,
+					"y": 240
+				},
+				"radius": 18,
+				"cover": 2,
+				"description": "a great anvil, its face worn bright"
+			},
+			{
+				"id": "steam-and-steel-trough",
+				"center": {
+					"x": 900,
+					"y": 250
+				},
+				"width": 30,
+				"height": 100,
+				"cover": 1,
+				"description": "a quenching trough, the water hissing faintly"
+			},
+			{
+				"id": "steam-and-steel-boiler",
+				"center": {
+					"x": 930,
+					"y": 390
+				},
+				"radius": 40,
+				"cover": 4,
+				"description": "a great copper boiler, hissing and ticking; pipes run from it to the steam hammer"
+			},
+			{
+				"id": "steam-and-steel-steam-hammer",
+				"center": {
+					"x": 750,
+					"y": 380
+				},
+				"width": 60,
+				"height": 60,
+				"cover": 3,
+				"description": "a steam hammer as tall as a man, a gnomish contraption of pistons and valves",
+				"actions": [
+					{
+						"id": "pull",
+						"label": "Pull the lever",
+						"result": "pulls the lever: the hammer comes down with a crash and a cloud of steam"
+					}
+				]
+			},
+			{
+				"id": "steam-and-steel-coal-bin",
+				"center": {
+					"x": 600,
+					"y": 410
+				},
+				"width": 60,
+				"height": 40,
+				"cover": 2,
+				"description": "a bin of coal"
+			},
+			{
+				"id": "steam-and-steel-tool-table",
+				"center": {
+					"x": 620,
+					"y": 140
+				},
+				"width": 80,
+				"height": 40,
+				"cover": 1,
+				"description": "a table of tongs, files and half-finished blades"
+			}
+		],
+		"descriptions": [
+			"a wall hung with shields, each one polished to a mirror",
+			"a brick wall lined with racks of blades",
+			"the shop front, a sign of a hammer wreathed in steam above the window",
+			"a brick wall, warm to the touch; the ring of the hammer comes through it",
+			"an arch of blackened brick",
+			"a brick wall black with soot, tongs and hammers hung along it",
+			"a brick wall sweating with steam, copper pipes running along it",
+			"a brick wall with a wide shuttered hatch for deliveries of coal",
+			"a brick wall black with soot"
+		],
+		"walls": [
+			[0, 100, 100, 500, 100],
+			[1, 100, 100, 100, 450],
+			[2, 100, 450, 260, 450],
+			[2, 340, 450, 500, 450],
+			[3, 500, 100, 500, 190],
+			[3, 500, 270, 500, 450],
+			[4, 500, 190, 540, 190],
+			[4, 500, 270, 540, 270],
+			[5, 540, 100, 1000, 100],
+			[6, 1000, 100, 1000, 450],
+			[7, 540, 450, 1000, 450],
+			[8, 540, 100, 540, 190],
+			[8, 540, 270, 540, 450]
+		]
+	},
+	"npcs": [
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 2,
+			"abilities": {
+				"str": 15,
+				"dex": 9,
+				"con": 14,
+				"int": 10,
+				"wis": 11,
+				"cha": 9
+			},
+			"hp": {
+				"current": 12,
+				"max": 12
+			},
+			"baseMovement": 7,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "warhammer",
+						"name": "Warhammer",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 2,
+						"damage": {
+							"count": 1,
+							"sides": 8
+						},
+						"strike": "smash"
+					}
+				},
+				"carried": [
+					{
+						"id": "longsword",
+						"name": "Longsword",
+						"type": "weapon",
+						"weight": 3,
+						"damage": {
+							"count": 1,
+							"sides": 8
+						},
+						"strike": "slash",
+						"price": 15,
+						"quantity": 2,
+						"forSale": true
+					},
+					{
+						"id": "battleaxe",
+						"name": "Battleaxe",
+						"type": "weapon",
+						"weight": 4,
+						"damage": {
+							"count": 1,
+							"sides": 8
+						},
+						"strike": "slash",
+						"price": 10,
+						"quantity": 1,
+						"forSale": true
+					},
+					{
+						"id": "warhammer",
+						"name": "Warhammer",
+						"type": "weapon",
+						"weight": 2,
+						"damage": {
+							"count": 1,
+							"sides": 8
+						},
+						"strike": "smash",
+						"price": 15,
+						"quantity": 1,
+						"forSale": true
+					},
+					{
+						"id": "dagger",
+						"name": "Dagger",
+						"type": "weapon",
+						"weight": 1,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "slash",
+						"price": 2,
+						"quantity": 3,
+						"forSale": true
+					},
+					{
+						"id": "shield",
+						"name": "Shield",
+						"type": "shield",
+						"weight": 6,
+						"armorClassBonus": 2,
+						"price": 10,
+						"quantity": 1,
+						"forSale": true
+					},
+					{
+						"id": "chain-mail",
+						"name": "Chain Mail",
+						"type": "armor",
+						"weight": 55,
+						"armor": "chainMail",
+						"price": 75,
+						"quantity": 1,
+						"forSale": true
+					}
+				]
+			},
+			"gold": 120,
+			"mood": "neutral",
+			"id": "steam-and-steel-embric",
+			"name": "Embric",
+			"description": "a barrel-chested dwarf, his beard tucked into a scorched leather apron, a hammer in each fist",
+			"race": "dwarf",
+			"class": "smith",
+			"gender": "male",
+			"position": {
+				"x": 690,
+				"y": 250
+			},
+			"topics": [
+				{
+					"id": "work",
+					"question": "Can you make us something?",
+					"answer": "Blades, armour, hinges, nails. What is on the racks is ready. Anything else takes a tenday and half the price up front."
+				},
+				{
+					"id": "steam",
+					"question": "What is that hissing machine?",
+					"answer": "Avi's doing. Steam from the boiler drives the hammer, the hammer does the work of three apprentices and never asks for ale. I still finish every blade by hand. A machine does not listen to the steel."
+				},
+				{
+					"id": "customers",
+					"question": "Who buys from you?",
+					"answer": "The Watch, house guards, adventurers like you. The Cassalanters ordered twenty swords last month for their guards, plain, no crests. Odd thing for nobles to want plain."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 11,
+				"dex": 12,
+				"con": 12,
+				"int": 14,
+				"wis": 11,
+				"cha": 12
+			},
+			"hp": {
+				"current": 6,
+				"max": 6
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "nails",
+						"name": "Bag of Nails",
+						"type": "miscellanea",
+						"quantity": 5,
+						"weight": 2,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "lantern",
+						"name": "Hooded Lantern",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 2,
+						"forSale": true,
+						"price": 5
+					},
+					{
+						"id": "iron-spikes",
+						"name": "Iron Spikes",
+						"type": "miscellanea",
+						"quantity": 10,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "crowbar",
+						"name": "Crowbar",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 5,
+						"forSale": true,
+						"price": 2
+					},
+					{
+						"id": "manacles",
+						"name": "Manacles",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 6,
+						"forSale": true,
+						"price": 2
+					}
+				]
+			},
+			"gold": 40,
+			"mood": "friendly",
+			"id": "steam-and-steel-avi",
+			"name": "Avi",
+			"description": "a water genasi with blue-green skin and hair that drifts as if underwater, sleeves rolled up over damp arms",
+			"race": "genasi",
+			"position": {
+				"x": 300,
+				"y": 140
+			},
+			"topics": [
+				{
+					"id": "shop",
+					"question": "Is this your shop?",
+					"answer": "Half of it. Embric does the steel, I do the steam, and between us we argue about the rest. Hardware and tools from me, weapons from him."
+				},
+				{
+					"id": "genasi",
+					"question": "You keep the boiler going yourself?",
+					"answer": "Water listens to me. Fire listens to Embric. The boiler is where they meet and agree, mostly."
+				},
+				{
+					"id": "neighbours",
+					"question": "Who else should we meet in the North Ward?",
+					"answer": "Old Ibbin at Book Wyrm's Treasure knows everything that has ever been written down. Hulda at the Misty Beard knows everything that has been said over a tankard. Between them you will hear it all."
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 240,
+			"y": 405
+		},
+		{
+			"x": 285,
+			"y": 405
+		},
+		{
+			"x": 330,
+			"y": 405
+		},
+		{
+			"x": 375,
+			"y": 405
+		}
+	]
+}

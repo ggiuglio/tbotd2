@@ -1,0 +1,615 @@
+{
+	"id": "castle-waterdeep",
+	"description": "The fortress on the flank of Mount Waterdeep, home of the city guard and its armouries.",
+	"name": "Castle Waterdeep",
+	"map": {
+		"width": 1400,
+		"height": 1100,
+		"doors": [
+			{
+				"id": "castle-waterdeep-exit",
+				"from": {
+					"x": 760,
+					"y": 1000
+				},
+				"to": {
+					"x": 840,
+					"y": 1000
+				},
+				"description": "the castle's great oaken door, a postern cut in it, out to the street",
+				"state": "closed",
+				"leadsTo": "waterdeep-c10"
+			},
+			{
+				"id": "castle-waterdeep-guardroom-door",
+				"from": {
+					"x": 600,
+					"y": 780
+				},
+				"to": {
+					"x": 600,
+					"y": 860
+				},
+				"description": "the guard room door, iron-bound, left open for the sergeant's shouts",
+				"state": "open"
+			},
+			{
+				"id": "castle-waterdeep-hall-door",
+				"from": {
+					"x": 760,
+					"y": 600
+				},
+				"to": {
+					"x": 840,
+					"y": 600
+				},
+				"description": "the double doors to the petition hall, open during hearings",
+				"state": "open"
+			}
+		],
+		"objects": [
+			{
+				"id": "castle-waterdeep-gate-column-1",
+				"center": {
+					"x": 680,
+					"y": 680
+				},
+				"radius": 20,
+				"cover": 4,
+				"description": "a squat column holding up the vault"
+			},
+			{
+				"id": "castle-waterdeep-gate-column-2",
+				"center": {
+					"x": 920,
+					"y": 680
+				},
+				"radius": 20,
+				"cover": 4,
+				"description": "a squat column holding up the vault"
+			},
+			{
+				"id": "castle-waterdeep-gate-column-3",
+				"center": {
+					"x": 680,
+					"y": 920
+				},
+				"radius": 20,
+				"cover": 4,
+				"description": "a squat column holding up the vault"
+			},
+			{
+				"id": "castle-waterdeep-gate-column-4",
+				"center": {
+					"x": 920,
+					"y": 920
+				},
+				"radius": 20,
+				"cover": 4,
+				"description": "a squat column holding up the vault"
+			},
+			{
+				"id": "castle-waterdeep-gate-brazier",
+				"center": {
+					"x": 950,
+					"y": 800
+				},
+				"radius": 18,
+				"cover": 2,
+				"description": "an iron brazier, the guards warming their hands at it"
+			},
+			{
+				"id": "castle-waterdeep-guard-table",
+				"center": {
+					"x": 330,
+					"y": 800
+				},
+				"width": 140,
+				"height": 70,
+				"cover": 2,
+				"description": "a heavy table with a game of cards and a pile of copper bits"
+			},
+			{
+				"id": "castle-waterdeep-bench-1",
+				"center": {
+					"x": 330,
+					"y": 745
+				},
+				"width": 140,
+				"height": 20,
+				"cover": 1,
+				"description": "a long bench"
+			},
+			{
+				"id": "castle-waterdeep-bench-2",
+				"center": {
+					"x": 330,
+					"y": 855
+				},
+				"width": 140,
+				"height": 20,
+				"cover": 1,
+				"description": "a long bench"
+			},
+			{
+				"id": "castle-waterdeep-rack-1",
+				"center": {
+					"x": 125,
+					"y": 700
+				},
+				"width": 30,
+				"height": 140,
+				"cover": 2,
+				"description": "a rack of spears and halberds"
+			},
+			{
+				"id": "castle-waterdeep-rack-2",
+				"center": {
+					"x": 125,
+					"y": 900
+				},
+				"width": 30,
+				"height": 120,
+				"cover": 2,
+				"description": "a rack of crossbows, strings slack"
+			},
+			{
+				"id": "castle-waterdeep-cot-1",
+				"center": {
+					"x": 250,
+					"y": 960
+				},
+				"width": 90,
+				"height": 50,
+				"cover": 1,
+				"description": "a guard's cot, the blanket folded square"
+			},
+			{
+				"id": "castle-waterdeep-cot-2",
+				"center": {
+					"x": 380,
+					"y": 960
+				},
+				"width": 90,
+				"height": 50,
+				"cover": 1,
+				"description": "a guard's cot, unmade"
+			},
+			{
+				"id": "castle-waterdeep-arms-chest",
+				"center": {
+					"x": 480,
+					"y": 650
+				},
+				"width": 60,
+				"height": 40,
+				"cover": 3,
+				"description": "a locked arms chest stamped with the castle's mark",
+				"openable": true,
+				"locked": true,
+				"contents": [
+					{
+						"id": "spear",
+						"name": "Spear",
+						"type": "weapon",
+						"quantity": 2,
+						"weight": 3,
+						"damage": {
+							"count": 1,
+							"sides": 6
+						},
+						"strike": "poke"
+					},
+					{
+						"id": "shield",
+						"name": "Shield",
+						"type": "shield",
+						"quantity": 1,
+						"weight": 6,
+						"armorClassBonus": 2
+					}
+				]
+			},
+			{
+				"id": "castle-waterdeep-bench",
+				"center": {
+					"x": 800,
+					"y": 180
+				},
+				"width": 220,
+				"height": 50,
+				"cover": 3,
+				"description": "the magistrate's bench, raised on a step, a gavel and a stack of petitions on it"
+			},
+			{
+				"id": "castle-waterdeep-hall-column-1",
+				"center": {
+					"x": 480,
+					"y": 200
+				},
+				"radius": 22,
+				"cover": 4,
+				"description": "a fluted column"
+			},
+			{
+				"id": "castle-waterdeep-hall-column-2",
+				"center": {
+					"x": 1120,
+					"y": 200
+				},
+				"radius": 22,
+				"cover": 4,
+				"description": "a fluted column"
+			},
+			{
+				"id": "castle-waterdeep-hall-column-3",
+				"center": {
+					"x": 480,
+					"y": 480
+				},
+				"radius": 22,
+				"cover": 4,
+				"description": "a fluted column"
+			},
+			{
+				"id": "castle-waterdeep-hall-column-4",
+				"center": {
+					"x": 1120,
+					"y": 480
+				},
+				"radius": 22,
+				"cover": 4,
+				"description": "a fluted column"
+			},
+			{
+				"id": "castle-waterdeep-pew-1",
+				"center": {
+					"x": 620,
+					"y": 330
+				},
+				"width": 200,
+				"height": 30,
+				"cover": 1,
+				"description": "a bench for petitioners, polished by a thousand nervous waits"
+			},
+			{
+				"id": "castle-waterdeep-pew-2",
+				"center": {
+					"x": 980,
+					"y": 330
+				},
+				"width": 200,
+				"height": 30,
+				"cover": 1,
+				"description": "a bench for petitioners"
+			},
+			{
+				"id": "castle-waterdeep-pew-3",
+				"center": {
+					"x": 620,
+					"y": 430
+				},
+				"width": 200,
+				"height": 30,
+				"cover": 1,
+				"description": "a bench for petitioners"
+			},
+			{
+				"id": "castle-waterdeep-pew-4",
+				"center": {
+					"x": 980,
+					"y": 430
+				},
+				"width": 200,
+				"height": 30,
+				"cover": 1,
+				"description": "a bench for petitioners"
+			},
+			{
+				"id": "castle-waterdeep-roll",
+				"center": {
+					"x": 560,
+					"y": 160
+				},
+				"width": 40,
+				"height": 30,
+				"cover": 1,
+				"description": "a lectern with the roll of petitions: a name and a grievance on every line",
+				"actions": [
+					{
+						"id": "sign",
+						"label": "Add a petition",
+						"result": "writes a name and a grievance at the bottom of the roll; the clerk will call it, in a tenday or two"
+					}
+				]
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/castle-waterdeep.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 1400,
+					"height": 1100
+				}
+			}
+		],
+		"descriptions": [
+			"a massive wall of grey granite blocks, each as big as a cart",
+			"the inside of the castle's gate wall, a murder hole above the door",
+			"a wall hung with spears, shields and a roster of the watch",
+			"the side of a short vaulted passage",
+			"the north wall of the petition hall, the arms of Waterdeep carved huge above the magistrate's bench",
+			"a wall of dressed stone hung with the banners of the city guard"
+		],
+		"walls": [
+			[0, 600, 600, 760, 600],
+			[0, 840, 600, 1000, 600],
+			[1, 600, 1000, 760, 1000],
+			[1, 840, 1000, 1000, 1000],
+			[0, 600, 600, 600, 780],
+			[0, 600, 860, 600, 1000],
+			[0, 1000, 600, 1000, 1000],
+			[0, 100, 600, 560, 600],
+			[0, 100, 1000, 560, 1000],
+			[2, 100, 600, 100, 1000],
+			[0, 560, 600, 560, 780],
+			[0, 560, 860, 560, 1000],
+			[3, 560, 780, 600, 780],
+			[3, 560, 860, 600, 860],
+			[4, 400, 100, 1200, 100],
+			[5, 400, 560, 760, 560],
+			[5, 840, 560, 1200, 560],
+			[5, 400, 100, 400, 560],
+			[5, 1200, 100, 1200, 560],
+			[3, 760, 560, 760, 600],
+			[3, 840, 560, 840, 600]
+		]
+	},
+	"npcs": [
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 2,
+			"class": "warrior",
+			"abilities": {
+				"str": 14,
+				"dex": 12,
+				"con": 12,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"hp": {
+				"current": 12,
+				"max": 12
+			},
+			"baseMovement": 9,
+			"mood": "neutral",
+			"gold": 5,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "spear",
+						"name": "Spear",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 3,
+						"damage": {
+							"count": 1,
+							"sides": 6
+						},
+						"strike": "poke"
+					},
+					"body": {
+						"id": "chain-mail",
+						"name": "Chain Mail",
+						"type": "armor",
+						"quantity": 1,
+						"weight": 55,
+						"armor": "chainMail"
+					}
+				},
+				"carried": []
+			},
+			"id": "castle-waterdeep-sergeant",
+			"name": "Sergeant Brannoc",
+			"description": "a grizzled sergeant of the city guard in a green and gold tabard, a ledger of visitors under one arm",
+			"race": "human",
+			"gender": "male",
+			"position": {
+				"x": 800,
+				"y": 700
+			},
+			"topics": [
+				{
+					"id": "business",
+					"question": "We would like to look around.",
+					"answer": "This is the Castle, not a market. You may go as far as the petition hall and the guard room, and no further. Past that, it is the barracks and the armouries, and you are not the guard."
+				},
+				{
+					"id": "castle",
+					"question": "What is done here?",
+					"answer": "The city guard lives and trains here, the armouries are here, and the magistrate hears complaints against the guard in the hall. The Watch you will find in the streets, not here."
+				},
+				{
+					"id": "trouble",
+					"question": "Any trouble in the city lately?",
+					"answer": "There is always trouble. Smugglers at the docks, cults in the sewers, adventurers drunk in the Yawning Portal. Do not be the third kind."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 2,
+			"class": "warrior",
+			"abilities": {
+				"str": 14,
+				"dex": 12,
+				"con": 12,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"hp": {
+				"current": 12,
+				"max": 12
+			},
+			"baseMovement": 9,
+			"mood": "friendly",
+			"gold": 5,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "spear",
+						"name": "Spear",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 3,
+						"damage": {
+							"count": 1,
+							"sides": 6
+						},
+						"strike": "poke"
+					},
+					"body": {
+						"id": "chain-mail",
+						"name": "Chain Mail",
+						"type": "armor",
+						"quantity": 1,
+						"weight": 55,
+						"armor": "chainMail"
+					}
+				},
+				"carried": []
+			},
+			"id": "castle-waterdeep-guard",
+			"name": "Guardsman Tibbit",
+			"description": "a young guard with his helmet off, losing at cards to nobody",
+			"race": "human",
+			"gender": "male",
+			"position": {
+				"x": 330,
+				"y": 900
+			},
+			"topics": [
+				{
+					"id": "life",
+					"question": "How is life in the guard?",
+					"answer": "Boring, mostly. Drills, watches on the walls, drills. Once a griffon landed on the barracks roof. That was a good day."
+				},
+				{
+					"id": "griffons",
+					"question": "Griffons?",
+					"answer": "The Griffon Cavalry, up on the mountain. Best fliers on the coast. You can see them at dawn, circling the Spires of the Morning.",
+					"friendlyOnly": true
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 13,
+				"wis": 10,
+				"cha": 10
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"mood": "neutral",
+			"gold": 10,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"id": "castle-waterdeep-clerk",
+			"name": "Clerk Amalra Fenn",
+			"description": "a thin clerk in grey with a quill behind each ear, sorting petitions into piles nobody else understands",
+			"race": "human",
+			"gender": "female",
+			"position": {
+				"x": 800,
+				"y": 130
+			},
+			"topics": [
+				{
+					"id": "petition",
+					"question": "How do we bring a petition?",
+					"answer": "Write it on the roll at the lectern. The magistrate hears complaints against the guard; for anything else, the Palace below, where the Lords' magisters sit."
+				},
+				{
+					"id": "palace",
+					"question": "Where is the Palace?",
+					"answer": "Downhill, a few streets east. Piergeiron's Palace, they still call it, though he is long dead. You cannot miss it: it is the biggest thing that is not a mountain."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"mood": "neutral",
+			"gold": 10,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"id": "castle-waterdeep-petitioner",
+			"name": "Goodwife Marla Thane",
+			"description": "a baker's wife clutching a written petition, flour still on her sleeves",
+			"race": "human",
+			"gender": "female",
+			"position": {
+				"x": 980,
+				"y": 380
+			},
+			"topics": [
+				{
+					"id": "why",
+					"question": "What brings you here?",
+					"answer": "A guard broke my cart and laughed about it. I will have my two gold from the city, if I have to wait here till midsummer."
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 732,
+			"y": 955
+		},
+		{
+			"x": 777,
+			"y": 955
+		},
+		{
+			"x": 822,
+			"y": 955
+		},
+		{
+			"x": 867,
+			"y": 955
+		}
+	]
+}

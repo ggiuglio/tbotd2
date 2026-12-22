@@ -1,0 +1,389 @@
+{
+	"id": "map-house",
+	"description": "The hall of the Surveyors' and Mapmakers' Guild.",
+	"name": "The Map House",
+	"map": {
+		"width": 1060,
+		"height": 750,
+		"doors": [
+			{
+				"id": "map-house-exit",
+				"from": {
+					"x": 380,
+					"y": 550
+				},
+				"to": {
+					"x": 450,
+					"y": 550
+				},
+				"description": "the front door of the Map House, a compass rose painted on it, out to the street",
+				"state": "closed",
+				"leadsTo": "waterdeep-b8"
+			},
+			{
+				"id": "map-house-archive-door",
+				"from": {
+					"x": 790,
+					"y": 150
+				},
+				"to": {
+					"x": 790,
+					"y": 220
+				},
+				"description": "the archive door, propped open with a brass weight",
+				"state": "open"
+			}
+		],
+		"objects": [
+			{
+				"id": "map-house-pigeonholes",
+				"center": {
+					"x": 400,
+					"y": 115
+				},
+				"width": 500,
+				"height": 24,
+				"cover": 2,
+				"description": "pigeonholes from floor to ceiling, each with a rolled map and a label: Neverwinter, Luskan, the High Forest, Undermountain (incomplete)"
+			},
+			{
+				"id": "map-house-table-1",
+				"center": {
+					"x": 270,
+					"y": 290
+				},
+				"width": 120,
+				"height": 80,
+				"cover": 2,
+				"description": "a slanted drawing table with a half-finished map of the Sword Coast pinned to it"
+			},
+			{
+				"id": "map-house-table-2",
+				"center": {
+					"x": 520,
+					"y": 290
+				},
+				"width": 120,
+				"height": 80,
+				"cover": 2,
+				"description": "a drawing table with a survey of the Castle Ward, the streets inked and the houses still in pencil"
+			},
+			{
+				"id": "map-house-counter",
+				"center": {
+					"x": 680,
+					"y": 330
+				},
+				"width": 40,
+				"height": 160,
+				"cover": 3,
+				"description": "the sales counter, copies of maps fanned out on it under glass weights"
+			},
+			{
+				"id": "map-house-ledger",
+				"center": {
+					"x": 160,
+					"y": 460
+				},
+				"width": 36,
+				"height": 30,
+				"cover": 1,
+				"description": "a lectern with the guild's register of surveys, open at the last page"
+			},
+			{
+				"id": "map-house-tools",
+				"center": {
+					"x": 600,
+					"y": 505
+				},
+				"width": 60,
+				"height": 34,
+				"cover": 2,
+				"description": "a chest of surveying tools",
+				"openable": true,
+				"contents": [
+					{
+						"id": "map-house-chain",
+						"name": "Surveyor's Chain",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 6
+					},
+					{
+						"id": "map-house-compass",
+						"name": "Brass Compass",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.5
+					},
+					{
+						"id": "chalk",
+						"name": "Piece of Chalk",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 0.05
+					}
+				]
+			},
+			{
+				"id": "map-house-archive-shelf-1",
+				"center": {
+					"x": 875,
+					"y": 115
+				},
+				"width": 150,
+				"height": 24,
+				"cover": 2,
+				"description": "shelves of map cases, sealed with the guild's wax"
+			},
+			{
+				"id": "map-house-archive-shelf-2",
+				"center": {
+					"x": 945,
+					"y": 260
+				},
+				"width": 24,
+				"height": 130,
+				"cover": 2,
+				"description": "shelves of survey books, the oldest bound in sharkskin"
+			},
+			{
+				"id": "map-house-archive-cabinet",
+				"center": {
+					"x": 830,
+					"y": 320
+				},
+				"width": 50,
+				"height": 40,
+				"cover": 2,
+				"description": "a flat cabinet with wide shallow drawers",
+				"openable": true,
+				"contents": [
+					{
+						"id": "map-house-old-map",
+						"name": "Old Map of Undermountain (First Level)",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.2
+					}
+				],
+				"secret": {
+					"dc": 14,
+					"description": "a drawer is shallower than the rest: under a false bottom lies a map of tunnels beneath the Castle Ward, marked \"do not copy\"",
+					"items": [
+						{
+							"id": "map-house-secret-map",
+							"name": "Map of the Tunnels under the Castle Ward",
+							"type": "miscellanea",
+							"quantity": 1,
+							"weight": 0.1
+						}
+					]
+				}
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/map-house.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 1060,
+					"height": 750
+				}
+			}
+		],
+		"descriptions": [
+			"a wall papered with old charts of the coast, pinned over one another",
+			"the front wall, with wide windows for the light the mapmakers need",
+			"a short passage lined with framed maps of the city",
+			"a windowless archive wall, kept dry with pots of salt"
+		],
+		"walls": [
+			[0, 100, 100, 750, 100],
+			[1, 100, 550, 380, 550],
+			[1, 450, 550, 750, 550],
+			[0, 100, 100, 100, 550],
+			[0, 750, 100, 750, 150],
+			[0, 750, 220, 750, 550],
+			[2, 750, 150, 790, 150],
+			[2, 750, 220, 790, 220],
+			[3, 790, 100, 960, 100],
+			[3, 790, 360, 960, 360],
+			[3, 790, 100, 790, 150],
+			[3, 790, 220, 790, 360],
+			[3, 960, 100, 960, 360]
+		]
+	},
+	"npcs": [
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 13,
+				"con": 10,
+				"int": 15,
+				"wis": 10,
+				"cha": 10
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"mood": "neutral",
+			"gold": 120,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "map-house-map-waterdeep",
+						"name": "Map of Waterdeep",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 0.2,
+						"forSale": true,
+						"price": 5
+					},
+					{
+						"id": "map-house-map-sword-coast",
+						"name": "Map of the Sword Coast",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 0.2,
+						"forSale": true,
+						"price": 15
+					},
+					{
+						"id": "map-house-map-dessarin",
+						"name": "Map of the Dessarin Valley",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 0.2,
+						"forSale": true,
+						"price": 10
+					},
+					{
+						"id": "map-house-map-undermountain",
+						"name": "Map of Undermountain (First Level, Mostly)",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.2,
+						"forSale": true,
+						"price": 25
+					},
+					{
+						"id": "parchment",
+						"name": "Sheet of Parchment",
+						"type": "miscellanea",
+						"quantity": 10,
+						"weight": 0.05,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "chalk",
+						"name": "Piece of Chalk",
+						"type": "miscellanea",
+						"quantity": 10,
+						"weight": 0.05,
+						"forSale": true,
+						"price": 1
+					}
+				]
+			},
+			"id": "map-house-ilsa",
+			"name": "Master Cartographer Ilsa Varn",
+			"description": "a sharp-eyed woman with ink to the elbows and a pair of dividers stuck through her bun",
+			"race": "human",
+			"gender": "female",
+			"position": {
+				"x": 725,
+				"y": 330
+			},
+			"topics": [
+				{
+					"id": "guild",
+					"question": "What is the Map House?",
+					"answer": "The hall of the Surveyors' and Mapmakers' Guild. Every map sold in the city is copied here, or is a forgery. We also survey property lines for the Palace, which is less exciting and pays better."
+				},
+				{
+					"id": "undermountain",
+					"question": "You sell maps of Undermountain?",
+					"answer": "Of the first level, mostly. It changes. The Mad Mage moves the walls when he is bored, so the map is accurate on the day you buy it, if you are lucky."
+				},
+				{
+					"id": "ward",
+					"question": "How is the Castle Ward laid out?",
+					"answer": "Mount Waterdeep in the middle, the Castle on its flank, the Palace below it. Taverns on every corner: the Yawning Portal is the famous one. Temples to the north, Blackstaff Tower by the west wall."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"mood": "friendly",
+			"gold": 2,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"id": "map-house-apprentice",
+			"name": "Pip Daggerford",
+			"description": "a skinny halfling apprentice with a candle stub and an armful of rolled maps",
+			"race": "halfling",
+			"gender": "male",
+			"position": {
+				"x": 880,
+				"y": 230
+			},
+			"topics": [
+				{
+					"id": "archive",
+					"question": "What is kept in here?",
+					"answer": "Every survey the guild ever made. Master Varn says I will know where everything is in ten years. I have been here two and I know where the biscuits are."
+				},
+				{
+					"id": "secret",
+					"question": "Anything interesting in the archive?",
+					"answer": "The flat cabinet has a drawer that is too shallow. I have not looked. I would not. You did not hear it from me.",
+					"friendlyOnly": true
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 348,
+			"y": 505
+		},
+		{
+			"x": 393,
+			"y": 505
+		},
+		{
+			"x": 438,
+			"y": 505
+		},
+		{
+			"x": 483,
+			"y": 505
+		}
+	]
+}

@@ -1,5 +1,5 @@
 # The wards (neighbourhoods) of Waterdeep and its landmarks, for describing places and setting scenes, written to
-# src/lib/mocks/levels/waterdeep/wards.json. The borders and places are read by hand off the map of the city
+# src/lib/mocks/level/waterdeep/wards.json. The borders and places are read by hand off the map of the city
 # (scripts/waterdeep/waterdeep.jpg), in its pixels; the tiles each ward covers and the ward of each landmark are
 # worked out here. Change the data below and run it again:
 #
@@ -118,7 +118,7 @@ for w in wards:
 tiles = {t: [i for i, _ in sorted(v, key=lambda e: -e[1])] for t, v in sorted(tiles.items())}
 
 # The places the party can go into (see places.py), listed by ward
-places = json.load(open(Path(__file__).resolve().parents[2] / 'src/lib/mocks/levels/waterdeep/places.json'))['places']
+places = json.load(open(Path(__file__).resolve().parents[2] / 'src/lib/mocks/level/waterdeep/places.json'))['places']
 for w in wards:
     w['places'] = [p['id'] for p in places if p['ward'] == w['id']]
 
@@ -134,7 +134,7 @@ out = {
  'landmarks': landmarks,
  'tileWards': tiles,
 }
-OUT = sys.argv[1] if len(sys.argv) > 1 else 'src/lib/mocks/levels/waterdeep/wards.json'
+OUT = sys.argv[1] if len(sys.argv) > 1 else 'src/lib/mocks/level/waterdeep/wards.json'
 json.dump(out, open(OUT, 'w'), indent='\t', ensure_ascii=False)
 open(OUT, 'a').write('\n')
 

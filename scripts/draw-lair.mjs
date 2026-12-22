@@ -1,5 +1,5 @@
 // Draws the pencil sketch of the goblin lair and the stairs down to it: node scripts/draw-lair.mjs
-// It lines up with the walls, doors and objects of the lair in src/lib/mocks/levels/crypt/map.ts:
+// It lines up with the walls, doors and objects of the lair in src/lib/mockSources/level/crypt/map.ts:
 // when those move, move them here too
 import {
 	PAPER,

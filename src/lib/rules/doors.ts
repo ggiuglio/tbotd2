@@ -1,7 +1,7 @@
 import { characterRadius } from '$lib/engine/characters';
 import { pointSegmentDistance } from '$lib/engine/geometry';
 import type { Character, Door, DoorState, Item } from '$lib/engine/types';
-import { log } from '$lib/log/logger';
+import { log } from '$lib/controls/gameControls/log/logger';
 import { checkOpportunityAttack } from './attack';
 import { abilityModifier, REACH } from './characters';
 import { abilityCheck, check as checkAgainst } from './checks';
@@ -56,7 +56,7 @@ export function closeDoor(state: GameState, actor: Character, door: Door): DoorR
 // Going through a door that leads to another level takes the whole party there: returns the id of that level,
 // or undefined when the actor cannot leave. The door must be within reach and not locked, nobody leaves
 // in the middle of a fight, and not without what the door requires. Loading the level is up to the caller,
-// see loadLevel()
+// see loadMap()
 export function leaveThrough(state: GameState, actor: Character, door: Door): string | undefined {
 	if (!door.leadsTo || door.state === 'locked' || !checkReach(actor, door)) return undefined;
 	if (inCombat(state.map, state.characters)) {

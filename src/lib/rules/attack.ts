@@ -1,5 +1,5 @@
 import type { Character } from '$lib/engine/types';
-import { log } from '$lib/log/logger';
+import { log } from '$lib/controls/gameControls/log/logger';
 import { armorClass } from './characters';
 import { check, type CheckResult } from './checks';
 import {

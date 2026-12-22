@@ -1,0 +1,416 @@
+{
+	"id": "lady-monsters-menagerie",
+	"description": "Exotic creatures and monster parts for sale.",
+	"name": "Lady Monster's Menagerie",
+	"map": {
+		"width": 1100,
+		"height": 600,
+		"doors": [
+			{
+				"id": "lady-monsters-menagerie-exit",
+				"from": {
+					"x": 330,
+					"y": 500
+				},
+				"to": {
+					"x": 410,
+					"y": 500
+				},
+				"description": "the shop door, a bell shaped like a dragon's head over it",
+				"state": "closed",
+				"leadsTo": "waterdeep-c6"
+			},
+			{
+				"id": "lady-monsters-menagerie-pens-gate",
+				"from": {
+					"x": 690,
+					"y": 260
+				},
+				"to": {
+					"x": 690,
+					"y": 340
+				},
+				"description": "a barred iron gate to the pens, standing open",
+				"state": "open"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/lady-monsters-menagerie.svg",
+				"area": {
+					"x": 100,
+					"y": 100,
+					"width": 900,
+					"height": 400
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "lady-monsters-menagerie-counter",
+				"center": {
+					"x": 370,
+					"y": 190
+				},
+				"width": 240,
+				"height": 40,
+				"cover": 2,
+				"description": "a counter of scarred oak, a set of brass scales and a jar of pickled eyes on it"
+			},
+			{
+				"id": "lady-monsters-menagerie-cabinet",
+				"center": {
+					"x": 130,
+					"y": 150
+				},
+				"width": 40,
+				"height": 80,
+				"cover": 3,
+				"description": "a tall cabinet of jars: teeth, scales and stranger things floating in brine",
+				"openable": true,
+				"locked": true,
+				"contents": [
+					{
+						"id": "stirge-proboscis",
+						"name": "Stirge Proboscis",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 0.1
+					},
+					{
+						"id": "basilisk-eye",
+						"name": "Basilisk Eye in Brine",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 1
+					}
+				]
+			},
+			{
+				"id": "lady-monsters-menagerie-cage-1",
+				"center": {
+					"x": 140,
+					"y": 280
+				},
+				"width": 60,
+				"height": 60,
+				"cover": 2,
+				"description": "a cage with a pair of flying snakes coiled around a branch"
+			},
+			{
+				"id": "lady-monsters-menagerie-cage-2",
+				"center": {
+					"x": 140,
+					"y": 400
+				},
+				"width": 60,
+				"height": 60,
+				"cover": 2,
+				"description": "a cage with a pseudodragon asleep on a velvet cushion, a sign: NOT FOR SALE"
+			},
+			{
+				"id": "lady-monsters-menagerie-cage-3",
+				"center": {
+					"x": 560,
+					"y": 420
+				},
+				"width": 60,
+				"height": 60,
+				"cover": 2,
+				"description": "a cage of giant fire beetles, glowing a warm red"
+			},
+			{
+				"id": "lady-monsters-menagerie-cage-4",
+				"center": {
+					"x": 590,
+					"y": 150
+				},
+				"width": 40,
+				"height": 40,
+				"cover": 1,
+				"description": "a small hanging cage with a blue songbird that mimics every voice it hears"
+			},
+			{
+				"id": "lady-monsters-menagerie-tank-1",
+				"center": {
+					"x": 290,
+					"y": 330
+				},
+				"radius": 24,
+				"cover": 2,
+				"description": "a glass tank of murky water; a quipper darts at your fingers"
+			},
+			{
+				"id": "lady-monsters-menagerie-tank-2",
+				"center": {
+					"x": 470,
+					"y": 330
+				},
+				"radius": 24,
+				"cover": 2,
+				"description": "a glass tank full of moss, where a tiny crag cat yawns"
+			},
+			{
+				"id": "lady-monsters-menagerie-big-cage",
+				"center": {
+					"x": 880,
+					"y": 200
+				},
+				"width": 160,
+				"height": 140,
+				"cover": 3,
+				"description": "a great iron cage: an owlbear cub, all feathers and claws, hoots at you hopefully"
+			},
+			{
+				"id": "lady-monsters-menagerie-perch",
+				"center": {
+					"x": 740,
+					"y": 160
+				},
+				"radius": 16,
+				"cover": 1,
+				"description": "a perch with a hooded giant owl on it, turning its head to follow you"
+			},
+			{
+				"id": "lady-monsters-menagerie-lizard-pen",
+				"center": {
+					"x": 880,
+					"y": 410
+				},
+				"width": 140,
+				"height": 100,
+				"cover": 2,
+				"description": "a low pen of straw where a giant lizard sleeps in a patch of lamplight"
+			},
+			{
+				"id": "lady-monsters-menagerie-feed-barrel",
+				"center": {
+					"x": 730,
+					"y": 450
+				},
+				"radius": 18,
+				"cover": 2,
+				"description": "a barrel of feed: dried fish, grubs and something that still twitches",
+				"actions": [
+					{
+						"id": "feed",
+						"label": "Feed the owlbear cub",
+						"result": "tosses it a fish; the cub catches it and hoots with delight"
+					}
+				]
+			}
+		],
+		"descriptions": [
+			"a wall hung with antlers, horns and a stuffed cockatrice in mid-squawk",
+			"a wall covered in hand-lettered price lists and warnings: DO NOT FEED THE STIRGES",
+			"the shop front, its window full of jars and a sleeping blink dog pup",
+			"a thick wall; from behind it come hoots, growls and the scrape of claws",
+			"a passage lined with iron plates, scratched deep",
+			"a stone wall, iron rings set in it for chains",
+			"a stone wall smeared with something that was hopefully mud",
+			"a stone wall with a drain at its foot",
+			"a stone wall"
+		],
+		"walls": [
+			[0, 100, 100, 650, 100],
+			[1, 100, 100, 100, 500],
+			[2, 100, 500, 330, 500],
+			[2, 410, 500, 650, 500],
+			[3, 650, 100, 650, 260],
+			[3, 650, 340, 650, 500],
+			[4, 650, 260, 690, 260],
+			[4, 650, 340, 690, 340],
+			[5, 690, 100, 1000, 100],
+			[6, 1000, 100, 1000, 500],
+			[7, 690, 500, 1000, 500],
+			[8, 690, 100, 690, 260],
+			[8, 690, 340, 690, 500]
+		]
+	},
+	"npcs": [
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 12,
+				"con": 11,
+				"int": 13,
+				"wis": 12,
+				"cha": 14
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "cabinet-key",
+						"name": "Small Brass Key",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.1,
+						"unlocks": [
+							"lady-monsters-menagerie-cabinet"
+						]
+					},
+					{
+						"id": "owlbear-feather",
+						"name": "Owlbear Feather",
+						"type": "miscellanea",
+						"quantity": 6,
+						"weight": 0.1,
+						"forSale": true,
+						"price": 5
+					},
+					{
+						"id": "troll-fat-candle",
+						"name": "Troll-Fat Candle",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 3
+					},
+					{
+						"id": "wyvern-venom",
+						"name": "Vial of Wyvern Venom",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 60
+					},
+					{
+						"id": "basilisk-eye",
+						"name": "Basilisk Eye in Brine",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 1,
+						"forSale": true,
+						"price": 40
+					},
+					{
+						"id": "mimic-bird",
+						"name": "Caged Mimic Songbird",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 3,
+						"forSale": true,
+						"price": 25
+					},
+					{
+						"id": "fire-beetle",
+						"name": "Jar with a Giant Fire Beetle",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 2,
+						"forSale": true,
+						"price": 10
+					}
+				]
+			},
+			"gold": 150,
+			"mood": "neutral",
+			"id": "lady-monsters-menagerie-lady-monster",
+			"token": "/tokens/innkeeper.svg",
+			"name": "Lady Monster",
+			"description": "a tall woman in a gown of green scales, a live snake draped around her shoulders like a stole",
+			"race": "human",
+			"gender": "female",
+			"position": {
+				"x": 370,
+				"y": 135
+			},
+			"topics": [
+				{
+					"id": "shop",
+					"question": "What do you sell?",
+					"answer": "Creatures and the parts of creatures, darling. Pets for nobles who are bored of dogs, ingredients for wizards who are bored of herbs. Everything legal, mostly. Nothing that bites without being asked."
+				},
+				{
+					"id": "name",
+					"question": "Is Lady Monster your real name?",
+					"answer": "It is the one the North Ward gave me, and I liked it better than the one my mother did."
+				},
+				{
+					"id": "cub",
+					"question": "Is the owlbear cub for sale?",
+					"answer": "Not yet. A noble house has asked for it for their garden: they will pay well, and I will make sure they have the walls for it when it grows. You would be amazed how many do not."
+				},
+				{
+					"id": "work",
+					"question": "Any work for us?",
+					"answer": "Always. Bring me what you kill, if it is interesting: stirge, ankheg, displacer beast. Fresh, mind, and in one piece if you can manage it."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 15,
+				"dex": 10,
+				"con": 14,
+				"int": 8,
+				"wis": 12,
+				"cha": 8
+			},
+			"hp": {
+				"current": 9,
+				"max": 9
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"gold": 2,
+			"mood": "friendly",
+			"id": "lady-monsters-menagerie-handler",
+			"name": "Grub",
+			"description": "a hulking half-orc in a leather apron, his arms laced with old bite scars, a dead rat in one hand",
+			"race": "half-orc",
+			"gender": "male",
+			"position": {
+				"x": 770,
+				"y": 310
+			},
+			"topics": [
+				{
+					"id": "beasts",
+					"question": "Are they dangerous?",
+					"answer": "Only if you are stupid. The owl does not like hats. The lizard does not like being woken. The cub likes everyone. Too much."
+				},
+				{
+					"id": "scars",
+					"question": "Where did you get those scars?",
+					"answer": "Being stupid. Before I learned. That one was the pseudodragon. It is the sweetest of them now."
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 300,
+			"y": 455
+		},
+		{
+			"x": 345,
+			"y": 455
+		},
+		{
+			"x": 390,
+			"y": 455
+		},
+		{
+			"x": 435,
+			"y": 455
+		}
+	]
+}

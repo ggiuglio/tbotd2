@@ -8,8 +8,8 @@ import {
 	type Actions,
 	type TurnState
 } from './turns';
-import { log } from '$lib/log/logger';
-import type { LogEvent } from '$lib/log/events';
+import { log } from '$lib/controls/gameControls/log/logger';
+import type { LogEvent } from '$lib/controls/gameControls/log/events';
 
 // Everything an action can change: actions take a state and return the new one
 export type GameState = {

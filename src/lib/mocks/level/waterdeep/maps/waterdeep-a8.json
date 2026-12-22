@@ -1,0 +1,908 @@
+{
+	"id": "waterdeep-a8",
+	"name": "Waterdeep A8: The cliffs above the sea",
+	"map": {
+		"width": 7120,
+		"height": 3628,
+		"doors": [
+			{
+				"id": "waterdeep-a8-n1",
+				"from": {
+					"x": 5656,
+					"y": 0
+				},
+				"to": {
+					"x": 5944,
+					"y": 0
+				},
+				"description": "the way on to the north",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-a7"
+			},
+			{
+				"id": "waterdeep-a8-n2",
+				"from": {
+					"x": 5944,
+					"y": 0
+				},
+				"to": {
+					"x": 6232,
+					"y": 0
+				},
+				"description": "the way on to the north",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-a7"
+			},
+			{
+				"id": "waterdeep-a8-n3",
+				"from": {
+					"x": 6365,
+					"y": 0
+				},
+				"to": {
+					"x": 6617,
+					"y": 0
+				},
+				"description": "the way on to the north",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-a7"
+			},
+			{
+				"id": "waterdeep-a8-n4",
+				"from": {
+					"x": 6617,
+					"y": 0
+				},
+				"to": {
+					"x": 6868,
+					"y": 0
+				},
+				"description": "the way on to the north",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-a7"
+			},
+			{
+				"id": "waterdeep-a8-n5",
+				"from": {
+					"x": 6868,
+					"y": 0
+				},
+				"to": {
+					"x": 7120,
+					"y": 0
+				},
+				"description": "the way on to the north",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-a7"
+			},
+			{
+				"id": "waterdeep-a8-e1",
+				"from": {
+					"x": 7120,
+					"y": 0
+				},
+				"to": {
+					"x": 7120,
+					"y": 279
+				},
+				"description": "the way on to the east",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-b8"
+			},
+			{
+				"id": "waterdeep-a8-e2",
+				"from": {
+					"x": 7120,
+					"y": 279
+				},
+				"to": {
+					"x": 7120,
+					"y": 558
+				},
+				"description": "the way on to the east",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-b8"
+			},
+			{
+				"id": "waterdeep-a8-e3",
+				"from": {
+					"x": 7120,
+					"y": 558
+				},
+				"to": {
+					"x": 7120,
+					"y": 837
+				},
+				"description": "the way on to the east",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-b8"
+			},
+			{
+				"id": "waterdeep-a8-e4",
+				"from": {
+					"x": 7120,
+					"y": 837
+				},
+				"to": {
+					"x": 7120,
+					"y": 1116
+				},
+				"description": "the way on to the east",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-b8"
+			},
+			{
+				"id": "waterdeep-a8-e5",
+				"from": {
+					"x": 7120,
+					"y": 1116
+				},
+				"to": {
+					"x": 7120,
+					"y": 1395
+				},
+				"description": "the way on to the east",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-b8"
+			},
+			{
+				"id": "waterdeep-a8-e6",
+				"from": {
+					"x": 7120,
+					"y": 1395
+				},
+				"to": {
+					"x": 7120,
+					"y": 1674
+				},
+				"description": "the way on to the east",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-b8"
+			},
+			{
+				"id": "waterdeep-a8-e7",
+				"from": {
+					"x": 7120,
+					"y": 1674
+				},
+				"to": {
+					"x": 7120,
+					"y": 1954
+				},
+				"description": "the way on to the east",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-b8"
+			},
+			{
+				"id": "waterdeep-a8-e8",
+				"from": {
+					"x": 7120,
+					"y": 1954
+				},
+				"to": {
+					"x": 7120,
+					"y": 2233
+				},
+				"description": "the way on to the east",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-b8"
+			},
+			{
+				"id": "waterdeep-a8-e9",
+				"from": {
+					"x": 7120,
+					"y": 2233
+				},
+				"to": {
+					"x": 7120,
+					"y": 2512
+				},
+				"description": "the way on to the east",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-b8"
+			},
+			{
+				"id": "waterdeep-a8-e10",
+				"from": {
+					"x": 7120,
+					"y": 2512
+				},
+				"to": {
+					"x": 7120,
+					"y": 2791
+				},
+				"description": "the way on to the east",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-b8"
+			},
+			{
+				"id": "waterdeep-a8-e11",
+				"from": {
+					"x": 7120,
+					"y": 2791
+				},
+				"to": {
+					"x": 7120,
+					"y": 3070
+				},
+				"description": "the way on to the east",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-b8"
+			},
+			{
+				"id": "waterdeep-a8-e12",
+				"from": {
+					"x": 7120,
+					"y": 3070
+				},
+				"to": {
+					"x": 7120,
+					"y": 3349
+				},
+				"description": "the way on to the east",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-b8"
+			},
+			{
+				"id": "waterdeep-a8-e13",
+				"from": {
+					"x": 7120,
+					"y": 3349
+				},
+				"to": {
+					"x": 7120,
+					"y": 3628
+				},
+				"description": "the way on to the east",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-b8"
+			},
+			{
+				"id": "waterdeep-a8-s1",
+				"from": {
+					"x": 5063,
+					"y": 3628
+				},
+				"to": {
+					"x": 5356,
+					"y": 3628
+				},
+				"description": "the way on to the south",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-a9"
+			},
+			{
+				"id": "waterdeep-a8-s2",
+				"from": {
+					"x": 5356,
+					"y": 3628
+				},
+				"to": {
+					"x": 5648,
+					"y": 3628
+				},
+				"description": "the way on to the south",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-a9"
+			},
+			{
+				"id": "waterdeep-a8-s3",
+				"from": {
+					"x": 5648,
+					"y": 3628
+				},
+				"to": {
+					"x": 5941,
+					"y": 3628
+				},
+				"description": "the way on to the south",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-a9"
+			},
+			{
+				"id": "waterdeep-a8-s4",
+				"from": {
+					"x": 5982,
+					"y": 3628
+				},
+				"to": {
+					"x": 6185,
+					"y": 3628
+				},
+				"description": "the way on to the south",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-a9"
+			},
+			{
+				"id": "waterdeep-a8-s5",
+				"from": {
+					"x": 6338,
+					"y": 3628
+				},
+				"to": {
+					"x": 6599,
+					"y": 3628
+				},
+				"description": "the way on to the south",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-a9"
+			},
+			{
+				"id": "waterdeep-a8-s6",
+				"from": {
+					"x": 6599,
+					"y": 3628
+				},
+				"to": {
+					"x": 6859,
+					"y": 3628
+				},
+				"description": "the way on to the south",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-a9"
+			},
+			{
+				"id": "waterdeep-a8-s7",
+				"from": {
+					"x": 6859,
+					"y": 3628
+				},
+				"to": {
+					"x": 7120,
+					"y": 3628
+				},
+				"description": "the way on to the south",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-a9"
+			}
+		],
+		"objects": [],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/waterdeep-a8.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 7120,
+					"height": 3628
+				}
+			}
+		],
+		"descriptions": [
+			"a jumble of rocks",
+			"a thicket of bushes",
+			"old trees, their roots heaving the ground",
+			"the edge of the cliffs, a long drop to the sea",
+			"the edge of the water, black and cold",
+			"the rocky flank of the mountain",
+			"a tumble of boulders",
+			"a sheer face of grey rock",
+			"a dense stand of trees",
+			"the waterline, waves slapping at the stones"
+		],
+		"walls": [
+			[0, 5568, 1176, 5472, 1152, 5448, 1068, 5484, 1016, 5480, 932, 5608, 840, 5612, 744, 5680, 684, 5704, 604, 5704, 472, 5616, 384, 5532, 188, 5556, 64, 5656, 0],
+			[1, 5504, 1276, 5580, 1312, 5640, 1268, 5568, 1176],
+			[0, 5744, 1500, 5784, 1460, 5780, 1304, 5740, 1316, 5744, 1356, 5704, 1384, 5744, 1500],
+			[2, 5620, 1596, 5556, 1548, 5524, 1620],
+			[3, 5524, 1620, 5568, 1664, 5620, 1596],
+			[3, 5768, 1700, 5780, 1608, 5748, 1572, 5728, 1664, 5768, 1700],
+			[0, 5360, 1992, 5368, 2052, 5440, 2044, 5524, 1936, 5496, 1756, 5316, 1668, 5260, 1536, 5332, 1436, 5368, 1304, 5504, 1276],
+			[0, 5740, 1860, 5756, 1824, 5724, 1796, 5696, 1832, 5740, 1860],
+			[4, 5316, 1976, 5360, 1992],
+			[3, 5960, 596, 5964, 644, 6012, 580, 5960, 596],
+			[3, 6300, 864, 6244, 936, 6300, 900, 6300, 864],
+			[0, 6338, 3628, 6208, 3064, 6140, 2948, 5840, 2616, 5832, 2536, 5976, 2160, 6136, 1892, 6092, 1732, 6120, 1676, 6096, 1596, 6124, 1568, 6092, 1480, 6132, 1440, 6112, 1340, 6196, 1224, 6104, 1224, 6084, 1156, 6148, 908, 6224, 780, 6332, 704, 6320, 648, 6368, 612, 6336, 560, 6432, 364, 6428, 192, 6376, 124, 6365, 0],
+			[5, 5982, 3628, 5972, 3580, 5941, 3628],
+			[3, 5304, 2084, 5264, 2076, 5216, 2120, 5304, 2084],
+			[0, 5164, 3432, 5144, 3388, 5184, 3344, 5312, 3344, 5264, 3276, 5380, 2980, 5340, 2836, 5400, 2768, 5420, 2508, 5216, 2280, 5208, 2204, 5072, 2108, 5316, 1976],
+			[6, 5756, 3020, 5788, 3032, 5720, 2928, 5756, 3020],
+			[1, 5280, 3452, 5164, 3432],
+			[7, 5052, 3568, 5092, 3440, 5148, 3452],
+			[5, 5192, 3580, 5252, 3572, 5292, 3524, 5280, 3452],
+			[8, 5148, 3452, 5192, 3580],
+			[1, 4872, 3512, 4948, 3556],
+			[7, 4788, 3560, 4868, 3592, 4872, 3512],
+			[5, 4948, 3556, 4927, 3628],
+			[9, 0, 0, 0, 3628],
+			[1, 5063, 3628, 5052, 3568],
+			[4, 4674, 3628, 4788, 3560],
+			[0, 6232, 0, 6240, 84, 6200, 216, 6236, 232, 6272, 176, 6364, 200, 6276, 296, 6224, 300, 6220, 412, 5984, 844, 5944, 864, 5912, 840, 5952, 768, 5916, 744, 5880, 844, 5784, 932, 5788, 984, 5724, 1032, 5744, 1100, 5720, 1200, 5772, 1264, 5844, 988, 5872, 960, 5912, 984, 5892, 1060, 5944, 1112, 5944, 1720, 5856, 1912, 5868, 2020, 5704, 2348, 5648, 2380, 5600, 2328, 5500, 2376, 5560, 2504, 5512, 2592, 5560, 2796, 5660, 2852, 5576, 2616, 5592, 2584, 5656, 2596, 6120, 3196, 6185, 3628]
+		]
+	},
+	"partyStart": [
+		{
+			"x": 6732,
+			"y": 2436
+		},
+		{
+			"x": 6780,
+			"y": 2436
+		},
+		{
+			"x": 6684,
+			"y": 2436
+		},
+		{
+			"x": 6732,
+			"y": 2484
+		}
+	],
+	"arrivals": {
+		"waterdeep-a7-s1": [
+			{
+				"x": 5796,
+				"y": 24
+			},
+			{
+				"x": 5748,
+				"y": 24
+			},
+			{
+				"x": 5856,
+				"y": 24
+			},
+			{
+				"x": 5688,
+				"y": 24
+			}
+		],
+		"waterdeep-a7-s2": [
+			{
+				"x": 6084,
+				"y": 24
+			},
+			{
+				"x": 6036,
+				"y": 24
+			},
+			{
+				"x": 6144,
+				"y": 24
+			},
+			{
+				"x": 5976,
+				"y": 24
+			}
+		],
+		"waterdeep-a7-s3": [
+			{
+				"x": 6492,
+				"y": 24
+			},
+			{
+				"x": 6444,
+				"y": 24
+			},
+			{
+				"x": 6540,
+				"y": 24
+			},
+			{
+				"x": 6396,
+				"y": 24
+			}
+		],
+		"waterdeep-a7-s4": [
+			{
+				"x": 6744,
+				"y": 24
+			},
+			{
+				"x": 6696,
+				"y": 24
+			},
+			{
+				"x": 6792,
+				"y": 24
+			},
+			{
+				"x": 6636,
+				"y": 24
+			}
+		],
+		"waterdeep-a7-s5": [
+			{
+				"x": 6996,
+				"y": 24
+			},
+			{
+				"x": 6948,
+				"y": 24
+			},
+			{
+				"x": 7044,
+				"y": 24
+			},
+			{
+				"x": 6888,
+				"y": 24
+			}
+		],
+		"waterdeep-b8-w1": [
+			{
+				"x": 7092,
+				"y": 144
+			},
+			{
+				"x": 7092,
+				"y": 84
+			},
+			{
+				"x": 7092,
+				"y": 192
+			},
+			{
+				"x": 7092,
+				"y": 24
+			}
+		],
+		"waterdeep-b8-w2": [
+			{
+				"x": 7092,
+				"y": 420
+			},
+			{
+				"x": 7092,
+				"y": 360
+			},
+			{
+				"x": 7092,
+				"y": 480
+			},
+			{
+				"x": 7092,
+				"y": 312
+			}
+		],
+		"waterdeep-b8-w3": [
+			{
+				"x": 7092,
+				"y": 696
+			},
+			{
+				"x": 7092,
+				"y": 636
+			},
+			{
+				"x": 7092,
+				"y": 756
+			},
+			{
+				"x": 7092,
+				"y": 588
+			}
+		],
+		"waterdeep-b8-w4": [
+			{
+				"x": 7092,
+				"y": 972
+			},
+			{
+				"x": 7092,
+				"y": 924
+			},
+			{
+				"x": 7092,
+				"y": 1032
+			},
+			{
+				"x": 7092,
+				"y": 864
+			}
+		],
+		"waterdeep-b8-w5": [
+			{
+				"x": 7092,
+				"y": 1260
+			},
+			{
+				"x": 7092,
+				"y": 1200
+			},
+			{
+				"x": 7092,
+				"y": 1308
+			},
+			{
+				"x": 7092,
+				"y": 1140
+			}
+		],
+		"waterdeep-b8-w6": [
+			{
+				"x": 7092,
+				"y": 1536
+			},
+			{
+				"x": 7092,
+				"y": 1476
+			},
+			{
+				"x": 7092,
+				"y": 1596
+			},
+			{
+				"x": 7092,
+				"y": 1428
+			}
+		],
+		"waterdeep-b8-w7": [
+			{
+				"x": 7092,
+				"y": 1812
+			},
+			{
+				"x": 7092,
+				"y": 1764
+			},
+			{
+				"x": 7092,
+				"y": 1872
+			},
+			{
+				"x": 7092,
+				"y": 1704
+			}
+		],
+		"waterdeep-b8-w8": [
+			{
+				"x": 7092,
+				"y": 2088
+			},
+			{
+				"x": 7092,
+				"y": 2040
+			},
+			{
+				"x": 7092,
+				"y": 2148
+			},
+			{
+				"x": 7092,
+				"y": 1980
+			}
+		],
+		"waterdeep-b8-w9": [
+			{
+				"x": 7092,
+				"y": 2376
+			},
+			{
+				"x": 7092,
+				"y": 2316
+			},
+			{
+				"x": 7092,
+				"y": 2424
+			},
+			{
+				"x": 7092,
+				"y": 2256
+			}
+		],
+		"waterdeep-b8-w10": [
+			{
+				"x": 7092,
+				"y": 2652
+			},
+			{
+				"x": 7092,
+				"y": 2592
+			},
+			{
+				"x": 7092,
+				"y": 2712
+			},
+			{
+				"x": 7092,
+				"y": 2544
+			}
+		],
+		"waterdeep-b8-w11": [
+			{
+				"x": 7092,
+				"y": 2928
+			},
+			{
+				"x": 7092,
+				"y": 2880
+			},
+			{
+				"x": 7092,
+				"y": 2988
+			},
+			{
+				"x": 7092,
+				"y": 2820
+			}
+		],
+		"waterdeep-b8-w12": [
+			{
+				"x": 7092,
+				"y": 3204
+			},
+			{
+				"x": 7092,
+				"y": 3156
+			},
+			{
+				"x": 7092,
+				"y": 3264
+			},
+			{
+				"x": 7092,
+				"y": 3096
+			}
+		],
+		"waterdeep-b8-w13": [
+			{
+				"x": 7092,
+				"y": 3492
+			},
+			{
+				"x": 7092,
+				"y": 3432
+			},
+			{
+				"x": 7092,
+				"y": 3540
+			},
+			{
+				"x": 7092,
+				"y": 3372
+			}
+		],
+		"waterdeep-a9-n1": [
+			{
+				"x": 5148,
+				"y": 3600
+			},
+			{
+				"x": 5268,
+				"y": 3600
+			},
+			{
+				"x": 5088,
+				"y": 3600
+			},
+			{
+				"x": 5328,
+				"y": 3600
+			}
+		],
+		"waterdeep-a9-n2": [
+			{
+				"x": 5496,
+				"y": 3600
+			},
+			{
+				"x": 5448,
+				"y": 3600
+			},
+			{
+				"x": 5556,
+				"y": 3600
+			},
+			{
+				"x": 5388,
+				"y": 3600
+			}
+		],
+		"waterdeep-a9-n3": [
+			{
+				"x": 5796,
+				"y": 3600
+			},
+			{
+				"x": 5736,
+				"y": 3600
+			},
+			{
+				"x": 5856,
+				"y": 3600
+			},
+			{
+				"x": 5676,
+				"y": 3600
+			}
+		],
+		"waterdeep-a9-n4": [
+			{
+				"x": 6084,
+				"y": 3600
+			},
+			{
+				"x": 6000,
+				"y": 3588
+			},
+			{
+				"x": 6132,
+				"y": 3600
+			},
+			{
+				"x": 6048,
+				"y": 3576
+			}
+		],
+		"waterdeep-a9-n5": [
+			{
+				"x": 6468,
+				"y": 3600
+			},
+			{
+				"x": 6420,
+				"y": 3600
+			},
+			{
+				"x": 6516,
+				"y": 3600
+			},
+			{
+				"x": 6360,
+				"y": 3600
+			}
+		],
+		"waterdeep-a9-n6": [
+			{
+				"x": 6732,
+				"y": 3600
+			},
+			{
+				"x": 6672,
+				"y": 3600
+			},
+			{
+				"x": 6780,
+				"y": 3600
+			},
+			{
+				"x": 6624,
+				"y": 3600
+			}
+		],
+		"waterdeep-a9-n7": [
+			{
+				"x": 6984,
+				"y": 3600
+			},
+			{
+				"x": 6936,
+				"y": 3600
+			},
+			{
+				"x": 7044,
+				"y": 3600
+			},
+			{
+				"x": 6888,
+				"y": 3600
+			}
+		]
+	}
+}

@@ -1,5 +1,5 @@
 import type { Character, EquipmentSlot, Item } from '$lib/engine/types';
-import { log } from '$lib/log/logger';
+import { log } from '$lib/controls/gameControls/log/logger';
 import { findCharacter, updateCharacter, type GameState } from './game';
 import { addItem, takeOne, unequip } from './inventory';
 import { randomFloat } from './random';

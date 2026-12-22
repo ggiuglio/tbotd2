@@ -1,5 +1,5 @@
 import type { Character, Inventory, Item } from '$lib/engine/types';
-import { log } from '$lib/log/logger';
+import { log } from '$lib/controls/gameControls/log/logger';
 import { armorRules, strongEnough } from './armor';
 import { checkOpportunityAttack } from './attack';
 import { findCharacter, spendQuickActionTime, updateCharacter, type GameState } from './game';

@@ -1,0 +1,516 @@
+{
+	"id": "grinning-lion",
+	"description": "A tavern.",
+	"name": "The Grinning Lion",
+	"map": {
+		"width": 1200,
+		"height": 650,
+		"doors": [
+			{
+				"id": "grinning-lion-exit",
+				"from": {
+					"x": 400,
+					"y": 550
+				},
+				"to": {
+					"x": 480,
+					"y": 550
+				},
+				"description": "the front door, a brass lion grinning on its knocker",
+				"state": "closed",
+				"leadsTo": "waterdeep-c3"
+			},
+			{
+				"id": "grinning-lion-storeroom-door",
+				"from": {
+					"x": 840,
+					"y": 430
+				},
+				"to": {
+					"x": 840,
+					"y": 510
+				},
+				"description": "the storeroom door, propped open with a wedge",
+				"state": "open"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/grinning-lion.svg",
+				"area": {
+					"x": 100,
+					"y": 100,
+					"width": 1000,
+					"height": 450
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "grinning-lion-bar",
+				"center": {
+					"x": 700,
+					"y": 300
+				},
+				"width": 44,
+				"height": 240,
+				"cover": 2,
+				"description": "a long oak bar, polished by years of elbows, a brass rail along its foot"
+			},
+			{
+				"id": "grinning-lion-shelves",
+				"center": {
+					"x": 600,
+					"y": 115
+				},
+				"width": 120,
+				"height": 24,
+				"cover": 3,
+				"description": "shelves of bottles: Tethyrian wine, Amnian brandy and something green from Luskan"
+			},
+			{
+				"id": "grinning-lion-fireplace",
+				"center": {
+					"x": 120,
+					"y": 300
+				},
+				"width": 40,
+				"height": 120,
+				"cover": 2,
+				"description": "a broad fireplace, its mantel carved as a lion's head with a wide stone grin",
+				"actions": [
+					{
+						"id": "warm",
+						"label": "Warm your hands",
+						"result": "warms up by the fire; the stone lion grins down as if it knew a joke"
+					}
+				]
+			},
+			{
+				"id": "grinning-lion-table-1",
+				"center": {
+					"x": 260,
+					"y": 200
+				},
+				"radius": 32,
+				"cover": 1,
+				"description": "a round table with a game of dragonchess left half played"
+			},
+			{
+				"id": "grinning-lion-table-2",
+				"center": {
+					"x": 460,
+					"y": 200
+				},
+				"radius": 32,
+				"cover": 1,
+				"description": "a round table, ringed with the marks of a hundred tankards"
+			},
+			{
+				"id": "grinning-lion-table-3",
+				"center": {
+					"x": 260,
+					"y": 420
+				},
+				"radius": 32,
+				"cover": 1,
+				"description": "a round table by the window",
+				"secret": {
+					"dc": 13,
+					"description": "a coin purse forgotten on the chair, slipped down beside the cushion",
+					"items": [
+						{
+							"id": "gold-coin",
+							"name": "Gold Coin",
+							"type": "miscellanea",
+							"quantity": 4,
+							"weight": 0.02
+						}
+					]
+				}
+			},
+			{
+				"id": "grinning-lion-table-4",
+				"center": {
+					"x": 480,
+					"y": 400
+				},
+				"radius": 32,
+				"cover": 1,
+				"description": "a round table, its top carved with the initials of old caravan guards"
+			},
+			{
+				"id": "grinning-lion-card-table",
+				"center": {
+					"x": 970,
+					"y": 215
+				},
+				"radius": 40,
+				"cover": 1,
+				"description": "a card table covered in green baize, a few copper pieces still on it"
+			},
+			{
+				"id": "grinning-lion-sideboard",
+				"center": {
+					"x": 1080,
+					"y": 215
+				},
+				"width": 24,
+				"height": 100,
+				"cover": 2,
+				"description": "a sideboard with a decanter on it",
+				"openable": true,
+				"contents": [
+					{
+						"id": "playing-cards",
+						"name": "Deck of Cards",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.1
+					},
+					{
+						"id": "wine",
+						"name": "Bottle of Wine",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 2
+					},
+					{
+						"id": "dice",
+						"name": "Pair of Bone Dice",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.1
+					}
+				]
+			},
+			{
+				"id": "grinning-lion-keg-1",
+				"center": {
+					"x": 1070,
+					"y": 410
+				},
+				"radius": 20,
+				"cover": 2,
+				"description": "a keg of brown ale"
+			},
+			{
+				"id": "grinning-lion-keg-2",
+				"center": {
+					"x": 1015,
+					"y": 410
+				},
+				"radius": 20,
+				"cover": 2,
+				"description": "a keg of pale ale"
+			},
+			{
+				"id": "grinning-lion-keg-3",
+				"center": {
+					"x": 960,
+					"y": 410
+				},
+				"radius": 20,
+				"cover": 2,
+				"description": "a keg of cider from the farms up the Long Road"
+			},
+			{
+				"id": "grinning-lion-crates",
+				"center": {
+					"x": 1060,
+					"y": 515
+				},
+				"width": 50,
+				"height": 50,
+				"cover": 2,
+				"description": "a stack of crates of wine bottles packed in straw"
+			},
+			{
+				"id": "grinning-lion-sacks",
+				"center": {
+					"x": 900,
+					"y": 525
+				},
+				"width": 70,
+				"height": 34,
+				"cover": 1,
+				"description": "sacks of flour and dried beans"
+			}
+		],
+		"descriptions": [
+			"a wall of polished oak panels hung with old shields and a pair of crossed spears",
+			"an oak-panelled wall around a broad fireplace",
+			"the front of the tavern, leaded windows on the quiet street",
+			"an oak-panelled wall behind the bar, racks of bottles on it",
+			"an arched doorway hung with a green curtain, tied back",
+			"a short passage smelling of beer and sawdust",
+			"a wall papered in faded green, a slate of wagers chalked on it",
+			"a green-papered wall with a shuttered window",
+			"a green-papered wall",
+			"a whitewashed stone wall",
+			"a stone wall with a hatch for the brewer's deliveries, bolted"
+		],
+		"walls": [
+			[0, 100, 100, 800, 100],
+			[1, 100, 100, 100, 550],
+			[2, 100, 550, 400, 550],
+			[2, 480, 550, 800, 550],
+			[3, 800, 100, 800, 180],
+			[3, 800, 260, 800, 430],
+			[3, 800, 510, 800, 550],
+			[4, 800, 180, 840, 180],
+			[4, 800, 260, 840, 260],
+			[5, 800, 430, 840, 430],
+			[5, 800, 510, 840, 510],
+			[6, 840, 100, 1100, 100],
+			[7, 1100, 100, 1100, 330],
+			[8, 840, 330, 1100, 330],
+			[8, 840, 100, 840, 180],
+			[8, 840, 260, 840, 330],
+			[9, 840, 370, 1100, 370],
+			[10, 1100, 370, 1100, 550],
+			[9, 840, 550, 1100, 550],
+			[9, 840, 370, 840, 430],
+			[9, 840, 510, 840, 550]
+		]
+	},
+	"npcs": [
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "club",
+						"name": "Club",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 2,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "smash"
+					},
+					{
+						"id": "ale",
+						"name": "Mug of Ale",
+						"type": "miscellanea",
+						"quantity": 12,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "wine",
+						"name": "Glass of Tethyrian Wine",
+						"type": "miscellanea",
+						"quantity": 6,
+						"weight": 1,
+						"forSale": true,
+						"price": 2
+					},
+					{
+						"id": "hot-meal",
+						"name": "Bowl of Mutton Stew",
+						"type": "miscellanea",
+						"quantity": 6,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "rations",
+						"name": "Rations",
+						"type": "miscellanea",
+						"quantity": 6,
+						"weight": 2,
+						"forSale": true,
+						"price": 2
+					},
+					{
+						"id": "torch",
+						"name": "Torch",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "lantern",
+						"name": "Hooded Lantern",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 2,
+						"forSale": true,
+						"price": 5
+					}
+				]
+			},
+			"gold": 90,
+			"mood": "friendly",
+			"id": "grinning-lion-keeper",
+			"token": "/tokens/innkeeper.svg",
+			"name": "Hesta Varr",
+			"description": "a broad, grey-haired woman with a laugh that fills the room and a ledger tucked under one arm",
+			"race": "human",
+			"gender": "female",
+			"position": {
+				"x": 760,
+				"y": 300
+			},
+			"topics": [
+				{
+					"id": "place",
+					"question": "Why the Grinning Lion?",
+					"answer": "The mason who carved the mantel was paid in ale, and by the end of the job the lion was grinning as wide as he was. We kept him. Ale, wine, a hot stew, and nobody brawls in my house."
+				},
+				{
+					"id": "ward",
+					"question": "What is the North Ward like?",
+					"answer": "Quiet, and it likes it that way. Old families in limestone houses, merchants who would like to be old families, trees along the streets and the Watch along with them. Trouble here is whispered, not shouted."
+				},
+				{
+					"id": "rumour",
+					"question": "Heard any news?",
+					"answer": "The Cassalanters are paying for a feast for the poor at the end of the month, the whole city is invited. Generous folk. Some say too generous, but nobody says it loudly."
+				},
+				{
+					"id": "temple",
+					"question": "Where can we find a priest?",
+					"answer": "Holyhands House, a few streets away: every god has a shrine in there and somebody to tend it. For real hurts, the Hospice of St. Laupsenn, down at the south end of the ward."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 8,
+				"dex": 14,
+				"con": 10,
+				"int": 10,
+				"wis": 10,
+				"cha": 12
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 7,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"gold": 6,
+			"mood": "neutral",
+			"id": "grinning-lion-server",
+			"name": "Pell",
+			"description": "a quick young halfling with a tray of tankards balanced on one hand",
+			"race": "halfling",
+			"gender": "male",
+			"position": {
+				"x": 560,
+				"y": 300
+			},
+			"topics": [
+				{
+					"id": "gaming",
+					"question": "What goes on in the back room?",
+					"answer": "Cards and dice, most nights. Three-Dragon Ante, mainly. Hesta takes a copper a hand and keeps the peace."
+				},
+				{
+					"id": "trollskull",
+					"question": "Know anything about Trollskull Tavern?",
+					"answer": "The haunted one in Trollskull Alley? Somebody is fixing it up. My cousin says the ghost there tidies. I wish ours did."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 11,
+				"dex": 8,
+				"con": 11,
+				"int": 10,
+				"wis": 12,
+				"cha": 10
+			},
+			"hp": {
+				"current": 5,
+				"max": 5
+			},
+			"baseMovement": 6,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"gold": 3,
+			"mood": "neutral",
+			"id": "grinning-lion-old-hand",
+			"name": "Old Bram Tallow",
+			"description": "a white-bearded man with a scarred face and a wooden leg, nursing a mug by the window",
+			"race": "human",
+			"gender": "male",
+			"position": {
+				"x": 360,
+				"y": 310
+			},
+			"topics": [
+				{
+					"id": "who",
+					"question": "Who are you?",
+					"answer": "Thirty years a caravan guard, Waterdeep to Baldur's Gate and back. The road had my leg. The Lion has the rest of me, most evenings."
+				},
+				{
+					"id": "advice",
+					"question": "Any advice for adventurers?",
+					"answer": "Never sleep in a ruin with one way out. And in this city, the dangerous ones wear silk, not mail. The North Ward is full of silk."
+				},
+				{
+					"id": "masks",
+					"question": "Silk?",
+					"friendlyOnly": true,
+					"answer": "Nobles. Some of the old families keep strange company behind those limestone fronts. I drove a cart for one once, the Cassalanters. Every tenday, a closed carriage to the villa at midnight. No crest on it."
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 380,
+			"y": 505
+		},
+		{
+			"x": 425,
+			"y": 505
+		},
+		{
+			"x": 470,
+			"y": 505
+		},
+		{
+			"x": 515,
+			"y": 505
+		}
+	]
+}

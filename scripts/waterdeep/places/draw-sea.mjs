@@ -1,5 +1,5 @@
 // Draws the pencil sketches under the levels of the places of the Sea Ward: node scripts/waterdeep/places/draw-sea.mjs
-// Each is drawn from its own map (src/lib/mocks/levels/waterdeep/places/<id>/map.ts), loaded through Vite for its
+// Each is drawn from its own map (src/lib/mockSources/level/waterdeep/places/<id>/map.ts), loaded through Vite for its
 // $lib imports: the floors it exports, then its walls, doors and objects, so the sketch always lines up with them.
 // Writes static/maps/waterdeep/places/<id>.svg
 import { createServer } from 'vite';
@@ -551,7 +551,7 @@ function object(o, id) {
 // --- Each place
 
 async function draw(id, seed, server) {
-	const { map, floors } = await server.ssrLoadModule(`/src/lib/mocks/levels/waterdeep/places/${id}/map.ts`);
+	const { map, floors } = await server.ssrLoadModule(`/src/lib/mockSources/level/waterdeep/places/${id}/map.ts`);
 	const area = { x: 0, y: 0, width: map.width, height: map.height };
 	// Drawn on the floors only, a little past them so the walls on their edges show whole
 	const pad = 7;

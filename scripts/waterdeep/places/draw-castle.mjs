@@ -1,5 +1,5 @@
 // Draws the pencil sketches of the places of the Castle Ward under their maps: node scripts/waterdeep/places/draw-castle.mjs [ids...]
-// Each place's map.ts (src/lib/mocks/levels/waterdeep/places/<id>/) exports the plan its map is built from: its rooms
+// Each place's map.ts (src/lib/mockSources/level/waterdeep/places/<id>/) exports the plan its map is built from: its rooms
 // and their floors, the walls, doors and furniture, each piece with how it looks. This reads the plans through Vite
 // (for their $lib imports) and draws each to static/maps/waterdeep/places/<id>.svg, so the picture always lines up
 import { createServer } from 'vite';
@@ -766,7 +766,7 @@ const server = await createServer({
 	root: process.cwd(), logLevel: 'error', server: { middlewareMode: true }, appType: 'custom' });
 try {
 	for (const id of wanted.length ? wanted : PLACES) {
-		const { plan } = await server.ssrLoadModule(`/src/lib/mocks/levels/waterdeep/places/${id}/map.ts`);
+		const { plan } = await server.ssrLoadModule(`/src/lib/mockSources/level/waterdeep/places/${id}/map.ts`);
 		draw(plan);
 	}
 } finally {

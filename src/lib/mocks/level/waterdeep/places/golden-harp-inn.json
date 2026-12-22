@@ -1,0 +1,572 @@
+{
+	"id": "golden-harp-inn",
+	"description": "An inn whose magical harp plays by itself.",
+	"name": "The Golden Harp Inn",
+	"map": {
+		"width": 1200,
+		"height": 700,
+		"doors": [
+			{
+				"id": "golden-harp-inn-exit",
+				"from": {
+					"x": 300,
+					"y": 600
+				},
+				"to": {
+					"x": 380,
+					"y": 600
+				},
+				"description": "the front door of the Golden Harp, gilded harp strings carved into its panels",
+				"state": "closed",
+				"leadsTo": "waterdeep-b4"
+			},
+			{
+				"id": "golden-harp-inn-kitchen-door",
+				"from": {
+					"x": 800,
+					"y": 115
+				},
+				"to": {
+					"x": 800,
+					"y": 175
+				},
+				"description": "a swinging kitchen door, propped open",
+				"state": "open"
+			},
+			{
+				"id": "golden-harp-inn-guest-door",
+				"from": {
+					"x": 800,
+					"y": 470
+				},
+				"to": {
+					"x": 800,
+					"y": 530
+				},
+				"description": "the door of the best guest room, a brass number seven on it",
+				"state": "locked",
+				"lockDC": 13
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/golden-harp-inn.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 1200,
+					"height": 700
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "golden-harp-inn-harp",
+				"center": {
+					"x": 430,
+					"y": 172
+				},
+				"radius": 22,
+				"cover": 2,
+				"description": "a tall harp of gilded wood, its strings moving on their own and playing a slow sea air",
+				"actions": [
+					{
+						"id": "listen",
+						"label": "Listen to the harp",
+						"result": "listens: the tune changes to one from home, and the weariness of the road eases"
+					},
+					{
+						"id": "request",
+						"label": "Ask for a song",
+						"result": "names a song; the harp falters, then takes it up, a little better than any bard"
+					}
+				],
+				"secret": {
+					"dc": 15,
+					"description": "a rune of Mystra worked into the pillar of the harp, faintly warm: the enchantment is old and was paid for dearly"
+				}
+			},
+			{
+				"id": "golden-harp-inn-hearth",
+				"center": {
+					"x": 120,
+					"y": 300
+				},
+				"width": 40,
+				"height": 110,
+				"cover": 2,
+				"description": "a great hearth of white stone, a fire of driftwood burning blue and green in it"
+			},
+			{
+				"id": "golden-harp-inn-bar",
+				"center": {
+					"x": 680,
+					"y": 300
+				},
+				"width": 50,
+				"height": 220,
+				"cover": 3,
+				"description": "a long bar of golden oak, polished like glass, harps inlaid along its front"
+			},
+			{
+				"id": "golden-harp-inn-table-1",
+				"center": {
+					"x": 230,
+					"y": 330
+				},
+				"radius": 32,
+				"cover": 1,
+				"description": "a round table with a lace cloth and a vase of sea lavender"
+			},
+			{
+				"id": "golden-harp-inn-table-2",
+				"center": {
+					"x": 390,
+					"y": 350
+				},
+				"radius": 32,
+				"cover": 1,
+				"description": "a round table set with silver cups"
+			},
+			{
+				"id": "golden-harp-inn-table-3",
+				"center": {
+					"x": 545,
+					"y": 230
+				},
+				"radius": 32,
+				"cover": 1,
+				"description": "a round table by the bar, a game of cards left on it"
+			},
+			{
+				"id": "golden-harp-inn-table-4",
+				"center": {
+					"x": 545,
+					"y": 440
+				},
+				"radius": 32,
+				"cover": 1,
+				"description": "a round table with the remains of a fine supper"
+			},
+			{
+				"id": "golden-harp-inn-oven",
+				"center": {
+					"x": 1062,
+					"y": 170
+				},
+				"width": 60,
+				"height": 100,
+				"cover": 4,
+				"description": "a brick bread oven, warm to the touch, loaves cooling on its top"
+			},
+			{
+				"id": "golden-harp-inn-worktable",
+				"center": {
+					"x": 940,
+					"y": 260
+				},
+				"width": 130,
+				"height": 46,
+				"cover": 2,
+				"description": "a scrubbed worktable, a half-plucked goose and a heap of onions on it"
+			},
+			{
+				"id": "golden-harp-inn-larder",
+				"center": {
+					"x": 1075,
+					"y": 290
+				},
+				"radius": 18,
+				"cover": 2,
+				"description": "a barrel of salted fish with a heavy lid",
+				"openable": true,
+				"contents": [
+					{
+						"id": "rations",
+						"name": "Rations",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 2
+					}
+				]
+			},
+			{
+				"id": "golden-harp-inn-bed",
+				"center": {
+					"x": 1045,
+					"y": 420
+				},
+				"width": 90,
+				"height": 60,
+				"cover": 1,
+				"description": "a canopied bed with silk pillows, not slept in"
+			},
+			{
+				"id": "golden-harp-inn-chest",
+				"center": {
+					"x": 1070,
+					"y": 560
+				},
+				"radius": 18,
+				"cover": 2,
+				"description": "a traveller's chest of red leather, a merchant's mark on its lid",
+				"openable": true,
+				"locked": true,
+				"contents": [
+					{
+						"id": "gold-coin",
+						"name": "Gold Coin",
+						"type": "miscellanea",
+						"quantity": 40,
+						"weight": 0.02
+					},
+					{
+						"id": "silver-comb",
+						"name": "Silver Comb",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.2
+					},
+					{
+						"id": "letter-of-credit",
+						"name": "Letter of Credit",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0
+					}
+				]
+			},
+			{
+				"id": "golden-harp-inn-desk",
+				"center": {
+					"x": 920,
+					"y": 400
+				},
+				"width": 80,
+				"height": 34,
+				"cover": 1,
+				"description": "a writing desk, a quill and a half-written letter on it",
+				"secret": {
+					"dc": 12,
+					"description": "a small brass key under the blotter; the letter, to a cousin in Baldur's Gate, complains of the harp playing all night",
+					"items": [
+						{
+							"id": "golden-harp-inn-chest-key",
+							"name": "Small Brass Key",
+							"type": "miscellanea",
+							"quantity": 1,
+							"weight": 0,
+							"unlocks": [
+								"golden-harp-inn-chest"
+							]
+						}
+					]
+				}
+			}
+		],
+		"descriptions": [
+			"a panelled wall of golden oak, hung with painted lutes and lyres",
+			"a wall of polished oak, a great hearth of white stone set in it",
+			"leaded windows looking out on the street, their glass tinted amber",
+			"oak panelling behind the bar, racks of bottles from every coast",
+			"a short passage smelling of bread and roast",
+			"a short passage, a lamp burning in a niche",
+			"a whitewashed wall hung with copper pans",
+			"a whitewashed wall, greasy above the ovens",
+			"a whitewashed wall with a rack of ladles and knives",
+			"a whitewashed wall",
+			"a wall papered in gold and green",
+			"a tall window over the gardens of the ward, shuttered",
+			"a wall papered in gold and green, a small painting of the sea on it"
+		],
+		"walls": [
+			[0, 100, 100, 760, 100],
+			[1, 100, 100, 100, 600],
+			[2, 100, 600, 300, 600],
+			[2, 380, 600, 760, 600],
+			[3, 760, 100, 760, 115],
+			[3, 760, 175, 760, 470],
+			[3, 760, 530, 760, 600],
+			[4, 760, 115, 800, 115],
+			[4, 760, 175, 800, 175],
+			[5, 760, 470, 800, 470],
+			[5, 760, 530, 800, 530],
+			[6, 800, 100, 1100, 100],
+			[7, 1100, 100, 1100, 330],
+			[8, 800, 330, 1100, 330],
+			[9, 800, 100, 800, 115],
+			[9, 800, 175, 800, 330],
+			[10, 800, 370, 1100, 370],
+			[11, 1100, 370, 1100, 600],
+			[12, 800, 600, 1100, 600],
+			[10, 800, 370, 800, 470],
+			[10, 800, 530, 800, 600]
+		]
+	},
+	"npcs": [
+		{
+			"id": "golden-harp-inn-keeper",
+			"name": "Ammaster Thorn",
+			"description": "a silver-haired innkeeper in a velvet waistcoat, polishing a goblet that already gleams",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 731,
+				"y": 300
+			},
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "wine",
+						"name": "Bottle of Tethyrian Red",
+						"type": "miscellanea",
+						"quantity": 6,
+						"weight": 2,
+						"forSale": true,
+						"price": 3
+					},
+					{
+						"id": "ale",
+						"name": "Mug of Ale",
+						"type": "miscellanea",
+						"quantity": 8,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "fine-meal",
+						"name": "Fine Meal",
+						"type": "miscellanea",
+						"quantity": 5,
+						"weight": 1,
+						"forSale": true,
+						"price": 2
+					},
+					{
+						"id": "rations",
+						"name": "Rations",
+						"type": "miscellanea",
+						"quantity": 6,
+						"weight": 2,
+						"forSale": true,
+						"price": 2
+					},
+					{
+						"id": "healing-potion",
+						"name": "Potion of Healing",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 30
+					}
+				]
+			},
+			"gold": 120,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "harp",
+					"question": "Who plays the harp?",
+					"answer": "Nobody, and everybody asks. My grandmother bought it from a wizard of the House of Wonder. It plays what the room needs: a jig on feast days, a lullaby when the last guests linger."
+				},
+				{
+					"id": "rooms",
+					"question": "Do you have rooms?",
+					"answer": "The finest in the Sea Ward, and priced to match. Number seven is taken, by a merchant who never seems to sleep in it."
+				},
+				{
+					"id": "ward",
+					"question": "What is there to see in the Sea Ward?",
+					"answer": "The House of Wonder and the Temple of Beauty, if you are pious; the Field of Triumph, if you like blood with your wine. And keep out of Blue Alley, whatever the young bloods dare you."
+				},
+				{
+					"id": "merchant",
+					"question": "Who is in number seven?",
+					"friendlyOnly": true,
+					"answer": "A gem buyer from Baldur's Gate, out every night at Halazar's or the gaming tables. He keeps his chest locked and his key, I suspect, somewhere silly."
+				}
+			],
+			"token": "/tokens/innkeeper.svg"
+		},
+		{
+			"id": "golden-harp-inn-bard",
+			"name": "Lyra Vellwood",
+			"description": "a young bard in a feathered cap, scribbling notes as she listens to the harp",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 320,
+				"y": 230
+			},
+			"level": 1,
+			"abilities": {
+				"str": 8,
+				"dex": 12,
+				"con": 10,
+				"int": 11,
+				"wis": 10,
+				"cha": 14
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"gold": 10,
+			"mood": "friendly",
+			"topics": [
+				{
+					"id": "harp",
+					"question": "What are you writing?",
+					"answer": "The harp's tunes! It has never played the same one twice, they say. If I could learn even a few, every noble house in the ward would hire me."
+				},
+				{
+					"id": "gounar",
+					"question": "Where do bards play in the ward?",
+					"answer": "Gounar's Tavern, if you can get in: that is where the nobles go to be seen. The Fiery Flagon pays in sea shanties and free rum."
+				},
+				{
+					"id": "blue-alley",
+					"question": "What is Blue Alley?",
+					"answer": "A painted alley that is no alley at all, but a maze, full of traps set by some wizard long dead. There is a prize at the end, they say. Nobody I know has seen it."
+				}
+			],
+			"gender": "female",
+			"race": "half-elf",
+			"class": "bard"
+		},
+		{
+			"id": "golden-harp-inn-noble",
+			"name": "Lord Imbrar Cassalanter",
+			"description": "a stout nobleman in sea-green silks, tapping his foot out of time with the harp",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 610,
+				"y": 530
+			},
+			"level": 1,
+			"abilities": {
+				"str": 9,
+				"dex": 9,
+				"con": 10,
+				"int": 11,
+				"wis": 9,
+				"cha": 12
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"gold": 60,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "who",
+					"question": "Good evening, my lord.",
+					"answer": "A distant Cassalanter, before you ask, and nothing to do with the villa on the hill. I come here for the music and the quiet."
+				},
+				{
+					"id": "field",
+					"question": "Is anything on at the Field of Triumph?",
+					"answer": "A tourney of lances at the end of the tenday. I have a wager on a knight of the Lance; you will find his kind drinking at the Broken Lance, by the Field."
+				}
+			],
+			"gender": "male",
+			"race": "human"
+		},
+		{
+			"id": "golden-harp-inn-cook",
+			"name": "Old Mags",
+			"description": "a broad cook with floured arms, stirring a pot as big as a barrel",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 900,
+				"y": 175
+			},
+			"level": 1,
+			"abilities": {
+				"str": 12,
+				"dex": 9,
+				"con": 12,
+				"int": 9,
+				"wis": 11,
+				"cha": 9
+			},
+			"hp": {
+				"current": 6,
+				"max": 6
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"gold": 10,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "food",
+					"question": "What is cooking?",
+					"answer": "Goose with honeyed onions, and crab pie for the nobs. Out of my kitchen now, unless you are here to peel."
+				},
+				{
+					"id": "harp",
+					"question": "Does the harp ever stop?",
+					"answer": "Once, twenty years back, the night the old master died. It started again at dawn, with his favourite tune."
+				}
+			],
+			"gender": "female",
+			"race": "human"
+		}
+	],
+	"partyStart": [
+		{
+			"x": 260,
+			"y": 555
+		},
+		{
+			"x": 310,
+			"y": 555
+		},
+		{
+			"x": 360,
+			"y": 555
+		},
+		{
+			"x": 410,
+			"y": 555
+		},
+		{
+			"x": 460,
+			"y": 555
+		}
+	]
+}

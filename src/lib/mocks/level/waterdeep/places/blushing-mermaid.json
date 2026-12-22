@@ -1,0 +1,788 @@
+{
+	"id": "blushing-mermaid",
+	"description": "A notorious inn and festhall.",
+	"name": "The Blushing Mermaid",
+	"map": {
+		"width": 1500,
+		"height": 1100,
+		"doors": [
+			{
+				"id": "blushing-mermaid-exit",
+				"from": {
+					"x": 500,
+					"y": 1000
+				},
+				"to": {
+					"x": 580,
+					"y": 1000
+				},
+				"description": "the front door of the Blushing Mermaid, a carved mermaid blushing red over the lintel",
+				"state": "closed",
+				"leadsTo": "waterdeep-c12"
+			},
+			{
+				"id": "blushing-mermaid-store-door",
+				"from": {
+					"x": 760,
+					"y": 300
+				},
+				"to": {
+					"x": 830,
+					"y": 300
+				},
+				"description": "a stout door to the store, PRIVATE chalked on it",
+				"state": "open"
+			},
+			{
+				"id": "blushing-mermaid-bedchamber-door",
+				"from": {
+					"x": 1000,
+					"y": 800
+				},
+				"to": {
+					"x": 1000,
+					"y": 870
+				},
+				"description": "a door painted pink, a brass mermaid for a knocker",
+				"state": "open"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/blushing-mermaid.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 1500,
+					"height": 1100
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "blushing-mermaid-bar",
+				"center": {
+					"x": 560,
+					"y": 380
+				},
+				"width": 260,
+				"height": 40,
+				"cover": 2,
+				"description": "a long bar of ship timbers, its top scarred by knives and ringed by tankards"
+			},
+			{
+				"id": "blushing-mermaid-stage",
+				"center": {
+					"x": 200,
+					"y": 620
+				},
+				"width": 160,
+				"height": 200,
+				"cover": 1,
+				"description": "a low stage of planks behind a moth-eaten curtain",
+				"actions": [
+					{
+						"id": "dance",
+						"label": "Dance on the stage",
+						"result": "dances a sailor's jig on the stage, to whistles and a few thrown coppers"
+					}
+				]
+			},
+			{
+				"id": "blushing-mermaid-hearth",
+				"center": {
+					"x": 115,
+					"y": 870
+				},
+				"width": 30,
+				"height": 100,
+				"cover": 4,
+				"description": "a wide hearth, a kettle of mulled wine simmering over the coals"
+			},
+			{
+				"id": "blushing-mermaid-table-1",
+				"center": {
+					"x": 440,
+					"y": 560
+				},
+				"radius": 35,
+				"cover": 1,
+				"description": "a round table littered with dice and cards"
+			},
+			{
+				"id": "blushing-mermaid-table-2",
+				"center": {
+					"x": 640,
+					"y": 560
+				},
+				"radius": 35,
+				"cover": 1,
+				"description": "a round table, a broken chair leg under it"
+			},
+			{
+				"id": "blushing-mermaid-table-3",
+				"center": {
+					"x": 860,
+					"y": 520
+				},
+				"radius": 35,
+				"cover": 1,
+				"description": "a round table carved with ship names and rude verse",
+				"secret": {
+					"dc": 14,
+					"description": "a purse forgotten in the shadow of a chair, half under the table",
+					"items": [
+						{
+							"id": "gold-coin",
+							"name": "Gold Coin",
+							"type": "miscellanea",
+							"quantity": 4,
+							"weight": 0.02
+						}
+					]
+				}
+			},
+			{
+				"id": "blushing-mermaid-table-4",
+				"center": {
+					"x": 440,
+					"y": 780
+				},
+				"radius": 35,
+				"cover": 1,
+				"description": "a round table with half a fish pie on it",
+				"actions": [
+					{
+						"id": "eat",
+						"label": "Finish the pie",
+						"result": "eats the cold fish pie: more bones than fish"
+					}
+				]
+			},
+			{
+				"id": "blushing-mermaid-table-5",
+				"center": {
+					"x": 660,
+					"y": 800
+				},
+				"radius": 35,
+				"cover": 1,
+				"description": "a round table, sticky with spilled rum"
+			},
+			{
+				"id": "blushing-mermaid-table-6",
+				"center": {
+					"x": 870,
+					"y": 760
+				},
+				"radius": 35,
+				"cover": 1,
+				"description": "a round table under a lamp of green glass"
+			},
+			{
+				"id": "blushing-mermaid-stove",
+				"center": {
+					"x": 190,
+					"y": 130
+				},
+				"width": 120,
+				"height": 40,
+				"cover": 3,
+				"description": "an iron stove, a pot of chowder bubbling on it"
+			},
+			{
+				"id": "blushing-mermaid-worktable",
+				"center": {
+					"x": 420,
+					"y": 190
+				},
+				"width": 120,
+				"height": 50,
+				"cover": 1,
+				"description": "a worktable heaped with gutted fish and onions"
+			},
+			{
+				"id": "blushing-mermaid-water-barrel",
+				"center": {
+					"x": 130,
+					"y": 230
+				},
+				"radius": 18,
+				"cover": 2,
+				"description": "a barrel of water with a ladle hooked on its rim"
+			},
+			{
+				"id": "blushing-mermaid-cask-1",
+				"center": {
+					"x": 610,
+					"y": 140
+				},
+				"radius": 20,
+				"cover": 2,
+				"description": "a cask of Amnian red, chalked 12"
+			},
+			{
+				"id": "blushing-mermaid-cask-2",
+				"center": {
+					"x": 660,
+					"y": 140
+				},
+				"radius": 20,
+				"cover": 2,
+				"description": "a cask of dark rum, its bung sealed with wax"
+			},
+			{
+				"id": "blushing-mermaid-cask-3",
+				"center": {
+					"x": 710,
+					"y": 140
+				},
+				"radius": 20,
+				"cover": 2,
+				"description": "a cask of cheap ale, leaking a little"
+			},
+			{
+				"id": "blushing-mermaid-crate",
+				"center": {
+					"x": 950,
+					"y": 140
+				},
+				"width": 40,
+				"height": 40,
+				"cover": 2,
+				"description": "a crate stencilled with the mark of a Baldur's Gate chandler",
+				"openable": true,
+				"contents": [
+					{
+						"id": "candle",
+						"name": "Candle",
+						"type": "miscellanea",
+						"quantity": 6,
+						"weight": 0.1
+					},
+					{
+						"id": "rum-bottle",
+						"name": "Bottle of Rum",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 1.5,
+						"price": 3
+					}
+				]
+			},
+			{
+				"id": "blushing-mermaid-strongbox",
+				"center": {
+					"x": 950,
+					"y": 220
+				},
+				"width": 40,
+				"height": 28,
+				"cover": 2,
+				"description": "an iron strongbox bolted to the floor",
+				"openable": true,
+				"locked": true,
+				"contents": [
+					{
+						"id": "gold-coin",
+						"name": "Gold Coin",
+						"type": "miscellanea",
+						"quantity": 45,
+						"weight": 0.02
+					},
+					{
+						"id": "pearl-necklace",
+						"name": "Pearl Necklace",
+						"type": "amulet",
+						"quantity": 1,
+						"weight": 0.1,
+						"price": 60
+					},
+					{
+						"id": "ledger",
+						"name": "Ledger of Debts",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 1
+					}
+				]
+			},
+			{
+				"id": "blushing-mermaid-booth-1",
+				"center": {
+					"x": 1130,
+					"y": 380
+				},
+				"width": 60,
+				"height": 90,
+				"cover": 2,
+				"description": "a booth table behind a half-drawn curtain"
+			},
+			{
+				"id": "blushing-mermaid-booth-2",
+				"center": {
+					"x": 1310,
+					"y": 380
+				},
+				"width": 60,
+				"height": 90,
+				"cover": 2,
+				"description": "a booth table, two glasses and a map of the harbour rolled beside them",
+				"secret": {
+					"dc": 13,
+					"description": "the map marks a jetty with a cross and the words \"third night, no moon\"",
+					"items": [
+						{
+							"id": "smugglers-map",
+							"name": "Smuggler's Harbour Map",
+							"type": "miscellanea",
+							"quantity": 1,
+							"weight": 0
+						}
+					]
+				}
+			},
+			{
+				"id": "blushing-mermaid-bed",
+				"center": {
+					"x": 1340,
+					"y": 770
+				},
+				"width": 80,
+				"height": 120,
+				"cover": 1,
+				"description": "a wide bed with pink silk sheets, none too clean"
+			},
+			{
+				"id": "blushing-mermaid-chest",
+				"center": {
+					"x": 1340,
+					"y": 940
+				},
+				"width": 56,
+				"height": 34,
+				"cover": 2,
+				"description": "a painted chest at the foot of the wall",
+				"openable": true,
+				"contents": [
+					{
+						"id": "silk-robe",
+						"name": "Silk Robe",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 1,
+						"price": 8
+					},
+					{
+						"id": "perfume",
+						"name": "Bottle of Perfume",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.5,
+						"price": 5
+					}
+				]
+			},
+			{
+				"id": "blushing-mermaid-washstand",
+				"center": {
+					"x": 1090,
+					"y": 730
+				},
+				"radius": 15,
+				"cover": 1,
+				"description": "a washstand with a cracked basin"
+			}
+		],
+		"descriptions": [
+			"a wall of tarred planks hung with old nets, glass floats and painted mermaids",
+			"a greasy stone wall black with smoke",
+			"the side of a doorway through the thick wall",
+			"a damp stone wall, the plaster flaking",
+			"a wall draped in faded red velvet",
+			"a plastered wall painted with blushing sea-maidens"
+		],
+		"walls": [
+			[0, 100, 300, 300, 300],
+			[0, 370, 300, 760, 300],
+			[0, 830, 300, 1000, 300],
+			[0, 100, 1000, 500, 1000],
+			[0, 580, 1000, 1000, 1000],
+			[0, 100, 300, 100, 1000],
+			[0, 1000, 300, 1000, 440],
+			[0, 1000, 510, 1000, 800],
+			[0, 1000, 870, 1000, 1000],
+			[1, 100, 100, 520, 100],
+			[1, 100, 260, 300, 260],
+			[1, 370, 260, 520, 260],
+			[1, 100, 100, 100, 260],
+			[1, 520, 100, 520, 260],
+			[2, 300, 260, 300, 300],
+			[2, 370, 260, 370, 300],
+			[3, 560, 100, 1000, 100],
+			[3, 560, 260, 760, 260],
+			[3, 830, 260, 1000, 260],
+			[3, 560, 100, 560, 260],
+			[3, 1000, 100, 1000, 260],
+			[2, 760, 260, 760, 300],
+			[2, 830, 260, 830, 300],
+			[4, 1040, 300, 1400, 300],
+			[4, 1040, 640, 1400, 640],
+			[4, 1040, 300, 1040, 440],
+			[4, 1040, 510, 1040, 640],
+			[4, 1400, 300, 1400, 640],
+			[2, 1000, 440, 1040, 440],
+			[2, 1000, 510, 1040, 510],
+			[5, 1040, 680, 1400, 680],
+			[5, 1040, 1000, 1400, 1000],
+			[5, 1040, 680, 1040, 800],
+			[5, 1040, 870, 1040, 1000],
+			[5, 1400, 680, 1400, 1000],
+			[2, 1000, 800, 1040, 800],
+			[2, 1000, 870, 1040, 870]
+		]
+	},
+	"npcs": [
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 10,
+				"con": 11,
+				"int": 12,
+				"wis": 13,
+				"cha": 14
+			},
+			"hp": {
+				"current": 5,
+				"max": 5
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "dagger",
+						"name": "Dagger",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 1,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "slash"
+					},
+					{
+						"id": "blushing-mermaid-key",
+						"name": "Iron Key",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.1,
+						"unlocks": [
+							"blushing-mermaid-strongbox"
+						]
+					},
+					{
+						"id": "ale",
+						"name": "Mug of Ale",
+						"type": "miscellanea",
+						"quantity": 10,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "rum-bottle",
+						"name": "Bottle of Rum",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 1.5,
+						"forSale": true,
+						"price": 3
+					},
+					{
+						"id": "wine",
+						"name": "Bottle of Amnian Red",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 1.5,
+						"forSale": true,
+						"price": 5
+					},
+					{
+						"id": "chowder",
+						"name": "Bowl of Chowder",
+						"type": "miscellanea",
+						"quantity": 6,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "rations",
+						"name": "Rations",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 2,
+						"forSale": true,
+						"price": 2
+					}
+				]
+			},
+			"gold": 120,
+			"mood": "neutral",
+			"id": "blushing-mermaid-hostess",
+			"token": "/tokens/innkeeper.svg",
+			"name": "Dellaskra Vane",
+			"gender": "female",
+			"race": "human",
+			"description": "a big-boned woman in a gown of faded crimson, rings on every finger and a keen eye on every purse",
+			"position": {
+				"x": 560,
+				"y": 330
+			},
+			"topics": [
+				{
+					"id": "place",
+					"question": "What kind of place is this?",
+					"answer": "The Blushing Mermaid, dearie. Drink, song, a bed if you want one and company if you pay for it. Folk say it is the worst den in the Dock Ward. Folk say a lot of things."
+				},
+				{
+					"id": "trouble",
+					"question": "Any trouble here?",
+					"answer": "Not while Grull stands at that door. Fights go outside. Knives stay in belts. Break a table and you buy me two."
+				},
+				{
+					"id": "rumours",
+					"question": "Heard anything interesting?",
+					"answer": "Boats come in at night with no lanterns lit, and the Watch looks the other way. Ask the gentleman in the booths, if you dare. I never asked."
+				},
+				{
+					"id": "others",
+					"question": "Where else can we drink around here?",
+					"answer": "Down by the water, the Bloody Fist if you like broken noses, the Three Pearls if you like music and paying too much. Uphill and west, the Skewered Serpent and the Hanged Man. None of them pour like I do."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 2,
+			"abilities": {
+				"str": 16,
+				"dex": 10,
+				"con": 14,
+				"int": 8,
+				"wis": 10,
+				"cha": 8
+			},
+			"hp": {
+				"current": 14,
+				"max": 14
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "cudgel",
+						"name": "Cudgel",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 2,
+						"damage": {
+							"count": 1,
+							"sides": 6
+						},
+						"strike": "smash"
+					},
+					"body": {
+						"id": "leather-armor",
+						"name": "Leather Armor",
+						"type": "armor",
+						"quantity": 1,
+						"weight": 10,
+						"armor": "leather"
+					}
+				},
+				"carried": []
+			},
+			"gold": 8,
+			"mood": "neutral",
+			"id": "blushing-mermaid-grull",
+			"name": "Grull",
+			"gender": "male",
+			"race": "half-orc",
+			"class": "warrior",
+			"description": "a scarred half-orc bouncer with arms like hawsers, leaning on a cudgel by the door",
+			"position": {
+				"x": 700,
+				"y": 940
+			},
+			"topics": [
+				{
+					"id": "who",
+					"question": "Who are you?",
+					"answer": "Grull. I keep the peace. You keep it too."
+				},
+				{
+					"id": "rules",
+					"question": "Any rules in here?",
+					"answer": "Pay the lady. No blades out. No fighting inside. Outside, I do not care."
+				},
+				{
+					"id": "muleskull",
+					"question": "Where do the Dungsweepers drink?",
+					"friendlyOnly": true,
+					"answer": "Muleskull Tavern, up north by the Shippers' Hall. Smells like you would think. Good beer, though."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 14,
+				"con": 10,
+				"int": 13,
+				"wis": 12,
+				"cha": 13
+			},
+			"hp": {
+				"current": 6,
+				"max": 6
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "dagger",
+						"name": "Dagger",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 1,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "slash"
+					}
+				},
+				"carried": []
+			},
+			"gold": 30,
+			"mood": "neutral",
+			"id": "blushing-mermaid-ossric",
+			"name": "Ossric the Gull",
+			"gender": "male",
+			"race": "human",
+			"description": "a lean man in a sea-stained coat, a gull feather in his hat and a smile that never reaches his eyes",
+			"position": {
+				"x": 1220,
+				"y": 560
+			},
+			"topics": [
+				{
+					"id": "who",
+					"question": "Who are you?",
+					"answer": "A merchant. Of sorts. I move things that need moving, quietly."
+				},
+				{
+					"id": "cargo",
+					"question": "What sort of things?",
+					"answer": "Things the harbourmaster would tax, and things he would rather not know about. Nothing that bites. Usually."
+				},
+				{
+					"id": "job",
+					"question": "Need any help?",
+					"friendlyOnly": true,
+					"answer": "Maybe. A crate of mine sits in a warehouse the Shippers' Hall says is empty. Find out who is asking questions about it and I will make it worth your while."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 8,
+				"dex": 14,
+				"con": 10,
+				"int": 11,
+				"wis": 10,
+				"cha": 15
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "fiddle",
+						"name": "Fiddle",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 1
+					}
+				]
+			},
+			"gold": 12,
+			"mood": "friendly",
+			"id": "blushing-mermaid-lirra",
+			"name": "Lirra Fairwind",
+			"gender": "female",
+			"race": "half-elf",
+			"description": "a half-elf fiddler with salt-white hair, tuning her strings by the stage",
+			"position": {
+				"x": 330,
+				"y": 620
+			},
+			"topics": [
+				{
+					"id": "song",
+					"question": "Play us something?",
+					"answer": "The Mermaid's Blush, then! Every sailor knows the words, and none of them can be sung in a temple."
+				},
+				{
+					"id": "pearls",
+					"question": "Where do musicians play in this ward?",
+					"answer": "The Three Pearls, down by the harbour, pays best: silk on the walls and nobles slumming it. I play there on rest-days. Here pays in rum."
+				},
+				{
+					"id": "gossip",
+					"question": "Heard any gossip?",
+					"answer": "Old Felhaur the fishmonger pulled something out of a shark last week. Not a ring, he says. Something that whispers. He keeps it under the ice."
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 480,
+			"y": 955
+		},
+		{
+			"x": 540,
+			"y": 955
+		},
+		{
+			"x": 600,
+			"y": 955
+		},
+		{
+			"x": 510,
+			"y": 905
+		},
+		{
+			"x": 570,
+			"y": 905
+		}
+	]
+}

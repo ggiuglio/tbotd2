@@ -1,0 +1,386 @@
+{
+	"id": "misty-beard",
+	"description": "A tavern.",
+	"name": "The Misty Beard",
+	"map": {
+		"width": 1100,
+		"height": 600,
+		"doors": [
+			{
+				"id": "misty-beard-exit",
+				"from": {
+					"x": 300,
+					"y": 500
+				},
+				"to": {
+					"x": 380,
+					"y": 500
+				},
+				"description": "the low front door, a carved dwarf with a foaming beard over the lintel",
+				"state": "closed",
+				"leadsTo": "waterdeep-c4"
+			},
+			{
+				"id": "misty-beard-brewhouse-door",
+				"from": {
+					"x": 700,
+					"y": 260
+				},
+				"to": {
+					"x": 700,
+					"y": 340
+				},
+				"description": "the brewhouse door, swollen with steam and left open",
+				"state": "open"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/misty-beard.svg",
+				"area": {
+					"x": 100,
+					"y": 100,
+					"width": 900,
+					"height": 400
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "misty-beard-bar",
+				"center": {
+					"x": 420,
+					"y": 175
+				},
+				"width": 260,
+				"height": 40,
+				"cover": 2,
+				"description": "a stout bar of black oak, a row of taps carved like bearded heads along it"
+			},
+			{
+				"id": "misty-beard-hearth",
+				"center": {
+					"x": 125,
+					"y": 160
+				},
+				"width": 40,
+				"height": 90,
+				"cover": 2,
+				"description": "a stone hearth with a kettle of mulled ale hanging over the coals",
+				"actions": [
+					{
+						"id": "mull",
+						"label": "Ladle some mulled ale",
+						"result": "ladles out a cup of hot spiced ale; it is very good"
+					}
+				]
+			},
+			{
+				"id": "misty-beard-mug-rack",
+				"center": {
+					"x": 660,
+					"y": 175
+				},
+				"width": 30,
+				"height": 100,
+				"cover": 2,
+				"description": "a rack of tankards, each with a regular's name scratched on it"
+			},
+			{
+				"id": "misty-beard-table-1",
+				"center": {
+					"x": 200,
+					"y": 310
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table with a chessboard burned into it"
+			},
+			{
+				"id": "misty-beard-table-2",
+				"center": {
+					"x": 420,
+					"y": 320
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table, a forgotten pipe still warm on it",
+				"secret": {
+					"dc": 12,
+					"description": "a few coins dropped in a crack between the boards under it",
+					"items": [
+						{
+							"id": "gold-coin",
+							"name": "Gold Coin",
+							"type": "miscellanea",
+							"quantity": 3,
+							"weight": 0.02
+						}
+					]
+				}
+			},
+			{
+				"id": "misty-beard-table-3",
+				"center": {
+					"x": 600,
+					"y": 330
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table close to the brewhouse door, where it is warmest"
+			},
+			{
+				"id": "misty-beard-table-4",
+				"center": {
+					"x": 200,
+					"y": 430
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table by the window"
+			},
+			{
+				"id": "misty-beard-vat-1",
+				"center": {
+					"x": 810,
+					"y": 170
+				},
+				"radius": 40,
+				"cover": 3,
+				"description": "a great copper vat of stout, working and muttering to itself"
+			},
+			{
+				"id": "misty-beard-vat-2",
+				"center": {
+					"x": 920,
+					"y": 170
+				},
+				"radius": 40,
+				"cover": 3,
+				"description": "a copper vat of pale ale, its lid steaming"
+			},
+			{
+				"id": "misty-beard-mash-tun",
+				"center": {
+					"x": 870,
+					"y": 320
+				},
+				"radius": 35,
+				"cover": 2,
+				"description": "a wooden mash tun full of sweet-smelling grain"
+			},
+			{
+				"id": "misty-beard-sacks",
+				"center": {
+					"x": 950,
+					"y": 450
+				},
+				"width": 60,
+				"height": 50,
+				"cover": 1,
+				"description": "sacks of barley and hops from the farms beyond the North Gate"
+			},
+			{
+				"id": "misty-beard-cask",
+				"center": {
+					"x": 800,
+					"y": 450
+				},
+				"radius": 22,
+				"cover": 2,
+				"description": "a cask chalked \"Misty Beard Stout, do not touch, H.\"",
+				"actions": [
+					{
+						"id": "taste",
+						"label": "Sneak a taste",
+						"result": "sneaks a mouthful of stout: dark, smooth, and it leaves a beard of foam"
+					}
+				]
+			}
+		],
+		"descriptions": [
+			"a low wall of dark beams, hop vines dried and hung along it",
+			"a stone wall warm from the hearth",
+			"the front of the tavern, bottle-glass windows glowing amber",
+			"a timber wall; through it comes the smell of malt and the bubbling of the vats",
+			"a short passage, the floor sticky underfoot",
+			"a stone wall beaded with steam",
+			"a stone wall, a chute for grain sacks high up in it",
+			"a stone wall, chalked with the dates each batch was started"
+		],
+		"walls": [
+			[0, 100, 100, 700, 100],
+			[1, 100, 100, 100, 500],
+			[2, 100, 500, 300, 500],
+			[2, 380, 500, 700, 500],
+			[3, 700, 100, 700, 260],
+			[3, 700, 340, 700, 500],
+			[4, 700, 260, 740, 260],
+			[4, 700, 340, 740, 340],
+			[5, 740, 100, 1000, 100],
+			[6, 1000, 100, 1000, 500],
+			[7, 740, 500, 1000, 500],
+			[5, 740, 100, 740, 260],
+			[5, 740, 340, 740, 500]
+		]
+	},
+	"npcs": [
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 13,
+				"dex": 9,
+				"con": 14,
+				"int": 10,
+				"wis": 11,
+				"cha": 10
+			},
+			"hp": {
+				"current": 7,
+				"max": 7
+			},
+			"baseMovement": 7,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "stout",
+						"name": "Tankard of Misty Beard Stout",
+						"type": "miscellanea",
+						"quantity": 12,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "mead",
+						"name": "Horn of Mead",
+						"type": "miscellanea",
+						"quantity": 6,
+						"weight": 1,
+						"forSale": true,
+						"price": 2
+					},
+					{
+						"id": "rations",
+						"name": "Rations",
+						"type": "miscellanea",
+						"quantity": 5,
+						"weight": 2,
+						"forSale": true,
+						"price": 2
+					},
+					{
+						"id": "stout-keg",
+						"name": "Small Keg of Stout",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 20,
+						"forSale": true,
+						"price": 8
+					}
+				]
+			},
+			"gold": 70,
+			"mood": "friendly",
+			"id": "misty-beard-keeper",
+			"token": "/tokens/innkeeper.svg",
+			"name": "Hulda Mistbeard",
+			"description": "a dwarf woman with a braided red beard, flecked white with foam, and forearms like hams",
+			"race": "dwarf",
+			"gender": "female",
+			"position": {
+				"x": 420,
+				"y": 125
+			},
+			"topics": [
+				{
+					"id": "name",
+					"question": "Why the Misty Beard?",
+					"answer": "Drink my stout and you will see. It leaves a beard of foam on anyone, man, elf or dwarf. Mine was here before the stout, mind."
+				},
+				{
+					"id": "brew",
+					"question": "You brew it yourself?",
+					"answer": "In the back, in copper my grandmother brought from the Mines of Mirabar. Barley from past the North Gate, water from the Mirror Pool well. No magic in it. Well. Not much."
+				},
+				{
+					"id": "trollskull",
+					"question": "What do you know of Trollskull Tavern?",
+					"answer": "Down the alley, shut for years and haunted, they say, by its old owner's lass. Someone is fixing it up. Competition! Good. Keeps me honest."
+				},
+				{
+					"id": "ward",
+					"question": "Where else should we go in the North Ward?",
+					"answer": "Steam and Steel for a blade, Book Wyrm's Treasure if you can read, the Grinning Lion if you cannot. And keep off the lawns of the noble villas, the Watch is quick here."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 8,
+				"dex": 13,
+				"con": 10,
+				"int": 11,
+				"wis": 9,
+				"cha": 14
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"gold": 4,
+			"mood": "neutral",
+			"id": "misty-beard-bard",
+			"name": "Sorrel Finch",
+			"description": "a lean half-elf with a lute across his back and a feather in his cap that has seen better days",
+			"race": "half-elf",
+			"class": "bard",
+			"gender": "male",
+			"position": {
+				"x": 560,
+				"y": 420
+			},
+			"topics": [
+				{
+					"id": "song",
+					"question": "Play us something.",
+					"answer": "Gladly, for a copper. \"The Troll of Trollskull Alley\"? No? \"The Maiden's Tears\", then: but go hear it at the tavern of that name, they sing it sadder there."
+				},
+				{
+					"id": "news",
+					"question": "Any news?",
+					"answer": "A noble's masked ball next tenday, a duel in the Sea Ward last night, and Lady Monster has a new owlbear cub in her shop. I would not stand too near its cage."
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 260,
+			"y": 455
+		},
+		{
+			"x": 305,
+			"y": 455
+		},
+		{
+			"x": 350,
+			"y": 455
+		},
+		{
+			"x": 395,
+			"y": 455
+		}
+	]
+}

@@ -1,0 +1,347 @@
+{
+	"id": "tammerbunds-glasswares",
+	"description": "A glassware shop.",
+	"name": "Tammerbund's Glasswares",
+	"map": {
+		"width": 960,
+		"height": 540,
+		"doors": [
+			{
+				"id": "tammerbunds-glasswares-exit",
+				"from": {
+					"x": 200,
+					"y": 440
+				},
+				"to": {
+					"x": 280,
+					"y": 440
+				},
+				"description": "the shop door, its upper half a panel of stained glass showing a blue bottle",
+				"state": "closed",
+				"leadsTo": "waterdeep-b5"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/tammerbunds-glasswares.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 960,
+					"height": 540
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "tammerbunds-glasswares-counter",
+				"center": {
+					"x": 430,
+					"y": 270
+				},
+				"width": 40,
+				"height": 180,
+				"cover": 3,
+				"description": "a counter with a glass top, lenses and spectacles laid out under it"
+			},
+			{
+				"id": "tammerbunds-glasswares-west-shelves",
+				"center": {
+					"x": 120,
+					"y": 260
+				},
+				"width": 30,
+				"height": 200,
+				"cover": 2,
+				"description": "tall shelves of bottles and flasks, chiming faintly when someone walks past"
+			},
+			{
+				"id": "tammerbunds-glasswares-north-shelves",
+				"center": {
+					"x": 270,
+					"y": 118
+				},
+				"width": 240,
+				"height": 28,
+				"cover": 2,
+				"description": "shelves of goblets, decanters and a glass ship in full sail"
+			},
+			{
+				"id": "tammerbunds-glasswares-display",
+				"center": {
+					"x": 260,
+					"y": 280
+				},
+				"radius": 34,
+				"cover": 1,
+				"description": "a round table of glass birds, fish and flowers, each a little too lifelike",
+				"secret": {
+					"dc": 15,
+					"description": "one of the glass fish is not glass: a sapphire, hidden among the trinkets by someone in a hurry",
+					"items": [
+						{
+							"id": "sapphire",
+							"name": "Sapphire",
+							"type": "miscellanea",
+							"quantity": 1,
+							"weight": 0
+						}
+					]
+				}
+			},
+			{
+				"id": "tammerbunds-glasswares-furnace",
+				"center": {
+					"x": 790,
+					"y": 190
+				},
+				"radius": 42,
+				"cover": 4,
+				"description": "a domed furnace of firebrick, its glory hole glowing white",
+				"actions": [
+					{
+						"id": "warm",
+						"label": "Warm your hands",
+						"result": "holds out their hands and pulls them back fast: the heat is like a dragon's breath"
+					}
+				]
+			},
+			{
+				"id": "tammerbunds-glasswares-bench",
+				"center": {
+					"x": 700,
+					"y": 390
+				},
+				"width": 130,
+				"height": 40,
+				"cover": 2,
+				"description": "a glassblower's bench with a marver of polished iron and a pair of jacks"
+			},
+			{
+				"id": "tammerbunds-glasswares-cullet",
+				"center": {
+					"x": 825,
+					"y": 395
+				},
+				"radius": 18,
+				"cover": 2,
+				"description": "a barrel of broken glass to be melted again",
+				"openable": true,
+				"contents": [
+					{
+						"id": "red-glass",
+						"name": "Cut Red Glass \"Ruby\"",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 0
+					}
+				],
+				"trap": {
+					"dc": 10,
+					"description": "jagged shards right to the brim: put a hand in without gloves and bleed"
+				}
+			}
+		],
+		"descriptions": [
+			"shelves of coloured glass to the ceiling, the light through them dappling the floor",
+			"shelves of bottles, flasks and vials, sorted by size and colour",
+			"a great window of clear glass, Tammerbund's finest, not a bubble in it",
+			"a wall hung with mirrors in glass frames",
+			"a short passage, hot air blowing through it",
+			"a wall of brick, black with soot above the furnace",
+			"a wall of brick, blowpipes hanging in a rack",
+			"a wall of brick, sacks of sand and potash stacked against it",
+			"a wall of brick"
+		],
+		"walls": [
+			[0, 100, 100, 560, 100],
+			[1, 100, 100, 100, 440],
+			[2, 100, 440, 200, 440],
+			[2, 280, 440, 560, 440],
+			[3, 560, 100, 560, 120],
+			[3, 560, 180, 560, 440],
+			[4, 560, 120, 600, 120],
+			[4, 560, 180, 600, 180],
+			[5, 600, 100, 860, 100],
+			[6, 860, 100, 860, 440],
+			[7, 600, 440, 860, 440],
+			[8, 600, 100, 600, 120],
+			[8, 600, 180, 600, 440]
+		]
+	},
+	"npcs": [
+		{
+			"id": "tammerbunds-glasswares-apprentice",
+			"name": "Wenna Coldwater",
+			"description": "a freckled apprentice in a leather apron, wrapping a decanter in straw",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 495,
+				"y": 270
+			},
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "empty-vial",
+						"name": "Empty Vial",
+						"type": "miscellanea",
+						"quantity": 10,
+						"weight": 0.1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "glass-flask",
+						"name": "Glass Flask",
+						"type": "miscellanea",
+						"quantity": 6,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "lens",
+						"name": "Magnifying Lens",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.2,
+						"forSale": true,
+						"price": 50
+					},
+					{
+						"id": "spectacles",
+						"name": "Spectacles",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 0.1,
+						"forSale": true,
+						"price": 10
+					},
+					{
+						"id": "crystal-goblet",
+						"name": "Crystal Goblet",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 5
+					},
+					{
+						"id": "lantern",
+						"name": "Glass Lantern",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 2,
+						"forSale": true,
+						"price": 6
+					}
+				]
+			},
+			"gold": 40,
+			"mood": "friendly",
+			"topics": [
+				{
+					"id": "shop",
+					"question": "What do you sell?",
+					"answer": "Bottles, flasks and vials for the alchemists; lenses and spectacles; goblets for the nobles. Master Tammerbund's glass rings like a bell. Tap one!"
+				},
+				{
+					"id": "master",
+					"question": "Where is Master Tammerbund?",
+					"answer": "At the furnace, through the back. He does not like to be disturbed mid-gather, so wait till the glass is on the pipe."
+				}
+			],
+			"gender": "female",
+			"race": "human"
+		},
+		{
+			"id": "tammerbunds-glasswares-tammerbund",
+			"name": "Master Tammerbund",
+			"description": "an old glassblower with singed eyebrows and forearms like a smith's, turning a blowpipe",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 680,
+				"y": 270
+			},
+			"level": 1,
+			"abilities": {
+				"str": 13,
+				"dex": 12,
+				"con": 12,
+				"int": 12,
+				"wis": 11,
+				"cha": 9
+			},
+			"hp": {
+				"current": 6,
+				"max": 6
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"gold": 55,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "glass",
+					"question": "How is glass made?",
+					"answer": "Sand, potash, lime and fire, and fifty years of practice. The colour is the secret: gold for ruby, cobalt for blue. Mine is the best in the city, and I will not say why."
+				},
+				{
+					"id": "rubies",
+					"question": "Do you make glass rubies?",
+					"answer": "For the theatres, for costumes. Not to cheat anyone with!"
+				},
+				{
+					"id": "buyer",
+					"question": "Who ordered red glass cut like stones?",
+					"friendlyOnly": true,
+					"answer": "A smooth fellow from Baldur's Gate, staying at the Golden Harp. Said it was for a masque at Gounar's. A masque! I should have known. Tell Halazar, with my apologies."
+				}
+			],
+			"gender": "male",
+			"race": "human"
+		}
+	],
+	"partyStart": [
+		{
+			"x": 160,
+			"y": 395
+		},
+		{
+			"x": 210,
+			"y": 395
+		},
+		{
+			"x": 260,
+			"y": 395
+		},
+		{
+			"x": 310,
+			"y": 395
+		},
+		{
+			"x": 360,
+			"y": 395
+		}
+	]
+}

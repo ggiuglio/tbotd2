@@ -1,0 +1,436 @@
+{
+	"id": "book-wyrms-treasure",
+	"description": "A bookshop.",
+	"name": "Book Wyrm's Treasure",
+	"map": {
+		"width": 950,
+		"height": 550,
+		"doors": [
+			{
+				"id": "book-wyrms-treasure-exit",
+				"from": {
+					"x": 300,
+					"y": 450
+				},
+				"to": {
+					"x": 370,
+					"y": 450
+				},
+				"description": "the shop door, a little bell above it and a painted dragon curled around a book",
+				"state": "closed",
+				"leadsTo": "waterdeep-b5"
+			},
+			{
+				"id": "book-wyrms-treasure-back-door",
+				"from": {
+					"x": 640,
+					"y": 200
+				},
+				"to": {
+					"x": 640,
+					"y": 280
+				},
+				"description": "the door to the back room, left ajar",
+				"state": "open"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/book-wyrms-treasure.svg",
+				"area": {
+					"x": 100,
+					"y": 100,
+					"width": 750,
+					"height": 350
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "book-wyrms-treasure-bookcase-1",
+				"center": {
+					"x": 180,
+					"y": 120
+				},
+				"width": 120,
+				"height": 30,
+				"cover": 3,
+				"description": "a bookcase of histories of the North: Neverwinter, Luskan, the fall of Netheril"
+			},
+			{
+				"id": "book-wyrms-treasure-bookcase-2",
+				"center": {
+					"x": 330,
+					"y": 120
+				},
+				"width": 120,
+				"height": 30,
+				"cover": 3,
+				"description": "a bookcase of romances and chapbooks, much thumbed"
+			},
+			{
+				"id": "book-wyrms-treasure-bookcase-3",
+				"center": {
+					"x": 480,
+					"y": 120
+				},
+				"width": 120,
+				"height": 30,
+				"cover": 3,
+				"description": "a bookcase of treatises on magic, most of them wrong, the shopkeeper says"
+			},
+			{
+				"id": "book-wyrms-treasure-bookcase-4",
+				"center": {
+					"x": 120,
+					"y": 290
+				},
+				"width": 30,
+				"height": 160,
+				"cover": 3,
+				"description": "a bookcase of maps, atlases and guides to the city",
+				"secret": {
+					"dc": 13,
+					"description": "a slim book shelved backwards, and pressed inside it a forgotten bookmark: a banknote of the Waterdeep moneylenders",
+					"items": [
+						{
+							"id": "gold-coin",
+							"name": "Gold Coin",
+							"type": "miscellanea",
+							"quantity": 10,
+							"weight": 0.02
+						}
+					]
+				}
+			},
+			{
+				"id": "book-wyrms-treasure-reading-table",
+				"center": {
+					"x": 330,
+					"y": 270
+				},
+				"width": 120,
+				"height": 70,
+				"cover": 1,
+				"description": "a reading table under a hanging lamp, books open on it"
+			},
+			{
+				"id": "book-wyrms-treasure-counter",
+				"center": {
+					"x": 510,
+					"y": 360
+				},
+				"width": 50,
+				"height": 110,
+				"cover": 2,
+				"description": "a narrow counter with a ledger, an inkpot and a magnifying glass"
+			},
+			{
+				"id": "book-wyrms-treasure-books-stack",
+				"center": {
+					"x": 200,
+					"y": 410
+				},
+				"radius": 22,
+				"cover": 2,
+				"description": "a teetering stack of books waiting to be shelved"
+			},
+			{
+				"id": "book-wyrms-treasure-wyrmling",
+				"center": {
+					"x": 565,
+					"y": 175
+				},
+				"radius": 22,
+				"cover": 3,
+				"description": "a stuffed brass dragon wyrmling curled on a pile of books, glass eyes gleaming"
+			},
+			{
+				"id": "book-wyrms-treasure-shelves-books",
+				"center": {
+					"x": 830,
+					"y": 250
+				},
+				"width": 30,
+				"height": 200,
+				"cover": 3,
+				"description": "shelves of old books in leather and wood, some chained to the shelf"
+			},
+			{
+				"id": "book-wyrms-treasure-chest",
+				"center": {
+					"x": 720,
+					"y": 410
+				},
+				"width": 60,
+				"height": 36,
+				"cover": 1,
+				"description": "an iron-bound chest of rare books",
+				"openable": true,
+				"locked": true,
+				"contents": [
+					{
+						"id": "spell-scroll",
+						"name": "Scroll in an Unknown Script",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.1
+					},
+					{
+						"id": "bestiary",
+						"name": "Volo's Notes on Monsters",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 3
+					}
+				]
+			},
+			{
+				"id": "book-wyrms-treasure-desk",
+				"center": {
+					"x": 740,
+					"y": 150
+				},
+				"width": 90,
+				"height": 50,
+				"cover": 1,
+				"description": "a writing desk covered in half-copied manuscripts",
+				"secret": {
+					"dc": 14,
+					"description": "a hidden drawer holding a hand-drawn map of tunnels under the North Ward",
+					"items": [
+						{
+							"id": "undercity-map",
+							"name": "Map of the Tunnels under the North Ward",
+							"type": "miscellanea",
+							"quantity": 1,
+							"weight": 0.1
+						}
+					]
+				}
+			},
+			{
+				"id": "book-wyrms-treasure-crate",
+				"center": {
+					"x": 760,
+					"y": 300
+				},
+				"width": 40,
+				"height": 40,
+				"cover": 2,
+				"description": "a crate of books bought at an estate sale, not yet sorted"
+			}
+		],
+		"descriptions": [
+			"a wall hidden behind books, shelved two deep",
+			"a wall of books, a rolling ladder leaning against it",
+			"the shop front, its bow window stacked with books bleaching in the sun",
+			"a wall with a sign: RARE BOOKS BY APPOINTMENT",
+			"a narrow passage, books piled on the floor along it",
+			"a plastered wall with a framed map of the Sword Coast",
+			"a plastered wall, dry and cool",
+			"a plastered wall"
+		],
+		"walls": [
+			[0, 100, 100, 600, 100],
+			[1, 100, 100, 100, 450],
+			[2, 100, 450, 300, 450],
+			[2, 370, 450, 600, 450],
+			[3, 600, 100, 600, 200],
+			[3, 600, 280, 600, 450],
+			[4, 600, 200, 640, 200],
+			[4, 600, 280, 640, 280],
+			[5, 640, 100, 850, 100],
+			[6, 850, 100, 850, 450],
+			[7, 640, 450, 850, 450],
+			[7, 640, 100, 640, 200],
+			[7, 640, 280, 640, 450]
+		]
+	},
+	"npcs": [
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 7,
+				"dex": 11,
+				"con": 9,
+				"int": 15,
+				"wis": 12,
+				"cha": 10
+			},
+			"hp": {
+				"current": 3,
+				"max": 3
+			},
+			"baseMovement": 7,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "rare-books-key",
+						"name": "Iron Key",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.1,
+						"unlocks": [
+							"book-wyrms-treasure-chest"
+						]
+					},
+					{
+						"id": "city-map",
+						"name": "Map of Waterdeep",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 0.1,
+						"forSale": true,
+						"price": 5
+					},
+					{
+						"id": "lore-book",
+						"name": "Lore of the Sword Coast",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 3,
+						"forSale": true,
+						"price": 10
+					},
+					{
+						"id": "ink-and-quill",
+						"name": "Ink and Quill",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 0.2,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "journal",
+						"name": "Blank Journal",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 1,
+						"forSale": true,
+						"price": 2
+					},
+					{
+						"id": "scroll-case",
+						"name": "Scroll Case",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "chapbook",
+						"name": "Chapbook of Ballads",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 1
+					}
+				]
+			},
+			"gold": 60,
+			"mood": "friendly",
+			"id": "book-wyrms-treasure-keeper",
+			"name": "Ibbin Quellstock",
+			"description": "an elderly gnome with spectacles on his nose, another pair on his forehead and ink on every finger",
+			"race": "gnome",
+			"gender": "male",
+			"position": {
+				"x": 560,
+				"y": 360
+			},
+			"topics": [
+				{
+					"id": "name",
+					"question": "Why Book Wyrm's Treasure?",
+					"answer": "Because a dragon hoards gold, and I hoard books, and I am about as willing to part with them. The wyrmling on the shelf is brass, and stuffed, and was a gift. Do not ask from whom."
+				},
+				{
+					"id": "rare",
+					"question": "What is in the back room?",
+					"answer": "The rare books, under lock and key. By appointment, as the sign says. Make one and I will show you; touch one without asking and I will show you the door."
+				},
+				{
+					"id": "buyers",
+					"question": "Who buys rare books in this ward?",
+					"friendlyOnly": true,
+					"answer": "Wizards, scholars, and lately the steward of the Cassalanters. Old treatises on contracts with the Nine Hells, of all things. \"For the lord's library,\" he says. I sold him one. I did not like the way he paid without haggling."
+				},
+				{
+					"id": "ward",
+					"question": "What else is in the North Ward?",
+					"answer": "Taverns, mostly, and temples for the morning after. Holyhands House is open to every god, the Hospice of St. Laupsenn tends the sick. And the Misty Beard brews a stout I am told is literature."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 8,
+				"dex": 11,
+				"con": 10,
+				"int": 14,
+				"wis": 11,
+				"cha": 13
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"gold": 45,
+			"mood": "neutral",
+			"id": "book-wyrms-treasure-scholar",
+			"name": "Lady Vessa Thann",
+			"description": "a young noblewoman in a fine travelling cloak, three books under her arm and a fourth open in her hand",
+			"race": "human",
+			"gender": "female",
+			"position": {
+				"x": 330,
+				"y": 340
+			},
+			"topics": [
+				{
+					"id": "reading",
+					"question": "What are you reading?",
+					"answer": "A history of the noble houses of Waterdeep. Mine gets two pages. The Cassalanters get twelve. Money buys ink, it seems."
+				},
+				{
+					"id": "nobles",
+					"question": "Tell us about the nobles of the ward.",
+					"answer": "Old money lives here: Thann, Cassalanter, Brossfeather, a dozen more. We go to the same feasts and whisper about each other between courses. It is a very quiet war."
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 290,
+			"y": 405
+		},
+		{
+			"x": 335,
+			"y": 405
+		},
+		{
+			"x": 380,
+			"y": 405
+		},
+		{
+			"x": 425,
+			"y": 405
+		}
+	]
+}

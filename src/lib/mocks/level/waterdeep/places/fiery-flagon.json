@@ -1,0 +1,480 @@
+{
+	"id": "fiery-flagon",
+	"description": "An upscale nautical tavern.",
+	"name": "The Fiery Flagon",
+	"map": {
+		"width": 1260,
+		"height": 660,
+		"doors": [
+			{
+				"id": "fiery-flagon-exit",
+				"from": {
+					"x": 440,
+					"y": 560
+				},
+				"to": {
+					"x": 520,
+					"y": 560
+				},
+				"description": "the front door of the Fiery Flagon, a hatch cover with a flaming tankard painted on it",
+				"state": "closed",
+				"leadsTo": "waterdeep-b4"
+			},
+			{
+				"id": "fiery-flagon-snug-door",
+				"from": {
+					"x": 940,
+					"y": 200
+				},
+				"to": {
+					"x": 940,
+					"y": 260
+				},
+				"description": "a cabin door with a brass porthole, \"Captain's Table\" lettered over it, hooked open",
+				"state": "open"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/fiery-flagon.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 1260,
+					"height": 660
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "fiery-flagon-bar",
+				"center": {
+					"x": 500,
+					"y": 180
+				},
+				"width": 300,
+				"height": 50,
+				"cover": 3,
+				"description": "a bar built like a ship's rail, brass-capped, with blue flames dancing in a row of flagons along it",
+				"actions": [
+					{
+						"id": "flagon",
+						"label": "Order a fiery flagon",
+						"result": "downs a flaming flagon in one go, eyes streaming, to a cheer from the room"
+					}
+				]
+			},
+			{
+				"id": "fiery-flagon-wheel",
+				"center": {
+					"x": 122,
+					"y": 300
+				},
+				"radius": 22,
+				"cover": 2,
+				"description": "a great ship's wheel bolted to the wall, from the wreck of the Sea Wyvern",
+				"actions": [
+					{
+						"id": "turn",
+						"label": "Spin the wheel",
+						"result": "spins the wheel; the regulars shout \"hard a-port!\" and bang their mugs"
+					}
+				]
+			},
+			{
+				"id": "fiery-flagon-tank",
+				"center": {
+					"x": 790,
+					"y": 125
+				},
+				"width": 110,
+				"height": 34,
+				"cover": 2,
+				"description": "a glass tank of live lobsters and crabs, for those who choose their own supper"
+			},
+			{
+				"id": "fiery-flagon-anchor",
+				"center": {
+					"x": 820,
+					"y": 490
+				},
+				"radius": 26,
+				"cover": 2,
+				"description": "a rusted anchor taller than a man, propped in the corner with a coil of cable",
+				"secret": {
+					"dc": 14,
+					"description": "a name scratched on the fluke: \"Dhuul's luck, never again\""
+				}
+			},
+			{
+				"id": "fiery-flagon-cask-1",
+				"center": {
+					"x": 130,
+					"y": 130
+				},
+				"radius": 18,
+				"cover": 2,
+				"description": "a cask of dark Moonshae rum"
+			},
+			{
+				"id": "fiery-flagon-cask-2",
+				"center": {
+					"x": 170,
+					"y": 125
+				},
+				"radius": 16,
+				"cover": 2,
+				"description": "a small cask stencilled \"Ship's Biscuit\"",
+				"openable": true,
+				"contents": [
+					{
+						"id": "rations",
+						"name": "Rations",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 2
+					}
+				]
+			},
+			{
+				"id": "fiery-flagon-table-1",
+				"center": {
+					"x": 260,
+					"y": 300
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table made from a capstan, worn smooth by elbows"
+			},
+			{
+				"id": "fiery-flagon-table-2",
+				"center": {
+					"x": 430,
+					"y": 340
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table set with pewter and a dish of oysters"
+			},
+			{
+				"id": "fiery-flagon-table-3",
+				"center": {
+					"x": 600,
+					"y": 340
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table, a game of knucklebones in progress"
+			},
+			{
+				"id": "fiery-flagon-table-4",
+				"center": {
+					"x": 760,
+					"y": 320
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table, a sextant used as a candle holder"
+			},
+			{
+				"id": "fiery-flagon-table-5",
+				"center": {
+					"x": 250,
+					"y": 460
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table under a hanging lantern"
+			},
+			{
+				"id": "fiery-flagon-captains-table",
+				"center": {
+					"x": 1055,
+					"y": 235
+				},
+				"width": 110,
+				"height": 70,
+				"cover": 2,
+				"description": "a captain's table, a chart of the Sword Coast spread on it under a brass weight"
+			},
+			{
+				"id": "fiery-flagon-sea-chest",
+				"center": {
+					"x": 1120,
+					"y": 340
+				},
+				"radius": 18,
+				"cover": 2,
+				"description": "an old sea chest with rope handles",
+				"openable": true,
+				"contents": [
+					{
+						"id": "spyglass",
+						"name": "Spyglass",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 1
+					},
+					{
+						"id": "rope",
+						"name": "Rope, 15 m",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 10
+					},
+					{
+						"id": "gold-coin",
+						"name": "Gold Coin",
+						"type": "miscellanea",
+						"quantity": 12,
+						"weight": 0.02
+					}
+				]
+			}
+		],
+		"descriptions": [
+			"a curved wall of tarred ship's timbers, hung with nets, floats and a gilded figurehead",
+			"a row of round portholes of thick green glass, the harbour lights beyond",
+			"a wall of ship's planking, brass lamps swinging in gimbals",
+			"a bulkhead of dark oak, a ship's bell hanging by the door",
+			"a narrow companionway, a rope for a handrail",
+			"a wall of charts under glass, the coasts from Luskan to Calimport",
+			"a stern window of many small panes, the sea black beyond",
+			"a bulkhead hung with cutlasses, crossed and wired down",
+			"a bulkhead of dark oak"
+		],
+		"walls": [
+			[0, 100, 100, 900, 100],
+			[1, 100, 100, 100, 560],
+			[2, 100, 560, 440, 560],
+			[2, 520, 560, 900, 560],
+			[3, 900, 100, 900, 200],
+			[3, 900, 260, 900, 560],
+			[4, 900, 200, 940, 200],
+			[4, 900, 260, 940, 260],
+			[5, 940, 100, 1160, 100],
+			[6, 1160, 100, 1160, 380],
+			[7, 940, 380, 1160, 380],
+			[8, 940, 100, 940, 200],
+			[8, 940, 260, 940, 380]
+		]
+	},
+	"npcs": [
+		{
+			"id": "fiery-flagon-keeper",
+			"name": "Captain Orlo Brenn",
+			"description": "a weathered old captain with a white beard and a blue coat, serving drinks behind the rail",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 500,
+				"y": 128
+			},
+			"level": 1,
+			"abilities": {
+				"str": 11,
+				"dex": 9,
+				"con": 12,
+				"int": 10,
+				"wis": 12,
+				"cha": 11
+			},
+			"hp": {
+				"current": 6,
+				"max": 6
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "fiery-flagon",
+						"name": "Fiery Flagon",
+						"type": "miscellanea",
+						"quantity": 8,
+						"weight": 1,
+						"forSale": true,
+						"price": 2
+					},
+					{
+						"id": "rum",
+						"name": "Bottle of Moonshae Rum",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 2,
+						"forSale": true,
+						"price": 4
+					},
+					{
+						"id": "oysters",
+						"name": "Dish of Oysters",
+						"type": "miscellanea",
+						"quantity": 5,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "rope",
+						"name": "Rope, 15 m",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 10,
+						"forSale": true,
+						"price": 2
+					},
+					{
+						"id": "lantern",
+						"name": "Ship's Lantern",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 2,
+						"forSale": true,
+						"price": 6
+					}
+				]
+			},
+			"gold": 90,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "flagon",
+					"question": "What is a fiery flagon?",
+					"answer": "Rum, pepper and a spoon of something from Calimshan, set alight. Drink it while it burns, or you are buying the next round."
+				},
+				{
+					"id": "ship",
+					"question": "Were you a sailor?",
+					"answer": "Forty years on the Sea of Swords. The wheel on the wall is from my last ship; the Flagon is my last berth, and a dry one."
+				},
+				{
+					"id": "ward",
+					"question": "Where else should we drink in the ward?",
+					"answer": "The Golden Harp is next door, near enough, if you like music and paying for it. Gounar's, if you want to be seen. The Broken Lance, by the Field of Triumph, if you want a fight."
+				}
+			],
+			"token": "/tokens/innkeeper.svg",
+			"gender": "male",
+			"race": "human"
+		},
+		{
+			"id": "fiery-flagon-server",
+			"name": "Nell Saltwind",
+			"description": "a quick-footed serving girl in a striped sailor's shirt, a tray of flaming mugs on one hand",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 520,
+				"y": 260
+			},
+			"level": 1,
+			"abilities": {
+				"str": 9,
+				"dex": 13,
+				"con": 10,
+				"int": 10,
+				"wis": 11,
+				"cha": 12
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"gold": 10,
+			"mood": "friendly",
+			"topics": [
+				{
+					"id": "captain",
+					"question": "Who is in the snug?",
+					"answer": "Captain Dhuul, of the Sea Maiden. She rents the captain's table when she is in port and does not like to be disturbed. Knock first."
+				},
+				{
+					"id": "gossip",
+					"question": "Heard anything interesting?",
+					"answer": "A gem buyer at the Golden Harp has been losing heavily at cards. And somebody went into Blue Alley last tenday and came out with no eyebrows."
+				}
+			],
+			"gender": "female",
+			"race": "human"
+		},
+		{
+			"id": "fiery-flagon-captain",
+			"name": "Captain Rhosanna Dhuul",
+			"description": "a tall sea captain with a scarred jaw, studying a chart with a pair of dividers",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 1000,
+				"y": 320
+			},
+			"level": 2,
+			"abilities": {
+				"str": 12,
+				"dex": 12,
+				"con": 12,
+				"int": 11,
+				"wis": 12,
+				"cha": 12
+			},
+			"hp": {
+				"current": 9,
+				"max": 9
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"gold": 45,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "ship",
+					"question": "What is your ship?",
+					"answer": "The Sea Maiden, out of Waterdeep for Neverwinter and the Moonshaes. I am short of hands, if you are tired of dry land."
+				},
+				{
+					"id": "pirates",
+					"question": "Any trouble at sea?",
+					"answer": "Pirates off the Dragonspear coast, bold as you like. The Lords will do nothing until a noble's cargo goes down."
+				},
+				{
+					"id": "anchor",
+					"question": "Is the anchor in the taproom yours?",
+					"friendlyOnly": true,
+					"answer": "It was. It held my first ship on a lee shore all night and then let go at dawn. I sold it to Brenn for a drink, so I would never trust it again."
+				}
+			],
+			"gender": "female",
+			"race": "human",
+			"class": "captain"
+		}
+	],
+	"partyStart": [
+		{
+			"x": 380,
+			"y": 515
+		},
+		{
+			"x": 430,
+			"y": 515
+		},
+		{
+			"x": 480,
+			"y": 515
+		},
+		{
+			"x": 530,
+			"y": 515
+		},
+		{
+			"x": 580,
+			"y": 515
+		}
+	]
+}

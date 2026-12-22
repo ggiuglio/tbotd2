@@ -1,0 +1,388 @@
+{
+	"id": "blackstaff-tower",
+	"description": "The tower of the Blackstaff, the city's archmage, in a walled courtyard. Its walls have no doors to the uninvited.",
+	"name": "Blackstaff Tower",
+	"map": {
+		"width": 1200,
+		"height": 1000,
+		"doors": [
+			{
+				"id": "blackstaff-tower-exit",
+				"from": {
+					"x": 560,
+					"y": 900
+				},
+				"to": {
+					"x": 640,
+					"y": 900
+				},
+				"description": "the courtyard gate, black iron worked into a staff and a star, out to the street",
+				"state": "closed",
+				"leadsTo": "waterdeep-b7"
+			},
+			{
+				"id": "blackstaff-tower-tower-door",
+				"from": {
+					"x": 560,
+					"y": 632.5
+				},
+				"to": {
+					"x": 640,
+					"y": 632.5
+				},
+				"description": "the door of the tower, which was not there a moment ago; it stands open, and the warden watches who goes through",
+				"state": "open"
+			}
+		],
+		"objects": [
+			{
+				"id": "blackstaff-tower-tree-1",
+				"center": {
+					"x": 250,
+					"y": 250
+				},
+				"radius": 55,
+				"cover": 4,
+				"description": "an old shadowtop tree, its leaves dark even at noon"
+			},
+			{
+				"id": "blackstaff-tower-tree-2",
+				"center": {
+					"x": 950,
+					"y": 250
+				},
+				"radius": 55,
+				"cover": 4,
+				"description": "an old shadowtop tree, a raven sitting in it watching you"
+			},
+			{
+				"id": "blackstaff-tower-tree-3",
+				"center": {
+					"x": 250,
+					"y": 760
+				},
+				"radius": 50,
+				"cover": 4,
+				"description": "a twisted tree with silver bark"
+			},
+			{
+				"id": "blackstaff-tower-tree-4",
+				"center": {
+					"x": 950,
+					"y": 760
+				},
+				"radius": 50,
+				"cover": 4,
+				"description": "a tree with leaves the colour of smoke"
+			},
+			{
+				"id": "blackstaff-tower-fountain",
+				"center": {
+					"x": 210,
+					"y": 500
+				},
+				"radius": 45,
+				"cover": 1,
+				"description": "a fountain whose water falls upward into the basin above it"
+			},
+			{
+				"id": "blackstaff-tower-statue",
+				"center": {
+					"x": 990,
+					"y": 500
+				},
+				"width": 56,
+				"height": 56,
+				"cover": 4,
+				"description": "a statue of Khelben Arunsun, the first Blackstaff, leaning on his staff and frowning at the street",
+				"secret": {
+					"dc": 15,
+					"description": "words cut small in the base: \"The tower answers those who ask it by name\"; and in a crack, a slip of paper with a name on it"
+				}
+			},
+			{
+				"id": "blackstaff-tower-bench-1",
+				"center": {
+					"x": 420,
+					"y": 800
+				},
+				"width": 80,
+				"height": 28,
+				"cover": 1,
+				"description": "a bench of black stone, cold even in summer"
+			},
+			{
+				"id": "blackstaff-tower-bench-2",
+				"center": {
+					"x": 780,
+					"y": 800
+				},
+				"width": 80,
+				"height": 28,
+				"cover": 1,
+				"description": "a bench of black stone, cold even in summer"
+			},
+			{
+				"id": "blackstaff-tower-desk",
+				"center": {
+					"x": 600,
+					"y": 350
+				},
+				"width": 120,
+				"height": 40,
+				"cover": 2,
+				"description": "the reception desk, a quill writing on its own in the visitors' book"
+			},
+			{
+				"id": "blackstaff-tower-stairs",
+				"center": {
+					"x": 462,
+					"y": 430
+				},
+				"width": 44,
+				"height": 140,
+				"cover": 4,
+				"description": "the stairs spiralling up into the tower, a shimmering curtain of force across their foot",
+				"actions": [
+					{
+						"id": "touch",
+						"label": "Touch the curtain",
+						"result": "touches the shimmering curtain: it is hard as glass and hums, and a voice says politely \"not today\""
+					}
+				]
+			},
+			{
+				"id": "blackstaff-tower-books",
+				"center": {
+					"x": 745,
+					"y": 420
+				},
+				"width": 24,
+				"height": 120,
+				"cover": 2,
+				"description": "shelves of books for visitors to read while they wait, all about the honour of being received"
+			},
+			{
+				"id": "blackstaff-tower-coffer",
+				"center": {
+					"x": 700,
+					"y": 500
+				},
+				"width": 50,
+				"height": 34,
+				"cover": 2,
+				"description": "a black coffer with silver corners, unlocked",
+				"openable": true,
+				"contents": [
+					{
+						"id": "blackstaff-tower-candle",
+						"name": "Everburning Candle Stub",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.2
+					},
+					{
+						"id": "parchment",
+						"name": "Sheet of Parchment",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 0.05
+					}
+				],
+				"trap": {
+					"dc": 14,
+					"description": "a faint rune on the lid: an alarm, it would tell the tower who opened it"
+				}
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/blackstaff-tower.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 1200,
+					"height": 1000
+				}
+			}
+		],
+		"descriptions": [
+			"the courtyard wall, black and smooth as glass, without a seam or a handhold",
+			"the outer wall of the tower, black stone without a seam, warm to the touch",
+			"the inside of the tower wall, black stone carved with runes that glow faintly when nobody looks",
+			"the side of the deep doorway"
+		],
+		"walls": [
+			[0, 100, 100, 1100, 100],
+			[0, 100, 900, 560, 900],
+			[0, 640, 900, 1100, 900],
+			[0, 100, 100, 100, 900],
+			[0, 1100, 100, 1100, 900],
+			[1, 512, 632.5, 387.5, 508, 387.5, 332, 512, 207.5, 688, 207.5, 812.5, 332, 812.5, 508, 688, 632.5],
+			[1, 512, 632.5, 560, 632.5],
+			[1, 640, 632.5, 688, 632.5],
+			[2, 527.3, 595.5, 424.5, 492.7, 424.5, 347.3, 527.3, 244.5, 672.7, 244.5, 775.5, 347.3, 775.5, 492.7, 672.7, 595.5],
+			[2, 527.3, 595.5, 560, 595.5],
+			[2, 640, 595.5, 672.7, 595.5],
+			[3, 560, 595.5, 560, 632.5],
+			[3, 640, 595.5, 640, 632.5]
+		]
+	},
+	"npcs": [
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 2,
+			"class": "warrior",
+			"abilities": {
+				"str": 14,
+				"dex": 12,
+				"con": 12,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"hp": {
+				"current": 12,
+				"max": 12
+			},
+			"baseMovement": 9,
+			"mood": "neutral",
+			"gold": 5,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "spear",
+						"name": "Spear",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 3,
+						"damage": {
+							"count": 1,
+							"sides": 6
+						},
+						"strike": "poke"
+					},
+					"body": {
+						"id": "chain-mail",
+						"name": "Chain Mail",
+						"type": "armor",
+						"quantity": 1,
+						"weight": 55,
+						"armor": "chainMail"
+					}
+				},
+				"carried": []
+			},
+			"id": "blackstaff-tower-warden",
+			"name": "The Warden",
+			"description": "a tall figure in a black cloak with a grey hand stitched on the shoulder, watching the tower door without blinking",
+			"race": "human",
+			"gender": "female",
+			"position": {
+				"x": 690,
+				"y": 690
+			},
+			"topics": [
+				{
+					"id": "enter",
+					"question": "May we go into the tower?",
+					"answer": "The door is open, so you may. Into the hall, and no further. The tower decides the rest."
+				},
+				{
+					"id": "who",
+					"question": "Who are you?",
+					"answer": "One of the Gray Hands. We guard the city when the guard is not enough. Today, I guard this door."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 15,
+				"wis": 12,
+				"cha": 10
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"mood": "friendly",
+			"gold": 10,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "dagger",
+						"name": "Dagger",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 1,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "slash"
+					}
+				},
+				"carried": []
+			},
+			"id": "blackstaff-tower-apprentice",
+			"name": "Apprentice Tarlen Mournbrook",
+			"description": "a young wizard in black robes a size too large, ink on his nose, very anxious to be polite",
+			"race": "human",
+			"gender": "male",
+			"class": "wizard",
+			"position": {
+				"x": 600,
+				"y": 295
+			},
+			"topics": [
+				{
+					"id": "blackstaff",
+					"question": "Can we see the Blackstaff?",
+					"answer": "The Blackstaff is Vajra Safahr, Archmage of Waterdeep, and she is extremely busy. You may leave a message in the book. It writes itself, so speak clearly."
+				},
+				{
+					"id": "tower",
+					"question": "What is this tower?",
+					"answer": "The home of the Blackstaff since Khelben built it. It has no doors for the uninvited, and more rooms inside than outside. I got lost for two days my first month."
+				},
+				{
+					"id": "magic",
+					"question": "Do you sell spells or potions?",
+					"answer": "Oh, no, we do not sell anything. For potions, try the Spires of the Morning. For learning, the Font of Knowledge has a library almost as good as ours."
+				},
+				{
+					"id": "statue",
+					"question": "Anything we should know about the tower?",
+					"answer": "They say it answers those who ask by name. Look at old Khelben's statue in the courtyard, if you are curious. I did not tell you that.",
+					"friendlyOnly": true
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 532,
+			"y": 855
+		},
+		{
+			"x": 577,
+			"y": 855
+		},
+		{
+			"x": 622,
+			"y": 855
+		},
+		{
+			"x": 667,
+			"y": 855
+		}
+	]
+}

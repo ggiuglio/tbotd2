@@ -1,0 +1,677 @@
+{
+	"id": "piergeirons-palace",
+	"description": "The Palace of Waterdeep, seat of the Lords of Waterdeep: halls of audience, offices and courts.",
+	"name": "Piergeiron's Palace",
+	"map": {
+		"width": 1600,
+		"height": 1200,
+		"doors": [
+			{
+				"id": "piergeirons-palace-exit",
+				"from": {
+					"x": 810,
+					"y": 1100
+				},
+				"to": {
+					"x": 890,
+					"y": 1100
+				},
+				"description": "the bronze doors of the palace, out to the street",
+				"state": "closed",
+				"leadsTo": "waterdeep-b9"
+			},
+			{
+				"id": "piergeirons-palace-waiting-door",
+				"from": {
+					"x": 600,
+					"y": 840
+				},
+				"to": {
+					"x": 600,
+					"y": 920
+				},
+				"description": "a polished door to the waiting room of the magisters, open",
+				"state": "open"
+			},
+			{
+				"id": "piergeirons-palace-hall-door",
+				"from": {
+					"x": 810,
+					"y": 650
+				},
+				"to": {
+					"x": 890,
+					"y": 650
+				},
+				"description": "the tall doors of the audience hall, open for the day's petitions",
+				"state": "open"
+			}
+		],
+		"objects": [
+			{
+				"id": "piergeirons-palace-fountain",
+				"center": {
+					"x": 850,
+					"y": 850
+				},
+				"radius": 50,
+				"cover": 1,
+				"description": "a fountain of a marble ship, water running from its sails"
+			},
+			{
+				"id": "piergeirons-palace-entry-column-1",
+				"center": {
+					"x": 680,
+					"y": 730
+				},
+				"radius": 20,
+				"cover": 4,
+				"description": "a column of white marble"
+			},
+			{
+				"id": "piergeirons-palace-entry-column-2",
+				"center": {
+					"x": 1020,
+					"y": 730
+				},
+				"radius": 20,
+				"cover": 4,
+				"description": "a column of white marble"
+			},
+			{
+				"id": "piergeirons-palace-entry-column-3",
+				"center": {
+					"x": 680,
+					"y": 1020
+				},
+				"radius": 20,
+				"cover": 4,
+				"description": "a column of white marble"
+			},
+			{
+				"id": "piergeirons-palace-entry-column-4",
+				"center": {
+					"x": 1020,
+					"y": 1020
+				},
+				"radius": 20,
+				"cover": 4,
+				"description": "a column of white marble"
+			},
+			{
+				"id": "piergeirons-palace-statue-piergeiron",
+				"center": {
+					"x": 1050,
+					"y": 875
+				},
+				"width": 50,
+				"height": 50,
+				"cover": 4,
+				"description": "a statue of Piergeiron the Paladinson in full plate, his sword point-down before him"
+			},
+			{
+				"id": "piergeirons-palace-secretary-desk",
+				"center": {
+					"x": 330,
+					"y": 760
+				},
+				"width": 120,
+				"height": 60,
+				"cover": 2,
+				"description": "the secretary's desk, every paper on it squared to the edge"
+			},
+			{
+				"id": "piergeirons-palace-law-books",
+				"center": {
+					"x": 125,
+					"y": 870
+				},
+				"width": 30,
+				"height": 200,
+				"cover": 2,
+				"description": "the Code Legal of Waterdeep in forty volumes, and its amendments in sixty"
+			},
+			{
+				"id": "piergeirons-palace-files",
+				"center": {
+					"x": 520,
+					"y": 700
+				},
+				"width": 40,
+				"height": 60,
+				"cover": 2,
+				"description": "a cabinet of petition forms",
+				"openable": true,
+				"contents": [
+					{
+						"id": "piergeirons-palace-petition-form",
+						"name": "Blank Petition Form",
+						"type": "miscellanea",
+						"quantity": 5,
+						"weight": 0.05
+					},
+					{
+						"id": "parchment",
+						"name": "Sheet of Parchment",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 0.05
+					}
+				]
+			},
+			{
+				"id": "piergeirons-palace-waiting-bench-1",
+				"center": {
+					"x": 250,
+					"y": 1060
+				},
+				"width": 160,
+				"height": 30,
+				"cover": 1,
+				"description": "a padded bench for those waiting on a magister"
+			},
+			{
+				"id": "piergeirons-palace-waiting-bench-2",
+				"center": {
+					"x": 450,
+					"y": 1060
+				},
+				"width": 120,
+				"height": 30,
+				"cover": 1,
+				"description": "a padded bench"
+			},
+			{
+				"id": "piergeirons-palace-chair",
+				"center": {
+					"x": 850,
+					"y": 165
+				},
+				"width": 80,
+				"height": 60,
+				"cover": 4,
+				"description": "the chair of the Open Lord, plain oak where it could have been gold: Piergeiron's own, kept as it was"
+			},
+			{
+				"id": "piergeirons-palace-herald-lectern",
+				"center": {
+					"x": 850,
+					"y": 260
+				},
+				"width": 40,
+				"height": 30,
+				"cover": 1,
+				"description": "the herald's lectern, with the list of the day's petitioners"
+			},
+			{
+				"id": "piergeirons-palace-brazier-1",
+				"center": {
+					"x": 740,
+					"y": 180
+				},
+				"radius": 16,
+				"cover": 2,
+				"description": "a brazier of polished bronze"
+			},
+			{
+				"id": "piergeirons-palace-brazier-2",
+				"center": {
+					"x": 960,
+					"y": 180
+				},
+				"radius": 16,
+				"cover": 2,
+				"description": "a brazier of polished bronze"
+			},
+			{
+				"id": "piergeirons-palace-hall-column-1",
+				"center": {
+					"x": 450,
+					"y": 250
+				},
+				"radius": 24,
+				"cover": 4,
+				"description": "a great column of white marble"
+			},
+			{
+				"id": "piergeirons-palace-hall-column-2",
+				"center": {
+					"x": 650,
+					"y": 250
+				},
+				"radius": 24,
+				"cover": 4,
+				"description": "a great column of white marble"
+			},
+			{
+				"id": "piergeirons-palace-hall-column-3",
+				"center": {
+					"x": 1050,
+					"y": 250
+				},
+				"radius": 24,
+				"cover": 4,
+				"description": "a great column of white marble"
+			},
+			{
+				"id": "piergeirons-palace-hall-column-4",
+				"center": {
+					"x": 1250,
+					"y": 250
+				},
+				"radius": 24,
+				"cover": 4,
+				"description": "a great column of white marble"
+			},
+			{
+				"id": "piergeirons-palace-hall-column-5",
+				"center": {
+					"x": 450,
+					"y": 480
+				},
+				"radius": 24,
+				"cover": 4,
+				"description": "a great column of white marble"
+			},
+			{
+				"id": "piergeirons-palace-hall-column-6",
+				"center": {
+					"x": 650,
+					"y": 480
+				},
+				"radius": 24,
+				"cover": 4,
+				"description": "a great column of white marble"
+			},
+			{
+				"id": "piergeirons-palace-hall-column-7",
+				"center": {
+					"x": 1050,
+					"y": 480
+				},
+				"radius": 24,
+				"cover": 4,
+				"description": "a great column of white marble"
+			},
+			{
+				"id": "piergeirons-palace-hall-column-8",
+				"center": {
+					"x": 1250,
+					"y": 480
+				},
+				"radius": 24,
+				"cover": 4,
+				"description": "a great column of white marble"
+			},
+			{
+				"id": "piergeirons-palace-pew-1",
+				"center": {
+					"x": 550,
+					"y": 365
+				},
+				"width": 120,
+				"height": 28,
+				"cover": 1,
+				"description": "a bench for petitioners"
+			},
+			{
+				"id": "piergeirons-palace-pew-2",
+				"center": {
+					"x": 1150,
+					"y": 365
+				},
+				"width": 120,
+				"height": 28,
+				"cover": 1,
+				"description": "a bench for petitioners"
+			},
+			{
+				"id": "piergeirons-palace-statue-1",
+				"center": {
+					"x": 360,
+					"y": 160
+				},
+				"width": 50,
+				"height": 50,
+				"cover": 4,
+				"description": "a statue of a masked Lord of Waterdeep, nameless, as they all are"
+			},
+			{
+				"id": "piergeirons-palace-statue-2",
+				"center": {
+					"x": 1340,
+					"y": 160
+				},
+				"width": 50,
+				"height": 50,
+				"cover": 4,
+				"description": "a statue of a masked Lord of Waterdeep, nameless, as they all are"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/piergeirons-palace.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 1600,
+					"height": 1200
+				}
+			}
+		],
+		"descriptions": [
+			"a wall of white marble, carved with the arms of the noble houses of Waterdeep",
+			"the palace front, its tall windows of clear glass looking out on the street",
+			"a panelled wall hung with portraits of past Open Lords, Piergeiron the Paladinson largest of all",
+			"the side of a short marble passage",
+			"the north wall of the audience hall, a great window of stained glass over the dais showing the city and its harbour"
+		],
+		"walls": [
+			[0, 600, 650, 810, 650],
+			[0, 890, 650, 1100, 650],
+			[1, 600, 1100, 810, 1100],
+			[1, 890, 1100, 1100, 1100],
+			[0, 600, 650, 600, 840],
+			[0, 600, 920, 600, 1100],
+			[0, 1100, 650, 1100, 1100],
+			[2, 100, 650, 560, 650],
+			[2, 100, 1100, 560, 1100],
+			[2, 100, 650, 100, 1100],
+			[2, 560, 650, 560, 840],
+			[2, 560, 920, 560, 1100],
+			[3, 560, 840, 600, 840],
+			[3, 560, 920, 600, 920],
+			[4, 300, 100, 1400, 100],
+			[0, 300, 610, 810, 610],
+			[0, 890, 610, 1400, 610],
+			[0, 300, 100, 300, 610],
+			[0, 1400, 100, 1400, 610],
+			[3, 810, 610, 810, 650],
+			[3, 890, 610, 890, 650]
+		]
+	},
+	"npcs": [
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 10,
+				"wis": 10,
+				"cha": 14
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"mood": "neutral",
+			"gold": 10,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"id": "piergeirons-palace-herald",
+			"name": "Herald Korbos Tarn",
+			"description": "a tall herald in a blue tabard with a silver staff of office and a voice made for large rooms",
+			"race": "human",
+			"gender": "male",
+			"position": {
+				"x": 930,
+				"y": 260
+			},
+			"topics": [
+				{
+					"id": "audience",
+					"question": "Can we see the Open Lord?",
+					"answer": "The Open Lord hears petitions here on the first day of each tenday. Give me your names and your matter, and you will be called. In time."
+				},
+				{
+					"id": "lords",
+					"question": "Who are the Lords of Waterdeep?",
+					"answer": "The Masked Lords rule the city in secret, and only the Open Lord shows a face. Any of them might be standing beside you. Mind your manners, accordingly."
+				},
+				{
+					"id": "chair",
+					"question": "Whose chair is that?",
+					"answer": "Piergeiron the Paladinson's, who ruled from it for most of a century. Every Open Lord since has sat in it, and none has had it gilded."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 2,
+			"class": "warrior",
+			"abilities": {
+				"str": 14,
+				"dex": 12,
+				"con": 12,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"hp": {
+				"current": 12,
+				"max": 12
+			},
+			"baseMovement": 9,
+			"mood": "neutral",
+			"gold": 5,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "spear",
+						"name": "Spear",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 3,
+						"damage": {
+							"count": 1,
+							"sides": 6
+						},
+						"strike": "poke"
+					},
+					"body": {
+						"id": "chain-mail",
+						"name": "Chain Mail",
+						"type": "armor",
+						"quantity": 1,
+						"weight": 55,
+						"armor": "chainMail"
+					}
+				},
+				"carried": []
+			},
+			"id": "piergeirons-palace-guard-door",
+			"name": "Palace Guard",
+			"description": "a palace guard in a polished breastplate and a blue cloak, very still",
+			"race": "human",
+			"gender": "female",
+			"position": {
+				"x": 740,
+				"y": 980
+			},
+			"topics": [
+				{
+					"id": "rules",
+					"question": "May we go in?",
+					"answer": "The audience hall and the magisters' waiting room are open to all citizens. The rest of the palace is not."
+				},
+				{
+					"id": "castle",
+					"question": "Where is the Castle?",
+					"answer": "Up the hill, on the flank of the mountain. The guard's business is there; the city's is here."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 2,
+			"class": "warrior",
+			"abilities": {
+				"str": 14,
+				"dex": 12,
+				"con": 12,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"hp": {
+				"current": 12,
+				"max": 12
+			},
+			"baseMovement": 9,
+			"mood": "neutral",
+			"gold": 5,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "spear",
+						"name": "Spear",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 3,
+						"damage": {
+							"count": 1,
+							"sides": 6
+						},
+						"strike": "poke"
+					},
+					"body": {
+						"id": "chain-mail",
+						"name": "Chain Mail",
+						"type": "armor",
+						"quantity": 1,
+						"weight": 55,
+						"armor": "chainMail"
+					}
+				},
+				"carried": []
+			},
+			"id": "piergeirons-palace-guard-hall",
+			"name": "Palace Guard",
+			"description": "a palace guard beside the dais, halberd grounded, eyes on every hand",
+			"race": "half-elf",
+			"gender": "male",
+			"position": {
+				"x": 760,
+				"y": 250
+			},
+			"topics": [
+				{
+					"id": "chair",
+					"question": "Can we sit in the chair?",
+					"answer": "No."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 13,
+				"wis": 10,
+				"cha": 10
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"mood": "neutral",
+			"gold": 10,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"id": "piergeirons-palace-secretary",
+			"name": "Secretary Ondra Lathe",
+			"description": "a brisk woman in black with ink-stained cuffs and a stack of forms to hand you",
+			"race": "human",
+			"gender": "female",
+			"position": {
+				"x": 330,
+				"y": 830
+			},
+			"topics": [
+				{
+					"id": "magisters",
+					"question": "What do the magisters do?",
+					"answer": "They judge crimes and quarrels in the Lords' name. Bring a complaint, fill in a form from the cabinet, and wait on the benches. The wait is the longest part."
+				},
+				{
+					"id": "temples",
+					"question": "Where can we find a temple?",
+					"answer": "The Spires of the Morning for Lathander, the Font of Knowledge for Oghma: both in this ward, north of the Palace."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"mood": "neutral",
+			"gold": 10,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"id": "piergeirons-palace-petitioner",
+			"name": "Master Dunnet Hollow",
+			"description": "a nervous merchant rehearsing his petition under his breath",
+			"race": "halfling",
+			"gender": "male",
+			"position": {
+				"x": 550,
+				"y": 410
+			},
+			"topics": [
+				{
+					"id": "petition",
+					"question": "What is your petition?",
+					"answer": "Taxes! Three different tax collectors came to my shop in one tenday, each with a different seal. At least two are frauds. Possibly all three."
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 782,
+			"y": 1055
+		},
+		{
+			"x": 827,
+			"y": 1055
+		},
+		{
+			"x": 872,
+			"y": 1055
+		},
+		{
+			"x": 917,
+			"y": 1055
+		}
+	]
+}

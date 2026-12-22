@@ -1,0 +1,230 @@
+{
+	"id": "waterdeep-c14",
+	"name": "Waterdeep C14: The Southern Ward",
+	"map": {
+		"width": 7120,
+		"height": 3628,
+		"doors": [
+			{
+				"id": "waterdeep-c14-n1",
+				"from": {
+					"x": 4668,
+					"y": 0
+				},
+				"to": {
+					"x": 4792,
+					"y": 0
+				},
+				"description": "the way on to the north",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-c13"
+			},
+			{
+				"id": "waterdeep-c14-n2",
+				"from": {
+					"x": 5825,
+					"y": 0
+				},
+				"to": {
+					"x": 6064,
+					"y": 0
+				},
+				"description": "the way on to the north",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-c13"
+			},
+			{
+				"id": "waterdeep-c14-n3",
+				"from": {
+					"x": 6281,
+					"y": 0
+				},
+				"to": {
+					"x": 6484,
+					"y": 0
+				},
+				"description": "the way on to the north",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-c13"
+			},
+			{
+				"id": "waterdeep-c14-e1",
+				"from": {
+					"x": 7120,
+					"y": 726
+				},
+				"to": {
+					"x": 7120,
+					"y": 877
+				},
+				"description": "the way on to the east",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-d14"
+			},
+			{
+				"id": "waterdeep-c14-e2",
+				"from": {
+					"x": 7120,
+					"y": 877
+				},
+				"to": {
+					"x": 7120,
+					"y": 1029
+				},
+				"description": "the way on to the east",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-d14"
+			}
+		],
+		"objects": [],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/waterdeep-c14.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 7120,
+					"height": 3628
+				}
+			}
+		],
+		"descriptions": [
+			"a wagon shed, its doors shut on carts",
+			"the edge of the water, black and cold",
+			"a teamster's yard behind a plank fence",
+			"the front of a cheap boarding house"
+		],
+		"walls": [
+			[0, 4792, 0, 4832, 16],
+			[1, 4832, 16, 4880, 76],
+			[0, 6800, 576, 6856, 556, 7080, 720, 7120, 726],
+			[1, 7088, 972, 7060, 804, 7012, 764, 6900, 756, 6800, 576],
+			[2, 7120, 1029, 7088, 972],
+			[1, 5728, 132, 5825, 0],
+			[3, 6840, 296, 6852, 392, 6760, 484, 6660, 476, 6612, 304, 6484, 264, 6432, 216, 6460, 120, 6416, 68, 6268, 188, 6200, 136, 6281, 0],
+			[3, 6484, 0, 6556, 36, 6660, 156, 6676, 268, 6816, 268, 6840, 296],
+			[0, 6064, 0, 6080, 64, 6024, 260, 6088, 320, 6116, 424],
+			[2, 5820, 240, 5744, 200, 5728, 132],
+			[1, 5956, 140, 5820, 240],
+			[1, 6116, 424, 6024, 396, 5976, 304, 5956, 140],
+			[0, 4748, 188, 4668, 0],
+			[2, 4880, 76, 4892, 160, 4800, 228],
+			[1, 4800, 228, 4748, 188]
+		]
+	},
+	"partyStart": [
+		{
+			"x": 6744,
+			"y": 384
+		},
+		{
+			"x": 6792,
+			"y": 384
+		},
+		{
+			"x": 6696,
+			"y": 384
+		},
+		{
+			"x": 6744,
+			"y": 432
+		}
+	],
+	"arrivals": {
+		"waterdeep-c13-s1": [
+			{
+				"x": 4728,
+				"y": 24
+			},
+			{
+				"x": 4776,
+				"y": 24
+			},
+			{
+				"x": 4752,
+				"y": 60
+			},
+			{
+				"x": 4800,
+				"y": 60
+			}
+		],
+		"waterdeep-c13-s2": [
+			{
+				"x": 5940,
+				"y": 24
+			},
+			{
+				"x": 5892,
+				"y": 24
+			},
+			{
+				"x": 5988,
+				"y": 24
+			},
+			{
+				"x": 5844,
+				"y": 24
+			}
+		],
+		"waterdeep-c13-s3": [
+			{
+				"x": 6384,
+				"y": 24
+			},
+			{
+				"x": 6336,
+				"y": 24
+			},
+			{
+				"x": 6468,
+				"y": 24
+			},
+			{
+				"x": 6300,
+				"y": 48
+			}
+		],
+		"waterdeep-d14-w1": [
+			{
+				"x": 7092,
+				"y": 804
+			},
+			{
+				"x": 7092,
+				"y": 756
+			},
+			{
+				"x": 7044,
+				"y": 744
+			},
+			{
+				"x": 6996,
+				"y": 732
+			}
+		],
+		"waterdeep-d14-w2": [
+			{
+				"x": 7092,
+				"y": 840
+			},
+			{
+				"x": 7092,
+				"y": 792
+			},
+			{
+				"x": 7056,
+				"y": 768
+			},
+			{
+				"x": 7032,
+				"y": 732
+			}
+		]
+	}
+}

@@ -1,0 +1,365 @@
+{
+	"id": "halazars-fine-gems",
+	"description": "A jeweller.",
+	"name": "Halazar's Fine Gems",
+	"map": {
+		"width": 860,
+		"height": 540,
+		"doors": [
+			{
+				"id": "halazars-fine-gems-exit",
+				"from": {
+					"x": 270,
+					"y": 440
+				},
+				"to": {
+					"x": 350,
+					"y": 440
+				},
+				"description": "the shop door, oak sheathed in iron, a gem carved in the lintel",
+				"state": "closed",
+				"leadsTo": "waterdeep-b3"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/halazars-fine-gems.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 860,
+					"height": 540
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "halazars-fine-gems-counter",
+				"center": {
+					"x": 310,
+					"y": 200
+				},
+				"width": 220,
+				"height": 40,
+				"cover": 3,
+				"description": "a counter of black velvet under glass, a pair of scales and a loupe on it"
+			},
+			{
+				"id": "halazars-fine-gems-case-1",
+				"center": {
+					"x": 150,
+					"y": 320
+				},
+				"width": 40,
+				"height": 110,
+				"cover": 2,
+				"description": "a glass case of rings and brooches, each stone on its own cushion",
+				"trap": {
+					"dc": 14,
+					"description": "a thread under the lid, tied to a bell in the workroom"
+				}
+			},
+			{
+				"id": "halazars-fine-gems-case-2",
+				"center": {
+					"x": 470,
+					"y": 320
+				},
+				"width": 40,
+				"height": 110,
+				"cover": 2,
+				"description": "a glass case of necklaces: pearls from the Moonshaes, a collar of sapphires",
+				"trap": {
+					"dc": 14,
+					"description": "a thread under the lid, tied to a bell in the workroom"
+				}
+			},
+			{
+				"id": "halazars-fine-gems-strongbox",
+				"center": {
+					"x": 128,
+					"y": 128
+				},
+				"radius": 18,
+				"cover": 2,
+				"description": "an iron strongbox bolted to the floor behind the counter",
+				"openable": true,
+				"locked": true,
+				"contents": [
+					{
+						"id": "gold-coin",
+						"name": "Gold Coin",
+						"type": "miscellanea",
+						"quantity": 120,
+						"weight": 0.02
+					},
+					{
+						"id": "ruby",
+						"name": "Ruby",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 0
+					},
+					{
+						"id": "pearl",
+						"name": "Pearl",
+						"type": "miscellanea",
+						"quantity": 5,
+						"weight": 0
+					}
+				]
+			},
+			{
+				"id": "halazars-fine-gems-bench",
+				"center": {
+					"x": 660,
+					"y": 290
+				},
+				"width": 140,
+				"height": 40,
+				"cover": 2,
+				"description": "a jeweller's bench, tiny files and tweezers laid out in rows, a ruby half-set in gold",
+				"secret": {
+					"dc": 13,
+					"description": "two rubies in a dish marked \"paste - return to buyer\": red glass, beautifully cut"
+				}
+			},
+			{
+				"id": "halazars-fine-gems-wheel",
+				"center": {
+					"x": 720,
+					"y": 150
+				},
+				"radius": 20,
+				"cover": 1,
+				"description": "a treadle polishing wheel, its leather black with rouge"
+			}
+		],
+		"descriptions": [
+			"a wall of dark green silk, a painting of the Lady of the Gems over the counter",
+			"a wall of dark green silk, little mirrors set in it to catch the light",
+			"a narrow window of thick glass behind iron bars",
+			"a wall of dark green silk, a bell-pull hanging by the workroom door",
+			"a thick-walled passage, an iron gate folded back in it",
+			"a wall of bare stone, a lamp on a swinging arm",
+			"a wall of bare stone, a framed chart of the hardness of stones",
+			"a wall of bare stone, shelves of tiny labelled drawers",
+			"a wall of bare stone"
+		],
+		"walls": [
+			[0, 100, 100, 520, 100],
+			[1, 100, 100, 100, 440],
+			[2, 100, 440, 270, 440],
+			[2, 350, 440, 520, 440],
+			[3, 520, 100, 520, 115],
+			[3, 520, 175, 520, 440],
+			[4, 520, 115, 560, 115],
+			[4, 520, 175, 560, 175],
+			[5, 560, 100, 760, 100],
+			[6, 760, 100, 760, 320],
+			[7, 560, 320, 760, 320],
+			[8, 560, 100, 560, 115],
+			[8, 560, 175, 560, 320]
+		]
+	},
+	"npcs": [
+		{
+			"id": "halazars-fine-gems-halazar",
+			"name": "Halazar",
+			"description": "a small, sharp-eyed jeweller in black, a loupe screwed into one eye even while he talks",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 310,
+				"y": 140
+			},
+			"level": 1,
+			"abilities": {
+				"str": 8,
+				"dex": 13,
+				"con": 10,
+				"int": 14,
+				"wis": 12,
+				"cha": 11
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "halazars-key",
+						"name": "Halazar's Key",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0,
+						"unlocks": [
+							"halazars-fine-gems-strongbox"
+						]
+					},
+					{
+						"id": "pearl",
+						"name": "Pearl",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 0,
+						"forSale": true,
+						"price": 100
+					},
+					{
+						"id": "silver-ring",
+						"name": "Silver Ring",
+						"type": "ring",
+						"quantity": 2,
+						"weight": 0,
+						"forSale": true,
+						"price": 25
+					},
+					{
+						"id": "ring-of-protection",
+						"name": "Ring of Protection",
+						"type": "ring",
+						"quantity": 1,
+						"weight": 0,
+						"armorClassBonus": 1,
+						"forSale": true,
+						"price": 400
+					},
+					{
+						"id": "sapphire-amulet",
+						"name": "Sapphire Amulet",
+						"type": "amulet",
+						"quantity": 1,
+						"weight": 0.2,
+						"forSale": true,
+						"price": 150
+					},
+					{
+						"id": "amulet-of-warding",
+						"name": "Amulet of Warding",
+						"type": "amulet",
+						"quantity": 1,
+						"weight": 0.2,
+						"armorClassBonus": 1,
+						"forSale": true,
+						"price": 450
+					}
+				]
+			},
+			"gold": 300,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "shop",
+					"question": "What do you have?",
+					"answer": "Only the best: Moonshae pearls, Calishite rubies, sapphires from the Earthspur. And a few charmed pieces, for clients who need more than beauty."
+				},
+				{
+					"id": "paste",
+					"question": "You look troubled.",
+					"answer": "Someone is passing false rubies in the ward, and two came back to me with my own mark on the setting. My name, on glass! If you hear who, I will pay for it."
+				},
+				{
+					"id": "paste-who",
+					"question": "Who might be selling them?",
+					"friendlyOnly": true,
+					"answer": "A gem buyer from Baldur's Gate bought rubies here this month. The glass is fine work, Tammerbund's quality. Ask old Tammerbund who ordered red glass cut like stones."
+				}
+			],
+			"gender": "male",
+			"race": "gnome"
+		},
+		{
+			"id": "halazars-fine-gems-guard",
+			"name": "Osric Vane",
+			"description": "a grim guard in a polished breastplate, standing where he can see the door and both cases",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 420,
+				"y": 400
+			},
+			"level": 2,
+			"abilities": {
+				"str": 14,
+				"dex": 11,
+				"con": 13,
+				"int": 9,
+				"wis": 11,
+				"cha": 9
+			},
+			"hp": {
+				"current": 13,
+				"max": 13
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "longsword",
+						"name": "Longsword",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 3,
+						"damage": {
+							"count": 1,
+							"sides": 8
+						},
+						"strike": "slash"
+					},
+					"body": {
+						"id": "chain-mail",
+						"name": "Chain Mail",
+						"type": "armor",
+						"quantity": 1,
+						"weight": 55,
+						"armor": "chainMail"
+					}
+				},
+				"carried": []
+			},
+			"gold": 10,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "job",
+					"question": "Quiet day?",
+					"answer": "They are all quiet days. That is what I am paid for."
+				},
+				{
+					"id": "ward",
+					"question": "Is the Sea Ward safe?",
+					"answer": "Safest ward in the city, if you do not count Blue Alley, the arena, and the nobles' sons after dark."
+				}
+			],
+			"gender": "male",
+			"race": "human",
+			"class": "guard"
+		}
+	],
+	"partyStart": [
+		{
+			"x": 210,
+			"y": 395
+		},
+		{
+			"x": 260,
+			"y": 395
+		},
+		{
+			"x": 310,
+			"y": 395
+		},
+		{
+			"x": 360,
+			"y": 395
+		},
+		{
+			"x": 310,
+			"y": 345
+		}
+	]
+}

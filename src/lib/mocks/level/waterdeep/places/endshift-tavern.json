@@ -1,0 +1,495 @@
+{
+	"id": "endshift-tavern",
+	"description": "A rough tavern where off-duty guards drink cheap ale.",
+	"name": "The Endshift Tavern",
+	"map": {
+		"width": 1100,
+		"height": 700,
+		"doors": [
+			{
+				"id": "endshift-tavern-exit",
+				"from": {
+					"x": 200,
+					"y": 600
+				},
+				"to": {
+					"x": 280,
+					"y": 600
+				},
+				"description": "the tavern door, its paint long gone, a bell hung over it to warn of strangers",
+				"state": "closed",
+				"leadsTo": "waterdeep-c2"
+			},
+			{
+				"id": "endshift-tavern-store-door",
+				"from": {
+					"x": 750,
+					"y": 150
+				},
+				"to": {
+					"x": 750,
+					"y": 220
+				},
+				"description": "a sagging door into the storeroom",
+				"state": "open"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/endshift-tavern.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 1100,
+					"height": 700
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "endshift-tavern-bar",
+				"center": {
+					"x": 500,
+					"y": 190
+				},
+				"width": 260,
+				"height": 50,
+				"cover": 2,
+				"description": "a bar of planks on trestles, scarred and sticky, a cudgel hung behind it"
+			},
+			{
+				"id": "endshift-tavern-shelves",
+				"center": {
+					"x": 500,
+					"y": 111
+				},
+				"width": 200,
+				"height": 20,
+				"cover": 0,
+				"description": "a shelf of chipped mugs and one bottle of something nobody orders"
+			},
+			{
+				"id": "endshift-tavern-long-table-1",
+				"center": {
+					"x": 280,
+					"y": 300
+				},
+				"width": 220,
+				"height": 50,
+				"cover": 1,
+				"description": "a long trestle table, knife-carved with a tally of shifts"
+			},
+			{
+				"id": "endshift-tavern-long-table-2",
+				"center": {
+					"x": 300,
+					"y": 450
+				},
+				"width": 220,
+				"height": 50,
+				"cover": 1,
+				"description": "a long trestle table with a game of dice under way",
+				"secret": {
+					"dc": 13,
+					"description": "a loaded die someone dropped through a crack, and a coin with it",
+					"items": [
+						{
+							"id": "gold-coin",
+							"name": "Gold Coin",
+							"type": "miscellanea",
+							"quantity": 1,
+							"weight": 0.02
+						}
+					]
+				}
+			},
+			{
+				"id": "endshift-tavern-table",
+				"center": {
+					"x": 600,
+					"y": 400
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table, one leg propped on a brick"
+			},
+			{
+				"id": "endshift-tavern-brazier",
+				"center": {
+					"x": 480,
+					"y": 330
+				},
+				"radius": 20,
+				"cover": 1,
+				"description": "an iron brazier of smoky coals, the only warmth in the room"
+			},
+			{
+				"id": "endshift-tavern-board",
+				"center": {
+					"x": 110,
+					"y": 470
+				},
+				"width": 12,
+				"height": 60,
+				"cover": 0,
+				"description": "a board of notices and a dartboard nailed over it",
+				"actions": [
+					{
+						"id": "read",
+						"label": "Read the notices",
+						"result": "reads, between dart holes: \"WANTED by the Guard: the Gutter Knives, any word of them, 5 gp.\" And underneath, in another hand: \"come and get us\""
+					}
+				]
+			},
+			{
+				"id": "endshift-tavern-keg",
+				"center": {
+					"x": 715,
+					"y": 560
+				},
+				"radius": 18,
+				"cover": 2,
+				"description": "a keg of ale, the cheapest in the city"
+			},
+			{
+				"id": "endshift-tavern-barrel-1",
+				"center": {
+					"x": 960,
+					"y": 140
+				},
+				"radius": 18,
+				"cover": 2,
+				"description": "a barrel of thin ale"
+			},
+			{
+				"id": "endshift-tavern-barrel-2",
+				"center": {
+					"x": 960,
+					"y": 185
+				},
+				"radius": 18,
+				"cover": 2,
+				"description": "a barrel of thinner ale"
+			},
+			{
+				"id": "endshift-tavern-crate",
+				"center": {
+					"x": 840,
+					"y": 360
+				},
+				"width": 40,
+				"height": 40,
+				"cover": 2,
+				"description": "a crate of turnips going soft"
+			},
+			{
+				"id": "endshift-tavern-chest",
+				"center": {
+					"x": 950,
+					"y": 370
+				},
+				"width": 60,
+				"height": 30,
+				"cover": 1,
+				"description": "a battered chest, a guard's old kit thrown in it",
+				"openable": true,
+				"contents": [
+					{
+						"id": "spear",
+						"name": "Spear",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 3,
+						"damage": {
+							"count": 1,
+							"sides": 6
+						},
+						"strike": "poke"
+					},
+					{
+						"id": "leather-armor",
+						"name": "Leather Armor",
+						"type": "armor",
+						"quantity": 1,
+						"weight": 10,
+						"armor": "leather"
+					}
+				]
+			}
+		],
+		"descriptions": [
+			"a wall of warped planks, the gaps stuffed with rags",
+			"a plank wall carved with the names of guards and the shifts they hated",
+			"a shuttered window, one shutter hanging by a nail",
+			"a plank wall onto the street, patched with the boards of a cart",
+			"a plank wall",
+			"a plank wall, a City Guard helmet nailed to it as a trophy",
+			"the jamb of the storeroom door",
+			"a wall of rough stone, the Trollwall itself, black with damp",
+			"a wall of rough stone"
+		],
+		"walls": [
+			[0, 100, 100, 750, 100],
+			[1, 100, 100, 100, 600],
+			[2, 100, 600, 200, 600],
+			[3, 280, 600, 750, 600],
+			[4, 750, 100, 750, 150],
+			[5, 750, 220, 750, 600],
+			[6, 750, 150, 790, 150],
+			[6, 750, 220, 790, 220],
+			[7, 790, 100, 1000, 100],
+			[8, 1000, 100, 1000, 400],
+			[4, 790, 400, 1000, 400],
+			[4, 790, 100, 790, 150],
+			[4, 790, 220, 790, 400]
+		]
+	},
+	"npcs": [
+		{
+			"id": "endshift-tavern-keeper",
+			"token": "/tokens/innkeeper.svg",
+			"name": "Hobb Ferrin",
+			"description": "a bald, surly man with a broken nose and a rag over one shoulder, watching the door",
+			"type": "PNG",
+			"size": "medium",
+			"gender": "male",
+			"position": {
+				"x": 500,
+				"y": 142
+			},
+			"level": 1,
+			"abilities": {
+				"str": 13,
+				"dex": 10,
+				"con": 12,
+				"int": 9,
+				"wis": 11,
+				"cha": 8
+			},
+			"hp": {
+				"current": 7,
+				"max": 7
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "club",
+						"name": "Cudgel",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 2,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "smash"
+					}
+				},
+				"carried": [
+					{
+						"id": "ale",
+						"name": "Mug of Cheap Ale",
+						"type": "miscellanea",
+						"quantity": 15,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "bread",
+						"name": "Heel of Bread",
+						"type": "miscellanea",
+						"quantity": 5,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "torch",
+						"name": "Torch",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					}
+				]
+			},
+			"gold": 15,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "tavern",
+					"question": "Why \"Endshift\"?",
+					"answer": "Because that is when they come in. The Guard walk the Trollwall all night and come down here when the shift ends. Cheapest ale in Waterdeep. Also the worst. Nobody complains twice."
+				},
+				{
+					"id": "ward",
+					"question": "What is the Field Ward like?",
+					"answer": "Poor, and nobody minds it. The Watch stops at the inner wall; past it you are on your own. The Guard up on the Trollwall look outward, not down at us. That is why I keep a cudgel and a bell on the door."
+				},
+				{
+					"id": "directions",
+					"question": "Anything else worth seeing around here?",
+					"answer": "The Guild of Butchers' slaughterhouse, if you like the smell of blood. Follow your nose east. Anything worth seeing is back through the inner wall, in the city proper."
+				}
+			]
+		},
+		{
+			"id": "endshift-tavern-sergeant",
+			"name": "Sergeant Daera Holt",
+			"description": "a lean, tired woman of the City Guard, her helmet on the table and her boots up on the bench",
+			"type": "PNG",
+			"size": "medium",
+			"gender": "female",
+			"class": "soldier",
+			"position": {
+				"x": 280,
+				"y": 245
+			},
+			"level": 3,
+			"abilities": {
+				"str": 14,
+				"dex": 12,
+				"con": 13,
+				"int": 11,
+				"wis": 13,
+				"cha": 11
+			},
+			"hp": {
+				"current": 20,
+				"max": 20
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "longsword",
+						"name": "Longsword",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 3,
+						"damage": {
+							"count": 1,
+							"sides": 8
+						},
+						"strike": "slash"
+					},
+					"body": {
+						"id": "leather-armor",
+						"name": "Leather Armor",
+						"type": "armor",
+						"quantity": 1,
+						"weight": 10,
+						"armor": "leather"
+					}
+				},
+				"carried": []
+			},
+			"gold": 8,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "guard",
+					"question": "You are with the Watch?",
+					"answer": "The Guard. The Watch keeps the peace in the city. The Guard keeps the walls. Do not confuse the two, or the Watch will be very offended."
+				},
+				{
+					"id": "gutter-knives",
+					"question": "Who are the Gutter Knives?",
+					"answer": "A gang that has grown fat out here because nobody patrols. Cutpurses mostly, until this season. Now they rob carts and hold things for ransom: a company banner, a merchant's son. They meet somewhere near the slaughterhouse, I would bet my pay on it."
+				},
+				{
+					"id": "help",
+					"question": "Why does the Guard not deal with them?",
+					"friendlyOnly": true,
+					"answer": "Not our ward, says the captain. Off my shift, though, I am just a woman with a sword who would pay well for someone to find their den. Bring me proof and I will bring twenty friends."
+				}
+			]
+		},
+		{
+			"id": "endshift-tavern-guard",
+			"name": "Marten",
+			"description": "a young, sunburnt guardsman, well into his fourth ale, singing under his breath",
+			"type": "PNG",
+			"size": "medium",
+			"gender": "male",
+			"position": {
+				"x": 600,
+				"y": 460
+			},
+			"level": 2,
+			"abilities": {
+				"str": 13,
+				"dex": 11,
+				"con": 13,
+				"int": 9,
+				"wis": 8,
+				"cha": 10
+			},
+			"hp": {
+				"current": 13,
+				"max": 13
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "longsword",
+						"name": "Longsword",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 3,
+						"damage": {
+							"count": 1,
+							"sides": 8
+						},
+						"strike": "slash"
+					},
+					"body": {
+						"id": "leather-armor",
+						"name": "Leather Armor",
+						"type": "armor",
+						"quantity": 1,
+						"weight": 10,
+						"armor": "leather"
+					}
+				},
+				"carried": []
+			},
+			"gold": 3,
+			"mood": "friendly",
+			"topics": [
+				{
+					"id": "wall",
+					"question": "What is it like on the Trollwall?",
+					"answer": "Cold. Boring. Then once a year a troll climbs it and it is not boring at all. That is why they call it the Trollwall, see. I worked that out myself."
+				},
+				{
+					"id": "slaughterhouse",
+					"question": "Seen anything strange lately?",
+					"answer": "From the wall at night you can see the slaughterhouse yard. Lanterns moving there, after the butchers have gone home. And once, someone carried something long out to the river. Sergeant says it was a side of beef."
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 170,
+			"y": 555
+		},
+		{
+			"x": 220,
+			"y": 555
+		},
+		{
+			"x": 270,
+			"y": 555
+		},
+		{
+			"x": 320,
+			"y": 555
+		}
+	]
+}

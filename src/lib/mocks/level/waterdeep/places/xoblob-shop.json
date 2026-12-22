@@ -1,0 +1,415 @@
+{
+	"id": "xoblob-shop",
+	"description": "A purple curiosity shop.",
+	"name": "The Xoblob Shop",
+	"map": {
+		"width": 800,
+		"height": 650,
+		"doors": [
+			{
+				"id": "xoblob-shop-exit",
+				"from": {
+					"x": 270,
+					"y": 550
+				},
+				"to": {
+					"x": 350,
+					"y": 550
+				},
+				"description": "the purple front door of the Xoblob Shop, a little bell over it",
+				"state": "closed",
+				"leadsTo": "waterdeep-b11"
+			},
+			{
+				"id": "xoblob-shop-back-door",
+				"from": {
+					"x": 520,
+					"y": 380
+				},
+				"to": {
+					"x": 520,
+					"y": 450
+				},
+				"description": "a door hung with purple beads, STAFF ONLY painted on the frame",
+				"state": "open"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/xoblob-shop.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 800,
+					"height": 650
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "xoblob-shop-counter",
+				"center": {
+					"x": 330,
+					"y": 180
+				},
+				"width": 200,
+				"height": 40,
+				"cover": 2,
+				"description": "a counter painted purple, a purple bell and a purple quill on it"
+			},
+			{
+				"id": "xoblob-shop-shelves",
+				"center": {
+					"x": 125,
+					"y": 330
+				},
+				"width": 30,
+				"height": 200,
+				"cover": 2,
+				"description": "shelves of oddities: purple bottles, a jar of eyes, a violet skull, a mauve teapot",
+				"secret": {
+					"dc": 14,
+					"description": "among the junk, a vial of real violet potion with a healer's seal",
+					"items": [
+						{
+							"id": "healing-potion",
+							"name": "Potion of Healing",
+							"type": "miscellanea",
+							"quantity": 1,
+							"weight": 0.5,
+							"price": 25
+						}
+					]
+				}
+			},
+			{
+				"id": "xoblob-shop-display-table",
+				"center": {
+					"x": 250,
+					"y": 330
+				},
+				"width": 60,
+				"height": 60,
+				"cover": 1,
+				"description": "a table under a purple cloth, its curios each with a price tag in tiny writing"
+			},
+			{
+				"id": "xoblob-shop-beholder-stand",
+				"center": {
+					"x": 420,
+					"y": 320
+				},
+				"radius": 30,
+				"cover": 2,
+				"description": "a stuffed beholder, painted purple, hanging over a stand with its eyestalks drooping",
+				"actions": [
+					{
+						"id": "poke",
+						"label": "Poke the beholder",
+						"result": "pokes the stuffed beholder: it turns slowly on its chain, and every glass eye seems to follow"
+					}
+				]
+			},
+			{
+				"id": "xoblob-shop-crate",
+				"center": {
+					"x": 630,
+					"y": 150
+				},
+				"width": 40,
+				"height": 40,
+				"cover": 2,
+				"description": "a crate stuffed with purple straw",
+				"openable": true,
+				"contents": [
+					{
+						"id": "purple-candle",
+						"name": "Purple Candle",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 0.1,
+						"price": 1
+					},
+					{
+						"id": "glass-marbles",
+						"name": "Bag of Violet Marbles",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.5,
+						"price": 1
+					}
+				]
+			},
+			{
+				"id": "xoblob-shop-cabinet",
+				"center": {
+					"x": 680,
+					"y": 300
+				},
+				"width": 30,
+				"height": 80,
+				"cover": 2,
+				"description": "a tall cabinet of purple-stained wood, carved with eyes, firmly locked",
+				"openable": true,
+				"locked": true,
+				"contents": [
+					{
+						"id": "gold-coin",
+						"name": "Gold Coin",
+						"type": "miscellanea",
+						"quantity": 15,
+						"weight": 0.02
+					},
+					{
+						"id": "amethyst-amulet",
+						"name": "Amethyst Amulet",
+						"type": "amulet",
+						"quantity": 1,
+						"weight": 0.1,
+						"armorClassBonus": 1,
+						"price": 150
+					},
+					{
+						"id": "eye-stalk",
+						"name": "Dried Eyestalk",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.2,
+						"price": 5
+					}
+				]
+			},
+			{
+				"id": "xoblob-shop-workbench",
+				"center": {
+					"x": 630,
+					"y": 490
+				},
+				"width": 80,
+				"height": 40,
+				"cover": 1,
+				"description": "a workbench with pots of purple paint and a half-painted stuffed owl"
+			}
+		],
+		"descriptions": [
+			"a wall painted a deep, dizzying purple, crowded with oddments on hooks",
+			"the side of a doorway through the thick wall",
+			"a bare wall of lilac plaster, flaking"
+		],
+		"walls": [
+			[0, 100, 100, 520, 100],
+			[0, 100, 550, 270, 550],
+			[0, 350, 550, 520, 550],
+			[0, 100, 100, 100, 550],
+			[0, 520, 100, 520, 380],
+			[0, 520, 450, 520, 550],
+			[1, 520, 380, 560, 380],
+			[1, 520, 450, 560, 450],
+			[2, 560, 100, 700, 100],
+			[2, 560, 550, 700, 550],
+			[2, 560, 100, 560, 380],
+			[2, 560, 450, 560, 550],
+			[2, 700, 100, 700, 550]
+		]
+	},
+	"npcs": [
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 8,
+				"dex": 12,
+				"con": 11,
+				"int": 15,
+				"wis": 13,
+				"cha": 11
+			},
+			"hp": {
+				"current": 5,
+				"max": 5
+			},
+			"baseMovement": 7,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "xoblob-shop-cabinet-key",
+						"name": "Purple Key",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.1,
+						"unlocks": [
+							"xoblob-shop-cabinet"
+						]
+					},
+					{
+						"id": "purple-lantern",
+						"name": "Purple Lantern",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 2,
+						"forSale": true,
+						"price": 6
+					},
+					{
+						"id": "lucky-foot",
+						"name": "Lucky Purple Rabbit's Foot",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 0.1,
+						"forSale": true,
+						"price": 2
+					},
+					{
+						"id": "amethyst-ring",
+						"name": "Amethyst Ring",
+						"type": "ring",
+						"quantity": 1,
+						"weight": 0,
+						"forSale": true,
+						"price": 35
+					},
+					{
+						"id": "violet-spyglass",
+						"name": "Spyglass of Violet Glass",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 1,
+						"forSale": true,
+						"price": 45
+					},
+					{
+						"id": "healing-potion",
+						"name": "Potion of Healing",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 30
+					},
+					{
+						"id": "purple-cloak",
+						"name": "Cloak of Many Purples",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 2,
+						"forSale": true,
+						"price": 8
+					},
+					{
+						"id": "chalk",
+						"name": "Purple Chalk",
+						"type": "miscellanea",
+						"quantity": 10,
+						"weight": 0.1,
+						"forSale": true,
+						"price": 1
+					}
+				]
+			},
+			"gold": 110,
+			"mood": "friendly",
+			"id": "xoblob-shop-xoblob",
+			"name": "Xoblob",
+			"gender": "male",
+			"race": "deep gnome",
+			"description": "a grey-skinned deep gnome in a purple waistcoat, peering over the counter through violet spectacles",
+			"position": {
+				"x": 330,
+				"y": 130
+			},
+			"topics": [
+				{
+					"id": "shop",
+					"question": "What is this shop?",
+					"answer": "The Xoblob Shop! Curiosities, rarities, oddities, all of them purple. If it is not purple when I buy it, it is purple when I sell it. Look, touch, buy."
+				},
+				{
+					"id": "beholder",
+					"question": "Is that a real beholder?",
+					"answer": "Stuffed, painted and perfectly harmless. Mostly. I would not stare into the big eye for too long, if I were you."
+				},
+				{
+					"id": "cabinet",
+					"question": "What is in the locked cabinet?",
+					"friendlyOnly": true,
+					"answer": "Things too strange even for my shelves. An amulet of amethyst that turns aside blows, for one. For good friends I might open it. For very good gold."
+				},
+				{
+					"id": "ward",
+					"question": "What else is in the ward?",
+					"answer": "Taverns, taverns, taverns. The Skewered Serpent and the Hanged Man are on my street. The Shipwrights' House just across. Felhaur sells fish south of here; Felhaur also sells me oddities from inside his fish."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 8,
+				"dex": 12,
+				"con": 9,
+				"int": 11,
+				"wis": 9,
+				"cha": 10
+			},
+			"hp": {
+				"current": 3,
+				"max": 3
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"gold": 0,
+			"mood": "friendly",
+			"id": "xoblob-shop-pell",
+			"name": "Pell",
+			"gender": "male",
+			"race": "human",
+			"description": "a skinny boy with purple paint up to his elbows and purple paint on his nose",
+			"position": {
+				"x": 620,
+				"y": 400
+			},
+			"topics": [
+				{
+					"id": "work",
+					"question": "What are you doing?",
+					"answer": "Painting an owl purple. Yesterday a boot. Tomorrow, who knows. Master Xoblob pays in copper and candles."
+				},
+				{
+					"id": "secret",
+					"question": "Anything strange about this place?",
+					"friendlyOnly": true,
+					"answer": "At night the beholder's eyes move. I swear it. Master Xoblob says it is the draught. There is no draught."
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 280,
+			"y": 510
+		},
+		{
+			"x": 340,
+			"y": 510
+		},
+		{
+			"x": 280,
+			"y": 460
+		},
+		{
+			"x": 340,
+			"y": 460
+		},
+		{
+			"x": 400,
+			"y": 510
+		}
+	]
+}

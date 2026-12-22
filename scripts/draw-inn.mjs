@@ -1,5 +1,5 @@
 // Draws the pencil sketch of the inn under the map: node scripts/draw-inn.mjs
-// It lines up with the walls, doors and objects of the inn in src/lib/mocks/levels/crypt/map.ts:
+// It lines up with the walls, doors and objects of the inn in src/lib/mockSources/level/crypt/map.ts:
 // when those move, move them here too
 import { PAPER, PENCIL, begin, between, circle, circleShape, dot, ellipseShape, fill, hatch, jit, line, rand, rect, rectShape, save, stroke } from './pencil.mjs';
 

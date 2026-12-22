@@ -1,0 +1,518 @@
+{
+	"id": "waterdeep",
+	"name": "Waterdeep",
+	"start": "waterdeep-d13",
+	"partyStart": [
+		{
+			"x": 1855,
+			"y": 2820
+		},
+		{
+			"x": 1860,
+			"y": 2862
+		},
+		{
+			"x": 1850,
+			"y": 2779
+		},
+		{
+			"x": 1896,
+			"y": 2815
+		}
+	],
+	"main": {
+		"npcs": [
+			{
+				"type": "PNG",
+				"size": "medium",
+				"level": 1,
+				"abilities": {
+					"str": 10,
+					"dex": 10,
+					"con": 10,
+					"int": 10,
+					"wis": 10,
+					"cha": 10
+				},
+				"hp": {
+					"current": 4,
+					"max": 4
+				},
+				"baseMovement": 9,
+				"mood": "neutral",
+				"gold": 3,
+				"inventory": {
+					"equipped": {},
+					"carried": []
+				},
+				"id": "southern-ward-porter",
+				"name": "Dunn the Porter",
+				"description": "a broad-backed man with a cask on his shoulder and sawdust in his beard",
+				"race": "human",
+				"gender": "male",
+				"token": "/tokens/innkeeper.svg",
+				"position": {
+					"x": 2140,
+					"y": 3345
+				},
+				"topics": [
+					{
+						"id": "casks",
+						"question": "What are you carrying?",
+						"answer": "Ale for the Calf, empties back to the Sword's Rest. They share a brewer and neither will admit it."
+					}
+				],
+				"routine": [
+					{
+						"inside": "swords-rest-door",
+						"wait": 6
+					},
+					{
+						"to": {
+							"x": 1990,
+							"y": 3200
+						}
+					},
+					{
+						"to": {
+							"x": 1930,
+							"y": 2980
+						}
+					},
+					{
+						"to": {
+							"x": 1880,
+							"y": 2830
+						}
+					},
+					{
+						"inside": "drunken-calf-door",
+						"wait": 8
+					},
+					{
+						"to": {
+							"x": 1930,
+							"y": 2980
+						}
+					},
+					{
+						"to": {
+							"x": 1990,
+							"y": 3200
+						}
+					},
+					{
+						"to": {
+							"x": 2140,
+							"y": 3345
+						}
+					}
+				],
+				"tile": "waterdeep-d13"
+			},
+			{
+				"type": "PNG",
+				"size": "medium",
+				"level": 1,
+				"abilities": {
+					"str": 10,
+					"dex": 10,
+					"con": 10,
+					"int": 10,
+					"wis": 10,
+					"cha": 10
+				},
+				"hp": {
+					"current": 4,
+					"max": 4
+				},
+				"baseMovement": 9,
+				"mood": "neutral",
+				"gold": 1,
+				"inventory": {
+					"equipped": {},
+					"carried": []
+				},
+				"id": "southern-ward-lamplighter",
+				"name": "Old Wenna",
+				"description": "a stooped woman with a long brass pole, a lantern at its tip",
+				"race": "human",
+				"gender": "female",
+				"token": "/tokens/hermit.svg",
+				"position": {
+					"x": 1880,
+					"y": 2400
+				},
+				"topics": [
+					{
+						"id": "street",
+						"question": "Is this street safe at night?",
+						"answer": "Safer with the lamps lit, dearie. Mind the cellar of the Calf: the old crypt under it makes noises I do not like."
+					}
+				],
+				"routine": [
+					{
+						"wait": 2
+					},
+					{
+						"to": {
+							"x": 2020,
+							"y": 2650
+						}
+					},
+					{
+						"to": {
+							"x": 2030,
+							"y": 2950
+						}
+					},
+					{
+						"to": {
+							"x": 2040,
+							"y": 3150
+						}
+					},
+					{
+						"wait": 3
+					},
+					{
+						"to": {
+							"x": 2030,
+							"y": 2950
+						}
+					},
+					{
+						"to": {
+							"x": 2020,
+							"y": 2650
+						}
+					},
+					{
+						"to": {
+							"x": 1880,
+							"y": 2400
+						}
+					}
+				],
+				"tile": "waterdeep-d13"
+			}
+		]
+	},
+	"places": [
+		{
+			"id": "aurora-sea",
+			"name": "Aurora's Realms Shop",
+			"description": "A shop of Aurora's Realms on the Street of the Singing Dolphin: a counter where anything can be ordered from the catalogue."
+		},
+		{
+			"id": "aurora-trades",
+			"name": "Aurora's Realms Shop",
+			"description": "A shop of Aurora's Realms on the High Road."
+		},
+		{
+			"id": "bellisters-hand",
+			"name": "Bellister's Hand",
+			"description": "A shop."
+		},
+		{
+			"id": "blackstaff-tower",
+			"name": "Blackstaff Tower",
+			"description": "The tower of the Blackstaff, the city's archmage, in a walled courtyard. Its walls have no doors to the uninvited."
+		},
+		{
+			"id": "bloody-fist",
+			"name": "The Bloody Fist",
+			"description": "A tavern."
+		},
+		{
+			"id": "blue-alley",
+			"name": "Blue Alley",
+			"description": "A blue-painted alley that is in truth a deadly maze of traps and tricks, with a prize at its end."
+		},
+		{
+			"id": "blushing-mermaid",
+			"name": "The Blushing Mermaid",
+			"description": "A notorious inn and festhall."
+		},
+		{
+			"id": "book-wyrms-treasure",
+			"name": "Book Wyrm's Treasure",
+			"description": "A bookshop."
+		},
+		{
+			"id": "bowels-of-the-earth",
+			"name": "The Bowels of the Earth",
+			"description": "A cellar tavern where mercenaries meet."
+		},
+		{
+			"id": "brandath-crypt",
+			"name": "The Brandath Crypt",
+			"description": "The mausoleum of the Brandath family, its crypts in a space of their own beyond the door."
+		},
+		{
+			"id": "broken-lance",
+			"name": "The Broken Lance",
+			"description": "A tavern by the Field of Triumph."
+		},
+		{
+			"id": "butchers-slaughterhouse",
+			"name": "The Slaughterhouse",
+			"description": "A slaughterhouse of the Guild of Butchers, with its smokehouse and tannery."
+		},
+		{
+			"id": "cassalanter-crypt",
+			"name": "The Cassalanter Crypt",
+			"description": "The mausoleum of the Cassalanter family, its crypts in a space of their own beyond the door."
+		},
+		{
+			"id": "cassalanter-villa",
+			"name": "The Cassalanter Villa",
+			"description": "The villa of the noble Cassalanter family."
+		},
+		{
+			"id": "castle-waterdeep",
+			"name": "Castle Waterdeep",
+			"description": "The fortress on the flank of Mount Waterdeep, home of the city guard and its armouries."
+		},
+		{
+			"id": "crawling-spider",
+			"name": "The Crawling Spider",
+			"description": "A dim tavern."
+		},
+		{
+			"id": "dripping-dagger",
+			"name": "The Inn of the Dripping Dagger",
+			"description": "An inn."
+		},
+		{
+			"id": "elfstone-tavern",
+			"name": "The Elfstone Tavern",
+			"description": "A tavern."
+		},
+		{
+			"id": "endshift-tavern",
+			"name": "The Endshift Tavern",
+			"description": "A rough tavern where off-duty guards drink cheap ale."
+		},
+		{
+			"id": "felhaurs-fine-fish",
+			"name": "Felhaur's Fine Fish",
+			"description": "A fishmonger."
+		},
+		{
+			"id": "felzouns-folly",
+			"name": "Felzoun's Folly",
+			"description": "A tavern."
+		},
+		{
+			"id": "field-of-triumph",
+			"name": "The Field of Triumph",
+			"description": "The grand stadium of gladiator fights and tournaments."
+		},
+		{
+			"id": "fiery-flagon",
+			"name": "The Fiery Flagon",
+			"description": "An upscale nautical tavern."
+		},
+		{
+			"id": "font-of-knowledge",
+			"name": "The Font of Knowledge",
+			"description": "The temple of Oghma, god of knowledge, with its great library."
+		},
+		{
+			"id": "full-cup",
+			"name": "The Full Cup",
+			"description": "A rowdy haulers' tavern."
+		},
+		{
+			"id": "golden-harp-inn",
+			"name": "The Golden Harp Inn",
+			"description": "An inn whose magical harp plays by itself."
+		},
+		{
+			"id": "gounars-tavern",
+			"name": "Gounar's Tavern",
+			"description": "A tavern where high society comes to be seen."
+		},
+		{
+			"id": "grey-serpent",
+			"name": "The Grey Serpent",
+			"description": "A tavern."
+		},
+		{
+			"id": "grinning-lion",
+			"name": "The Grinning Lion",
+			"description": "A tavern."
+		},
+		{
+			"id": "halazars-fine-gems",
+			"name": "Halazar's Fine Gems",
+			"description": "A jeweller."
+		},
+		{
+			"id": "hanged-man",
+			"name": "The Hanged Man",
+			"description": "A tavern."
+		},
+		{
+			"id": "holyhands-house",
+			"name": "Holyhands House",
+			"description": "A temple open to all the gods."
+		},
+		{
+			"id": "hospice-of-st-laupsenn",
+			"name": "The Hospice of St. Laupsenn",
+			"description": "A hospice of Ilmater, god of endurance, where the sick and hurt are tended."
+		},
+		{
+			"id": "house-of-fine-carvers",
+			"name": "The House of the Fine Carvers",
+			"description": "The hall of the carvers' guild."
+		},
+		{
+			"id": "house-of-gems",
+			"name": "The House of Gems",
+			"description": "The hall of the Jewelers' Guild."
+		},
+		{
+			"id": "house-of-wonder",
+			"name": "The House of Wonder",
+			"description": "The temple of Mystra, goddess of magic."
+		},
+		{
+			"id": "jade-dancer",
+			"name": "The Jade Dancer",
+			"description": "A tavern and festhall with a magical statue that dances."
+		},
+		{
+			"id": "lady-monsters-menagerie",
+			"name": "Lady Monster's Menagerie",
+			"description": "Exotic creatures and monster parts for sale."
+		},
+		{
+			"id": "lords-respite",
+			"name": "Lord's Respite",
+			"description": "A tomb of the Lords of Waterdeep."
+		},
+		{
+			"id": "maidens-tears",
+			"name": "A Maiden's Tears",
+			"description": "A tavern."
+		},
+		{
+			"id": "map-house",
+			"name": "The Map House",
+			"description": "The hall of the Surveyors' and Mapmakers' Guild."
+		},
+		{
+			"id": "melvars-chapbooks",
+			"name": "Melvar's Chapbooks and Folios",
+			"description": "A bookshop."
+		},
+		{
+			"id": "misty-beard",
+			"name": "The Misty Beard",
+			"description": "A tavern."
+		},
+		{
+			"id": "muleskull-tavern",
+			"name": "Muleskull Tavern",
+			"description": "A tavern, home of the Dungsweepers' Guild."
+		},
+		{
+			"id": "piergeirons-palace",
+			"name": "Piergeiron's Palace",
+			"description": "The Palace of Waterdeep, seat of the Lords of Waterdeep: halls of audience, offices and courts."
+		},
+		{
+			"id": "shippers-hall",
+			"name": "Shippers' Hall",
+			"description": "The hall of the shippers' guild."
+		},
+		{
+			"id": "shipwrights-house",
+			"name": "The Shipwrights' House",
+			"description": "The hall of the shipwrights' guild."
+		},
+		{
+			"id": "skewered-serpent",
+			"name": "The Skewered Serpent",
+			"description": "A tavern."
+		},
+		{
+			"id": "spires-of-the-morning",
+			"name": "The Spires of the Morning",
+			"description": "The temple of Lathander, god of the dawn: rose and gold, its spires catching the first light."
+		},
+		{
+			"id": "spouting-fish",
+			"name": "The Spouting Fish",
+			"description": "A tavern."
+		},
+		{
+			"id": "steam-and-steel",
+			"name": "Steam and Steel",
+			"description": "A smithy."
+		},
+		{
+			"id": "swords-rest",
+			"name": "The Sword's Rest",
+			"description": "An inn."
+		},
+		{
+			"id": "tammerbunds-glasswares",
+			"name": "Tammerbund's Glasswares",
+			"description": "A glassware shop."
+		},
+		{
+			"id": "temple-of-beauty",
+			"name": "The Temple of Beauty",
+			"description": "The temple of Sune, goddess of love and beauty."
+		},
+		{
+			"id": "the-plinth",
+			"name": "The Plinth",
+			"description": "A towering temple open to all the faiths."
+		},
+		{
+			"id": "three-pearls",
+			"name": "The Three Pearls",
+			"description": "A nightclub."
+		},
+		{
+			"id": "trollskull-tavern",
+			"name": "Trollskull Tavern",
+			"description": "A haunted tavern on Trollskull Alley, abandoned and being reclaimed."
+		},
+		{
+			"id": "unicorns-horn",
+			"name": "The Unicorn's Horn",
+			"description": "A luxury inn."
+		},
+		{
+			"id": "xoblob-shop",
+			"name": "The Xoblob Shop",
+			"description": "A purple curiosity shop."
+		},
+		{
+			"id": "yawning-portal",
+			"name": "The Yawning Portal",
+			"description": "Famous adventurers' tavern, built over the entrance to Undermountain: a well in the middle of the common room goes down into the dungeon."
+		},
+		{
+			"id": "crypt",
+			"name": "The Drunken Calf and its crypt",
+			"description": "An inn of the Southern Ward, with an old crypt under its cellar. Where a new game starts, at its door."
+		},
+		{
+			"id": "street",
+			"name": "The street",
+			"description": "A street outside the walls, in front of the old manor."
+		},
+		{
+			"id": "experiment",
+			"name": "The old manor",
+			"description": "An old manor, a testing ground."
+		}
+	]
+}

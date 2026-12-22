@@ -1,0 +1,257 @@
+{
+	"id": "darkhold-tower-garden",
+	"name": "The alchemist's garden",
+	"map": {
+		"width": 2000,
+		"height": 1600,
+		"doors": [
+			{
+				"id": "tower-door",
+				"from": {
+					"x": 1055.6,
+					"y": 1015.1
+				},
+				"to": {
+					"x": 944.4,
+					"y": 1015.1
+				},
+				"description": "the door of the tower, black oak banded with iron, its lock a heavy one",
+				"state": "locked",
+				"lockDC": 20,
+				"breakDC": 24,
+				"leadsTo": "darkhold-tower"
+			},
+			{
+				"id": "garden-gate",
+				"from": {
+					"x": 960,
+					"y": 1500
+				},
+				"to": {
+					"x": 1040,
+					"y": 1500
+				},
+				"description": "the garden gate, out into the night",
+				"state": "closed",
+				"leadsTo": "scene-end",
+				"requires": {
+					"item": "compromising-documents",
+					"by": "rondel",
+					"refusal": "will not leave without the documents"
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "yew-1",
+				"center": {
+					"x": 260,
+					"y": 260
+				},
+				"radius": 44,
+				"description": "an old yew, its branches low and thick",
+				"cover": 3
+			},
+			{
+				"id": "yew-2",
+				"center": {
+					"x": 560,
+					"y": 190
+				},
+				"radius": 34,
+				"description": "a black yew, clipped into a tall cone",
+				"cover": 3
+			},
+			{
+				"id": "yew-3",
+				"center": {
+					"x": 1440,
+					"y": 190
+				},
+				"radius": 38,
+				"description": "an old yew, its branches low and thick",
+				"cover": 3
+			},
+			{
+				"id": "yew-4",
+				"center": {
+					"x": 1740,
+					"y": 280
+				},
+				"radius": 46,
+				"description": "a black yew, clipped into a tall cone",
+				"cover": 3
+			},
+			{
+				"id": "yew-5",
+				"center": {
+					"x": 240,
+					"y": 800
+				},
+				"radius": 36,
+				"description": "an old yew, its branches low and thick",
+				"cover": 3
+			},
+			{
+				"id": "yew-6",
+				"center": {
+					"x": 1760,
+					"y": 820
+				},
+				"radius": 40,
+				"description": "a black yew, clipped into a tall cone",
+				"cover": 3
+			},
+			{
+				"id": "yew-7",
+				"center": {
+					"x": 330,
+					"y": 1300
+				},
+				"radius": 40,
+				"description": "an old yew, its branches low and thick",
+				"cover": 3
+			},
+			{
+				"id": "yew-8",
+				"center": {
+					"x": 1660,
+					"y": 1330
+				},
+				"radius": 44,
+				"description": "a black yew, clipped into a tall cone",
+				"cover": 3
+			},
+			{
+				"id": "yew-9",
+				"center": {
+					"x": 640,
+					"y": 1240
+				},
+				"radius": 32,
+				"description": "an old yew, its branches low and thick",
+				"cover": 3
+			},
+			{
+				"id": "yew-10",
+				"center": {
+					"x": 1360,
+					"y": 1240
+				},
+				"radius": 32,
+				"description": "a black yew, clipped into a tall cone",
+				"cover": 3
+			},
+			{
+				"id": "yew-11",
+				"center": {
+					"x": 300,
+					"y": 520
+				},
+				"radius": 30,
+				"description": "an old yew, its branches low and thick",
+				"cover": 3
+			},
+			{
+				"id": "yew-12",
+				"center": {
+					"x": 1720,
+					"y": 560
+				},
+				"radius": 32,
+				"description": "a black yew, clipped into a tall cone",
+				"cover": 3
+			},
+			{
+				"id": "fountain",
+				"center": {
+					"x": 460,
+					"y": 760
+				},
+				"radius": 50,
+				"description": "a dry fountain: a cracked basin round the statue of a hooded figure holding a flask",
+				"cover": 2
+			},
+			{
+				"id": "bench",
+				"center": {
+					"x": 1540,
+					"y": 760
+				},
+				"width": 90,
+				"height": 28,
+				"description": "a stone bench, cold and wet with dew",
+				"cover": 1
+			},
+			{
+				"id": "brazier",
+				"center": {
+					"x": 1110,
+					"y": 1090
+				},
+				"radius": 14,
+				"description": "an iron brazier, its coals glowing: the guard keeps warm by it",
+				"cover": 1
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/darkhold/tower-garden.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 2000,
+					"height": 1600
+				}
+			}
+		],
+		"descriptions": [
+			"the garden wall, twice the height of a man and topped with iron spikes",
+			"the wall of the tower, smooth black stone with no window low enough to reach"
+		],
+		"walls": [
+			[0, 100, 100, 1900, 100, 1900, 1500],
+			[0, 100, 100, 100, 1500, 960, 1500],
+			[0, 1040, 1500, 1900, 1500],
+			[1, 944.4, 1015.1, 865.9, 990.5, 796.2, 946.7, 740, 886.5, 701, 814, 681.8, 733.9, 683.7, 651.6, 706.5, 572.5, 748.7, 501.8, 807.6, 444.3, 879.2, 403.7, 958.8, 382.7, 1041.2, 382.7, 1120.8, 403.7, 1192.4, 444.3, 1251.3, 501.8, 1293.5, 572.5, 1316.3, 651.6, 1318.2, 733.9, 1299, 814, 1260, 886.5, 1203.8, 946.7, 1134.1, 990.5, 1055.6, 1015.1]
+		]
+	},
+	"partyStart": [
+		{
+			"x": 975,
+			"y": 1465
+		},
+		{
+			"x": 1025,
+			"y": 1465
+		},
+		{
+			"x": 925,
+			"y": 1465
+		},
+		{
+			"x": 1075,
+			"y": 1465
+		}
+	],
+	"arrivals": {
+		"darkhold-tower": [
+			{
+				"x": 925,
+				"y": 1050
+			},
+			{
+				"x": 1075,
+				"y": 1050
+			},
+			{
+				"x": 880,
+				"y": 1090
+			},
+			{
+				"x": 1150,
+				"y": 1020
+			}
+		]
+	}
+}

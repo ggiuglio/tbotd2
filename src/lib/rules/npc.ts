@@ -6,7 +6,7 @@ import type { Character, Point } from '$lib/engine/types';
 import { attack } from './attack';
 import { areEnemies, edgeDistance, heldAttacks, isDead, usableAttacks } from './combat';
 import { availableActions, type GameState } from './game';
-import { log } from '$lib/log/logger';
+import { log } from '$lib/controls/gameControls/log/logger';
 import { activeId, endTurn } from './turns';
 import { movementAvailable, walk } from './move';
 

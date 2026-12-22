@@ -1,0 +1,628 @@
+{
+	"id": "experiment",
+	"name": "The old manor",
+	"description": "An old manor, a testing ground.",
+	"map": {
+		"width": 1600,
+		"height": 1200,
+		"doors": [
+			{
+				"id": "manor-front-door",
+				"from": {
+					"x": 100,
+					"y": 390
+				},
+				"to": {
+					"x": 100,
+					"y": 470
+				},
+				"description": "the iron-bound front door of the manor",
+				"state": "closed",
+				"leadsTo": "street"
+			},
+			{
+				"id": "hall-east-door",
+				"from": {
+					"x": 700,
+					"y": 300
+				},
+				"to": {
+					"x": 700,
+					"y": 380
+				},
+				"description": "a heavy oak door banded with iron",
+				"state": "closed"
+			},
+			{
+				"id": "library-west-door",
+				"from": {
+					"x": 1000,
+					"y": 300
+				},
+				"to": {
+					"x": 1000,
+					"y": 380
+				},
+				"description": "a carved door with a brass keyhole",
+				"state": "locked",
+				"lockDC": 15,
+				"breakDC": 20
+			},
+			{
+				"id": "hall-south-door",
+				"from": {
+					"x": 360,
+					"y": 550
+				},
+				"to": {
+					"x": 440,
+					"y": 550
+				},
+				"description": "a plain wooden door",
+				"state": "open"
+			},
+			{
+				"id": "crypt-west-door",
+				"from": {
+					"x": 500,
+					"y": 870
+				},
+				"to": {
+					"x": 500,
+					"y": 950
+				},
+				"description": "a rusted iron gate",
+				"state": "locked",
+				"lockDC": 13,
+				"breakDC": 22
+			}
+		],
+		"objects": [
+			{
+				"id": "hall-column-1",
+				"center": {
+					"x": 250,
+					"y": 220
+				},
+				"radius": 25,
+				"cover": 4,
+				"description": "a massive stone column holding up the vaulted ceiling"
+			},
+			{
+				"id": "hall-column-2",
+				"center": {
+					"x": 550,
+					"y": 220
+				},
+				"radius": 25,
+				"cover": 4,
+				"description": "a stone column, its base chipped and scorched"
+			},
+			{
+				"id": "hall-armchair",
+				"center": {
+					"x": 550,
+					"y": 450
+				},
+				"radius": 25,
+				"cover": 1,
+				"description": "a worn leather armchair facing the cold hearth",
+				"actions": [
+					{
+						"id": "sit",
+						"label": "Sit in the armchair",
+						"result": "sinks into the cracked leather; it still smells of pipe smoke"
+					}
+				]
+			},
+			{
+				"id": "corridor-chest",
+				"center": {
+					"x": 850,
+					"y": 180
+				},
+				"radius": 15,
+				"cover": 1,
+				"description": "a small iron-bound chest",
+				"openable": true,
+				"contents": [
+					{
+						"id": "silver-dagger",
+						"name": "Silver Dagger",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 1,
+						"attackBonus": 1,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "slash"
+					},
+					{
+						"id": "ring-of-warding",
+						"name": "Ring of Warding",
+						"type": "ring",
+						"quantity": 1,
+						"weight": 0,
+						"armorClassBonus": 1
+					},
+					{
+						"id": "torch",
+						"name": "Torch",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 1
+					},
+					{
+						"id": "brass-key",
+						"name": "Brass Key",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0,
+						"unlocks": [
+							"library-west-door"
+						]
+					}
+				]
+			},
+			{
+				"id": "library-cabinet",
+				"center": {
+					"x": 1050,
+					"y": 160
+				},
+				"radius": 20,
+				"cover": 2,
+				"description": "a small walnut cabinet with a cracked door",
+				"openable": true,
+				"secret": {
+					"dc": 14,
+					"description": "a false bottom in the lower shelf, empty but for dust"
+				},
+				"contents": [
+					{
+						"id": "healing-potion",
+						"name": "Potion of Healing",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.5
+					},
+					{
+						"id": "silver-key",
+						"name": "Silver Key",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0
+					},
+					{
+						"id": "skeleton-key",
+						"name": "Skeleton Key",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0,
+						"unlocks": "any"
+					},
+					{
+						"id": "gold-coin",
+						"name": "Gold Coin",
+						"type": "miscellanea",
+						"quantity": 12,
+						"weight": 0.02
+					}
+				]
+			},
+			{
+				"id": "library-table",
+				"center": {
+					"x": 1250,
+					"y": 530
+				},
+				"radius": 40,
+				"cover": 1,
+				"description": "a round reading table with a book left open on it"
+			},
+			{
+				"id": "crypt-altar",
+				"center": {
+					"x": 850,
+					"y": 860
+				},
+				"radius": 30,
+				"cover": 2,
+				"description": "a low stone altar stained dark",
+				"secret": {
+					"dc": 13,
+					"description": "a faint carving of a key under the stains"
+				},
+				"actions": [
+					{
+						"id": "touch",
+						"label": "Touch the stains",
+						"result": "feels the stone go cold under the fingers"
+					}
+				]
+			},
+			{
+				"id": "crypt-column-1",
+				"center": {
+					"x": 650,
+					"y": 950
+				},
+				"radius": 30,
+				"cover": 4,
+				"description": "a squat column carved with skulls"
+			},
+			{
+				"id": "crypt-column-2",
+				"center": {
+					"x": 1050,
+					"y": 950
+				},
+				"radius": 30,
+				"cover": 4,
+				"description": "a squat column carved with skulls"
+			}
+		],
+		"descriptions": [
+			"a long stone wall hung with faded tapestries of a stag hunt",
+			"a wide hearth, cold and full of old ashes",
+			"a bare stone wall",
+			"a stone wall with an empty torch sconce",
+			"a heavy oak cabinet against the wall, its doors shut",
+			"bookshelves from floor to ceiling, crammed with dusty tomes",
+			"bookshelves full of swollen, damp-rotted volumes",
+			"a plain plastered wall",
+			"a glass-fronted cabinet holding rolled maps and scrolls",
+			"a plastered wall, cracked from floor to ceiling",
+			"a freestanding bookshelf of histories and genealogies",
+			"a freestanding bookshelf, half empty, with gaps where books were taken",
+			"a rough-hewn wall carved with the names of the dead",
+			"a row of burial niches, each holding a shrouded body",
+			"a damp stone wall slick with moss",
+			"a cold stone wall, scratched by something with claws",
+			"a cold stone wall",
+			"a bare corridor wall",
+			"a corridor wall lined with faded portraits",
+			"the blank wall where the corridor ends",
+			"a narrow stair wall, cold to the touch",
+			"a corridor wall with a niche holding a melted candle"
+		],
+		"walls": [
+			[0, 100, 100, 700, 100],
+			[1, 100, 100, 100, 390],
+			[2, 100, 470, 100, 550],
+			[2, 700, 100, 700, 300],
+			[3, 700, 380, 700, 550],
+			[4, 100, 550, 360, 550],
+			[2, 440, 550, 700, 550],
+			[5, 1000, 100, 1500, 100],
+			[6, 1500, 100, 1500, 600],
+			[7, 1000, 100, 1000, 300],
+			[8, 1000, 380, 1000, 600],
+			[9, 1000, 600, 1260, 600],
+			[7, 1340, 600, 1500, 600],
+			[10, 1150, 200, 1400, 200],
+			[11, 1150, 450, 1400, 450],
+			[12, 500, 800, 1200, 800],
+			[13, 500, 1100, 1200, 1100],
+			[14, 500, 800, 500, 870],
+			[14, 500, 950, 500, 1100],
+			[15, 1200, 800, 1200, 870],
+			[16, 1200, 950, 1200, 1100],
+			[17, 700, 300, 820, 300],
+			[17, 880, 300, 1000, 300],
+			[18, 700, 380, 1000, 380],
+			[17, 820, 300, 820, 150],
+			[17, 880, 300, 880, 150],
+			[19, 820, 150, 880, 150],
+			[20, 360, 550, 360, 950],
+			[2, 360, 950, 500, 950],
+			[20, 440, 550, 440, 870],
+			[2, 440, 870, 500, 870],
+			[17, 1340, 600, 1340, 950],
+			[17, 1200, 950, 1340, 950],
+			[21, 1260, 600, 1260, 870],
+			[17, 1200, 870, 1260, 870]
+		]
+	},
+	"npcs": [
+		{
+			"id": "goblin",
+			"token": "/tokens/goblin.svg",
+			"name": "Goblin",
+			"description": "a scrawny goblin with yellow eyes and a notched blade",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 500,
+				"y": 330
+			},
+			"level": 1,
+			"abilities": {
+				"str": 8,
+				"dex": 14,
+				"con": 10,
+				"int": 10,
+				"wis": 8,
+				"cha": 8
+			},
+			"hp": {
+				"current": 7,
+				"max": 7
+			},
+			"baseMovement": 6,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "scimitar",
+						"name": "Scimitar",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 3,
+						"damage": {
+							"count": 1,
+							"sides": 6
+						},
+						"strike": "slash"
+					},
+					"leftHand": {
+						"id": "shield",
+						"name": "Shield",
+						"type": "shield",
+						"quantity": 1,
+						"weight": 6,
+						"armorClassBonus": 2
+					},
+					"body": {
+						"id": "leather-armor",
+						"name": "Leather Armor",
+						"type": "armor",
+						"quantity": 1,
+						"weight": 10,
+						"armor": "leather"
+					}
+				},
+				"carried": [
+					{
+						"id": "shortbow",
+						"name": "Shortbow",
+						"type": "twoHandedWeapon",
+						"quantity": 1,
+						"weight": 2,
+						"ranged": true,
+						"range": 9,
+						"damage": {
+							"count": 1,
+							"sides": 6
+						},
+						"strike": "arrow"
+					},
+					{
+						"id": "arrow",
+						"name": "Arrow",
+						"type": "miscellanea",
+						"quantity": 10,
+						"weight": 0.05
+					}
+				]
+			},
+			"gold": 3,
+			"mood": "hostile",
+			"attitude": "aggressive",
+			"topics": [
+				{
+					"id": "why-here",
+					"question": "What are you doing down here?",
+					"answer": "Shiny things in the crypt. Mine! Go away!"
+				},
+				{
+					"id": "boss",
+					"question": "Who do you work for?",
+					"answer": "Big boss Grukk. He eats talky ones like you."
+				}
+			]
+		},
+		{
+			"id": "goblin-pike",
+			"token": "/tokens/goblin-pike.svg",
+			"name": "Pike Goblin",
+			"description": "a wiry goblin gripping a pike twice its own height",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 400,
+				"y": 200
+			},
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 12,
+				"con": 10,
+				"int": 8,
+				"wis": 8,
+				"cha": 8
+			},
+			"hp": {
+				"current": 7,
+				"max": 7
+			},
+			"baseMovement": 6,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "pike",
+						"name": "Pike",
+						"type": "twoHandedWeapon",
+						"quantity": 1,
+						"weight": 18,
+						"reach": "long",
+						"damage": {
+							"count": 1,
+							"sides": 10
+						},
+						"strike": "poke"
+					},
+					"leftHand": {
+						"id": "pike",
+						"name": "Pike",
+						"type": "twoHandedWeapon",
+						"quantity": 1,
+						"weight": 18,
+						"reach": "long",
+						"damage": {
+							"count": 1,
+							"sides": 10
+						},
+						"strike": "poke"
+					},
+					"body": {
+						"id": "leather-armor",
+						"name": "Leather Armor",
+						"type": "armor",
+						"quantity": 1,
+						"weight": 10,
+						"armor": "leather"
+					}
+				},
+				"carried": []
+			},
+			"gold": 1,
+			"mood": "hostile",
+			"attitude": "defensive",
+			"topics": [
+				{
+					"id": "pike",
+					"question": "That pike is far too big for you.",
+					"answer": "Big pike, long poke! You stay over there."
+				}
+			]
+		},
+		{
+			"id": "innkeeper",
+			"token": "/tokens/innkeeper.svg",
+			"name": "Innkeeper",
+			"description": "a nervous, round-faced man wiping his hands on a stained apron",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 1420,
+				"y": 520
+			},
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "club",
+						"name": "Club",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 2,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "smash"
+					},
+					{
+						"id": "ale",
+						"name": "Mug of Ale",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "rations",
+						"name": "Travel Rations",
+						"type": "miscellanea",
+						"quantity": 5,
+						"weight": 2,
+						"forSale": true,
+						"price": 2
+					},
+					{
+						"id": "torch",
+						"name": "Torch",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "dagger",
+						"name": "Dagger",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 1,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "slash",
+						"forSale": true,
+						"price": 8
+					},
+					{
+						"id": "healing-potion",
+						"name": "Healing Potion",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 25
+					}
+				]
+			},
+			"gold": 60,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "goblins",
+					"question": "Where did these goblins come from?",
+					"answer": "Up from the crypt, a week past. Nobody goes down there anymore."
+				},
+				{
+					"id": "crypt",
+					"question": "What is in the crypt?",
+					"answer": "The old lords of this house, and whatever they were buried with."
+				},
+				{
+					"id": "room",
+					"question": "Do you have a room for the night?",
+					"answer": "Rooms, aye, but no guests. Not with those things about."
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 250,
+			"y": 470
+		},
+		{
+			"x": 150,
+			"y": 450
+		},
+		{
+			"x": 200,
+			"y": 370
+		}
+	]
+}

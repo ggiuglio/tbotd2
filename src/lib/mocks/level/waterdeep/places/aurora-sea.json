@@ -1,0 +1,411 @@
+{
+	"id": "aurora-sea",
+	"description": "A shop of Aurora's Realms on the Street of the Singing Dolphin: a counter where anything can be ordered from the catalogue.",
+	"name": "Aurora's Realms Shop",
+	"map": {
+		"width": 960,
+		"height": 580,
+		"doors": [
+			{
+				"id": "aurora-sea-exit",
+				"from": {
+					"x": 200,
+					"y": 480
+				},
+				"to": {
+					"x": 280,
+					"y": 480
+				},
+				"description": "the shop door, a bell on a spring above it and \"Aurora's Realms\" in gold letters on the glass",
+				"state": "closed",
+				"leadsTo": "waterdeep-a3"
+			},
+			{
+				"id": "aurora-sea-store-door",
+				"from": {
+					"x": 640,
+					"y": 400
+				},
+				"to": {
+					"x": 640,
+					"y": 460
+				},
+				"description": "a plain door marked \"Staff Only\", propped open with a crate",
+				"state": "open"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/aurora-sea.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 960,
+					"height": 580
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "aurora-sea-counter",
+				"center": {
+					"x": 470,
+					"y": 270
+				},
+				"width": 40,
+				"height": 230,
+				"cover": 3,
+				"description": "a long counter of polished walnut, order forms and a brass bell on it",
+				"actions": [
+					{
+						"id": "ring",
+						"label": "Ring the bell",
+						"result": "rings the bell; a cheerful \"with you in a moment!\" comes from somewhere"
+					}
+				]
+			},
+			{
+				"id": "aurora-sea-catalogue",
+				"center": {
+					"x": 300,
+					"y": 250
+				},
+				"radius": 20,
+				"cover": 1,
+				"description": "a lectern with the great catalogue of Aurora's Realms chained to it, a thousand pages thick",
+				"actions": [
+					{
+						"id": "browse",
+						"label": "Browse the catalogue",
+						"result": "leafs through: folding boats, self-heating kettles, a \"genuine\" wand of wonder (back-ordered)"
+					}
+				],
+				"secret": {
+					"dc": 13,
+					"description": "a page torn out under \"Locks and Traps\": the alley maze maker's own lockbox, sold to a buyer in the Sea Ward"
+				}
+			},
+			{
+				"id": "aurora-sea-shelves",
+				"center": {
+					"x": 250,
+					"y": 125
+				},
+				"width": 240,
+				"height": 30,
+				"cover": 2,
+				"description": "shelves of sample goods, each with a little card and an order number"
+			},
+			{
+				"id": "aurora-sea-mannequin",
+				"center": {
+					"x": 150,
+					"y": 300
+				},
+				"radius": 18,
+				"cover": 2,
+				"description": "a wooden mannequin in a travelling cloak, a backpack and every pouch the catalogue sells"
+			},
+			{
+				"id": "aurora-sea-crates",
+				"center": {
+					"x": 700,
+					"y": 160
+				},
+				"width": 80,
+				"height": 80,
+				"cover": 4,
+				"description": "crates stamped with the arms of Aurora's Realms, waiting for delivery"
+			},
+			{
+				"id": "aurora-sea-parcels",
+				"center": {
+					"x": 810,
+					"y": 170
+				},
+				"width": 60,
+				"height": 100,
+				"cover": 2,
+				"description": "a rack of parcels wrapped in brown paper, each with a name on it"
+			},
+			{
+				"id": "aurora-sea-returns",
+				"center": {
+					"x": 810,
+					"y": 330
+				},
+				"radius": 20,
+				"cover": 2,
+				"description": "a chest marked \"Returns\"",
+				"openable": true,
+				"contents": [
+					{
+						"id": "everburning-candle",
+						"name": "Candle That Never Lights",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.5
+					},
+					{
+						"id": "compass",
+						"name": "Compass (points south)",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.5
+					},
+					{
+						"id": "healing-potion",
+						"name": "Potion of Healing",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.5
+					}
+				]
+			}
+		],
+		"descriptions": [
+			"shelves of samples: boots, lanterns, a folded tent, a stuffed owlbear cub with a price tag",
+			"a wall painted with a map of Faerûn, little flags pinned where orders have been sent",
+			"a bow window on the Street of the Singing Dolphin, a dolphin of painted tin over it",
+			"a wall of pigeonholes stuffed with order slips",
+			"a short passage between the shop and the storeroom",
+			"a brick wall, crates stacked to the rafters",
+			"a loading door, barred, onto a back lane",
+			"a brick wall, a chalked list of deliveries on it",
+			"a brick wall"
+		],
+		"walls": [
+			[0, 100, 100, 600, 100],
+			[1, 100, 100, 100, 480],
+			[2, 100, 480, 200, 480],
+			[2, 280, 480, 600, 480],
+			[3, 600, 100, 600, 400],
+			[3, 600, 460, 600, 480],
+			[4, 600, 400, 640, 400],
+			[4, 600, 460, 640, 460],
+			[5, 640, 100, 860, 100],
+			[6, 860, 100, 860, 480],
+			[7, 640, 480, 860, 480],
+			[8, 640, 100, 640, 400],
+			[8, 640, 460, 640, 480]
+		]
+	},
+	"npcs": [
+		{
+			"id": "aurora-sea-clerk",
+			"name": "Delsa Amberlee",
+			"description": "a brisk clerk with ink on her cuffs and a pencil behind each ear",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 545,
+				"y": 270
+			},
+			"level": 1,
+			"abilities": {
+				"str": 8,
+				"dex": 12,
+				"con": 10,
+				"int": 13,
+				"wis": 11,
+				"cha": 12
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"quantity": 4,
+						"id": "rope",
+						"name": "Rope, 15 m",
+						"type": "miscellanea",
+						"weight": 10,
+						"forSale": true,
+						"price": 2
+					},
+					{
+						"quantity": 10,
+						"id": "torch",
+						"name": "Torch",
+						"type": "miscellanea",
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"quantity": 2,
+						"id": "lantern",
+						"name": "Hooded Lantern",
+						"type": "miscellanea",
+						"weight": 2,
+						"forSale": true,
+						"price": 5
+					},
+					{
+						"quantity": 10,
+						"id": "rations",
+						"name": "Rations",
+						"type": "miscellanea",
+						"weight": 2,
+						"forSale": true,
+						"price": 2
+					},
+					{
+						"quantity": 3,
+						"id": "bedroll",
+						"name": "Bedroll",
+						"type": "miscellanea",
+						"weight": 7,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"quantity": 3,
+						"id": "healing-potion",
+						"name": "Potion of Healing",
+						"type": "miscellanea",
+						"weight": 0.5,
+						"forSale": true,
+						"price": 25
+					},
+					{
+						"quantity": 1,
+						"id": "thieves-tools",
+						"name": "Thieves' Tools",
+						"type": "miscellanea",
+						"weight": 1,
+						"lockpickBonus": 2,
+						"forSale": true,
+						"price": 25
+					},
+					{
+						"quantity": 2,
+						"id": "dagger",
+						"name": "Dagger",
+						"type": "weapon",
+						"weight": 1,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "slash",
+						"forSale": true,
+						"price": 2
+					},
+					{
+						"quantity": 1,
+						"id": "shield",
+						"name": "Shield",
+						"type": "shield",
+						"weight": 6,
+						"armorClassBonus": 2,
+						"forSale": true,
+						"price": 10
+					},
+					{
+						"quantity": 1,
+						"id": "leather-armor",
+						"name": "Leather Armor",
+						"type": "armor",
+						"weight": 10,
+						"armor": "leather",
+						"forSale": true,
+						"price": 10
+					}
+				]
+			},
+			"gold": 200,
+			"mood": "friendly",
+			"topics": [
+				{
+					"id": "shop",
+					"question": "What do you sell?",
+					"answer": "Anything in the catalogue! What is on the shelves I can sell you now; the rest comes from Aurora's warehouses, a tenday to a season, delivered to your door."
+				},
+				{
+					"id": "aurora",
+					"question": "Who is Aurora?",
+					"answer": "The lady who owns the Realms Shops, from here to Cormyr. Nobody I know has met her. The orders go out by courier, and sometimes by stranger means."
+				},
+				{
+					"id": "dolphin",
+					"question": "Why the Singing Dolphin?",
+					"answer": "The street's name. On a still night the fountain at the end of it hums. The priests at the House of Wonder say it is an old enchantment; the fishwives say it is a ghost."
+				}
+			],
+			"gender": "female",
+			"race": "halfling"
+		},
+		{
+			"id": "aurora-sea-porter",
+			"name": "Tobin Grell",
+			"description": "a lanky porter with a crate on one shoulder and a list in his teeth",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 740,
+				"y": 300
+			},
+			"level": 1,
+			"abilities": {
+				"str": 13,
+				"dex": 10,
+				"con": 12,
+				"int": 9,
+				"wis": 10,
+				"cha": 9
+			},
+			"hp": {
+				"current": 6,
+				"max": 6
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"gold": 10,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "deliveries",
+					"question": "Busy?",
+					"answer": "Always. Half the Sea Ward orders from us and none of them carry their own parcels. Today it is a harp string for the Golden Harp and forty wine glasses for Gounar's."
+				},
+				{
+					"id": "returns",
+					"question": "What comes back?",
+					"answer": "Candles that do not light, compasses that point the wrong way, a wand that turned a lord's hair blue. It all goes in the returns chest."
+				}
+			],
+			"gender": "male",
+			"race": "human"
+		}
+	],
+	"partyStart": [
+		{
+			"x": 150,
+			"y": 435
+		},
+		{
+			"x": 200,
+			"y": 435
+		},
+		{
+			"x": 250,
+			"y": 435
+		},
+		{
+			"x": 300,
+			"y": 435
+		},
+		{
+			"x": 350,
+			"y": 435
+		}
+	]
+}

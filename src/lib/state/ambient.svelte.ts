@@ -3,7 +3,7 @@ import { characterRadius } from '$lib/engine/characters';
 import { distance, pointSegmentDistance } from '$lib/engine/geometry';
 import { fits, isPathClear } from '$lib/engine/movement';
 import type { Character, Point } from '$lib/engine/types';
-import { logStore } from '$lib/log/store.svelte';
+import { logStore } from '$lib/controls/gameControls/log/store.svelte';
 import { inReachOfDoor } from '$lib/rules/doors';
 import { animationStore } from './animation.svelte';
 import { charactersStore } from './characters.svelte';

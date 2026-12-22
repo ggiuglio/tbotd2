@@ -1,0 +1,664 @@
+{
+	"id": "butchers-slaughterhouse",
+	"description": "A slaughterhouse of the Guild of Butchers, with its smokehouse and tannery.",
+	"name": "The Slaughterhouse",
+	"map": {
+		"width": 1700,
+		"height": 1150,
+		"doors": [
+			{
+				"id": "butchers-slaughterhouse-exit",
+				"from": {
+					"x": 400,
+					"y": 800
+				},
+				"to": {
+					"x": 480,
+					"y": 800
+				},
+				"description": "the cart door onto the street, stained to the height of a cow",
+				"state": "closed",
+				"leadsTo": "waterdeep-d2"
+			},
+			{
+				"id": "butchers-slaughterhouse-smokehouse-door",
+				"from": {
+					"x": 900,
+					"y": 200
+				},
+				"to": {
+					"x": 900,
+					"y": 270
+				},
+				"description": "an iron door, warm and open",
+				"state": "open"
+			},
+			{
+				"id": "butchers-slaughterhouse-yard-door",
+				"from": {
+					"x": 900,
+					"y": 600
+				},
+				"to": {
+					"x": 900,
+					"y": 670
+				},
+				"description": "a door out to the yard, open for the air",
+				"state": "open"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/butchers-slaughterhouse.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 1700,
+					"height": 1150
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "butchers-slaughterhouse-hook-rail-1",
+				"center": {
+					"x": 300,
+					"y": 230
+				},
+				"width": 300,
+				"height": 24,
+				"cover": 2,
+				"description": "an iron rail of hooks, sides of beef hanging from it"
+			},
+			{
+				"id": "butchers-slaughterhouse-hook-rail-2",
+				"center": {
+					"x": 680,
+					"y": 230
+				},
+				"width": 300,
+				"height": 24,
+				"cover": 2,
+				"description": "an iron rail of hooks, pig carcasses swaying on it"
+			},
+			{
+				"id": "butchers-slaughterhouse-block-1",
+				"center": {
+					"x": 300,
+					"y": 450
+				},
+				"width": 80,
+				"height": 80,
+				"cover": 2,
+				"description": "a killing block of oak, worn into a hollow, a pole-axe leaning on it"
+			},
+			{
+				"id": "butchers-slaughterhouse-block-2",
+				"center": {
+					"x": 600,
+					"y": 450
+				},
+				"width": 80,
+				"height": 80,
+				"cover": 2,
+				"description": "a butchering block, a cleaver standing in it"
+			},
+			{
+				"id": "butchers-slaughterhouse-trough",
+				"center": {
+					"x": 450,
+					"y": 660
+				},
+				"width": 200,
+				"height": 30,
+				"cover": 1,
+				"description": "a stone trough of bloody water, where the offal is washed"
+			},
+			{
+				"id": "butchers-slaughterhouse-knife-rack",
+				"center": {
+					"x": 113,
+					"y": 450
+				},
+				"width": 16,
+				"height": 100,
+				"cover": 0,
+				"description": "a rack of knives, saws and cleavers",
+				"openable": true,
+				"contents": [
+					{
+						"id": "cleaver",
+						"name": "Cleaver",
+						"type": "weapon",
+						"quantity": 2,
+						"weight": 2,
+						"damage": {
+							"count": 1,
+							"sides": 6
+						},
+						"strike": "slash"
+					},
+					{
+						"id": "butchers-saw",
+						"name": "Butcher's Saw",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 3
+					}
+				]
+			},
+			{
+				"id": "butchers-slaughterhouse-salt-barrel",
+				"center": {
+					"x": 860,
+					"y": 760
+				},
+				"radius": 20,
+				"cover": 2,
+				"description": "a barrel of coarse salt",
+				"openable": true,
+				"contents": [
+					{
+						"id": "salt",
+						"name": "Sack of Salt",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 5
+					}
+				]
+			},
+			{
+				"id": "butchers-slaughterhouse-desk",
+				"center": {
+					"x": 800,
+					"y": 470
+				},
+				"width": 70,
+				"height": 40,
+				"cover": 1,
+				"description": "the guild tally-master's desk, a ledger open on it",
+				"actions": [
+					{
+						"id": "read",
+						"label": "Read the ledger",
+						"result": "reads columns of cattle, pigs and sheep, and in the margin, in a shaky hand: \"3 carts short this tenday. Again.\" and \"Gutters paid — 20 gp. Robbery.\""
+					}
+				],
+				"secret": {
+					"dc": 14,
+					"description": "a purse taped under the desk, the guild's protection money",
+					"items": [
+						{
+							"id": "gold-coin",
+							"name": "Gold Coin",
+							"type": "miscellanea",
+							"quantity": 20,
+							"weight": 0.02
+						}
+					]
+				}
+			},
+			{
+				"id": "butchers-slaughterhouse-smoker",
+				"center": {
+					"x": 1120,
+					"y": 300
+				},
+				"width": 140,
+				"height": 70,
+				"cover": 2,
+				"description": "a smouldering pit of oak chips under an iron grate, the smoke thick enough to chew"
+			},
+			{
+				"id": "butchers-slaughterhouse-hook-rail-3",
+				"center": {
+					"x": 1120,
+					"y": 140
+				},
+				"width": 280,
+				"height": 24,
+				"cover": 1,
+				"description": "a rail of hams and sausages, going dark in the smoke"
+			},
+			{
+				"id": "butchers-slaughterhouse-crate",
+				"center": {
+					"x": 1255,
+					"y": 410
+				},
+				"width": 40,
+				"height": 40,
+				"cover": 2,
+				"description": "a crate of smoked sausages, packed for the market",
+				"openable": true,
+				"contents": [
+					{
+						"id": "smoked-sausage",
+						"name": "Smoked Sausage",
+						"type": "miscellanea",
+						"quantity": 6,
+						"weight": 0.5
+					}
+				]
+			},
+			{
+				"id": "butchers-slaughterhouse-vat-1",
+				"center": {
+					"x": 1100,
+					"y": 640
+				},
+				"radius": 45,
+				"cover": 2,
+				"description": "a tanning vat of stinking lime, hides soaking in it"
+			},
+			{
+				"id": "butchers-slaughterhouse-vat-2",
+				"center": {
+					"x": 1260,
+					"y": 640
+				},
+				"radius": 45,
+				"cover": 2,
+				"description": "a tanning vat of brown bark liquor"
+			},
+			{
+				"id": "butchers-slaughterhouse-vat-3",
+				"center": {
+					"x": 1420,
+					"y": 640
+				},
+				"radius": 45,
+				"cover": 2,
+				"description": "a tanning vat of foul, dark water, the hides in it lumpy",
+				"secret": {
+					"dc": 15,
+					"description": "something at the bottom that is not a hide: a man's boot, and a guild badge of the cart drivers"
+				}
+			},
+			{
+				"id": "butchers-slaughterhouse-vat-4",
+				"center": {
+					"x": 1100,
+					"y": 880
+				},
+				"radius": 45,
+				"cover": 2,
+				"description": "a tanning vat, half empty"
+			},
+			{
+				"id": "butchers-slaughterhouse-vat-5",
+				"center": {
+					"x": 1260,
+					"y": 880
+				},
+				"radius": 45,
+				"cover": 2,
+				"description": "a tanning vat of yellow scum"
+			},
+			{
+				"id": "butchers-slaughterhouse-hide-rack",
+				"center": {
+					"x": 1540,
+					"y": 820
+				},
+				"width": 30,
+				"height": 260,
+				"cover": 2,
+				"description": "a drying rack hung with scraped hides"
+			},
+			{
+				"id": "butchers-slaughterhouse-bale",
+				"center": {
+					"x": 1420,
+					"y": 980
+				},
+				"width": 80,
+				"height": 50,
+				"cover": 3,
+				"description": "a bale of finished leather, tied with twine"
+			}
+		],
+		"descriptions": [
+			"a wall of stone tiles streaked rust-brown, rows of iron hooks along it",
+			"a wall of stone tiles, a rack of saws and cleavers hung along it",
+			"a stone wall, a guild notice of prices nailed to it",
+			"a stone wall, black with flies",
+			"a stone wall",
+			"a stone wall, sluice gates at its foot",
+			"the jamb of the smokehouse door, black with soot",
+			"the jamb of the smokehouse door",
+			"the jamb of the yard door",
+			"a brick wall caked with tar and soot",
+			"a brick wall, warm to the touch",
+			"a brick wall caked with soot",
+			"a brick wall",
+			"a fence of tarred boards, the Trollwall looming over it",
+			"a fence of tarred boards, the stink pooling against it",
+			"a fence of tarred boards, a gate chained shut onto the river lane",
+			"a fence of tarred boards"
+		],
+		"walls": [
+			[0, 100, 100, 900, 100],
+			[1, 100, 100, 100, 800],
+			[2, 100, 800, 400, 800],
+			[3, 480, 800, 900, 800],
+			[4, 900, 100, 900, 200],
+			[5, 900, 270, 900, 600],
+			[4, 900, 670, 900, 800],
+			[6, 900, 200, 940, 200],
+			[7, 900, 270, 940, 270],
+			[8, 900, 600, 940, 600],
+			[8, 900, 670, 940, 670],
+			[9, 940, 100, 1300, 100],
+			[10, 1300, 100, 1300, 450],
+			[11, 940, 450, 1300, 450],
+			[12, 940, 100, 940, 200],
+			[12, 940, 270, 940, 450],
+			[13, 940, 490, 1600, 490],
+			[14, 1600, 490, 1600, 1050],
+			[15, 940, 1050, 1600, 1050],
+			[16, 940, 490, 940, 600],
+			[16, 940, 670, 940, 1050]
+		]
+	},
+	"npcs": [
+		{
+			"id": "butchers-slaughterhouse-master",
+			"name": "Bertram Gristle",
+			"description": "a vast, red-faced man in a blood-stiff apron, the guild's brass cleaver badge on his chest",
+			"type": "PNG",
+			"size": "medium",
+			"gender": "male",
+			"position": {
+				"x": 800,
+				"y": 530
+			},
+			"level": 2,
+			"abilities": {
+				"str": 15,
+				"dex": 10,
+				"con": 14,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"hp": {
+				"current": 13,
+				"max": 13
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "cleaver",
+						"name": "Cleaver",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 2,
+						"damage": {
+							"count": 1,
+							"sides": 6
+						},
+						"strike": "slash"
+					}
+				},
+				"carried": [
+					{
+						"id": "smoked-sausage",
+						"name": "Smoked Sausage",
+						"type": "miscellanea",
+						"quantity": 10,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "ham",
+						"name": "Smoked Ham",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 6,
+						"forSale": true,
+						"price": 3
+					},
+					{
+						"id": "rations",
+						"name": "Rations of Salt Pork",
+						"type": "miscellanea",
+						"quantity": 8,
+						"weight": 2,
+						"forSale": true,
+						"price": 2
+					},
+					{
+						"id": "cleaver",
+						"name": "Cleaver",
+						"type": "weapon",
+						"quantity": 3,
+						"weight": 2,
+						"damage": {
+							"count": 1,
+							"sides": 6
+						},
+						"strike": "slash",
+						"forSale": true,
+						"price": 4
+					}
+				]
+			},
+			"gold": 35,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "place",
+					"question": "What is this place?",
+					"answer": "The slaughterhouse of the Guild of Butchers. The guild keeps it out here, by the Trollwall, so the North Ward does not have to smell what goes into its dinner. Killing floor, smokehouse, the tannery out back."
+				},
+				{
+					"id": "carts",
+					"question": "Business good?",
+					"answer": "Would be, if my carts arrived. Three short this tenday. Drivers too. Out here there is no Watch to tell, and the guild says it is my problem."
+				},
+				{
+					"id": "gutters",
+					"question": "Who is \"Gutters\" in your ledger?",
+					"friendlyOnly": true,
+					"answer": "The Gutter Knives. I pay them twenty a tenday so they leave my carts alone, and they take the carts anyway. And at night... somebody uses my yard. I find the vats stirred in the morning. I do not look in them anymore."
+				},
+				{
+					"id": "directions",
+					"question": "Where can we get a drink around here?",
+					"answer": "The Endshift, by the wall. The Guard drink there, so it is the only place in the ward nobody robs you. Mostly."
+				}
+			]
+		},
+		{
+			"id": "butchers-slaughterhouse-tanner",
+			"name": "Yeva Marrow",
+			"description": "a wiry woman with stained arms to the elbow and a scarf tied over her nose",
+			"type": "PNG",
+			"size": "medium",
+			"gender": "female",
+			"position": {
+				"x": 1340,
+				"y": 760
+			},
+			"level": 1,
+			"abilities": {
+				"str": 12,
+				"dex": 12,
+				"con": 13,
+				"int": 10,
+				"wis": 12,
+				"cha": 9
+			},
+			"hp": {
+				"current": 6,
+				"max": 6
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "dagger",
+						"name": "Skinning Knife",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 1,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "slash"
+					}
+				},
+				"carried": [
+					{
+						"id": "leather-armor",
+						"name": "Leather Armor",
+						"type": "armor",
+						"quantity": 2,
+						"weight": 10,
+						"armor": "leather",
+						"forSale": true,
+						"price": 10
+					},
+					{
+						"id": "hide-armor",
+						"name": "Hide Armor",
+						"type": "armor",
+						"quantity": 1,
+						"weight": 12,
+						"armor": "hide",
+						"forSale": true,
+						"price": 12
+					},
+					{
+						"id": "waterskin",
+						"name": "Waterskin",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "leather-pouch",
+						"name": "Leather Pouch",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 1
+					}
+				]
+			},
+			"gold": 10,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "smell",
+					"question": "How do you stand the smell?",
+					"answer": "After the first year you stop smelling anything at all. Roses, bread, nothing. Small price. Leather pays."
+				},
+				{
+					"id": "vat",
+					"question": "Anything wrong with that third vat?",
+					"answer": "It is not mine. I mean: I do not use it. It was stirred when I came in this morning, and the hides in it are not hides I put there. Master Gristle says leave it. I am leaving it."
+				},
+				{
+					"id": "ward",
+					"question": "What is it like living in the Field Ward?",
+					"answer": "You keep your door barred and your knife sharp. The Watch stop at the inner wall, the Guard look over our heads at the trolls. The Gutter Knives are the only law that comes this far."
+				}
+			]
+		},
+		{
+			"id": "butchers-slaughterhouse-slaughterman",
+			"name": "Dunk",
+			"description": "a huge, quiet slaughterman, a pole-axe over his shoulder and a cow's patience in his eyes",
+			"type": "PNG",
+			"size": "medium",
+			"gender": "male",
+			"position": {
+				"x": 400,
+				"y": 450
+			},
+			"level": 1,
+			"abilities": {
+				"str": 16,
+				"dex": 9,
+				"con": 15,
+				"int": 7,
+				"wis": 10,
+				"cha": 8
+			},
+			"hp": {
+				"current": 10,
+				"max": 10
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "pole-axe",
+						"name": "Pole-axe",
+						"type": "twoHandedWeapon",
+						"quantity": 1,
+						"weight": 6,
+						"damage": {
+							"count": 1,
+							"sides": 10
+						},
+						"strike": "smash"
+					},
+					"leftHand": {
+						"id": "pole-axe",
+						"name": "Pole-axe",
+						"type": "twoHandedWeapon",
+						"quantity": 1,
+						"weight": 6,
+						"damage": {
+							"count": 1,
+							"sides": 10
+						},
+						"strike": "smash"
+					}
+				},
+				"carried": []
+			},
+			"gold": 1,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "work",
+					"question": "What do you do here?",
+					"answer": "Cows come in. Cows go to sleep. Dunk is very gentle."
+				},
+				{
+					"id": "night",
+					"question": "Seen anyone here at night?",
+					"answer": "Dunk sleeps in the smokehouse, it is warm. Men come in the yard, with lanterns and a cart. Dunk stays very quiet. Dunk is big, but there are many of them, and they have knives in their boots."
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 365,
+			"y": 755
+		},
+		{
+			"x": 415,
+			"y": 755
+		},
+		{
+			"x": 465,
+			"y": 755
+		},
+		{
+			"x": 515,
+			"y": 755
+		}
+	]
+}

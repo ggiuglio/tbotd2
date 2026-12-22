@@ -1,5 +1,5 @@
 // Draws the pencil sketch of the crypt and the stairs down to it: node scripts/draw-crypt.mjs
-// It lines up with the walls, doors and objects of the crypt in src/lib/mocks/levels/crypt/map.ts:
+// It lines up with the walls, doors and objects of the crypt in src/lib/mockSources/level/crypt/map.ts:
 // when those move, move them here too
 import {
 	PAPER,

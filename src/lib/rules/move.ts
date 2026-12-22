@@ -4,7 +4,7 @@ import { fits, isPathClear, moveCharacter } from '$lib/engine/movement';
 import { findPath, findPathNextTo, isNextTo } from '$lib/engine/pathfinding';
 import type { Sighting } from '$lib/engine/sight';
 import type { Character, Point, Shape } from '$lib/engine/types';
-import { log } from '$lib/log/logger';
+import { log } from '$lib/controls/gameControls/log/logger';
 import { checkOpportunityAttack } from './attack';
 import { movement } from './characters';
 import { inCombat, opportunityAttacks } from './combat';

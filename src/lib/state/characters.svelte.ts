@@ -1,11 +1,11 @@
 import type { Character } from '$lib/engine/types';
-import { DEFAULT_LEVEL, level, levelCharacters } from '$lib/mocks/levels';
-import { party } from '$lib/mocks/party';
+import { area, areaCharacters, startArea } from '$lib/level/levels';
+import { FREE_PLAY, findScene } from '$lib/campaign/campaigns';
 
-// Every character on the map, the dead included: the party, which starts as the mocked one and is kept
-// from level to level, and the NPCs of the level played. See loadLevel()
+// Every character on the map, the dead included: the party, which starts as the one of free play and is kept
+// from level to level, and the NPCs of the level played. See loadMap()
 class CharactersStore {
-	current = $state.raw<Character[]>(levelCharacters(level(DEFAULT_LEVEL), party));
+	current = $state.raw<Character[]>(areaCharacters(area(startArea()), findScene(FREE_PLAY)!.characters));
 
 	// The playing party, as it is now: what moves on to the next level
 	get party(): Character[] {

@@ -1,0 +1,574 @@
+{
+	"id": "bowels-of-the-earth",
+	"description": "A cellar tavern where mercenaries meet.",
+	"name": "The Bowels of the Earth",
+	"map": {
+		"width": 1200,
+		"height": 900,
+		"doors": [
+			{
+				"id": "bowels-of-the-earth-exit",
+				"from": {
+					"x": 500,
+					"y": 100
+				},
+				"to": {
+					"x": 600,
+					"y": 100
+				},
+				"description": "the heavy door at the top of the stair, up to the street",
+				"state": "closed",
+				"leadsTo": "waterdeep-c10"
+			},
+			{
+				"id": "bowels-of-the-earth-contract-door",
+				"from": {
+					"x": 850,
+					"y": 420
+				},
+				"to": {
+					"x": 850,
+					"y": 490
+				},
+				"description": "an iron-strapped door, standing open",
+				"state": "open"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/bowels-of-the-earth.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 1200,
+					"height": 900
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "bowels-of-the-earth-bar",
+				"center": {
+					"x": 175,
+					"y": 550
+				},
+				"width": 40,
+				"height": 200,
+				"cover": 2,
+				"description": "a bar made of planks laid across ale barrels"
+			},
+			{
+				"id": "bowels-of-the-earth-pillar-1",
+				"center": {
+					"x": 320,
+					"y": 430
+				},
+				"radius": 25,
+				"cover": 4,
+				"description": "a squat stone pillar holding up the vault, notched with tallies"
+			},
+			{
+				"id": "bowels-of-the-earth-pillar-2",
+				"center": {
+					"x": 320,
+					"y": 670
+				},
+				"radius": 25,
+				"cover": 4,
+				"description": "a squat stone pillar, a dagger driven into the mortar"
+			},
+			{
+				"id": "bowels-of-the-earth-pillar-3",
+				"center": {
+					"x": 680,
+					"y": 430
+				},
+				"radius": 25,
+				"cover": 4,
+				"description": "a squat stone pillar holding up the vault"
+			},
+			{
+				"id": "bowels-of-the-earth-pillar-4",
+				"center": {
+					"x": 680,
+					"y": 670
+				},
+				"radius": 25,
+				"cover": 4,
+				"description": "a squat stone pillar, painted with the red fist of some company long gone"
+			},
+			{
+				"id": "bowels-of-the-earth-table-1",
+				"center": {
+					"x": 500,
+					"y": 450
+				},
+				"radius": 35,
+				"cover": 1,
+				"description": "a heavy round table, carved with the names of the dead"
+			},
+			{
+				"id": "bowels-of-the-earth-table-2",
+				"center": {
+					"x": 500,
+					"y": 660
+				},
+				"radius": 35,
+				"cover": 1,
+				"description": "a round table with an arm-wrestling peg board set into it",
+				"actions": [
+					{
+						"id": "wrestle",
+						"label": "Study the board",
+						"result": "counts the pegs: someone called Brakka has won forty-one bouts in a row"
+					}
+				]
+			},
+			{
+				"id": "bowels-of-the-earth-table-3",
+				"center": {
+					"x": 760,
+					"y": 560
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a small table, a forgotten whetstone on it",
+				"secret": {
+					"dc": 13,
+					"description": "a pouch nailed under the top",
+					"items": [
+						{
+							"id": "gold-coin",
+							"name": "Gold Coin",
+							"type": "miscellanea",
+							"quantity": 5,
+							"weight": 0.02
+						}
+					]
+				}
+			},
+			{
+				"id": "bowels-of-the-earth-board",
+				"center": {
+					"x": 470,
+					"y": 788
+				},
+				"width": 80,
+				"height": 14,
+				"cover": 0,
+				"description": "a board covered with notices of work for hire",
+				"actions": [
+					{
+						"id": "read",
+						"label": "Read the notices",
+						"result": "reads: \"Caravan guards wanted, Waterdeep to Baldur's Gate, 2 gp a day.\" \"Swords for a matter in the Field Ward, no questions.\" \"Lost: one company banner. Reward. Ask Ylsa.\""
+					}
+				]
+			},
+			{
+				"id": "bowels-of-the-earth-rack",
+				"center": {
+					"x": 760,
+					"y": 785
+				},
+				"width": 120,
+				"height": 18,
+				"cover": 1,
+				"description": "a weapon rack, where blades are left on the way in",
+				"openable": true,
+				"contents": [
+					{
+						"id": "spear",
+						"name": "Spear",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 3,
+						"damage": {
+							"count": 1,
+							"sides": 6
+						},
+						"strike": "poke"
+					},
+					{
+						"id": "handaxe",
+						"name": "Handaxe",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 2,
+						"damage": {
+							"count": 1,
+							"sides": 6
+						},
+						"strike": "slash"
+					}
+				]
+			},
+			{
+				"id": "bowels-of-the-earth-table-contracts",
+				"center": {
+					"x": 995,
+					"y": 390
+				},
+				"width": 120,
+				"height": 60,
+				"cover": 1,
+				"description": "a table spread with contracts, a pot of ink and a seal"
+			},
+			{
+				"id": "bowels-of-the-earth-strongbox",
+				"center": {
+					"x": 1065,
+					"y": 570
+				},
+				"width": 50,
+				"height": 30,
+				"cover": 1,
+				"description": "a company's strongbox, the lock shaped like a wolf's head",
+				"openable": true,
+				"locked": true,
+				"contents": [
+					{
+						"id": "gold-coin",
+						"name": "Gold Coin",
+						"type": "miscellanea",
+						"quantity": 30,
+						"weight": 0.02
+					},
+					{
+						"id": "contract",
+						"name": "Signed Contract",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0
+					}
+				]
+			}
+		],
+		"descriptions": [
+			"the rough stone side of the stair, carved with the marks of a hundred companies",
+			"the rough stone side of the stair, a rope strung along it for a handrail",
+			"a low vault of old brick, black with lamp smoke",
+			"a low vault of old brick, banners of mercenary companies nailed to it",
+			"a wall of bare bedrock, sweating",
+			"a wall of bedrock with a row of shields hung on pegs",
+			"a brick wall",
+			"a brick wall scored by thrown knives",
+			"the jamb of an iron-strapped door",
+			"a brick wall hung with a map of the Sword Coast"
+		],
+		"walls": [
+			[0, 500, 100, 500, 300],
+			[1, 600, 100, 600, 300],
+			[2, 100, 300, 500, 300],
+			[3, 600, 300, 850, 300],
+			[4, 100, 300, 100, 800],
+			[5, 100, 800, 850, 800],
+			[6, 850, 300, 850, 420],
+			[7, 850, 490, 850, 800],
+			[8, 850, 420, 890, 420],
+			[8, 850, 490, 890, 490],
+			[9, 890, 300, 1100, 300],
+			[6, 1100, 300, 1100, 600],
+			[6, 890, 600, 1100, 600],
+			[6, 890, 300, 890, 420],
+			[6, 890, 490, 890, 600]
+		]
+	},
+	"npcs": [
+		{
+			"id": "bowels-of-the-earth-barkeep",
+			"name": "Grusk",
+			"description": "a scarred half-orc with one ear, polishing a tankard that will never be clean",
+			"type": "PNG",
+			"size": "medium",
+			"gender": "male",
+			"race": "half-orc",
+			"position": {
+				"x": 125,
+				"y": 550
+			},
+			"level": 2,
+			"abilities": {
+				"str": 15,
+				"dex": 10,
+				"con": 14,
+				"int": 9,
+				"wis": 11,
+				"cha": 8
+			},
+			"hp": {
+				"current": 14,
+				"max": 14
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "club",
+						"name": "Club",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 2,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "smash"
+					}
+				},
+				"carried": [
+					{
+						"id": "ale",
+						"name": "Mug of Dark Ale",
+						"type": "miscellanea",
+						"quantity": 10,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "rations",
+						"name": "Rations",
+						"type": "miscellanea",
+						"quantity": 6,
+						"weight": 2,
+						"forSale": true,
+						"price": 2
+					},
+					{
+						"id": "whetstone",
+						"name": "Whetstone",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "healing-potion",
+						"name": "Potion of Healing",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 30
+					},
+					{
+						"id": "leather-armor",
+						"name": "Leather Armor",
+						"type": "armor",
+						"quantity": 1,
+						"weight": 10,
+						"armor": "leather",
+						"forSale": true,
+						"price": 10
+					}
+				]
+			},
+			"gold": 45,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "place",
+					"question": "What is this place?",
+					"answer": "Where swords come to be hired. You want a job, read the board. You want a fight, take it up the stairs. Down here we drink."
+				},
+				{
+					"id": "rules",
+					"question": "Any rules?",
+					"answer": "Blades on the rack if you mean to stay long. No company fights another under my vault. Break a chair, buy a chair."
+				},
+				{
+					"id": "directions",
+					"question": "What else is nearby?",
+					"answer": "The Plinth, the big temple, right up the street: the priests there patch up anyone who pays. The Unicorn's Horn next door, if you have just been paid. Nobody from down here goes in there twice."
+				}
+			]
+		},
+		{
+			"id": "bowels-of-the-earth-captain",
+			"name": "Captain Ylsa Varn",
+			"description": "a grey-haired woman in a brigandine, a wolf-head brooch at her throat, reading a contract with a frown",
+			"type": "PNG",
+			"size": "medium",
+			"gender": "female",
+			"position": {
+				"x": 995,
+				"y": 470
+			},
+			"level": 3,
+			"abilities": {
+				"str": 14,
+				"dex": 12,
+				"con": 13,
+				"int": 12,
+				"wis": 13,
+				"cha": 13
+			},
+			"hp": {
+				"current": 20,
+				"max": 20
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "longsword",
+						"name": "Longsword",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 3,
+						"damage": {
+							"count": 1,
+							"sides": 8
+						},
+						"strike": "slash"
+					},
+					"leftHand": {
+						"id": "shield",
+						"name": "Shield",
+						"type": "shield",
+						"quantity": 1,
+						"weight": 6,
+						"armorClassBonus": 2
+					},
+					"body": {
+						"id": "chain-mail",
+						"name": "Chain Mail",
+						"type": "armor",
+						"quantity": 1,
+						"weight": 40,
+						"armor": "chainMail"
+					}
+				},
+				"carried": [
+					{
+						"id": "strongbox-key",
+						"name": "Wolf's Head Key",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.1,
+						"unlocks": [
+							"bowels-of-the-earth-strongbox"
+						]
+					}
+				]
+			},
+			"gold": 30,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "company",
+					"question": "Who are you with?",
+					"answer": "The Grey Wolves. Thirty swords, caravan work mostly. We could use three more who know which end of a blade to hold."
+				},
+				{
+					"id": "job",
+					"question": "Do you have work for us?",
+					"answer": "A caravan leaves the North Gate in ten days. Guard it to Daggerford and back, two gold a day each and found. Come back when you are ready to sign."
+				},
+				{
+					"id": "banner",
+					"question": "The board says you lost a banner.",
+					"friendlyOnly": true,
+					"answer": "Stolen, off our wagon in the Field Ward. No Watch out there to ask. A gang that calls itself the Gutter Knives has it, I am told, and wants it bought back. I would rather it were taken back."
+				}
+			]
+		},
+		{
+			"id": "bowels-of-the-earth-sellsword",
+			"name": "Brakka",
+			"description": "a huge, cheerful woman with forearms like hams, a greataxe leaning against her chair",
+			"type": "PNG",
+			"size": "medium",
+			"gender": "female",
+			"position": {
+				"x": 580,
+				"y": 530
+			},
+			"level": 2,
+			"abilities": {
+				"str": 16,
+				"dex": 10,
+				"con": 14,
+				"int": 8,
+				"wis": 10,
+				"cha": 11
+			},
+			"hp": {
+				"current": 16,
+				"max": 16
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "greataxe",
+						"name": "Greataxe",
+						"type": "twoHandedWeapon",
+						"quantity": 1,
+						"weight": 7,
+						"damage": {
+							"count": 1,
+							"sides": 12
+						},
+						"strike": "slash"
+					},
+					"leftHand": {
+						"id": "greataxe",
+						"name": "Greataxe",
+						"type": "twoHandedWeapon",
+						"quantity": 1,
+						"weight": 7,
+						"damage": {
+							"count": 1,
+							"sides": 12
+						},
+						"strike": "slash"
+					},
+					"body": {
+						"id": "leather-armor",
+						"name": "Leather Armor",
+						"type": "armor",
+						"quantity": 1,
+						"weight": 10,
+						"armor": "leather"
+					}
+				},
+				"carried": []
+			},
+			"gold": 6,
+			"mood": "friendly",
+			"topics": [
+				{
+					"id": "wrestle",
+					"question": "You are the arm-wrestling champion?",
+					"answer": "Forty-one and none lost. Sit down and make it forty-two. Loser buys."
+				},
+				{
+					"id": "rumour",
+					"question": "Heard any rumours?",
+					"answer": "The butchers of the Field Ward are hiring guards for their slaughterhouse. Guards! For cows! Something has been getting in at night, they say, and it is not taking the meat."
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 527,
+			"y": 150
+		},
+		{
+			"x": 573,
+			"y": 150
+		},
+		{
+			"x": 527,
+			"y": 205
+		},
+		{
+			"x": 573,
+			"y": 205
+		}
+	]
+}

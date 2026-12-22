@@ -1,0 +1,521 @@
+{
+	"id": "trollskull-tavern",
+	"description": "A haunted tavern on Trollskull Alley, abandoned and being reclaimed.",
+	"name": "Trollskull Tavern",
+	"map": {
+		"width": 1200,
+		"height": 700,
+		"doors": [
+			{
+				"id": "trollskull-tavern-exit",
+				"from": {
+					"x": 360,
+					"y": 600
+				},
+				"to": {
+					"x": 440,
+					"y": 600
+				},
+				"description": "the front door, new hinges on old oak, out to Trollskull Alley",
+				"state": "closed",
+				"leadsTo": "waterdeep-c4"
+			},
+			{
+				"id": "trollskull-tavern-storeroom-door",
+				"from": {
+					"x": 740,
+					"y": 450
+				},
+				"to": {
+					"x": 740,
+					"y": 530
+				},
+				"description": "the storeroom door, warped and stuck half open",
+				"state": "open"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/trollskull-tavern.svg",
+				"area": {
+					"x": 100,
+					"y": 100,
+					"width": 1000,
+					"height": 500
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "trollskull-tavern-bar",
+				"center": {
+					"x": 400,
+					"y": 190
+				},
+				"width": 300,
+				"height": 44,
+				"cover": 2,
+				"description": "the long bar, sanded down to fresh wood at one end and still black with grime at the other"
+			},
+			{
+				"id": "trollskull-tavern-hearth",
+				"center": {
+					"x": 120,
+					"y": 330
+				},
+				"width": 40,
+				"height": 110,
+				"cover": 2,
+				"description": "a great fireplace, cold, a troll skull carved into the mantel above it",
+				"actions": [
+					{
+						"id": "warm",
+						"label": "Light a fire",
+						"result": "coaxes a small fire to life: for a moment the flames lean towards the room, as if someone had sighed"
+					}
+				],
+				"secret": {
+					"dc": 14,
+					"description": "a loose stone at the back of the fireplace, and behind it a small tin box",
+					"items": [
+						{
+							"id": "gold-coin",
+							"name": "Gold Coin",
+							"type": "miscellanea",
+							"quantity": 25,
+							"weight": 0.02
+						},
+						{
+							"id": "faded-letter",
+							"name": "Faded Love Letter",
+							"type": "miscellanea",
+							"quantity": 1,
+							"weight": 0.1
+						}
+					]
+				}
+			},
+			{
+				"id": "trollskull-tavern-stairs",
+				"center": {
+					"x": 160,
+					"y": 540
+				},
+				"width": 90,
+				"height": 60,
+				"cover": 1,
+				"description": "a staircase to the rooms upstairs, its steps rotten and roped off"
+			},
+			{
+				"id": "trollskull-tavern-table-1",
+				"center": {
+					"x": 260,
+					"y": 320
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table, freshly oiled, the chairs stacked on it"
+			},
+			{
+				"id": "trollskull-tavern-table-2",
+				"center": {
+					"x": 470,
+					"y": 320
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table; someone has set out four cups on it, neatly, though nobody is drinking"
+			},
+			{
+				"id": "trollskull-tavern-table-3",
+				"center": {
+					"x": 260,
+					"y": 440
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table with a deep burn mark in the middle"
+			},
+			{
+				"id": "trollskull-tavern-table-4",
+				"center": {
+					"x": 560,
+					"y": 450
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a table that was overturned and has been set upright again, one leg splinted"
+			},
+			{
+				"id": "trollskull-tavern-stove",
+				"center": {
+					"x": 1060,
+					"y": 170
+				},
+				"width": 60,
+				"height": 100,
+				"cover": 3,
+				"description": "a big iron stove, cold, a family of mice living in the oven"
+			},
+			{
+				"id": "trollskull-tavern-worktable",
+				"center": {
+					"x": 900,
+					"y": 230
+				},
+				"width": 140,
+				"height": 60,
+				"cover": 1,
+				"description": "a scarred worktable with a cleaver still stuck in it"
+			},
+			{
+				"id": "trollskull-tavern-pantry",
+				"center": {
+					"x": 900,
+					"y": 120
+				},
+				"width": 120,
+				"height": 30,
+				"cover": 3,
+				"description": "a pantry cupboard, its doors hanging open",
+				"openable": true,
+				"contents": [
+					{
+						"id": "rations",
+						"name": "Rations",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 2
+					},
+					{
+						"id": "candle",
+						"name": "Candle",
+						"type": "miscellanea",
+						"quantity": 6,
+						"weight": 0.2
+					}
+				]
+			},
+			{
+				"id": "trollskull-tavern-water-barrel",
+				"center": {
+					"x": 790,
+					"y": 300
+				},
+				"radius": 18,
+				"cover": 2,
+				"description": "a water barrel, freshly filled"
+			},
+			{
+				"id": "trollskull-tavern-keg-1",
+				"center": {
+					"x": 1070,
+					"y": 415
+				},
+				"radius": 20,
+				"cover": 2,
+				"description": "an ale keg, empty and dry as dust"
+			},
+			{
+				"id": "trollskull-tavern-keg-2",
+				"center": {
+					"x": 1015,
+					"y": 415
+				},
+				"radius": 20,
+				"cover": 2,
+				"description": "an ale keg, empty"
+			},
+			{
+				"id": "trollskull-tavern-keg-3",
+				"center": {
+					"x": 960,
+					"y": 415
+				},
+				"radius": 20,
+				"cover": 2,
+				"description": "an ale keg that sloshes: someone tapped it not long ago"
+			},
+			{
+				"id": "trollskull-tavern-crates",
+				"center": {
+					"x": 1050,
+					"y": 560
+				},
+				"width": 60,
+				"height": 50,
+				"cover": 2,
+				"description": "crates of broken crockery waiting to be thrown out"
+			},
+			{
+				"id": "trollskull-tavern-junk",
+				"center": {
+					"x": 960,
+					"y": 520
+				},
+				"radius": 25,
+				"cover": 2,
+				"description": "a heap of broken chairs and table legs"
+			},
+			{
+				"id": "trollskull-tavern-chest",
+				"center": {
+					"x": 850,
+					"y": 560
+				},
+				"width": 60,
+				"height": 36,
+				"cover": 1,
+				"description": "an old sea chest with a rusted clasp",
+				"openable": true,
+				"contents": [
+					{
+						"id": "gold-coin",
+						"name": "Gold Coin",
+						"type": "miscellanea",
+						"quantity": 8,
+						"weight": 0.02
+					},
+					{
+						"id": "tavern-ledger",
+						"name": "Old Tavern Ledger",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 2
+					},
+					{
+						"id": "tin-whistle",
+						"name": "Tin Whistle",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.2
+					}
+				]
+			}
+		],
+		"descriptions": [
+			"a panelled wall, the paint peeling, a pale square where a painting once hung",
+			"a wall of dark timber, freshly patched with new boards",
+			"the front of the tavern, its windows newly glazed and still smeared with putty",
+			"a panelled wall, cobwebs thick in the corners",
+			"the frame of a doorway, its door long gone",
+			"a short passage, the plaster cracked",
+			"a kitchen wall hung with dented copper pans",
+			"a sooty wall behind the stove",
+			"a whitewashed wall, scrubbed clean in patches",
+			"a whitewashed wall",
+			"a stone wall, damp to the touch",
+			"a stone wall with a barred slit of a window",
+			"a stone wall, a cold draught seeping through it from nowhere",
+			"a stone wall"
+		],
+		"walls": [
+			[0, 100, 100, 700, 100],
+			[1, 100, 100, 100, 600],
+			[2, 100, 600, 360, 600],
+			[2, 440, 600, 700, 600],
+			[3, 700, 100, 700, 170],
+			[3, 700, 250, 700, 450],
+			[3, 700, 530, 700, 600],
+			[4, 700, 170, 740, 170],
+			[4, 700, 250, 740, 250],
+			[5, 700, 450, 740, 450],
+			[5, 700, 530, 740, 530],
+			[6, 740, 100, 1100, 100],
+			[7, 1100, 100, 1100, 340],
+			[8, 740, 340, 1100, 340],
+			[9, 740, 100, 740, 170],
+			[9, 740, 250, 740, 340],
+			[10, 740, 380, 1100, 380],
+			[11, 1100, 380, 1100, 600],
+			[12, 740, 600, 1100, 600],
+			[13, 740, 380, 740, 450],
+			[13, 740, 530, 740, 600]
+		]
+	},
+	"npcs": [
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "ale",
+						"name": "Mug of Ale",
+						"type": "miscellanea",
+						"quantity": 8,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "rations",
+						"name": "Rations",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 2,
+						"forSale": true,
+						"price": 2
+					},
+					{
+						"id": "candle",
+						"name": "Candle",
+						"type": "miscellanea",
+						"quantity": 10,
+						"weight": 0.2,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "torch",
+						"name": "Torch",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					}
+				]
+			},
+			"gold": 30,
+			"mood": "friendly",
+			"id": "trollskull-tavern-caretaker",
+			"token": "/tokens/innkeeper.svg",
+			"name": "Tobin Grell",
+			"description": "a lanky man with sawdust in his hair and a broom he never quite puts down",
+			"race": "human",
+			"gender": "male",
+			"position": {
+				"x": 400,
+				"y": 134
+			},
+			"topics": [
+				{
+					"id": "place",
+					"question": "Is this place open?",
+					"answer": "Half open. Trollskull Tavern sat shut for years, ever since the last owner vanished. The new owners have me and Morla putting it to rights. I can pour you an ale from the one keg that is still good."
+				},
+				{
+					"id": "haunted",
+					"question": "They say it is haunted.",
+					"answer": "Nobody has been hurt, if that is what you are asking. But I stack the chairs at night and find them set out in the morning, cups and all, as if for guests. And the hearth sighs when you light it."
+				},
+				{
+					"id": "ghost",
+					"question": "Who haunts it?",
+					"friendlyOnly": true,
+					"answer": "A woman, I think. I have heard humming in the storeroom, an old love song. There is a cold draught down there by the south wall that no mason can find. Whoever she is, she likes the place tidy."
+				},
+				{
+					"id": "alley",
+					"question": "What else is on Trollskull Alley?",
+					"answer": "A woodworker, an herbalist, and Steam and Steel round the corner, the smiths. The Misty Beard is a short walk away if you want a drink that is not out of my one keg."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 13,
+				"dex": 10,
+				"con": 12,
+				"int": 10,
+				"wis": 10,
+				"cha": 9
+			},
+			"hp": {
+				"current": 6,
+				"max": 6
+			},
+			"baseMovement": 7,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "hammer",
+						"name": "Carpenter's Hammer",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 2,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "smash"
+					}
+				},
+				"carried": [
+					{
+						"id": "nails",
+						"name": "Bag of Nails",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 2
+					}
+				]
+			},
+			"gold": 12,
+			"mood": "neutral",
+			"id": "trollskull-tavern-carpenter",
+			"name": "Morla Brisk",
+			"description": "a stout dwarf woman with a carpenter's apron full of nails and a pencil behind each ear",
+			"race": "dwarf",
+			"gender": "female",
+			"position": {
+				"x": 600,
+				"y": 250
+			},
+			"topics": [
+				{
+					"id": "repairs",
+					"question": "How are the repairs going?",
+					"answer": "The floor is sound, the bar is half sanded and the stairs are rotten through. Do not go up them. I will have new treads in by the end of the tenday, if my nails stop going missing."
+				},
+				{
+					"id": "nails",
+					"question": "Your nails go missing?",
+					"answer": "Every night. And every morning they are back in their bag, sorted by size. I have worked in a lot of old houses. This one has manners, at least."
+				},
+				{
+					"id": "smiths",
+					"question": "Where do you get your nails?",
+					"answer": "Steam and Steel. Embric makes them and Avi steams the iron soft. Best smiths in the North Ward, and honest."
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 330,
+			"y": 555
+		},
+		{
+			"x": 380,
+			"y": 555
+		},
+		{
+			"x": 430,
+			"y": 555
+		},
+		{
+			"x": 480,
+			"y": 555
+		}
+	]
+}

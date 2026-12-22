@@ -1,0 +1,499 @@
+{
+	"id": "hospice-of-st-laupsenn",
+	"description": "A hospice of Ilmater, god of endurance, where the sick and hurt are tended.",
+	"name": "The Hospice of St. Laupsenn",
+	"map": {
+		"width": 900,
+		"height": 850,
+		"doors": [
+			{
+				"id": "hospice-of-st-laupsenn-exit",
+				"from": {
+					"x": 260,
+					"y": 750
+				},
+				"to": {
+					"x": 340,
+					"y": 750
+				},
+				"description": "the hospice door, painted red, a pull-bell beside it for the night",
+				"state": "closed",
+				"leadsTo": "waterdeep-c7"
+			},
+			{
+				"id": "hospice-of-st-laupsenn-apothecary-door",
+				"from": {
+					"x": 540,
+					"y": 580
+				},
+				"to": {
+					"x": 540,
+					"y": 660
+				},
+				"description": "the apothecary door, propped open for the air",
+				"state": "open"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/hospice-of-st-laupsenn.svg",
+				"area": {
+					"x": 100,
+					"y": 100,
+					"width": 700,
+					"height": 650
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "hospice-of-st-laupsenn-cot-1",
+				"center": {
+					"x": 180,
+					"y": 135
+				},
+				"width": 70,
+				"height": 36,
+				"cover": 1,
+				"description": "a cot with clean linen, empty"
+			},
+			{
+				"id": "hospice-of-st-laupsenn-cot-2",
+				"center": {
+					"x": 300,
+					"y": 135
+				},
+				"width": 70,
+				"height": 36,
+				"cover": 1,
+				"description": "a cot where a carter with a splinted leg is mending"
+			},
+			{
+				"id": "hospice-of-st-laupsenn-cot-3",
+				"center": {
+					"x": 420,
+					"y": 135
+				},
+				"width": 70,
+				"height": 36,
+				"cover": 1,
+				"description": "a cot where an old woman sleeps, breathing easy"
+			},
+			{
+				"id": "hospice-of-st-laupsenn-cot-4",
+				"center": {
+					"x": 540,
+					"y": 135
+				},
+				"width": 70,
+				"height": 36,
+				"cover": 1,
+				"description": "a cot with clean linen, empty"
+			},
+			{
+				"id": "hospice-of-st-laupsenn-cot-5",
+				"center": {
+					"x": 660,
+					"y": 135
+				},
+				"width": 70,
+				"height": 36,
+				"cover": 1,
+				"description": "a cot with a feverish sailor, a damp cloth on his brow"
+			},
+			{
+				"id": "hospice-of-st-laupsenn-cot-6",
+				"center": {
+					"x": 160,
+					"y": 415
+				},
+				"width": 70,
+				"height": 36,
+				"cover": 1,
+				"description": "a cot with clean linen, empty"
+			},
+			{
+				"id": "hospice-of-st-laupsenn-cot-7",
+				"center": {
+					"x": 440,
+					"y": 415
+				},
+				"width": 70,
+				"height": 36,
+				"cover": 1,
+				"description": "a cot where a young Watch officer nurses a bandaged arm, asleep"
+			},
+			{
+				"id": "hospice-of-st-laupsenn-cot-8",
+				"center": {
+					"x": 560,
+					"y": 415
+				},
+				"width": 70,
+				"height": 36,
+				"cover": 1,
+				"description": "a cot with clean linen, empty"
+			},
+			{
+				"id": "hospice-of-st-laupsenn-cot-9",
+				"center": {
+					"x": 680,
+					"y": 415
+				},
+				"width": 70,
+				"height": 36,
+				"cover": 1,
+				"description": "a cot stripped bare and freshly scrubbed"
+			},
+			{
+				"id": "hospice-of-st-laupsenn-medicine-table",
+				"center": {
+					"x": 450,
+					"y": 280
+				},
+				"width": 120,
+				"height": 50,
+				"cover": 1,
+				"description": "a table of basins, bandages and bottles of tincture"
+			},
+			{
+				"id": "hospice-of-st-laupsenn-shrine",
+				"center": {
+					"x": 125,
+					"y": 620
+				},
+				"width": 40,
+				"height": 80,
+				"cover": 2,
+				"description": "a shrine of Ilmater: a pair of hands bound at the wrist in red cord, carved in wood worn smooth by touching",
+				"actions": [
+					{
+						"id": "pray",
+						"label": "Pray to Ilmater",
+						"result": "kneels and prays; the aches of the road ease a little"
+					}
+				]
+			},
+			{
+				"id": "hospice-of-st-laupsenn-bench",
+				"center": {
+					"x": 430,
+					"y": 515
+				},
+				"width": 100,
+				"height": 24,
+				"cover": 1,
+				"description": "a long bench for those who wait"
+			},
+			{
+				"id": "hospice-of-st-laupsenn-donation-box",
+				"center": {
+					"x": 450,
+					"y": 700
+				},
+				"width": 30,
+				"height": 24,
+				"cover": 2,
+				"description": "a donation box: FOR THOSE WHO CANNOT PAY",
+				"openable": true,
+				"contents": [
+					{
+						"id": "gold-coin",
+						"name": "Gold Coin",
+						"type": "miscellanea",
+						"quantity": 6,
+						"weight": 0.02
+					}
+				]
+			},
+			{
+				"id": "hospice-of-st-laupsenn-shelves",
+				"center": {
+					"x": 780,
+					"y": 620
+				},
+				"width": 30,
+				"height": 200,
+				"cover": 3,
+				"description": "shelves of jars: willow bark, comfrey, poppy, honey",
+				"openable": true,
+				"contents": [
+					{
+						"id": "bandages",
+						"name": "Roll of Bandages",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 0.5
+					},
+					{
+						"id": "herbs",
+						"name": "Pouch of Healing Herbs",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 0.2
+					}
+				]
+			},
+			{
+				"id": "hospice-of-st-laupsenn-worktable",
+				"center": {
+					"x": 650,
+					"y": 560
+				},
+				"width": 120,
+				"height": 40,
+				"cover": 1,
+				"description": "a worktable with a mortar and pestle and a half-ground paste"
+			},
+			{
+				"id": "hospice-of-st-laupsenn-still",
+				"center": {
+					"x": 620,
+					"y": 700
+				},
+				"radius": 22,
+				"cover": 2,
+				"description": "a copper still, slowly dripping a clear spirit for cleaning wounds"
+			}
+		],
+		"descriptions": [
+			"a whitewashed wall under a row of high windows, open to the air",
+			"a whitewashed wall, a pair of bound hands painted on it in red",
+			"a whitewashed wall",
+			"a whitewashed wall hung with bundles of drying herbs",
+			"a wide archway, so cots can be carried through",
+			"a plain stone wall",
+			"a stone wall around the shrine of Ilmater",
+			"the front of the hospice, a sign of two hands bound with red cord above the door",
+			"a short passage smelling of camphor",
+			"a tiled wall",
+			"a tiled wall behind shelves of jars"
+		],
+		"walls": [
+			[0, 100, 100, 800, 100],
+			[1, 100, 100, 100, 450],
+			[2, 100, 450, 260, 450],
+			[2, 340, 450, 800, 450],
+			[3, 800, 100, 800, 450],
+			[4, 260, 450, 260, 490],
+			[4, 340, 450, 340, 490],
+			[5, 100, 490, 260, 490],
+			[5, 340, 490, 500, 490],
+			[6, 100, 490, 100, 750],
+			[7, 100, 750, 260, 750],
+			[7, 340, 750, 500, 750],
+			[5, 500, 490, 500, 580],
+			[5, 500, 660, 500, 750],
+			[8, 500, 580, 540, 580],
+			[8, 500, 660, 540, 660],
+			[9, 540, 490, 800, 490],
+			[10, 800, 490, 800, 750],
+			[9, 540, 750, 800, 750],
+			[9, 540, 490, 540, 580],
+			[9, 540, 660, 540, 750]
+		]
+	},
+	"npcs": [
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 2,
+			"abilities": {
+				"str": 10,
+				"dex": 10,
+				"con": 12,
+				"int": 11,
+				"wis": 15,
+				"cha": 12
+			},
+			"hp": {
+				"current": 9,
+				"max": 9
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "healing-potion",
+						"name": "Potion of Healing",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 25
+					},
+					{
+						"id": "bandages",
+						"name": "Roll of Bandages",
+						"type": "miscellanea",
+						"quantity": 6,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "herbs",
+						"name": "Pouch of Healing Herbs",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 0.2,
+						"forSale": true,
+						"price": 3
+					},
+					{
+						"id": "willow-tea",
+						"name": "Willow-Bark Tea",
+						"type": "miscellanea",
+						"quantity": 5,
+						"weight": 0.2,
+						"forSale": true,
+						"price": 1
+					}
+				]
+			},
+			"gold": 15,
+			"mood": "friendly",
+			"id": "hospice-of-st-laupsenn-sister",
+			"name": "Sister Maribel Oakes",
+			"description": "a tired, kind-eyed priestess of Ilmater in a grey habit, a red cord bound around each wrist",
+			"race": "human",
+			"class": "priest",
+			"gender": "female",
+			"position": {
+				"x": 450,
+				"y": 350
+			},
+			"topics": [
+				{
+					"id": "hospice",
+					"question": "What is this place?",
+					"answer": "A hospice of Ilmater, the Crying God, who suffers so that others need not. Anyone hurt or sick may rest here, rich or poor. Those who can pay, pay; those who cannot, are tended the same."
+				},
+				{
+					"id": "laupsenn",
+					"question": "Who was St. Laupsenn?",
+					"answer": "A priest of Ilmater who nursed the city through a plague, long ago, and took the sickness of the last child into himself. He did not survive it. We keep his door open."
+				},
+				{
+					"id": "help",
+					"question": "Can you help us?",
+					"answer": "If you are hurt, lie down and I will tend you. I have potions and bandages for the road, at what they cost us. And if you have coin to spare, the box by the door feeds the ones who do not."
+				},
+				{
+					"id": "rumour",
+					"question": "Seen anything strange lately?",
+					"answer": "Burns that are not from fire, from the Dock Ward. And a servant from one of the great villas, sent home from service, who would not say what frightened her. Only that the cellar was too warm."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 9,
+				"dex": 11,
+				"con": 10,
+				"int": 14,
+				"wis": 13,
+				"cha": 9
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"gold": 4,
+			"mood": "neutral",
+			"id": "hospice-of-st-laupsenn-brother",
+			"name": "Brother Edric Vann",
+			"description": "a stooped, balding monk grinding herbs, his fingers stained green",
+			"race": "human",
+			"gender": "male",
+			"position": {
+				"x": 650,
+				"y": 640
+			},
+			"topics": [
+				{
+					"id": "remedies",
+					"question": "What are you making?",
+					"answer": "Comfrey paste, for bones. Willow bark, for fevers. Poppy, for the worst nights. And patience, which no apothecary can grind."
+				},
+				{
+					"id": "supplies",
+					"question": "Where do your herbs come from?",
+					"answer": "The gardens of the villas, mostly, given in charity. Lady Ammalia Cassalanter sends a basket every tenday. Strange, though: lately the basket comes with nightshade in it. A mistake, I am sure."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 13,
+				"dex": 9,
+				"con": 12,
+				"int": 9,
+				"wis": 9,
+				"cha": 11
+			},
+			"hp": {
+				"current": 2,
+				"max": 5
+			},
+			"baseMovement": 4,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"gold": 1,
+			"mood": "friendly",
+			"id": "hospice-of-st-laupsenn-patient",
+			"name": "Jory Fenn",
+			"description": "a burly carter on a crutch, his leg splinted from knee to ankle",
+			"race": "human",
+			"gender": "male",
+			"position": {
+				"x": 300,
+				"y": 190
+			},
+			"topics": [
+				{
+					"id": "leg",
+					"question": "What happened to you?",
+					"answer": "Fell off my cart outside the Grinning Lion. In my defence, the cart was moving. In the cart's defence, so was I, and in a different direction."
+				},
+				{
+					"id": "gossip",
+					"question": "Heard anything, lying here?",
+					"answer": "Everything. The Watch officer over there says somebody has been buying up the debts of half the North Ward. The sailor says there is a ghost in Trollskull Alley that does the washing up. Fevers, both of them, probably."
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 240,
+			"y": 705
+		},
+		{
+			"x": 285,
+			"y": 705
+		},
+		{
+			"x": 330,
+			"y": 705
+		},
+		{
+			"x": 375,
+			"y": 705
+		}
+	]
+}

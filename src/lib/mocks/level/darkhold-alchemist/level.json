@@ -1,0 +1,84 @@
+{
+	"id": "darkhold-alchemist",
+	"name": "The alchemist's tower",
+	"start": "darkhold-tower-garden",
+	"main": {
+		"npcs": [
+			{
+				"id": "orc-guard",
+				"token": "/tokens/orc.svg",
+				"name": "Orc Guard",
+				"description": "a scarred orc in hide armour, a spiked club over his shoulder and a tusk broken short",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 1000,
+					"y": 1075
+				},
+				"level": 2,
+				"gender": "male",
+				"abilities": {
+					"str": 16,
+					"dex": 10,
+					"con": 14,
+					"int": 7,
+					"wis": 10,
+					"cha": 7
+				},
+				"hp": {
+					"current": 15,
+					"max": 15
+				},
+				"baseMovement": 9,
+				"inventory": {
+					"equipped": {
+						"rightHand": {
+							"id": "spiked-club",
+							"name": "Spiked Club",
+							"type": "weapon",
+							"quantity": 1,
+							"weight": 4,
+							"damage": {
+								"count": 1,
+								"sides": 8
+							},
+							"strike": "smash"
+						},
+						"body": {
+							"id": "hide-armor",
+							"name": "Hide Armor",
+							"type": "armor",
+							"quantity": 1,
+							"weight": 12,
+							"armor": "hide"
+						}
+					},
+					"carried": []
+				},
+				"gold": 6,
+				"mood": "hostile",
+				"attitude": "defensive",
+				"topics": [
+					{
+						"id": "master",
+						"question": "Who lives in the tower?",
+						"answer": "Master. Master sleeps. Nobody goes in. Nobody."
+					},
+					{
+						"id": "pay",
+						"question": "How much does he pay you?",
+						"answer": "Not enough. Never enough. But he makes the fire, and the fire is warm."
+					}
+				],
+				"tile": "darkhold-tower-garden"
+			}
+		]
+	},
+	"places": [
+		{
+			"id": "darkhold-tower",
+			"name": "The alchemist's tower",
+			"description": "The tower of a rival alchemist: his laboratory on the ground floor, his study above."
+		}
+	]
+}

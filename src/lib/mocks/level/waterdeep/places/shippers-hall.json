@@ -1,0 +1,537 @@
+{
+	"id": "shippers-hall",
+	"description": "The hall of the shippers' guild.",
+	"name": "Shippers' Hall",
+	"map": {
+		"width": 1300,
+		"height": 1000,
+		"doors": [
+			{
+				"id": "shippers-hall-exit",
+				"from": {
+					"x": 400,
+					"y": 900
+				},
+				"to": {
+					"x": 480,
+					"y": 900
+				},
+				"description": "the bronze-bound doors of Shippers' Hall, a ship and a pair of scales above them",
+				"state": "closed",
+				"leadsTo": "waterdeep-c11"
+			},
+			{
+				"id": "shippers-hall-counting-door",
+				"from": {
+					"x": 800,
+					"y": 250
+				},
+				"to": {
+					"x": 800,
+					"y": 320
+				},
+				"description": "a door with a grille in it, COUNTING ROOM on a brass plate",
+				"state": "open"
+			},
+			{
+				"id": "shippers-hall-store-door",
+				"from": {
+					"x": 800,
+					"y": 650
+				},
+				"to": {
+					"x": 800,
+					"y": 720
+				},
+				"description": "a heavy door with three bolts, all drawn back",
+				"state": "open"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/shippers-hall.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 1300,
+					"height": 1000
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "shippers-hall-counter",
+				"center": {
+					"x": 450,
+					"y": 250
+				},
+				"width": 300,
+				"height": 40,
+				"cover": 2,
+				"description": "a long counter of polished walnut with a brass rail, stacks of manifests on it"
+			},
+			{
+				"id": "shippers-hall-posting-board",
+				"center": {
+					"x": 125,
+					"y": 500
+				},
+				"width": 20,
+				"height": 160,
+				"cover": 1,
+				"description": "a board of ships due in and out, chalked up and rubbed out every day",
+				"actions": [
+					{
+						"id": "read",
+						"label": "Read the board",
+						"result": "reads: \"SEA WOLF, from Luskan, wool. DANCING DOLPHIN, from Calimport, spice, IN BOND. NIGHT HERON, no port given, EMPTY.\" Someone has underlined EMPTY twice"
+					}
+				]
+			},
+			{
+				"id": "shippers-hall-bench-1",
+				"center": {
+					"x": 300,
+					"y": 650
+				},
+				"width": 160,
+				"height": 30,
+				"cover": 1,
+				"description": "a bench for captains waiting on their papers"
+			},
+			{
+				"id": "shippers-hall-bench-2",
+				"center": {
+					"x": 600,
+					"y": 650
+				},
+				"width": 160,
+				"height": 30,
+				"cover": 1,
+				"description": "a bench, a forgotten tricorn hat on it"
+			},
+			{
+				"id": "shippers-hall-desk",
+				"center": {
+					"x": 1020,
+					"y": 250
+				},
+				"width": 120,
+				"height": 60,
+				"cover": 2,
+				"description": "a broad desk heaped with ledgers and an abacus",
+				"secret": {
+					"dc": 14,
+					"description": "a second ledger in a drawer with a false back: cargoes in and out of the bonded store, none of them on the board",
+					"items": [
+						{
+							"id": "secret-ledger",
+							"name": "Secret Ledger",
+							"type": "miscellanea",
+							"quantity": 1,
+							"weight": 1
+						}
+					]
+				}
+			},
+			{
+				"id": "shippers-hall-strongbox",
+				"center": {
+					"x": 1170,
+					"y": 130
+				},
+				"width": 36,
+				"height": 28,
+				"cover": 2,
+				"description": "an iron strongbox with the seal of the guild",
+				"openable": true,
+				"locked": true,
+				"contents": [
+					{
+						"id": "gold-coin",
+						"name": "Gold Coin",
+						"type": "miscellanea",
+						"quantity": 55,
+						"weight": 0.02
+					},
+					{
+						"id": "harbour-pass",
+						"name": "Harbour Pass",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 0
+					}
+				]
+			},
+			{
+				"id": "shippers-hall-scales",
+				"center": {
+					"x": 880,
+					"y": 420
+				},
+				"radius": 18,
+				"cover": 1,
+				"description": "a pair of brass scales on a stand, for weighing coin and cargo"
+			},
+			{
+				"id": "shippers-hall-crate-1",
+				"center": {
+					"x": 900,
+					"y": 560
+				},
+				"width": 40,
+				"height": 40,
+				"cover": 2,
+				"description": "a crate stamped WOOL, LUSKAN"
+			},
+			{
+				"id": "shippers-hall-crate-2",
+				"center": {
+					"x": 960,
+					"y": 560
+				},
+				"width": 40,
+				"height": 40,
+				"cover": 2,
+				"description": "a crate stamped WOOL, LUSKAN"
+			},
+			{
+				"id": "shippers-hall-crate-3",
+				"center": {
+					"x": 1140,
+					"y": 560
+				},
+				"width": 40,
+				"height": 40,
+				"cover": 2,
+				"description": "a crate stamped SPICE, CALIMPORT, IN BOND"
+			},
+			{
+				"id": "shippers-hall-crate-4",
+				"center": {
+					"x": 1140,
+					"y": 620
+				},
+				"width": 40,
+				"height": 40,
+				"cover": 2,
+				"description": "a crate stamped SPICE, CALIMPORT, IN BOND, its lid loose",
+				"openable": true,
+				"contents": [
+					{
+						"id": "saffron",
+						"name": "Pouch of Saffron",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 0.1,
+						"price": 15
+					}
+				]
+			},
+			{
+				"id": "shippers-hall-bale",
+				"center": {
+					"x": 1060,
+					"y": 700
+				},
+				"width": 60,
+				"height": 40,
+				"cover": 2,
+				"description": "a bale of sailcloth"
+			},
+			{
+				"id": "shippers-hall-crate-5",
+				"center": {
+					"x": 900,
+					"y": 840
+				},
+				"width": 40,
+				"height": 40,
+				"cover": 2,
+				"description": "a crate of lamp oil, marked FRAGILE"
+			},
+			{
+				"id": "shippers-hall-crate-6",
+				"center": {
+					"x": 960,
+					"y": 840
+				},
+				"width": 40,
+				"height": 40,
+				"cover": 2,
+				"description": "a crate of lamp oil"
+			},
+			{
+				"id": "shippers-hall-barrel",
+				"center": {
+					"x": 1110,
+					"y": 820
+				},
+				"radius": 20,
+				"cover": 2,
+				"description": "a barrel stamped EMPTY, NIGHT HERON, that hums faintly",
+				"openable": true,
+				"contents": [
+					{
+						"id": "glowing-shard",
+						"name": "Humming Crystal Shard",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 0.5,
+						"price": 20
+					}
+				]
+			}
+		],
+		"descriptions": [
+			"a wall of dressed stone, painted with a map of the Sea of Swords and the trade routes in gold",
+			"the side of a doorway through the thick wall",
+			"a panelled wall lined with ledgers",
+			"a bare stone wall stencilled BONDED. NO ENTRY WITHOUT PAPERS"
+		],
+		"walls": [
+			[0, 100, 100, 800, 100],
+			[0, 100, 900, 400, 900],
+			[0, 480, 900, 800, 900],
+			[0, 100, 100, 100, 900],
+			[0, 800, 100, 800, 250],
+			[0, 800, 320, 800, 650],
+			[0, 800, 720, 800, 900],
+			[1, 800, 250, 840, 250],
+			[1, 800, 320, 840, 320],
+			[2, 840, 100, 1200, 100],
+			[2, 840, 460, 1200, 460],
+			[2, 840, 100, 840, 250],
+			[2, 840, 320, 840, 460],
+			[2, 1200, 100, 1200, 460],
+			[1, 800, 650, 840, 650],
+			[1, 800, 720, 840, 720],
+			[3, 840, 500, 1200, 500],
+			[3, 840, 900, 1200, 900],
+			[3, 840, 500, 840, 650],
+			[3, 840, 720, 840, 900],
+			[3, 1200, 500, 1200, 900]
+		]
+	},
+	"npcs": [
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 9,
+				"dex": 11,
+				"con": 10,
+				"int": 13,
+				"wis": 11,
+				"cha": 11
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"gold": 8,
+			"mood": "neutral",
+			"id": "shippers-hall-clerk",
+			"name": "Mirabel Thrune",
+			"gender": "female",
+			"race": "human",
+			"description": "a brisk young clerk with an ink-stained cuff, stamping manifests without looking up",
+			"position": {
+				"x": 450,
+				"y": 180
+			},
+			"topics": [
+				{
+					"id": "hall",
+					"question": "What is this place?",
+					"answer": "Shippers' Hall. Every cargo through the Great Harbor gets its papers here: manifests, bonds, duties. Do you have a cargo? No? Then please step aside."
+				},
+				{
+					"id": "heron",
+					"question": "What is the Night Heron?",
+					"answer": "A ship registered as empty, both ways. Master Coldwater signs her papers himself. Not my business, and not yours."
+				},
+				{
+					"id": "ward",
+					"question": "Where can we eat around here?",
+					"answer": "Muleskull Tavern is next door, if you can stand the sweepers. Down the hill the Blushing Mermaid. If you want quality, you are in the wrong ward."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 9,
+				"dex": 10,
+				"con": 10,
+				"int": 14,
+				"wis": 12,
+				"cha": 14
+			},
+			"hp": {
+				"current": 5,
+				"max": 5
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "shippers-hall-strongbox-key",
+						"name": "Guild Seal Key",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.1,
+						"unlocks": [
+							"shippers-hall-strongbox"
+						]
+					},
+					{
+						"id": "harbour-pass",
+						"name": "Harbour Pass",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 0,
+						"forSale": true,
+						"price": 10
+					},
+					{
+						"id": "map-sword-coast",
+						"name": "Chart of the Sword Coast",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 15
+					}
+				]
+			},
+			"gold": 150,
+			"mood": "neutral",
+			"id": "shippers-hall-factor",
+			"name": "Dorran Coldwater",
+			"gender": "male",
+			"race": "human",
+			"description": "a plump, smiling factor in a velvet doublet, his rings clicking on the beads of an abacus",
+			"position": {
+				"x": 1020,
+				"y": 330
+			},
+			"topics": [
+				{
+					"id": "who",
+					"question": "Who are you?",
+					"answer": "Dorran Coldwater, factor for the guild. I arrange cargoes, passages, papers. For a fee, I arrange almost anything."
+				},
+				{
+					"id": "passage",
+					"question": "Can we buy passage on a ship?",
+					"answer": "A harbour pass gets you on any guild ship and past the harbour watch. Ten gold. Cheap, for a door that opens the whole sea."
+				},
+				{
+					"id": "jarvo",
+					"question": "What happened to the man killed here last month?",
+					"answer": "A sad business. A thief, Jarvo, knifed a captain in the street outside. They hanged him. Justice was done. Shall we talk about cargo?"
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 2,
+			"abilities": {
+				"str": 14,
+				"dex": 11,
+				"con": 13,
+				"int": 9,
+				"wis": 10,
+				"cha": 9
+			},
+			"hp": {
+				"current": 12,
+				"max": 12
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "shortsword",
+						"name": "Shortsword",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 2,
+						"damage": {
+							"count": 1,
+							"sides": 6
+						},
+						"strike": "slash"
+					},
+					"body": {
+						"id": "leather-armor",
+						"name": "Leather Armor",
+						"type": "armor",
+						"quantity": 1,
+						"weight": 10,
+						"armor": "leather"
+					}
+				},
+				"carried": []
+			},
+			"gold": 4,
+			"mood": "neutral",
+			"id": "shippers-hall-guard",
+			"name": "Sergeant Hobb",
+			"gender": "male",
+			"race": "human",
+			"class": "warrior",
+			"description": "a bored guard in a guild tabard and a dented breastplate, leaning on the wall",
+			"position": {
+				"x": 700,
+				"y": 820
+			},
+			"topics": [
+				{
+					"id": "job",
+					"question": "What do you guard?",
+					"answer": "The store. The counting room. Mostly the door. Nobody ever tries anything."
+				},
+				{
+					"id": "nights",
+					"question": "Seen anything at night?",
+					"friendlyOnly": true,
+					"answer": "Master Coldwater sends me home early when the Night Heron is in. Then carts come. I hear them from the Muleskull, where I drink. I say nothing."
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 410,
+			"y": 860
+		},
+		{
+			"x": 470,
+			"y": 860
+		},
+		{
+			"x": 410,
+			"y": 810
+		},
+		{
+			"x": 470,
+			"y": 810
+		},
+		{
+			"x": 530,
+			"y": 860
+		}
+	]
+}

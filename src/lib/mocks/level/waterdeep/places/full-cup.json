@@ -1,0 +1,566 @@
+{
+	"id": "full-cup",
+	"description": "A rowdy haulers' tavern.",
+	"name": "The Full Cup",
+	"map": {
+		"width": 1200,
+		"height": 900,
+		"doors": [
+			{
+				"id": "full-cup-exit",
+				"from": {
+					"x": 300,
+					"y": 800
+				},
+				"to": {
+					"x": 380,
+					"y": 800
+				},
+				"description": "the front door of the Full Cup, kicked and scarred, out to the street",
+				"state": "closed",
+				"leadsTo": "waterdeep-d12"
+			},
+			{
+				"id": "full-cup-kitchen-door",
+				"from": {
+					"x": 840,
+					"y": 200
+				},
+				"to": {
+					"x": 840,
+					"y": 270
+				},
+				"description": "a swinging door to the kitchen, propped open with a stool",
+				"state": "open"
+			},
+			{
+				"id": "full-cup-store-door",
+				"from": {
+					"x": 840,
+					"y": 600
+				},
+				"to": {
+					"x": 840,
+					"y": 670
+				},
+				"description": "a heavy door to the storeroom",
+				"state": "open"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/full-cup.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 1200,
+					"height": 900
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "full-cup-bar",
+				"center": {
+					"x": 450,
+					"y": 180
+				},
+				"width": 300,
+				"height": 40,
+				"cover": 3,
+				"description": "a bar made of an old wagon bed, its top sticky with ale",
+				"actions": [
+					{
+						"id": "drink",
+						"label": "Down a tankard",
+						"result": "downs a tankard of dark, bitter ale to cheers from the next table"
+					}
+				]
+			},
+			{
+				"id": "full-cup-keg-1",
+				"center": {
+					"x": 130,
+					"y": 130
+				},
+				"radius": 17,
+				"cover": 2,
+				"description": "a keg of dark ale on a trestle"
+			},
+			{
+				"id": "full-cup-keg-2",
+				"center": {
+					"x": 130,
+					"y": 172
+				},
+				"radius": 17,
+				"cover": 2,
+				"description": "a keg of dark ale on a trestle"
+			},
+			{
+				"id": "full-cup-hearth",
+				"center": {
+					"x": 118,
+					"y": 450
+				},
+				"width": 36,
+				"height": 120,
+				"cover": 2,
+				"description": "a wide hearth, a pot of stew hanging over the fire"
+			},
+			{
+				"id": "full-cup-table-1",
+				"center": {
+					"x": 300,
+					"y": 400
+				},
+				"width": 220,
+				"height": 70,
+				"cover": 2,
+				"description": "a long trestle table between two benches, carved with initials"
+			},
+			{
+				"id": "full-cup-table-2",
+				"center": {
+					"x": 600,
+					"y": 400
+				},
+				"width": 220,
+				"height": 70,
+				"cover": 2,
+				"description": "a long trestle table between two benches, a game of knucklebones on it"
+			},
+			{
+				"id": "full-cup-table-3",
+				"center": {
+					"x": 300,
+					"y": 620
+				},
+				"width": 220,
+				"height": 70,
+				"cover": 2,
+				"description": "a long trestle table between two benches, one leg propped on a brick",
+				"secret": {
+					"dc": 13,
+					"description": "a purse dropped under the bench, a hauler's week of wages",
+					"items": [
+						{
+							"id": "gold-coin",
+							"name": "Gold Coin",
+							"type": "miscellanea",
+							"quantity": 7,
+							"weight": 0.02
+						}
+					]
+				}
+			},
+			{
+				"id": "full-cup-table-4",
+				"center": {
+					"x": 600,
+					"y": 620
+				},
+				"width": 220,
+				"height": 70,
+				"cover": 2,
+				"description": "a long trestle table between two benches, slick with spilled beer"
+			},
+			{
+				"id": "full-cup-wrestling-barrel",
+				"center": {
+					"x": 450,
+					"y": 510
+				},
+				"radius": 18,
+				"cover": 2,
+				"description": "an upended barrel, its top worn smooth by elbows: the arm-wrestling barrel",
+				"actions": [
+					{
+						"id": "wrestle",
+						"label": "Arm-wrestle a hauler",
+						"result": "locks hands with a hauler over the barrel: a long, red-faced struggle, and the room roars"
+					}
+				]
+			},
+			{
+				"id": "full-cup-oven",
+				"center": {
+					"x": 970,
+					"y": 118
+				},
+				"width": 140,
+				"height": 36,
+				"cover": 3,
+				"description": "a brick oven and a fire, a cauldron of beans bubbling"
+			},
+			{
+				"id": "full-cup-worktable",
+				"center": {
+					"x": 970,
+					"y": 300
+				},
+				"width": 140,
+				"height": 60,
+				"cover": 2,
+				"description": "a scarred worktable, onions and a cleaver on it"
+			},
+			{
+				"id": "full-cup-sacks",
+				"center": {
+					"x": 1070,
+					"y": 410
+				},
+				"radius": 17,
+				"cover": 2,
+				"description": "a heap of flour sacks"
+			},
+			{
+				"id": "full-cup-cask-1",
+				"center": {
+					"x": 985,
+					"y": 512
+				},
+				"radius": 17,
+				"cover": 2,
+				"description": "a cask of ale, chalked \"Dagna's best\""
+			},
+			{
+				"id": "full-cup-cask-2",
+				"center": {
+					"x": 1030,
+					"y": 512
+				},
+				"radius": 17,
+				"cover": 2,
+				"description": "a cask of ale"
+			},
+			{
+				"id": "full-cup-cask-3",
+				"center": {
+					"x": 1070,
+					"y": 552
+				},
+				"radius": 17,
+				"cover": 2,
+				"description": "a cask of cheap wine"
+			},
+			{
+				"id": "full-cup-crate-1",
+				"center": {
+					"x": 1062,
+					"y": 762
+				},
+				"width": 36,
+				"height": 36,
+				"cover": 2,
+				"description": "a crate of tankards"
+			},
+			{
+				"id": "full-cup-crate-2",
+				"center": {
+					"x": 1018,
+					"y": 762
+				},
+				"width": 36,
+				"height": 36,
+				"cover": 2,
+				"description": "a crate of turnips"
+			},
+			{
+				"id": "full-cup-chest",
+				"center": {
+					"x": 900,
+					"y": 770
+				},
+				"width": 60,
+				"height": 36,
+				"cover": 2,
+				"description": "an old iron-bound chest, the lid dented",
+				"openable": true,
+				"contents": [
+					{
+						"id": "rope",
+						"name": "Rope, 15 m",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 10
+					},
+					{
+						"id": "torch",
+						"name": "Torch",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 1
+					},
+					{
+						"id": "gold-coin",
+						"name": "Gold Coin",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 0.02
+					}
+				]
+			}
+		],
+		"descriptions": [
+			"a smoke-black wall nailed with broken cart wheels and harness",
+			"a wall of rough planks, carved with haulers' marks",
+			"the street front, its shutters propped open",
+			"the street front, a window patched with oiled paper",
+			"a plank wall",
+			"a plank wall with a slate of who owes what, chalked over and over",
+			"the jamb of a doorway, greasy from hands",
+			"the jamb of a doorway",
+			"a wall black with soot, pans hanging on it",
+			"a whitewashed wall gone grey",
+			"a damp stone wall",
+			"a damp stone wall, a sack-hoist hook above"
+		],
+		"walls": [
+			[0, 100, 100, 800, 100],
+			[1, 100, 100, 100, 800],
+			[2, 100, 800, 300, 800],
+			[3, 380, 800, 800, 800],
+			[4, 800, 100, 800, 200],
+			[5, 800, 270, 800, 600],
+			[4, 800, 670, 800, 800],
+			[6, 800, 200, 840, 200],
+			[6, 800, 270, 840, 270],
+			[7, 800, 600, 840, 600],
+			[7, 800, 670, 840, 670],
+			[8, 840, 100, 1100, 100],
+			[9, 1100, 100, 1100, 440],
+			[9, 840, 440, 1100, 440],
+			[9, 840, 100, 840, 200],
+			[9, 840, 270, 840, 440],
+			[10, 840, 480, 1100, 480],
+			[11, 1100, 480, 1100, 800],
+			[10, 840, 800, 1100, 800],
+			[10, 840, 480, 840, 600],
+			[10, 840, 670, 840, 800]
+		]
+	},
+	"npcs": [
+		{
+			"id": "full-cup-keeper",
+			"name": "Dagna Thorl",
+			"description": "a broad dwarf woman with braided grey hair, a cudgel hanging behind the bar within easy reach",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 450,
+				"y": 130
+			},
+			"level": 1,
+			"race": "dwarf",
+			"gender": "female",
+			"abilities": {
+				"str": 13,
+				"dex": 10,
+				"con": 13,
+				"int": 10,
+				"wis": 12,
+				"cha": 9
+			},
+			"hp": {
+				"current": 6,
+				"max": 6
+			},
+			"baseMovement": 7,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "club",
+						"name": "Cudgel",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 2,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "smash"
+					},
+					{
+						"id": "ale",
+						"name": "Tankard of Dark Ale",
+						"type": "miscellanea",
+						"quantity": 10,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "rations",
+						"name": "Bowl of Stew and Bread",
+						"type": "miscellanea",
+						"quantity": 6,
+						"weight": 2,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "torch",
+						"name": "Torch",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					}
+				]
+			},
+			"gold": 45,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "place",
+					"question": "Lively place.",
+					"answer": "Haulers, carters, porters: folk who carry the city on their backs all day and want to shout at night. Fight outside, pay before you drink, and we get on."
+				},
+				{
+					"id": "work",
+					"question": "Any work going?",
+					"answer": "Ask the haulers. Caravans come in through the South Gate every day and someone always needs a strong back, or a sword on the wagons going out."
+				},
+				{
+					"id": "ward",
+					"question": "What else is there around here?",
+					"answer": "North, the Jade Dancer, if you like silk and wine. South by the Gate, the Spouting Fish and the Sword's Rest. Bellister's Hand west of here for gear."
+				}
+			]
+		},
+		{
+			"id": "full-cup-hauler",
+			"name": "Brannoc the Ox",
+			"description": "a huge, bald hauler with forearms like hams, grinning at anyone who looks at the barrel",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 450,
+				"y": 555
+			},
+			"level": 1,
+			"race": "human",
+			"gender": "male",
+			"abilities": {
+				"str": 15,
+				"dex": 9,
+				"con": 14,
+				"int": 8,
+				"wis": 9,
+				"cha": 10
+			},
+			"hp": {
+				"current": 7,
+				"max": 7
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"gold": 6,
+			"mood": "friendly",
+			"topics": [
+				{
+					"id": "wrestle",
+					"question": "Fancy a round at the barrel?",
+					"answer": "Ha! Nobody has beaten me since the thaw. Sit, sit. Loser buys the next round."
+				},
+				{
+					"id": "guild",
+					"question": "Who do you haul for?",
+					"answer": "Whoever pays. The Carters' Guild takes its cut, and the warehouses down by the Gate pay by the load. Hard on the back, easy on the head."
+				},
+				{
+					"id": "rumour",
+					"question": "Heard anything odd lately?",
+					"friendlyOnly": true,
+					"answer": "Crates going into a warehouse by the South Gate at night, no marks on them, and the men carrying them don't talk. Not my business. Might be yours."
+				}
+			]
+		},
+		{
+			"id": "full-cup-cook",
+			"name": "Wenna Faulk",
+			"description": "a red-faced cook with her sleeves rolled up, stirring a cauldron and swearing at it",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 900,
+				"y": 385
+			},
+			"level": 1,
+			"race": "human",
+			"gender": "female",
+			"abilities": {
+				"str": 11,
+				"dex": 10,
+				"con": 11,
+				"int": 10,
+				"wis": 10,
+				"cha": 9
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "dagger",
+						"name": "Kitchen Knife",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 1,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "slash"
+					}
+				]
+			},
+			"gold": 2,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "stew",
+					"question": "What is in the stew?",
+					"answer": "Beans. Onions. Whatever the butcher could not sell. Eat it hot and do not ask."
+				},
+				{
+					"id": "dagna",
+					"question": "What is Dagna like?",
+					"answer": "Fair, and harder than her anvil of a head. She threw an ogre out once. Well, a very big man. Out the door all the same."
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 280,
+			"y": 750
+		},
+		{
+			"x": 340,
+			"y": 750
+		},
+		{
+			"x": 400,
+			"y": 750
+		},
+		{
+			"x": 310,
+			"y": 700
+		},
+		{
+			"x": 370,
+			"y": 700
+		}
+	]
+}

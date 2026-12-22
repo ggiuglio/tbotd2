@@ -1,0 +1,599 @@
+{
+	"id": "field-of-triumph",
+	"description": "The grand stadium of gladiator fights and tournaments.",
+	"name": "The Field of Triumph",
+	"map": {
+		"width": 1700,
+		"height": 1340,
+		"doors": [
+			{
+				"id": "field-of-triumph-exit",
+				"from": {
+					"x": 900,
+					"y": 1240
+				},
+				"to": {
+					"x": 1000,
+					"y": 1240
+				},
+				"description": "the great gates of the Field of Triumph, bronze-bound oak twice the height of a man",
+				"state": "closed",
+				"leadsTo": "waterdeep-a5"
+			},
+			{
+				"id": "field-of-triumph-barrier-gate",
+				"from": {
+					"x": 920,
+					"y": 560
+				},
+				"to": {
+					"x": 980,
+					"y": 560
+				},
+				"description": "an iron gate in the barrier, swung open while the sand is used for practice",
+				"state": "open"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/field-of-triumph.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 1700,
+					"height": 1340
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "field-of-triumph-booth",
+				"center": {
+					"x": 790,
+					"y": 1060
+				},
+				"width": 90,
+				"height": 50,
+				"cover": 3,
+				"description": "a ticket booth with a grille, a chalked price list: \"Stands 1 cp, Cushion 1 sp, Noble Box ask\""
+			},
+			{
+				"id": "field-of-triumph-statue",
+				"center": {
+					"x": 1110,
+					"y": 1080
+				},
+				"radius": 30,
+				"cover": 4,
+				"description": "a bronze statue of a gladiator with net and trident, his toe rubbed bright by visitors",
+				"actions": [
+					{
+						"id": "rub",
+						"label": "Rub the toe for luck",
+						"result": "rubs the bright bronze toe; somewhere in the stands someone cheers"
+					}
+				]
+			},
+			{
+				"id": "field-of-triumph-bench-1-west",
+				"center": {
+					"x": 620,
+					"y": 620
+				},
+				"width": 520,
+				"height": 24,
+				"cover": 1,
+				"description": "the front row of stone benches, cushions for hire laid on them"
+			},
+			{
+				"id": "field-of-triumph-bench-1-east",
+				"center": {
+					"x": 1280,
+					"y": 620
+				},
+				"width": 520,
+				"height": 24,
+				"cover": 1,
+				"description": "the front row of stone benches, cushions for hire laid on them"
+			},
+			{
+				"id": "field-of-triumph-bench-2-west",
+				"center": {
+					"x": 620,
+					"y": 700
+				},
+				"width": 520,
+				"height": 24,
+				"cover": 1,
+				"description": "a row of stone benches, worn hollow by generations of spectators"
+			},
+			{
+				"id": "field-of-triumph-bench-2-east",
+				"center": {
+					"x": 1280,
+					"y": 700
+				},
+				"width": 520,
+				"height": 24,
+				"cover": 1,
+				"description": "a row of stone benches, worn hollow by generations of spectators"
+			},
+			{
+				"id": "field-of-triumph-bench-3-west",
+				"center": {
+					"x": 620,
+					"y": 780
+				},
+				"width": 520,
+				"height": 24,
+				"cover": 1,
+				"description": "a row of stone benches, worn hollow by generations of spectators"
+			},
+			{
+				"id": "field-of-triumph-bench-3-east",
+				"center": {
+					"x": 1280,
+					"y": 780
+				},
+				"width": 520,
+				"height": 24,
+				"cover": 1,
+				"description": "a row of stone benches, worn hollow by generations of spectators"
+			},
+			{
+				"id": "field-of-triumph-bench-4-west",
+				"center": {
+					"x": 620,
+					"y": 860
+				},
+				"width": 520,
+				"height": 24,
+				"cover": 1,
+				"description": "a row of stone benches, worn hollow by generations of spectators"
+			},
+			{
+				"id": "field-of-triumph-bench-4-east",
+				"center": {
+					"x": 1280,
+					"y": 860
+				},
+				"width": 520,
+				"height": 24,
+				"cover": 1,
+				"description": "a row of stone benches, worn hollow by generations of spectators"
+			},
+			{
+				"id": "field-of-triumph-weapon-rack",
+				"center": {
+					"x": 330,
+					"y": 300
+				},
+				"width": 30,
+				"height": 130,
+				"cover": 2,
+				"description": "a rack of blunted practice weapons",
+				"openable": true,
+				"contents": [
+					{
+						"id": "wooden-sword",
+						"name": "Wooden Practice Sword",
+						"type": "weapon",
+						"quantity": 2,
+						"weight": 2,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "slash"
+					},
+					{
+						"id": "trident",
+						"name": "Trident",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 4,
+						"damage": {
+							"count": 1,
+							"sides": 6
+						},
+						"strike": "poke"
+					},
+					{
+						"id": "net",
+						"name": "Net",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 3
+					}
+				]
+			},
+			{
+				"id": "field-of-triumph-dummy-1",
+				"center": {
+					"x": 500,
+					"y": 250
+				},
+				"radius": 18,
+				"cover": 2,
+				"description": "a straw practice dummy in a dented helm, hacked half to pieces"
+			},
+			{
+				"id": "field-of-triumph-dummy-2",
+				"center": {
+					"x": 640,
+					"y": 380
+				},
+				"radius": 18,
+				"cover": 2,
+				"description": "a straw practice dummy with a painted face and an arrow in its eye"
+			},
+			{
+				"id": "field-of-triumph-tilt",
+				"center": {
+					"x": 1250,
+					"y": 260
+				},
+				"width": 400,
+				"height": 16,
+				"cover": 1,
+				"description": "the tilt barrier of a jousting list, painted in stripes of blue and gold"
+			},
+			{
+				"id": "field-of-triumph-quintain",
+				"center": {
+					"x": 1500,
+					"y": 400
+				},
+				"radius": 22,
+				"cover": 2,
+				"description": "a quintain: a post with a swinging arm, a shield at one end and a sandbag at the other",
+				"actions": [
+					{
+						"id": "hit",
+						"label": "Strike the shield",
+						"result": "strikes the shield; the arm swings round and the sandbag thumps them in the back"
+					}
+				]
+			}
+		],
+		"descriptions": [
+			"a rope strung across the sand, marshals beyond it raking the far end of the arena",
+			"the arena wall, faced with stone and scarred by blades and claws",
+			"the arena wall, the gate of the beast pens barred and chained",
+			"the barrier between the sand and the stands, stained dark in places",
+			"the stone jamb of the barrier gate",
+			"the barrier wall at the foot of the stands, the sand just beyond it",
+			"a roped-off stair to the upper tiers, \"Nobility Only\" on a painted board",
+			"a wall of stone, the next block of the stands beyond it, closed today",
+			"the back wall of the stands, a row of banners of the noble houses along its top",
+			"a vaulted passage up into the stands",
+			"a wall painted with gladiators and knights, names of champions above them",
+			"an archway to the rest of the concourse, a chain across it",
+			"the outer wall of the stadium, great blocks of grey stone"
+		],
+		"walls": [
+			[0, 300, 100, 1600, 100],
+			[1, 300, 100, 300, 520],
+			[2, 1600, 100, 1600, 520],
+			[3, 300, 520, 920, 520],
+			[3, 980, 520, 1600, 520],
+			[4, 920, 520, 920, 560],
+			[4, 980, 520, 980, 560],
+			[5, 300, 560, 920, 560],
+			[5, 980, 560, 1600, 560],
+			[6, 300, 560, 300, 940],
+			[7, 1600, 560, 1600, 940],
+			[8, 300, 940, 920, 940],
+			[8, 980, 940, 1600, 940],
+			[9, 920, 940, 920, 980],
+			[9, 980, 940, 980, 980],
+			[10, 700, 980, 920, 980],
+			[10, 980, 980, 1200, 980],
+			[11, 700, 980, 700, 1240],
+			[11, 1200, 980, 1200, 1240],
+			[12, 700, 1240, 900, 1240],
+			[12, 1000, 1240, 1200, 1240]
+		]
+	},
+	"npcs": [
+		{
+			"id": "field-of-triumph-warden",
+			"name": "Gate Warden Hulda",
+			"description": "a square-built gate warden in the blue and gold of the Field, a ring of keys and a cudgel at her belt",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 1100,
+				"y": 1180
+			},
+			"level": 2,
+			"abilities": {
+				"str": 14,
+				"dex": 10,
+				"con": 14,
+				"int": 10,
+				"wis": 12,
+				"cha": 9
+			},
+			"hp": {
+				"current": 14,
+				"max": 14
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "club",
+						"name": "Cudgel",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 2,
+						"damage": {
+							"count": 1,
+							"sides": 6
+						},
+						"strike": "smash"
+					},
+					"body": {
+						"id": "leather-armor",
+						"name": "Leather Armor",
+						"type": "armor",
+						"quantity": 1,
+						"weight": 10,
+						"armor": "leather"
+					}
+				},
+				"carried": []
+			},
+			"gold": 10,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "field",
+					"question": "What is on today?",
+					"answer": "Nothing but practice; the sand is open to anyone who wants a go. Tomorrow it is the gladiators, and at the end of the tenday the tourney of lances."
+				},
+				{
+					"id": "history",
+					"question": "How old is the Field?",
+					"answer": "Older than the walls. The Lords rebuilt it after the Time of Troubles, bigger than before. Thirty thousand seats, and on a tourney day every one of them full."
+				},
+				{
+					"id": "lance",
+					"question": "Where do the fighters drink?",
+					"answer": "The Broken Lance, just across the street. If Krenna the Red is there, do not arm-wrestle her."
+				}
+			],
+			"gender": "female",
+			"race": "dwarf",
+			"class": "guard"
+		},
+		{
+			"id": "field-of-triumph-vendor",
+			"name": "Pip Sausageman",
+			"description": "a cheerful vendor with a tray of sausages on a strap round his neck, ribbons in house colours pinned to his hat",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 1060,
+				"y": 906
+			},
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "sausage",
+						"name": "Hot Sausage",
+						"type": "miscellanea",
+						"quantity": 12,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "ale",
+						"name": "Mug of Ale",
+						"type": "miscellanea",
+						"quantity": 8,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "favour",
+						"name": "Favour Ribbon",
+						"type": "miscellanea",
+						"quantity": 10,
+						"weight": 0,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "cushion",
+						"name": "Stand Cushion",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					}
+				]
+			},
+			"gold": 25,
+			"mood": "friendly",
+			"topics": [
+				{
+					"id": "sell",
+					"question": "What are you selling?",
+					"answer": "Sausages, hot! Ale, cold! Favours in your champion's colours, to wave and to throw!"
+				},
+				{
+					"id": "nobles",
+					"question": "Who sits in the noble boxes?",
+					"answer": "Every house in the Sea Ward. They come to be seen as much as to watch; Gounar's Tavern empties on a tourney day."
+				}
+			],
+			"gender": "male",
+			"race": "halfling"
+		},
+		{
+			"id": "field-of-triumph-marshal",
+			"name": "Marshal Corwin Deepwater",
+			"description": "a tall arena marshal with a herald's staff and a voice that carries over thirty thousand people",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 950,
+				"y": 420
+			},
+			"level": 2,
+			"abilities": {
+				"str": 12,
+				"dex": 10,
+				"con": 11,
+				"int": 12,
+				"wis": 13,
+				"cha": 14
+			},
+			"hp": {
+				"current": 9,
+				"max": 9
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "herald-staff",
+						"name": "Herald's Staff",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 4,
+						"damage": {
+							"count": 1,
+							"sides": 6
+						},
+						"strike": "smash"
+					}
+				]
+			},
+			"gold": 10,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "fight",
+					"question": "Can we fight in the arena?",
+					"answer": "Put your names down with me. Bouts to first blood or surrender, no killing unless the crowd and the Lords agree, and they almost never do."
+				},
+				{
+					"id": "prize",
+					"question": "What does a winner get?",
+					"answer": "A purse, a wreath, and the crowd's love, which is worth more. Three wins and the noble houses start sending invitations."
+				},
+				{
+					"id": "fixing",
+					"question": "Are the bouts fixed?",
+					"friendlyOnly": true,
+					"answer": "Someone is paying fighters to lose against Krenna the Red and then betting against her. I cannot prove it. Ask the bookmaker at the Broken Lance who pays him in rubies."
+				}
+			],
+			"gender": "male",
+			"race": "human"
+		},
+		{
+			"id": "field-of-triumph-gladiator",
+			"name": "Tarkus of Tethyr",
+			"description": "a scarred gladiator in a bronze half-helm, practising cuts on a straw dummy",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 570,
+				"y": 310
+			},
+			"level": 3,
+			"abilities": {
+				"str": 16,
+				"dex": 12,
+				"con": 15,
+				"int": 9,
+				"wis": 10,
+				"cha": 10
+			},
+			"hp": {
+				"current": 22,
+				"max": 22
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "longsword",
+						"name": "Longsword",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 3,
+						"damage": {
+							"count": 1,
+							"sides": 8
+						},
+						"strike": "slash"
+					}
+				},
+				"carried": []
+			},
+			"gold": 10,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "who",
+					"question": "You fight here?",
+					"answer": "Every tenday. I fought in Calimport's pits before this; here they let you live, which takes some getting used to."
+				},
+				{
+					"id": "spar",
+					"question": "Fancy a bout?",
+					"answer": "Not today. Save it for the sand, when the crowd is watching and it is worth something."
+				}
+			],
+			"gender": "male",
+			"race": "human",
+			"class": "gladiator"
+		}
+	],
+	"partyStart": [
+		{
+			"x": 850,
+			"y": 1195
+		},
+		{
+			"x": 900,
+			"y": 1195
+		},
+		{
+			"x": 950,
+			"y": 1195
+		},
+		{
+			"x": 1000,
+			"y": 1195
+		},
+		{
+			"x": 1050,
+			"y": 1195
+		}
+	]
+}

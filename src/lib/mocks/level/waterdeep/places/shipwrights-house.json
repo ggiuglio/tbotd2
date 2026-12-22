@@ -1,0 +1,494 @@
+{
+	"id": "shipwrights-house",
+	"description": "The hall of the shipwrights' guild.",
+	"name": "The Shipwrights' House",
+	"map": {
+		"width": 1400,
+		"height": 1100,
+		"doors": [
+			{
+				"id": "shipwrights-house-exit",
+				"from": {
+					"x": 460,
+					"y": 1000
+				},
+				"to": {
+					"x": 540,
+					"y": 1000
+				},
+				"description": "the great doors of the Shipwrights' House, carved with a ship under full sail",
+				"state": "closed",
+				"leadsTo": "waterdeep-b11"
+			},
+			{
+				"id": "shipwrights-house-office-door",
+				"from": {
+					"x": 900,
+					"y": 600
+				},
+				"to": {
+					"x": 900,
+					"y": 670
+				},
+				"description": "a polished door with a brass plate: GUILDMISTRESS",
+				"state": "open"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/shipwrights-house.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 1400,
+					"height": 1100
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "shipwrights-house-boat",
+				"center": {
+					"x": 500,
+					"y": 600
+				},
+				"width": 260,
+				"height": 80,
+				"cover": 3,
+				"description": "a half-built longboat on trestles, its ribs bare, wood shavings all around",
+				"actions": [
+					{
+						"id": "help",
+						"label": "Lend a hand with the planking",
+						"result": "holds a plank while an apprentice nails it home: the boat is a little closer to the sea"
+					}
+				]
+			},
+			{
+				"id": "shipwrights-house-pillar-1",
+				"center": {
+					"x": 300,
+					"y": 450
+				},
+				"radius": 20,
+				"cover": 4,
+				"description": "a pillar made of an old mast"
+			},
+			{
+				"id": "shipwrights-house-pillar-2",
+				"center": {
+					"x": 700,
+					"y": 450
+				},
+				"radius": 20,
+				"cover": 4,
+				"description": "a pillar made of an old mast, notches cut in it for heights"
+			},
+			{
+				"id": "shipwrights-house-pillar-3",
+				"center": {
+					"x": 300,
+					"y": 850
+				},
+				"radius": 20,
+				"cover": 4,
+				"description": "a pillar made of an old mast"
+			},
+			{
+				"id": "shipwrights-house-pillar-4",
+				"center": {
+					"x": 700,
+					"y": 850
+				},
+				"radius": 20,
+				"cover": 4,
+				"description": "a pillar made of an old mast, a lantern hung on it"
+			},
+			{
+				"id": "shipwrights-house-workbench",
+				"center": {
+					"x": 180,
+					"y": 650
+				},
+				"width": 50,
+				"height": 160,
+				"cover": 2,
+				"description": "a long workbench with planes, chisels and a vice"
+			},
+			{
+				"id": "shipwrights-house-timber",
+				"center": {
+					"x": 830,
+					"y": 380
+				},
+				"width": 80,
+				"height": 40,
+				"cover": 3,
+				"description": "a stack of seasoned oak planks"
+			},
+			{
+				"id": "shipwrights-house-tool-chest",
+				"center": {
+					"x": 820,
+					"y": 920
+				},
+				"width": 50,
+				"height": 34,
+				"cover": 2,
+				"description": "an apprentice's tool chest",
+				"openable": true,
+				"contents": [
+					{
+						"id": "warhammer",
+						"name": "Caulking Mallet",
+						"type": "weapon",
+						"kind": "Mallet",
+						"quantity": 1,
+						"weight": 3,
+						"damage": {
+							"count": 1,
+							"sides": 6
+						},
+						"strike": "smash"
+					},
+					{
+						"id": "nails",
+						"name": "Bag of Copper Nails",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 2,
+						"price": 1
+					},
+					{
+						"id": "tar",
+						"name": "Pot of Tar",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 3,
+						"price": 1
+					}
+				]
+			},
+			{
+				"id": "shipwrights-house-desk-1",
+				"center": {
+					"x": 250,
+					"y": 170
+				},
+				"width": 100,
+				"height": 50,
+				"cover": 1,
+				"description": "a drafting desk, the plan of a caravel pinned to it"
+			},
+			{
+				"id": "shipwrights-house-desk-2",
+				"center": {
+					"x": 700,
+					"y": 170
+				},
+				"width": 100,
+				"height": 50,
+				"cover": 1,
+				"description": "a drafting desk with the plan of a ship with no name, and odd hidden holds",
+				"secret": {
+					"dc": 14,
+					"description": "a letter under the plan: \"Payment in full on launch. No questions. — K.\"",
+					"items": [
+						{
+							"id": "letter-k",
+							"name": "Letter Signed \"K.\"",
+							"type": "miscellanea",
+							"quantity": 1,
+							"weight": 0
+						}
+					]
+				}
+			},
+			{
+				"id": "shipwrights-house-plan-chest",
+				"center": {
+					"x": 860,
+					"y": 140
+				},
+				"width": 40,
+				"height": 40,
+				"cover": 2,
+				"description": "a chest of rolled ship plans",
+				"openable": true,
+				"contents": [
+					{
+						"id": "ship-plans",
+						"name": "Plans of a Cog",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.5,
+						"price": 5
+					}
+				]
+			},
+			{
+				"id": "shipwrights-house-desk",
+				"center": {
+					"x": 1120,
+					"y": 500
+				},
+				"width": 120,
+				"height": 60,
+				"cover": 2,
+				"description": "a desk of polished teak, a model ship as a paperweight"
+			},
+			{
+				"id": "shipwrights-house-shelves",
+				"center": {
+					"x": 1280,
+					"y": 700
+				},
+				"width": 30,
+				"height": 160,
+				"cover": 2,
+				"description": "shelves of ship models, every ship the guild has launched in a hundred years"
+			},
+			{
+				"id": "shipwrights-house-strongbox",
+				"center": {
+					"x": 1260,
+					"y": 940
+				},
+				"width": 40,
+				"height": 30,
+				"cover": 2,
+				"description": "the guild's strongbox, bound in ship's brass",
+				"openable": true,
+				"locked": true,
+				"contents": [
+					{
+						"id": "gold-coin",
+						"name": "Gold Coin",
+						"type": "miscellanea",
+						"quantity": 60,
+						"weight": 0.02
+					},
+					{
+						"id": "calishite-gold",
+						"name": "Calishite Gold Bar",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 1,
+						"price": 50
+					}
+				]
+			}
+		],
+		"descriptions": [
+			"a wall of great oak beams like the ribs of a ship, hung with saws, adzes and coils of rope",
+			"the side of a doorway through the thick wall",
+			"a panelled wall pinned with plans of hulls and sails",
+			"a panelled wall with the charter of the guild framed on it"
+		],
+		"walls": [
+			[0, 100, 300, 460, 300],
+			[0, 540, 300, 900, 300],
+			[0, 100, 1000, 460, 1000],
+			[0, 540, 1000, 900, 1000],
+			[0, 100, 300, 100, 1000],
+			[0, 900, 300, 900, 600],
+			[0, 900, 670, 900, 1000],
+			[1, 460, 260, 460, 300],
+			[1, 540, 260, 540, 300],
+			[2, 100, 100, 900, 100],
+			[2, 100, 260, 460, 260],
+			[2, 540, 260, 900, 260],
+			[2, 100, 100, 100, 260],
+			[2, 900, 100, 900, 260],
+			[1, 900, 600, 940, 600],
+			[1, 900, 670, 940, 670],
+			[3, 940, 300, 1300, 300],
+			[3, 940, 1000, 1300, 1000],
+			[3, 940, 300, 940, 600],
+			[3, 940, 670, 940, 1000],
+			[3, 1300, 300, 1300, 1000]
+		]
+	},
+	"npcs": [
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 2,
+			"abilities": {
+				"str": 11,
+				"dex": 10,
+				"con": 11,
+				"int": 15,
+				"wis": 13,
+				"cha": 13
+			},
+			"hp": {
+				"current": 8,
+				"max": 8
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "shipwrights-house-strongbox-key",
+						"name": "Brass Key",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.1,
+						"unlocks": [
+							"shipwrights-house-strongbox"
+						]
+					}
+				]
+			},
+			"gold": 80,
+			"mood": "neutral",
+			"id": "shipwrights-house-guildmistress",
+			"name": "Varra Oakhull",
+			"gender": "female",
+			"race": "human",
+			"description": "a tall grey-haired woman in a blue coat with brass buttons, a pair of dividers in her hand",
+			"position": {
+				"x": 1120,
+				"y": 580
+			},
+			"topics": [
+				{
+					"id": "guild",
+					"question": "What is this place?",
+					"answer": "The Shipwrights' House, hall of the Guild of Shipwrights, Fair and Free. Every hull that leaves Waterdeep was laid down by one of ours. You are standing in four hundred years of sawdust."
+				},
+				{
+					"id": "ship",
+					"question": "Who is the ship with no name for?",
+					"answer": "A private client. The guild does not discuss its clients. Good day."
+				},
+				{
+					"id": "client",
+					"question": "Please, who ordered the ship with no name?",
+					"friendlyOnly": true,
+					"answer": "Between us: a Calishite paid in gold bars, through a factor at the Shippers' Hall. The plans have holds hidden in the bilge. I do not like it, but the guild needs the gold."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 14,
+				"dex": 12,
+				"con": 12,
+				"int": 10,
+				"wis": 10,
+				"cha": 11
+			},
+			"hp": {
+				"current": 6,
+				"max": 6
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"gold": 3,
+			"mood": "friendly",
+			"id": "shipwrights-house-tobin",
+			"name": "Tobin Adze",
+			"gender": "male",
+			"race": "human",
+			"description": "a sunburnt journeyman with sawdust in his beard, fitting a plank to the longboat",
+			"position": {
+				"x": 500,
+				"y": 700
+			},
+			"topics": [
+				{
+					"id": "boat",
+					"question": "What are you building?",
+					"answer": "A longboat for the apprentices to learn on. Then we take it apart and they build it again. Twelve times, this one."
+				},
+				{
+					"id": "drink",
+					"question": "Where do shipwrights drink?",
+					"answer": "The Skewered Serpent, right next door, or the Hanged Man if we are feeling sorry for ourselves. Never the Bloody Fist: we need our hands."
+				},
+				{
+					"id": "nights",
+					"question": "Anything odd going on?",
+					"friendlyOnly": true,
+					"answer": "Master Varra keeps a ship's plan locked away, and works on it at night. A big ship, with holds where holds should not be."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 7,
+				"dex": 11,
+				"con": 10,
+				"int": 15,
+				"wis": 11,
+				"cha": 9
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 7,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"gold": 6,
+			"mood": "neutral",
+			"id": "shipwrights-house-ebbet",
+			"name": "Ebbet Quill",
+			"gender": "male",
+			"race": "gnome",
+			"description": "a fussy gnome clerk with ink on his fingers and spectacles on his forehead",
+			"position": {
+				"x": 380,
+				"y": 200
+			},
+			"topics": [
+				{
+					"id": "who",
+					"question": "Who are you?",
+					"answer": "Ebbet Quill, clerk of plans. Please do not touch the plans. Please do not breathe on the plans."
+				},
+				{
+					"id": "shippers",
+					"question": "Who are the Shippers?",
+					"answer": "The Shippers' Hall, east of here. They move cargo, we build what carries it. They pay late, and they ask strange things lately."
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 440,
+			"y": 960
+		},
+		{
+			"x": 500,
+			"y": 960
+		},
+		{
+			"x": 560,
+			"y": 960
+		},
+		{
+			"x": 470,
+			"y": 910
+		},
+		{
+			"x": 530,
+			"y": 910
+		}
+	]
+}

@@ -13,7 +13,7 @@ import {
 import { isPathClear, moveCharacter } from '$lib/engine/movement';
 import { canSeeCharacter, wallBetween } from '$lib/engine/sight';
 import type { Ability, Character, Dice, Point } from '$lib/engine/types';
-import { log } from '$lib/log/logger';
+import { log } from '$lib/controls/gameControls/log/logger';
 import { angerVictim, checkVictimDead, dealDamage } from './attack';
 import { abilityModifier } from './characters';
 import { abilityCheck } from './checks';

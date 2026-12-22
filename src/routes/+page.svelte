@@ -1,50 +1,50 @@
 <script lang="ts">
-	import ActionPanel from '$lib/components/ActionPanel.svelte';
-	import { autoIcon, mapCursor } from '$lib/graphic-effects/cursor';
-	import ActionOverlay from '$lib/components/ActionOverlay.svelte';
+	import ActionPanel from '$lib/controls/gameControls/ActionPanel.svelte';
+	import { autoIcon, mapCursor } from '$lib/graphicEffects/cursor';
+	import ActionOverlay from '$lib/graphicEffects/ActionOverlay.svelte';
 	import {
 		attackAreas,
 		menaceAreas,
 		moveRangeArea,
 		sightBand
-	} from '$lib/graphic-effects/overlays';
-	import CharacterSheet from '$lib/components/CharacterSheet.svelte';
-	import GameMenu from '$lib/components/GameMenu.svelte';
-	import Minimap from '$lib/components/Minimap.svelte';
-	import MapEffects from '$lib/components/MapEffects.svelte';
-	import DoorMarkers from '$lib/components/DoorMarkers.svelte';
-	import LifeGauge from '$lib/components/LifeGauge.svelte';
-	import ZoomControl from '$lib/components/ZoomControl.svelte';
-	import InventoryPanel from '$lib/components/Inventory.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import Terminal from '$lib/components/Terminal.svelte';
-	import TimeGauge from '$lib/components/TimeGauge.svelte';
-	import Toolbar from '$lib/components/Toolbar.svelte';
-	import TurnOrder from '$lib/components/TurnOrder.svelte';
+	} from '$lib/graphicEffects/overlays';
+	import CharacterSheet from '$lib/controls/characterControls/CharacterSheet.svelte';
+	import GameMenu from '$lib/controls/gameControls/GameMenu.svelte';
+	import Minimap from '$lib/controls/gameControls/Minimap.svelte';
+	import MapEffects from '$lib/graphicEffects/MapEffects.svelte';
+	import DoorMarkers from '$lib/graphicEffects/DoorMarkers.svelte';
+	import LifeGauge from '$lib/controls/characterControls/LifeGauge.svelte';
+	import ZoomControl from '$lib/controls/gameControls/ZoomControl.svelte';
+	import InventoryPanel from '$lib/controls/characterControls/Inventory.svelte';
+	import Panel from '$lib/controls/characterControls/Panel.svelte';
+	import Terminal from '$lib/controls/gameControls/log/Terminal.svelte';
+	import TimeGauge from '$lib/controls/characterControls/TimeGauge.svelte';
+	import Toolbar from '$lib/controls/gameControls/Toolbar.svelte';
+	import TurnOrder from '$lib/controls/gameControls/TurnOrder.svelte';
 	import { tick, untrack } from 'svelte';
 	import { page } from '$app/state';
-	import { DEFAULT_LEVEL } from '$lib/mocks/levels';
-	import { loadLevel, throughUrl } from '$lib/state/level';
+	import { startArea } from '$lib/level/levels';
+	import { loadMap, throughUrl } from '$lib/state/level';
 	import { charactersStore } from '$lib/state/characters.svelte';
 	import { apply, game } from '$lib/state/game';
 	import { mapStore } from '$lib/state/map.svelte';
-	import { logStore } from '$lib/log/store.svelte';
+	import { logStore } from '$lib/controls/gameControls/log/store.svelte';
 	import { turnsStore } from '$lib/state/turns.svelte';
 	import { loadPictures, mapResolution } from '$lib/engine/pictures';
 	import { render } from '$lib/engine/render';
 	import { applyMove, isMoveFinished } from '$lib/engine/animation';
 	import { animationStore } from '$lib/state/animation.svelte';
 	import { AMBIENT_TICK_MS, ambientStore } from '$lib/state/ambient.svelte';
-	import { log } from '$lib/log/logger';
+	import { log } from '$lib/controls/gameControls/log/logger';
 	import type { ActionMode, Character, Door, Point } from '$lib/engine/types';
 	import { doorDescription, pick, type Sighting } from '$lib/engine/sight';
 	import { look } from '$lib/rules/look';
 	import { npcStep } from '$lib/rules/npc';
 	import { putItem, takeItem } from '$lib/rules/objects';
 	import { panelsStore } from '$lib/state/panels.svelte';
-	import ContainerInventory from '$lib/components/ContainerInventory.svelte';
-	import TradePanel from '$lib/components/TradePanel.svelte';
-	import BodyInventory from '$lib/components/BodyInventory.svelte';
+	import ContainerInventory from '$lib/controls/characterControls/ContainerInventory.svelte';
+	import TradePanel from '$lib/controls/characterControls/TradePanel.svelte';
+	import BodyInventory from '$lib/controls/characterControls/BodyInventory.svelte';
 	import { takeFromBody } from '$lib/rules/loot';
 	import { askForOffer } from '$lib/rules/trade';
 	import { tradeStore } from '$lib/state/trade.svelte';
@@ -63,16 +63,16 @@
 	import { canBurstAt, cast, knownSpells, spellArea, unusedSpells, type Spell } from '$lib/rules/spells';
 	import { areaPath } from '$lib/engine/geometry';
 
-	// The level played, from ?level= in the URL: the default one (in Waterdeep) when missing
-	let levelId = $derived(page.url.searchParams.get('level') ?? DEFAULT_LEVEL);
+	// The map played, from ?map= in the URL: the one the level starts on when missing
+	let mapId = $derived(page.url.searchParams.get('map') ?? startArea());
 
 	// Starts the level before anything is drawn, and the next one whenever the parameter changes,
 	// e.g. when the party goes through a door that leads to another level
 	// (after loading a saved game or restarting, the level is already in place and nothing happens):
-	// the party moves on as it is, and the level it leaves is kept as it was, see loadLevel()
+	// the party moves on as it is, and the level it leaves is kept as it was, see loadMap()
 	$effect.pre(() => {
-		const id = levelId;
-		untrack(() => loadLevel(id, page.url.searchParams.get('via') ?? undefined));
+		const id = mapId;
+		untrack(() => loadMap(id, page.url.searchParams.get('via') ?? undefined));
 	});
 
 	// Delay before an NPC acts, so its turn is visible
@@ -505,7 +505,7 @@
 		else if (auto.kind === 'closeDoor') apply(closeDoor(game(), actor, auto.door).state);
 		else if (auto.kind === 'unlockDoor') apply(unlockWithKey(game(), actor, auto.door, auto.key).state);
 		else if (auto.kind === 'enterDoor') {
-			// The page loads the level in ?level=, see loadLevel()
+			// The page loads the map in ?map=, see loadMap()
 			const level = leaveThrough(game(), actor, auto.door);
 			if (level) goto(throughUrl(level, auto.door.id));
 		} else if (auto.kind === 'openObject') {
@@ -652,7 +652,7 @@
 					onselect={(id) => (turnsStore.current = makeActive(turns, id))}
 				/>
 			</div>
-			<Minimap {levelId} />
+			<Minimap {mapId} />
 		</div>
 
 		<!-- The zoom control at the left edge, the actions at the right one, the log between them taking the room left;

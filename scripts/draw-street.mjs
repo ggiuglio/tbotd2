@@ -1,5 +1,5 @@
 // Draws the pencil sketch of the street: node scripts/draw-street.mjs
-// It lines up with the walls, doors and objects in src/lib/mocks/levels/street/map.ts:
+// It lines up with the walls, doors and objects in src/lib/mockSources/level/street/map.ts:
 // when those move, move them here too
 import {
 	PAPER,

@@ -1,0 +1,529 @@
+{
+	"id": "font-of-knowledge",
+	"description": "The temple of Oghma, god of knowledge, with its great library.",
+	"name": "The Font of Knowledge",
+	"map": {
+		"width": 1500,
+		"height": 1100,
+		"doors": [
+			{
+				"id": "font-of-knowledge-exit",
+				"from": {
+					"x": 710,
+					"y": 1000
+				},
+				"to": {
+					"x": 790,
+					"y": 1000
+				},
+				"description": "the doors of the Font of Knowledge, carved like the covers of a book, out to the street",
+				"state": "closed",
+				"leadsTo": "waterdeep-c8"
+			}
+		],
+		"objects": [
+			{
+				"id": "font-of-knowledge-statue-oghma",
+				"center": {
+					"x": 620,
+					"y": 820
+				},
+				"width": 60,
+				"height": 60,
+				"cover": 4,
+				"description": "a statue of Oghma, the Binder of What Is Known, a scroll in one hand and a quill in the other"
+			},
+			{
+				"id": "font-of-knowledge-statue-sage",
+				"center": {
+					"x": 880,
+					"y": 820
+				},
+				"width": 60,
+				"height": 60,
+				"cover": 4,
+				"description": "a statue of a blind sage listening to a book being read"
+			},
+			{
+				"id": "font-of-knowledge-guest-book",
+				"center": {
+					"x": 620,
+					"y": 940
+				},
+				"width": 36,
+				"height": 28,
+				"cover": 1,
+				"description": "a lectern with the book of visitors, each asked to write one thing they know",
+				"actions": [
+					{
+						"id": "write",
+						"label": "Write something you know",
+						"result": "writes a line in the book of visitors; the ink dries at once, and the page turns itself"
+					}
+				]
+			},
+			{
+				"id": "font-of-knowledge-stack-1",
+				"center": {
+					"x": 230,
+					"y": 290
+				},
+				"width": 30,
+				"height": 200,
+				"cover": 2,
+				"description": "a double-sided stack of books, ladders hooked to it"
+			},
+			{
+				"id": "font-of-knowledge-stack-2",
+				"center": {
+					"x": 230,
+					"y": 560
+				},
+				"width": 30,
+				"height": 200,
+				"cover": 2,
+				"description": "a double-sided stack of books, ladders hooked to it"
+			},
+			{
+				"id": "font-of-knowledge-stack-3",
+				"center": {
+					"x": 350,
+					"y": 290
+				},
+				"width": 30,
+				"height": 200,
+				"cover": 2,
+				"description": "a double-sided stack of books, ladders hooked to it"
+			},
+			{
+				"id": "font-of-knowledge-stack-4",
+				"center": {
+					"x": 350,
+					"y": 560
+				},
+				"width": 30,
+				"height": 200,
+				"cover": 2,
+				"description": "a double-sided stack of books, ladders hooked to it"
+			},
+			{
+				"id": "font-of-knowledge-stack-5",
+				"center": {
+					"x": 470,
+					"y": 290
+				},
+				"width": 30,
+				"height": 200,
+				"cover": 2,
+				"description": "a double-sided stack of books, ladders hooked to it"
+			},
+			{
+				"id": "font-of-knowledge-stack-6",
+				"center": {
+					"x": 470,
+					"y": 560
+				},
+				"width": 30,
+				"height": 200,
+				"cover": 2,
+				"description": "a double-sided stack of books, ladders hooked to it"
+			},
+			{
+				"id": "font-of-knowledge-stack-7",
+				"center": {
+					"x": 1030,
+					"y": 290
+				},
+				"width": 30,
+				"height": 200,
+				"cover": 2,
+				"description": "a double-sided stack of books, ladders hooked to it"
+			},
+			{
+				"id": "font-of-knowledge-stack-8",
+				"center": {
+					"x": 1030,
+					"y": 560
+				},
+				"width": 30,
+				"height": 200,
+				"cover": 2,
+				"description": "a double-sided stack of books, ladders hooked to it"
+			},
+			{
+				"id": "font-of-knowledge-stack-9",
+				"center": {
+					"x": 1150,
+					"y": 290
+				},
+				"width": 30,
+				"height": 200,
+				"cover": 2,
+				"description": "a double-sided stack of books, ladders hooked to it"
+			},
+			{
+				"id": "font-of-knowledge-stack-10",
+				"center": {
+					"x": 1150,
+					"y": 560
+				},
+				"width": 30,
+				"height": 200,
+				"cover": 2,
+				"description": "a double-sided stack of books, ladders hooked to it"
+			},
+			{
+				"id": "font-of-knowledge-stack-11",
+				"center": {
+					"x": 1270,
+					"y": 290
+				},
+				"width": 30,
+				"height": 200,
+				"cover": 2,
+				"description": "a double-sided stack of books, ladders hooked to it"
+			},
+			{
+				"id": "font-of-knowledge-stack-12",
+				"center": {
+					"x": 1270,
+					"y": 560
+				},
+				"width": 30,
+				"height": 200,
+				"cover": 2,
+				"description": "a double-sided stack of books, ladders hooked to it"
+			},
+			{
+				"id": "font-of-knowledge-loremaster-desk",
+				"center": {
+					"x": 750,
+					"y": 150
+				},
+				"width": 200,
+				"height": 40,
+				"cover": 2,
+				"description": "the Loremaster's desk, piled with catalogues and requests for books"
+			},
+			{
+				"id": "font-of-knowledge-reading-1",
+				"center": {
+					"x": 650,
+					"y": 300
+				},
+				"width": 140,
+				"height": 60,
+				"cover": 2,
+				"description": "a reading table, a book on herbs left open on it"
+			},
+			{
+				"id": "font-of-knowledge-reading-2",
+				"center": {
+					"x": 850,
+					"y": 300
+				},
+				"width": 140,
+				"height": 60,
+				"cover": 2,
+				"description": "a reading table with a lamp and a stack of histories"
+			},
+			{
+				"id": "font-of-knowledge-reading-3",
+				"center": {
+					"x": 650,
+					"y": 480
+				},
+				"width": 140,
+				"height": 60,
+				"cover": 2,
+				"description": "a reading table, a scholar's notes spread over it"
+			},
+			{
+				"id": "font-of-knowledge-reading-4",
+				"center": {
+					"x": 850,
+					"y": 480
+				},
+				"width": 140,
+				"height": 60,
+				"cover": 2,
+				"description": "a reading table with a book of maps of the North"
+			},
+			{
+				"id": "font-of-knowledge-rare-books",
+				"center": {
+					"x": 750,
+					"y": 620
+				},
+				"width": 120,
+				"height": 40,
+				"cover": 2,
+				"description": "a locked case of rare books under glass: a herbal from Myth Drannor, a book of the Netherese, an Undermountain bestiary",
+				"openable": true,
+				"locked": true,
+				"contents": [
+					{
+						"id": "font-of-knowledge-bestiary",
+						"name": "Bestiary of Undermountain",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 4
+					},
+					{
+						"id": "font-of-knowledge-herbal",
+						"name": "Herbal of Myth Drannor",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 3
+					}
+				]
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/font-of-knowledge.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 1500,
+					"height": 1100
+				}
+			}
+		],
+		"descriptions": [
+			"a wall carved with the names of the great sages",
+			"the temple front of pale grey stone, carved with lines of script in a dozen tongues",
+			"the side of an arch carved with an open book",
+			"a high library wall, lined with lamps behind glass so no flame comes near the books"
+		],
+		"walls": [
+			[0, 550, 750, 710, 750],
+			[0, 790, 750, 950, 750],
+			[1, 550, 1000, 710, 1000],
+			[1, 790, 1000, 950, 1000],
+			[0, 550, 750, 550, 1000],
+			[0, 950, 750, 950, 1000],
+			[2, 710, 710, 710, 750],
+			[2, 790, 710, 790, 750],
+			[3, 150, 100, 1350, 100],
+			[3, 150, 710, 710, 710],
+			[3, 790, 710, 1350, 710],
+			[3, 150, 100, 150, 710],
+			[3, 1350, 100, 1350, 710]
+		]
+	},
+	"npcs": [
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 15,
+				"wis": 14,
+				"cha": 10
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"mood": "neutral",
+			"gold": 80,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "font-of-knowledge-case-key",
+						"name": "Small Silver Key",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.1,
+						"unlocks": [
+							"font-of-knowledge-rare-books"
+						]
+					},
+					{
+						"id": "font-of-knowledge-blank-book",
+						"name": "Blank Book",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 3,
+						"forSale": true,
+						"price": 15
+					},
+					{
+						"id": "font-of-knowledge-ink",
+						"name": "Vial of Ink",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 0.1,
+						"forSale": true,
+						"price": 10
+					},
+					{
+						"id": "font-of-knowledge-quill",
+						"name": "Quill",
+						"type": "miscellanea",
+						"quantity": 6,
+						"weight": 0.05,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "parchment",
+						"name": "Sheet of Parchment",
+						"type": "miscellanea",
+						"quantity": 20,
+						"weight": 0.05,
+						"forSale": true,
+						"price": 1
+					}
+				]
+			},
+			"id": "font-of-knowledge-loremaster",
+			"name": "Loremaster Ezzan Quill",
+			"description": "a gaunt old priest of Oghma in grey robes embroidered with letters, spectacles on a chain",
+			"race": "human",
+			"gender": "male",
+			"class": "priest",
+			"position": {
+				"x": 750,
+				"y": 215
+			},
+			"topics": [
+				{
+					"id": "oghma",
+					"question": "Who is Oghma?",
+					"answer": "The Lord of Knowledge, the Binder of What Is Known. Every idea that was ever had belongs to him, and every book is a prayer."
+				},
+				{
+					"id": "library",
+					"question": "May we read here?",
+					"answer": "Anyone may read, at the tables, by lamplight. Nobody may take a book out, and nobody, ever, may bring a flame near the stacks."
+				},
+				{
+					"id": "rare",
+					"question": "What is in the locked case?",
+					"answer": "Books there is one copy of in all Faerûn. A bestiary of Undermountain among them, written by a man who went down the well forty times. On the forty-first he did not come back."
+				},
+				{
+					"id": "loan",
+					"question": "Could we study the Undermountain bestiary?",
+					"answer": "For friends of the temple, perhaps. Here, at the table, under my eye: the key to the case never leaves my belt.",
+					"friendlyOnly": true
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 14,
+				"wis": 10,
+				"cha": 10
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"mood": "friendly",
+			"gold": 10,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"id": "font-of-knowledge-scribe",
+			"name": "Scribe Meliora",
+			"description": "a young tiefling scribe copying a book line by line, her tail tapping in time with the quill",
+			"race": "tiefling",
+			"gender": "female",
+			"position": {
+				"x": 650,
+				"y": 355
+			},
+			"topics": [
+				{
+					"id": "work",
+					"question": "What are you copying?",
+					"answer": "A history of the Castle Ward, for the Map House: they want to know where the old walls ran. Did you know the Yawning Portal stands where a wizard's tower stood once?"
+				},
+				{
+					"id": "blackstaff",
+					"question": "What do you know of Blackstaff Tower?",
+					"answer": "Only what is in the books: no door from outside, unless the tower wants you in, and more inside than out. The apprentices come here to read. They never say what they are reading."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"mood": "neutral",
+			"gold": 10,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"id": "font-of-knowledge-doorwarden",
+			"name": "Brother Tobin",
+			"description": "an elderly doorwarden priest, asking each visitor to leave their candles at the door",
+			"race": "human",
+			"gender": "male",
+			"position": {
+				"x": 880,
+				"y": 930
+			},
+			"topics": [
+				{
+					"id": "rules",
+					"question": "Any rules here?",
+					"answer": "No flames past the arch, no voices above a whisper, and write one thing you know in the visitors' book. Oghma likes to be paid in knowledge."
+				},
+				{
+					"id": "ward",
+					"question": "What is near here?",
+					"answer": "The Spires of the Morning, Lathander's temple, for healing. The Palace and the Castle up the hill. And the Yawning Portal, for those who prefer their knowledge first-hand."
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 682,
+			"y": 955
+		},
+		{
+			"x": 727,
+			"y": 955
+		},
+		{
+			"x": 772,
+			"y": 955
+		},
+		{
+			"x": 817,
+			"y": 955
+		}
+	]
+}

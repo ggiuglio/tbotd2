@@ -1,7 +1,7 @@
 # The places of Waterdeep that the party can go into (taverns, shops, temples, ...): each gets a door on the house
 # front of its city tile nearest to where it is said to stand, with spots in the street in front of it to come back
-# out on. Written to src/lib/mocks/levels/waterdeep/places.json; each place's own level, with the door leading back,
-# is in src/lib/mocks/levels/waterdeep/places/<id>/ (see the index there). Run after trace.py, as the doors are put on
+# out on. Written to src/lib/mocks/level/waterdeep/places.json; each place's own level, with the door leading back,
+# is in src/lib/mockSources/level/waterdeep/places/<id>/ (see the index there). Run after trace.py, as the doors are put on
 # the walls it traced:
 #
 #     python3 scripts/waterdeep/places.py        # needs numpy, shapely
@@ -19,9 +19,9 @@ from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
 ROOT = Path(__file__).resolve().parents[2]
-TILES = ROOT / 'src/lib/mocks/levels/waterdeep/tiles'
+TILES = ROOT / 'src/lib/mockSources/level/waterdeep/tiles'
 SHAPES = ROOT / 'scripts/waterdeep/shapes'
-OUT = ROOT / 'src/lib/mocks/levels/waterdeep/places.json'
+OUT = ROOT / 'src/lib/mocks/level/waterdeep/places.json'
 
 COLS, ROWS, SCALE = 4, 16, 8
 TILE_W, TILE_H = 7120, 3628

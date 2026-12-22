@@ -16,7 +16,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-TILES = ROOT / 'src/lib/mocks/levels/waterdeep/tiles'
+TILES = ROOT / 'src/lib/mockSources/level/waterdeep/tiles'
 
 
 def main(ids):

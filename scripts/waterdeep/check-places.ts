@@ -1,14 +1,21 @@
-// Checks the levels of the places of Waterdeep (see src/lib/mocks/levels/waterdeep/places): run with
+// Checks the places of Waterdeep as the game reads them (src/lib/mocks/level/waterdeep/places, written from
+// src/lib/mockSources/level/waterdeep/places by scripts/build-mocks.mjs: run that first). Run with
 // node scripts/waterdeep/check-places.mjs [place ids...], all of them when none are given
 import { existsSync } from 'node:fs';
 import { closestPointOnSegment } from '$lib/engine/geometry';
 import { fits } from '$lib/engine/movement';
 import { findPath, findPathNextTo } from '$lib/engine/pathfinding';
 import type { Character, GameMap, Point } from '$lib/engine/types';
-import { levels } from '$lib/mocks/levels';
-import { placeLevels } from '$lib/mocks/levels/waterdeep';
-import { PLACES, streetOf } from '$lib/mocks/levels/waterdeep/places/place';
+import { PLACES, streetOf } from '$lib/level/places';
+import { areas, level } from '$lib/level/levels';
+import type { Area } from '$lib/level/types';
 
+// Everything played as one map in Waterdeep, by id: its tiles and its places
+const levels = areas(level('waterdeep'));
+// The places of the city with a map of their own, by the place's id
+const placeLevels: Record<string, Area> = Object.fromEntries(
+	PLACES.filter((p) => !p.level && Object.hasOwn(levels, p.id)).map((p) => [p.id, levels[p.id]])
+);
 const wanted = (process.env.PLACES ?? '').split(/[\s,]+/).filter(Boolean);
 const ids = wanted.length ? wanted : Object.keys(placeLevels);
 const mover = { id: 'checker', size: 'medium', position: { x: 0, y: 0 } } as unknown as Character;
@@ -52,7 +59,7 @@ for (const id of ids) {
 	const level = placeLevels[id];
 	if (!PLACES.some((p) => p.id === id)) problem(id, 'not a place in places.json');
 	if (!level) {
-		problem(id, 'has no level (places/<id>/index.ts exporting level)');
+		problem(id, 'has no map (places/<id>/index.ts exporting area, then build-mocks)');
 		continue;
 	}
 	const { npcs, partyStart } = level;

@@ -1,0 +1,527 @@
+{
+	"id": "spires-of-the-morning",
+	"description": "The temple of Lathander, god of the dawn: rose and gold, its spires catching the first light.",
+	"name": "The Spires of the Morning",
+	"map": {
+		"width": 1400,
+		"height": 1100,
+		"doors": [
+			{
+				"id": "spires-of-the-morning-exit",
+				"from": {
+					"x": 660,
+					"y": 1000
+				},
+				"to": {
+					"x": 740,
+					"y": 1000
+				},
+				"description": "the great doors of the temple, gilded with a rising sun, out to the street",
+				"state": "closed",
+				"leadsTo": "waterdeep-b7"
+			},
+			{
+				"id": "spires-of-the-morning-chapel-door",
+				"from": {
+					"x": 1140,
+					"y": 200
+				},
+				"to": {
+					"x": 1140,
+					"y": 280
+				},
+				"description": "a door to the chapel of healing, open, a smell of herbs coming through",
+				"state": "open"
+			}
+		],
+		"objects": [
+			{
+				"id": "spires-of-the-morning-statue-1",
+				"center": {
+					"x": 520,
+					"y": 870
+				},
+				"width": 56,
+				"height": 56,
+				"cover": 4,
+				"description": "a statue of Lathander as a young man with a rising sun behind his head"
+			},
+			{
+				"id": "spires-of-the-morning-statue-2",
+				"center": {
+					"x": 880,
+					"y": 870
+				},
+				"width": 56,
+				"height": 56,
+				"cover": 4,
+				"description": "a statue of a dawn-priestess holding up a disc of gold"
+			},
+			{
+				"id": "spires-of-the-morning-offerings",
+				"center": {
+					"x": 860,
+					"y": 960
+				},
+				"width": 50,
+				"height": 30,
+				"cover": 2,
+				"description": "an offering box with a slot in its lid, locked",
+				"openable": true,
+				"locked": true,
+				"contents": [
+					{
+						"id": "gold-coin",
+						"name": "Gold Coin",
+						"type": "miscellanea",
+						"quantity": 34,
+						"weight": 0.02
+					}
+				]
+			},
+			{
+				"id": "spires-of-the-morning-altar",
+				"center": {
+					"x": 700,
+					"y": 180
+				},
+				"width": 160,
+				"height": 50,
+				"cover": 4,
+				"description": "the altar of the Morninglord, white stone under a cloth of rose and gold, fresh flowers laid on it every dawn",
+				"actions": [
+					{
+						"id": "pray",
+						"label": "Pray at the altar",
+						"result": "kneels at the altar; the light through the rose window seems to warm on the back of the neck"
+					}
+				]
+			},
+			{
+				"id": "spires-of-the-morning-brazier-1",
+				"center": {
+					"x": 580,
+					"y": 180
+				},
+				"radius": 16,
+				"cover": 2,
+				"description": "a golden brazier of sweet-smelling coals"
+			},
+			{
+				"id": "spires-of-the-morning-brazier-2",
+				"center": {
+					"x": 820,
+					"y": 180
+				},
+				"radius": 16,
+				"cover": 2,
+				"description": "a golden brazier of sweet-smelling coals"
+			},
+			{
+				"id": "spires-of-the-morning-column-1",
+				"center": {
+					"x": 360,
+					"y": 200
+				},
+				"radius": 22,
+				"cover": 4,
+				"description": "a slender column twisting up like a vine, gilded at the top"
+			},
+			{
+				"id": "spires-of-the-morning-column-2",
+				"center": {
+					"x": 1040,
+					"y": 200
+				},
+				"radius": 22,
+				"cover": 4,
+				"description": "a slender column twisting up like a vine, gilded at the top"
+			},
+			{
+				"id": "spires-of-the-morning-pew-1",
+				"center": {
+					"x": 500,
+					"y": 430
+				},
+				"width": 220,
+				"height": 28,
+				"cover": 1,
+				"description": "a pew of pale wood"
+			},
+			{
+				"id": "spires-of-the-morning-pew-2",
+				"center": {
+					"x": 900,
+					"y": 430
+				},
+				"width": 220,
+				"height": 28,
+				"cover": 1,
+				"description": "a pew of pale wood"
+			},
+			{
+				"id": "spires-of-the-morning-pew-3",
+				"center": {
+					"x": 500,
+					"y": 510
+				},
+				"width": 220,
+				"height": 28,
+				"cover": 1,
+				"description": "a pew of pale wood"
+			},
+			{
+				"id": "spires-of-the-morning-pew-4",
+				"center": {
+					"x": 900,
+					"y": 510
+				},
+				"width": 220,
+				"height": 28,
+				"cover": 1,
+				"description": "a pew of pale wood"
+			},
+			{
+				"id": "spires-of-the-morning-pew-5",
+				"center": {
+					"x": 500,
+					"y": 590
+				},
+				"width": 220,
+				"height": 28,
+				"cover": 1,
+				"description": "a pew of pale wood"
+			},
+			{
+				"id": "spires-of-the-morning-pew-6",
+				"center": {
+					"x": 900,
+					"y": 590
+				},
+				"width": 220,
+				"height": 28,
+				"cover": 1,
+				"description": "a pew of pale wood"
+			},
+			{
+				"id": "spires-of-the-morning-pew-7",
+				"center": {
+					"x": 500,
+					"y": 670
+				},
+				"width": 220,
+				"height": 28,
+				"cover": 1,
+				"description": "a pew of pale wood"
+			},
+			{
+				"id": "spires-of-the-morning-pew-8",
+				"center": {
+					"x": 900,
+					"y": 670
+				},
+				"width": 220,
+				"height": 28,
+				"cover": 1,
+				"description": "a pew of pale wood"
+			},
+			{
+				"id": "spires-of-the-morning-bed-1",
+				"center": {
+					"x": 1255,
+					"y": 170
+				},
+				"width": 70,
+				"height": 44,
+				"cover": 1,
+				"description": "a clean narrow bed for the sick"
+			},
+			{
+				"id": "spires-of-the-morning-bed-2",
+				"center": {
+					"x": 1255,
+					"y": 260
+				},
+				"width": 70,
+				"height": 44,
+				"cover": 1,
+				"description": "a narrow bed, a sleeping carter in it snoring"
+			},
+			{
+				"id": "spires-of-the-morning-bed-3",
+				"center": {
+					"x": 1255,
+					"y": 350
+				},
+				"width": 70,
+				"height": 44,
+				"cover": 1,
+				"description": "a clean narrow bed for the sick"
+			},
+			{
+				"id": "spires-of-the-morning-remedies",
+				"center": {
+					"x": 1170,
+					"y": 450
+				},
+				"width": 40,
+				"height": 60,
+				"cover": 2,
+				"description": "a cabinet of remedies",
+				"openable": true,
+				"contents": [
+					{
+						"id": "spires-of-the-morning-bandages",
+						"name": "Roll of Bandages",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 0.2
+					},
+					{
+						"id": "healing-potion",
+						"name": "Potion of Healing",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.5
+					}
+				]
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/spires-of-the-morning.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 1400,
+					"height": 1100
+				}
+			}
+		],
+		"descriptions": [
+			"a wall of rose marble with gilded sunbursts",
+			"the temple front, rose-coloured stone, its doors facing the sunrise",
+			"the side of an arch of gilded stone",
+			"the east-facing wall behind the altar, a round window of rose glass in it where the dawn comes through",
+			"a tall wall of rose stone, its windows of golden glass throwing warm light across the floor",
+			"a short passage painted with a sunrise",
+			"a whitewashed wall, a sun painted over each bed"
+		],
+		"walls": [
+			[0, 450, 800, 650, 800],
+			[0, 750, 800, 950, 800],
+			[1, 450, 1000, 660, 1000],
+			[1, 740, 1000, 950, 1000],
+			[0, 450, 800, 450, 1000],
+			[0, 950, 800, 950, 1000],
+			[2, 650, 760, 650, 800],
+			[2, 750, 760, 750, 800],
+			[3, 300, 100, 1100, 100],
+			[4, 300, 760, 650, 760],
+			[4, 750, 760, 1100, 760],
+			[4, 300, 100, 300, 760],
+			[4, 1100, 100, 1100, 200],
+			[4, 1100, 280, 1100, 760],
+			[5, 1100, 200, 1140, 200],
+			[5, 1100, 280, 1140, 280],
+			[6, 1140, 100, 1300, 100],
+			[6, 1140, 500, 1300, 500],
+			[6, 1140, 100, 1140, 200],
+			[6, 1140, 280, 1140, 500],
+			[6, 1300, 100, 1300, 500]
+		]
+	},
+	"npcs": [
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 10,
+				"wis": 14,
+				"cha": 13
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"mood": "friendly",
+			"gold": 150,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "healing-potion",
+						"name": "Potion of Healing",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 25
+					},
+					{
+						"id": "holy-water",
+						"name": "Flask of Holy Water",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 1,
+						"forSale": true,
+						"price": 15
+					},
+					{
+						"id": "spires-of-the-morning-candle",
+						"name": "Dawn Candle",
+						"type": "miscellanea",
+						"quantity": 10,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "spires-of-the-morning-bandages",
+						"name": "Roll of Bandages",
+						"type": "miscellanea",
+						"quantity": 6,
+						"weight": 0.2,
+						"forSale": true,
+						"price": 1
+					}
+				]
+			},
+			"id": "spires-of-the-morning-dawnmaster",
+			"name": "Dawnmaster Ilsabet Corran",
+			"description": "a smiling priestess in robes of rose and gold, a sunburst on a chain at her breast",
+			"race": "human",
+			"gender": "female",
+			"class": "priest",
+			"position": {
+				"x": 700,
+				"y": 240
+			},
+			"topics": [
+				{
+					"id": "lathander",
+					"question": "Who is Lathander?",
+					"answer": "The Morninglord, god of the dawn, of beginnings and of hope. Every sunrise is his promise that things may start again, better."
+				},
+				{
+					"id": "healing",
+					"question": "Can you help the wounded?",
+					"answer": "We tend the sick in the chapel, east of the nave, for whatever they can give. For those on the road, I have potions blessed at dawn, and holy water."
+				},
+				{
+					"id": "spires",
+					"question": "Why are the spires so tall?",
+					"answer": "To catch the first light of the morning before anything else in the city. At dawn, they shine like torches over the Castle Ward."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"mood": "friendly",
+			"gold": 1,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"id": "spires-of-the-morning-acolyte",
+			"name": "Brother Aldo",
+			"description": "a round young acolyte with his sleeves rolled up, mixing a poultice",
+			"race": "human",
+			"gender": "male",
+			"position": {
+				"x": 1195,
+				"y": 395
+			},
+			"topics": [
+				{
+					"id": "sick",
+					"question": "Who are your patients?",
+					"answer": "A carter kicked by his horse, mostly, and whoever the Watch drags in. Last tenday, an adventurer from the Yawning Portal with bites all down one arm. He would not say what bit him."
+				},
+				{
+					"id": "font",
+					"question": "Where else in the ward can we go?",
+					"answer": "The Font of Knowledge is near, Oghma's house: if you have a question, they have a book. Oghma's priests and ours get along, mostly."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"mood": "neutral",
+			"gold": 10,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"id": "spires-of-the-morning-pilgrim",
+			"name": "Pilgrim Hesta",
+			"description": "an old woman in a dusty travelling cloak, praying in a pew with her eyes on the rose window",
+			"race": "human",
+			"gender": "female",
+			"position": {
+				"x": 500,
+				"y": 470
+			},
+			"topics": [
+				{
+					"id": "why",
+					"question": "Have you come far?",
+					"answer": "From Daggerford, on foot. I promised the Morninglord I would see the sun rise on his spires before I died. Tomorrow morning, if the sky is clear."
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 632,
+			"y": 955
+		},
+		{
+			"x": 677,
+			"y": 955
+		},
+		{
+			"x": 722,
+			"y": 955
+		},
+		{
+			"x": 767,
+			"y": 955
+		}
+	]
+}

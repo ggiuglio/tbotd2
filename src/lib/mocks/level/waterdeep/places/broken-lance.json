@@ -1,0 +1,396 @@
+{
+	"id": "broken-lance",
+	"description": "A tavern by the Field of Triumph.",
+	"name": "The Broken Lance",
+	"map": {
+		"width": 960,
+		"height": 660,
+		"doors": [
+			{
+				"id": "broken-lance-exit",
+				"from": {
+					"x": 100,
+					"y": 300
+				},
+				"to": {
+					"x": 100,
+					"y": 380
+				},
+				"description": "the front door of the Broken Lance, studded with old horseshoes for luck",
+				"state": "closed",
+				"leadsTo": "waterdeep-a5"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/broken-lance.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 960,
+					"height": 660
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "broken-lance-bar",
+				"center": {
+					"x": 450,
+					"y": 175
+				},
+				"width": 260,
+				"height": 50,
+				"cover": 3,
+				"description": "a scarred bar of oak, notched with every win of the house champion"
+			},
+			{
+				"id": "broken-lance-barrel-1",
+				"center": {
+					"x": 820,
+					"y": 135
+				},
+				"radius": 18,
+				"cover": 2,
+				"description": "a barrel of Amphail ale"
+			},
+			{
+				"id": "broken-lance-barrel-2",
+				"center": {
+					"x": 780,
+					"y": 130
+				},
+				"radius": 16,
+				"cover": 2,
+				"description": "a barrel with its lid loose, a smell of vinegar",
+				"openable": true,
+				"contents": [
+					{
+						"id": "torch",
+						"name": "Torch",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 1
+					}
+				]
+			},
+			{
+				"id": "broken-lance-arm-table",
+				"center": {
+					"x": 700,
+					"y": 300
+				},
+				"radius": 28,
+				"cover": 1,
+				"description": "a squat table for arm wrestling, two pegs to grip and gouges where knuckles hit",
+				"actions": [
+					{
+						"id": "wrestle",
+						"label": "Challenge someone to arm wrestle",
+						"result": "grips the peg; a gladiator twice as wide sits down opposite, and the room starts taking bets"
+					}
+				]
+			},
+			{
+				"id": "broken-lance-table-1",
+				"center": {
+					"x": 300,
+					"y": 320
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table carved with the names of knights"
+			},
+			{
+				"id": "broken-lance-table-2",
+				"center": {
+					"x": 480,
+					"y": 330
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table sticky with spilled ale"
+			},
+			{
+				"id": "broken-lance-table-3",
+				"center": {
+					"x": 320,
+					"y": 470
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table, a helmet used as a bread bowl on it"
+			},
+			{
+				"id": "broken-lance-table-4",
+				"center": {
+					"x": 540,
+					"y": 470
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table with a chalked tally of wagers"
+			},
+			{
+				"id": "broken-lance-lance-rack",
+				"center": {
+					"x": 840,
+					"y": 430
+				},
+				"width": 26,
+				"height": 130,
+				"cover": 2,
+				"description": "a rack of tourney lances, blunted and painted in house colours",
+				"openable": true,
+				"contents": [
+					{
+						"id": "spear",
+						"name": "Spear",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 3,
+						"reach": "long",
+						"damage": {
+							"count": 1,
+							"sides": 6
+						},
+						"strike": "poke"
+					}
+				]
+			},
+			{
+				"id": "broken-lance-odds-board",
+				"center": {
+					"x": 700,
+					"y": 545
+				},
+				"width": 90,
+				"height": 16,
+				"cover": 0,
+				"description": "a slate of the odds for the next bouts at the Field of Triumph: \"Krenna the Red, 2 to 1\""
+			}
+		],
+		"descriptions": [
+			"a wall of dark beams, a jousting lance snapped in two mounted over the bar",
+			"a wall of whitewashed stone, tourney bills pasted over each other",
+			"a wall hung with dented shields, each with a name and a year painted under it",
+			"a wall of dark beams, a window looking over the street to the Field of Triumph"
+		],
+		"walls": [
+			[0, 100, 100, 860, 100],
+			[1, 100, 100, 100, 300],
+			[1, 100, 380, 100, 560],
+			[2, 100, 560, 860, 560],
+			[3, 860, 100, 860, 560]
+		]
+	},
+	"npcs": [
+		{
+			"id": "broken-lance-keeper",
+			"name": "Halvar Broadshoulder",
+			"description": "a one-armed old jouster with a chest like a barrel, drawing ale with his good hand",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 450,
+				"y": 125
+			},
+			"level": 2,
+			"abilities": {
+				"str": 14,
+				"dex": 9,
+				"con": 13,
+				"int": 9,
+				"wis": 11,
+				"cha": 11
+			},
+			"hp": {
+				"current": 10,
+				"max": 10
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "ale",
+						"name": "Mug of Amphail Ale",
+						"type": "miscellanea",
+						"quantity": 10,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "meat-pie",
+						"name": "Meat Pie",
+						"type": "miscellanea",
+						"quantity": 6,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "rations",
+						"name": "Rations",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 2,
+						"forSale": true,
+						"price": 2
+					},
+					{
+						"id": "healing-potion",
+						"name": "Potion of Healing",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 30
+					}
+				]
+			},
+			"gold": 70,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "lance",
+					"question": "Why the broken lance?",
+					"answer": "Mine, from my last tilt. It broke, so did my arm, and the other fellow broke his neck. I bought this place with the purse and hung the lance where I can see it."
+				},
+				{
+					"id": "field",
+					"question": "What is on at the Field of Triumph?",
+					"answer": "Gladiator bouts most days, a tourney of lances at the end of the tenday. The gate is just across the street; the warden lets in anyone with a copper."
+				},
+				{
+					"id": "fight",
+					"question": "Could we fight in the arena?",
+					"answer": "Talk to the marshal at the Field. They always want fresh faces, if you do not mind the sand in your teeth."
+				}
+			],
+			"token": "/tokens/innkeeper.svg",
+			"gender": "male",
+			"race": "human"
+		},
+		{
+			"id": "broken-lance-gladiator",
+			"name": "Krenna the Red",
+			"description": "a red-haired gladiator with arms like hawsers, a fresh stitched cut over one eye",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 760,
+				"y": 360
+			},
+			"level": 3,
+			"abilities": {
+				"str": 16,
+				"dex": 13,
+				"con": 15,
+				"int": 9,
+				"wis": 10,
+				"cha": 12
+			},
+			"hp": {
+				"current": 22,
+				"max": 22
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"gold": 30,
+			"mood": "friendly",
+			"topics": [
+				{
+					"id": "who",
+					"question": "You fight at the Field?",
+					"answer": "Twenty-one bouts, twenty-one wins. The crowd likes red hair and blood, and I give them both."
+				},
+				{
+					"id": "wrestle",
+					"question": "Fancy an arm wrestle?",
+					"answer": "Sit down, then. Loser buys the next round, and the next."
+				},
+				{
+					"id": "fix",
+					"question": "Are the fights honest?",
+					"friendlyOnly": true,
+					"answer": "Mine are. But someone keeps paying the bookmaker to bet against me, and lately my opponents fight like they have nothing to lose. I mean to find out who."
+				}
+			],
+			"gender": "female",
+			"race": "human",
+			"class": "gladiator"
+		},
+		{
+			"id": "broken-lance-bookmaker",
+			"name": "Pellam Quist",
+			"description": "a thin bookmaker with an ink-stained thumb and a ledger chained to his belt",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 620,
+				"y": 470
+			},
+			"level": 1,
+			"abilities": {
+				"str": 8,
+				"dex": 11,
+				"con": 9,
+				"int": 13,
+				"wis": 11,
+				"cha": 11
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"gold": 140,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "odds",
+					"question": "What are the odds today?",
+					"answer": "Krenna the Red at two to one, the Tethyrian brothers at five, anyone new at twenty. Care to make it interesting?"
+				},
+				{
+					"id": "ward",
+					"question": "What else is worth a wager in the ward?",
+					"answer": "Whether a fool comes out of Blue Alley with his eyebrows. Odds are long; the house always wins there."
+				}
+			],
+			"gender": "male",
+			"race": "human"
+		}
+	],
+	"partyStart": [
+		{
+			"x": 145,
+			"y": 250
+		},
+		{
+			"x": 145,
+			"y": 300
+		},
+		{
+			"x": 145,
+			"y": 350
+		},
+		{
+			"x": 145,
+			"y": 400
+		},
+		{
+			"x": 145,
+			"y": 450
+		}
+	]
+}

@@ -1,6 +1,6 @@
 import { isRevealedAt } from '$lib/engine/sections';
 import type { Character, Door, GameMap } from '$lib/engine/types';
-import { log } from '$lib/log/logger';
+import { log } from '$lib/controls/gameControls/log/logger';
 import type { GameState } from './game';
 import { addToTurns, rollInitiative } from './turns';
 

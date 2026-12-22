@@ -1,9 +1,9 @@
 import type { GameMap } from '$lib/engine/types';
-import { DEFAULT_LEVEL, level } from '$lib/mocks/levels';
+import { area, startArea } from '$lib/level/levels';
 
-// The map being played: containers change as they are opened and emptied. See loadLevel()
+// The map being played: containers change as they are opened and emptied. See loadMap()
 class MapStore {
-	current = $state.raw<GameMap>(level(DEFAULT_LEVEL).map);
+	current = $state.raw<GameMap>(area(startArea()).map);
 }
 
 export const mapStore = new MapStore();

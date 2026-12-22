@@ -1,6 +1,6 @@
 import { canSeeCharacter } from '$lib/engine/sight';
 import type { Character, Mood, Topic } from '$lib/engine/types';
-import { log } from '$lib/log/logger';
+import { log } from '$lib/controls/gameControls/log/logger';
 import type { CheckResult } from './checks';
 import { skillCheck } from './skills';
 import { findCharacter, spendQuickActionTime, updateCharacter, type GameState } from './game';

@@ -1,0 +1,9 @@
+{
+	"id": "darkhold-tzel",
+	"name": "Tzel's house",
+	"start": "darkhold-tzel",
+	"main": {
+		"npcs": []
+	},
+	"places": []
+}

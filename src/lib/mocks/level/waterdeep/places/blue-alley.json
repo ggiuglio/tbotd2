@@ -1,0 +1,386 @@
+{
+	"id": "blue-alley",
+	"description": "A blue-painted alley that is in truth a deadly maze of traps and tricks, with a prize at its end.",
+	"name": "Blue Alley",
+	"map": {
+		"width": 1230,
+		"height": 1010,
+		"doors": [
+			{
+				"id": "blue-alley-exit",
+				"from": {
+					"x": 250,
+					"y": 910
+				},
+				"to": {
+					"x": 320,
+					"y": 910
+				},
+				"description": "a blue gate at the mouth of the alley, back to the street; a sign on it: \"Enter at your own peril, and do enjoy it\"",
+				"state": "closed",
+				"leadsTo": "waterdeep-b4"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/blue-alley.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 1230,
+					"height": 1010
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "blue-alley-barrel",
+				"center": {
+					"x": 395,
+					"y": 600
+				},
+				"radius": 16,
+				"cover": 2,
+				"description": "a rain barrel painted blue, a brass tap at its foot",
+				"trap": {
+					"dc": 12,
+					"description": "a needle in the tap, smeared with something sticky: a sleeping draught, weak and long gone off"
+				},
+				"actions": [
+					{
+						"id": "drink",
+						"label": "Drink from the tap",
+						"result": "drinks: the water is blue, tastes of nothing, and stains the lips blue for a day"
+					}
+				]
+			},
+			{
+				"id": "blue-alley-dolphin",
+				"center": {
+					"x": 520,
+					"y": 725
+				},
+				"radius": 16,
+				"cover": 2,
+				"description": "a stone dolphin set in the wall, water trickling from its mouth into a basin",
+				"secret": {
+					"dc": 13,
+					"description": "letters worn into the basin: \"Asmund made me. Only the patient find the end. The prize door is a painted one.\""
+				}
+			},
+			{
+				"id": "blue-alley-painted-door",
+				"center": {
+					"x": 175,
+					"y": 160
+				},
+				"radius": 16,
+				"cover": 1,
+				"description": "a blue door with a brass knocker, set in the wall at the end of the lane",
+				"trap": {
+					"dc": 14,
+					"description": "the knocker is wired to a sack of blue dye on the lintel above"
+				},
+				"actions": [
+					{
+						"id": "knock",
+						"label": "Knock on the door",
+						"result": "knocks; a sack bursts overhead and covers them in blue dye, and somewhere a recorded voice laughs"
+					}
+				]
+			},
+			{
+				"id": "blue-alley-bench",
+				"center": {
+					"x": 1055,
+					"y": 162
+				},
+				"radius": 18,
+				"cover": 1,
+				"description": "a blue bench with a blue cushion, a perfect place to rest after so many turns",
+				"trap": {
+					"dc": 13,
+					"description": "the cushion hides a bladder of cold water that bursts when sat on"
+				},
+				"secret": {
+					"dc": 14,
+					"description": "a slot under the seat, and in it a small key painted blue",
+					"items": [
+						{
+							"id": "blue-alley-key",
+							"name": "Little Blue Key",
+							"type": "miscellanea",
+							"quantity": 1,
+							"weight": 0,
+							"unlocks": [
+								"blue-alley-prize"
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "blue-alley-urn",
+				"center": {
+					"x": 710,
+					"y": 835
+				},
+				"radius": 16,
+				"cover": 2,
+				"description": "an urn of blue glazed clay with a heavy lid",
+				"trap": {
+					"dc": 12,
+					"description": "a spring in the lid: whoever lifts it gets their fingers snapped"
+				},
+				"openable": true,
+				"contents": [
+					{
+						"id": "gold-coin",
+						"name": "Gold Coin",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 0.02
+					}
+				]
+			},
+			{
+				"id": "blue-alley-false-prize",
+				"center": {
+					"x": 1055,
+					"y": 492
+				},
+				"radius": 18,
+				"cover": 1,
+				"description": "a gilded door at the end of the lane, a sign over it: \"The Prize\"",
+				"trap": {
+					"dc": 15,
+					"description": "a pit under the doormat, its cover a stretched blue cloth; the door is painted on the wall"
+				}
+			},
+			{
+				"id": "blue-alley-prize",
+				"center": {
+					"x": 1055,
+					"y": 848
+				},
+				"radius": 18,
+				"cover": 2,
+				"description": "a small chest of blue lacquer on a plinth, a silver dolphin on its lid: the end of the maze at last",
+				"openable": true,
+				"locked": true,
+				"contents": [
+					{
+						"id": "gold-coin",
+						"name": "Gold Coin",
+						"type": "miscellanea",
+						"quantity": 50,
+						"weight": 0.02
+					},
+					{
+						"id": "blue-ribbon-of-asmund",
+						"name": "Blue Ribbon of Asmund",
+						"type": "amulet",
+						"kind": "Amulet",
+						"quantity": 1,
+						"weight": 0,
+						"armorClassBonus": 1
+					},
+					{
+						"id": "healing-potion",
+						"name": "Potion of Healing",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.5
+					}
+				]
+			}
+		],
+		"descriptions": [
+			"a wall washed bright blue, the paint fresh as if done this morning",
+			"the blue back of a house, every door and shutter painted over"
+		],
+		"walls": [
+			[0, 140, 140, 210, 140],
+			[1, 250, 140, 760, 140],
+			[0, 800, 140, 980, 140],
+			[0, 1020, 140, 1090, 140],
+			[0, 140, 140, 140, 870],
+			[1, 210, 140, 210, 580],
+			[0, 210, 650, 210, 690],
+			[1, 210, 760, 210, 800],
+			[1, 250, 140, 250, 580],
+			[0, 250, 870, 250, 910],
+			[1, 320, 210, 580, 210],
+			[0, 650, 210, 690, 210],
+			[0, 870, 210, 910, 210],
+			[0, 760, 140, 760, 360],
+			[1, 760, 470, 760, 760],
+			[0, 800, 140, 800, 360],
+			[1, 800, 470, 800, 800],
+			[0, 980, 140, 980, 250],
+			[1, 980, 430, 980, 540],
+			[1, 980, 650, 980, 870],
+			[0, 1020, 140, 1020, 250],
+			[0, 1020, 320, 1020, 360],
+			[1, 1020, 470, 1020, 580],
+			[1, 1020, 650, 1020, 870],
+			[1, 1090, 140, 1090, 430],
+			[0, 1090, 470, 1090, 870],
+			[1, 320, 210, 320, 650],
+			[1, 320, 870, 320, 910],
+			[1, 580, 210, 580, 360],
+			[1, 580, 470, 580, 580],
+			[1, 580, 690, 580, 800],
+			[0, 650, 210, 650, 430],
+			[1, 650, 540, 650, 650],
+			[1, 650, 760, 650, 870],
+			[0, 690, 210, 690, 430],
+			[1, 690, 540, 690, 690],
+			[1, 690, 800, 690, 870],
+			[0, 870, 210, 870, 430],
+			[1, 870, 540, 870, 800],
+			[0, 910, 210, 910, 320],
+			[1, 910, 360, 910, 470],
+			[1, 910, 580, 910, 800],
+			[1, 360, 250, 540, 250],
+			[1, 980, 250, 1020, 250],
+			[1, 360, 250, 360, 540],
+			[0, 360, 580, 360, 690],
+			[1, 430, 320, 470, 320],
+			[1, 910, 320, 1020, 320],
+			[1, 540, 250, 540, 360],
+			[1, 540, 470, 540, 580],
+			[1, 540, 690, 540, 760],
+			[1, 430, 320, 430, 470],
+			[1, 430, 580, 430, 690],
+			[1, 470, 320, 470, 430],
+			[1, 470, 540, 470, 650],
+			[0, 470, 430, 650, 430],
+			[0, 690, 430, 870, 430],
+			[1, 980, 430, 1090, 430],
+			[0, 540, 360, 580, 360],
+			[0, 760, 360, 800, 360],
+			[1, 910, 360, 1020, 360],
+			[0, 360, 540, 470, 540],
+			[1, 650, 540, 690, 540],
+			[1, 870, 540, 980, 540],
+			[0, 430, 470, 540, 470],
+			[1, 580, 470, 760, 470],
+			[1, 800, 470, 910, 470],
+			[1, 1020, 470, 1090, 470],
+			[1, 210, 580, 250, 580],
+			[0, 360, 580, 430, 580],
+			[0, 540, 580, 580, 580],
+			[1, 910, 580, 1020, 580],
+			[0, 210, 650, 320, 650],
+			[0, 470, 650, 650, 650],
+			[1, 980, 650, 1020, 650],
+			[0, 210, 690, 360, 690],
+			[0, 430, 690, 540, 690],
+			[1, 580, 690, 690, 690],
+			[1, 210, 760, 540, 760],
+			[1, 650, 760, 760, 760],
+			[1, 140, 870, 250, 870],
+			[1, 320, 870, 650, 870],
+			[0, 690, 870, 980, 870],
+			[1, 1020, 870, 1090, 870],
+			[1, 210, 800, 580, 800],
+			[1, 690, 800, 800, 800],
+			[1, 870, 800, 910, 800]
+		]
+	},
+	"npcs": [
+		{
+			"id": "blue-alley-urchin",
+			"name": "Tamsin",
+			"description": "a barefoot urchin with blue paint on her hands and face, sitting on an upturned bucket",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 405,
+				"y": 835
+			},
+			"level": 1,
+			"race": "human",
+			"gender": "female",
+			"abilities": {
+				"str": 8,
+				"dex": 14,
+				"con": 10,
+				"int": 11,
+				"wis": 12,
+				"cha": 12
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "chalk",
+						"name": "Stick of Chalk",
+						"type": "miscellanea",
+						"quantity": 6,
+						"weight": 0,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "ball-of-string",
+						"name": "Ball of String",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 1
+					}
+				]
+			},
+			"gold": 3,
+			"mood": "friendly",
+			"topics": [
+				{
+					"id": "alley",
+					"question": "What is this place?",
+					"answer": "Blue Alley! A wizard made it, long ago, to tease his apprentices. Every turn looks the same and every nice thing in it bites. There is a prize at the end. I have seen it. Nearly."
+				},
+				{
+					"id": "advice",
+					"question": "Any advice?",
+					"answer": "Chalk your turns, or you will walk in circles till supper. Do not sit down, do not knock, and do not believe signs. Most of all the one that says \"The Prize\"."
+				},
+				{
+					"id": "key",
+					"question": "Is the prize locked?",
+					"friendlyOnly": true,
+					"answer": "Course it is. The key is in the maze somewhere, where a tired person would rest. I never found it; I always got wet first."
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 165,
+			"y": 835
+		},
+		{
+			"x": 215,
+			"y": 835
+		},
+		{
+			"x": 265,
+			"y": 835
+		},
+		{
+			"x": 315,
+			"y": 835
+		},
+		{
+			"x": 360,
+			"y": 835
+		}
+	]
+}

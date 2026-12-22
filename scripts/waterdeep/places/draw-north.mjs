@@ -1,5 +1,5 @@
 // Draws the pencil sketches of the places of the North Ward of Waterdeep: node scripts/waterdeep/places/draw-north.mjs [ids...]
-// Each is drawn from its own map, src/lib/mocks/levels/waterdeep/places/<id>/map.ts, loaded through Vite for its $lib
+// Each is drawn from its own map, src/lib/mockSources/level/waterdeep/places/<id>/map.ts, loaded through Vite for its $lib
 // imports: the floors it exports (rooms and passages, each with its kind of floor), its walls, doors and objects.
 // So the picture lines up with the map by itself; what an object looks like is read from its id, e.g. a keg or a cage.
 // Written to static/maps/waterdeep/places/<id>.svg, over the box of the map's first background
@@ -906,7 +906,7 @@ const server = await createServer({
 try {
 	for (const [index, id] of PLACES.entries()) {
 		if (wanted.length && !wanted.includes(id)) continue;
-		const file = `/src/lib/mocks/levels/waterdeep/places/${id}/map.ts`;
+		const file = `/src/lib/mockSources/level/waterdeep/places/${id}/map.ts`;
 		if (!existsSync(`.${file}`)) {
 			console.log(`${id}: no map yet`);
 			continue;

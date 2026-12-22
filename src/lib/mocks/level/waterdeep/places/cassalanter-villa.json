@@ -1,0 +1,635 @@
+{
+	"id": "cassalanter-villa",
+	"description": "The villa of the noble Cassalanter family.",
+	"name": "The Cassalanter Villa",
+	"map": {
+		"width": 1400,
+		"height": 1100,
+		"doors": [
+			{
+				"id": "cassalanter-villa-exit",
+				"from": {
+					"x": 660,
+					"y": 1000
+				},
+				"to": {
+					"x": 740,
+					"y": 1000
+				},
+				"description": "the great front door of the villa, black oak with a silver knocker in the shape of a sun",
+				"state": "closed",
+				"leadsTo": "waterdeep-c6"
+			},
+			{
+				"id": "cassalanter-villa-reception-door",
+				"from": {
+					"x": 460,
+					"y": 800
+				},
+				"to": {
+					"x": 460,
+					"y": 880
+				},
+				"description": "a pair of white doors with gilded handles, open on the reception room",
+				"state": "open"
+			},
+			{
+				"id": "cassalanter-villa-office-door",
+				"from": {
+					"x": 940,
+					"y": 800
+				},
+				"to": {
+					"x": 940,
+					"y": 880
+				},
+				"description": "the door of the steward's office, dark oak with a heavy lock",
+				"state": "locked",
+				"lockDC": 15,
+				"breakDC": 20
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/cassalanter-villa.svg",
+				"area": {
+					"x": 100,
+					"y": 100,
+					"width": 1200,
+					"height": 900
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "cassalanter-villa-fountain",
+				"center": {
+					"x": 900,
+					"y": 380
+				},
+				"radius": 60,
+				"cover": 3,
+				"description": "a fountain of white marble: a sunburst over three leaping dolphins, the water clear and cold",
+				"actions": [
+					{
+						"id": "drink",
+						"label": "Drink from the fountain",
+						"result": "drinks; the water is cold and tastes faintly of copper"
+					}
+				]
+			},
+			{
+				"id": "cassalanter-villa-tree-1",
+				"center": {
+					"x": 620,
+					"y": 200
+				},
+				"radius": 30,
+				"cover": 4,
+				"description": "a pear tree heavy with fruit"
+			},
+			{
+				"id": "cassalanter-villa-tree-2",
+				"center": {
+					"x": 1180,
+					"y": 200
+				},
+				"radius": 30,
+				"cover": 4,
+				"description": "a dark cypress, clipped into a spire"
+			},
+			{
+				"id": "cassalanter-villa-tree-3",
+				"center": {
+					"x": 620,
+					"y": 560
+				},
+				"radius": 30,
+				"cover": 4,
+				"description": "a flowering almond tree"
+			},
+			{
+				"id": "cassalanter-villa-tree-4",
+				"center": {
+					"x": 1180,
+					"y": 560
+				},
+				"radius": 30,
+				"cover": 4,
+				"description": "a dark cypress, clipped into a spire"
+			},
+			{
+				"id": "cassalanter-villa-hedge",
+				"center": {
+					"x": 900,
+					"y": 170
+				},
+				"width": 240,
+				"height": 30,
+				"cover": 2,
+				"description": "a low box hedge clipped into the shape of the family's crest"
+			},
+			{
+				"id": "cassalanter-villa-bench-1",
+				"center": {
+					"x": 760,
+					"y": 380
+				},
+				"width": 24,
+				"height": 80,
+				"cover": 1,
+				"description": "a marble bench, warm from the sun"
+			},
+			{
+				"id": "cassalanter-villa-bench-2",
+				"center": {
+					"x": 1040,
+					"y": 380
+				},
+				"width": 24,
+				"height": 80,
+				"cover": 1,
+				"description": "a marble bench, a book of prayers left on it"
+			},
+			{
+				"id": "cassalanter-villa-bust-1",
+				"center": {
+					"x": 560,
+					"y": 750
+				},
+				"radius": 16,
+				"cover": 2,
+				"description": "a marble bust of a Cassalanter lord, his nose chipped"
+			},
+			{
+				"id": "cassalanter-villa-bust-2",
+				"center": {
+					"x": 840,
+					"y": 750
+				},
+				"radius": 16,
+				"cover": 2,
+				"description": "a marble bust of a Cassalanter lady, her eyes oddly worn, as if often touched"
+			},
+			{
+				"id": "cassalanter-villa-hall-table",
+				"center": {
+					"x": 700,
+					"y": 860
+				},
+				"width": 100,
+				"height": 40,
+				"cover": 1,
+				"description": "a marble side table with a silver tray for calling cards, a few cards on it"
+			},
+			{
+				"id": "cassalanter-villa-settee-1",
+				"center": {
+					"x": 280,
+					"y": 620
+				},
+				"width": 120,
+				"height": 40,
+				"cover": 1,
+				"description": "a settee upholstered in blue velvet"
+			},
+			{
+				"id": "cassalanter-villa-settee-2",
+				"center": {
+					"x": 280,
+					"y": 880
+				},
+				"width": 120,
+				"height": 40,
+				"cover": 1,
+				"description": "a settee upholstered in blue velvet, a cushion embroidered with two small hands"
+			},
+			{
+				"id": "cassalanter-villa-low-table",
+				"center": {
+					"x": 280,
+					"y": 750
+				},
+				"width": 100,
+				"height": 50,
+				"cover": 1,
+				"description": "a low table of inlaid wood with a silver tea service"
+			},
+			{
+				"id": "cassalanter-villa-harpsichord",
+				"center": {
+					"x": 160,
+					"y": 750
+				},
+				"width": 50,
+				"height": 100,
+				"cover": 2,
+				"description": "a painted harpsichord, its lid open on a children's song"
+			},
+			{
+				"id": "cassalanter-villa-cabinet",
+				"center": {
+					"x": 420,
+					"y": 580
+				},
+				"width": 40,
+				"height": 100,
+				"cover": 3,
+				"description": "a glass-fronted cabinet of silver plate and crystal",
+				"openable": true,
+				"locked": true,
+				"contents": [
+					{
+						"id": "silver-goblet",
+						"name": "Silver Goblet",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 1
+					},
+					{
+						"id": "crystal-decanter",
+						"name": "Crystal Decanter",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 2
+					}
+				]
+			},
+			{
+				"id": "cassalanter-villa-desk",
+				"center": {
+					"x": 1120,
+					"y": 800
+				},
+				"width": 140,
+				"height": 60,
+				"cover": 1,
+				"description": "a broad desk, ledgers and letters squared neatly on it",
+				"secret": {
+					"dc": 15,
+					"description": "a hidden drawer, and in it a contract on vellum sealed in red wax with a sigil of three triangles: a bargain with the Lord of the Ninth Hell, signed by Victoro and Ammalia Cassalanter",
+					"items": [
+						{
+							"id": "infernal-contract",
+							"name": "Contract Sealed in Red Wax",
+							"type": "miscellanea",
+							"quantity": 1,
+							"weight": 0.1
+						}
+					]
+				}
+			},
+			{
+				"id": "cassalanter-villa-ledgers",
+				"center": {
+					"x": 1280,
+					"y": 800
+				},
+				"width": 30,
+				"height": 160,
+				"cover": 3,
+				"description": "shelves of household ledgers, the last few bound in red"
+			},
+			{
+				"id": "cassalanter-villa-strongbox",
+				"center": {
+					"x": 1260,
+					"y": 950
+				},
+				"width": 50,
+				"height": 40,
+				"cover": 2,
+				"description": "an iron strongbox bolted to the floor",
+				"openable": true,
+				"locked": true,
+				"contents": [
+					{
+						"id": "gold-coin",
+						"name": "Gold Coin",
+						"type": "miscellanea",
+						"quantity": 120,
+						"weight": 0.02
+					},
+					{
+						"id": "signet",
+						"name": "Silver Signet of House Cassalanter",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.1
+					},
+					{
+						"id": "debt-notes",
+						"name": "Bundle of Debt Notes",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.5
+					}
+				]
+			}
+		],
+		"descriptions": [
+			"a high garden wall of pale limestone, climbing roses trained along it",
+			"a limestone garden wall, ivy clipped neat as a beard",
+			"a limestone garden wall, a row of espaliered pears along it",
+			"the back of the house, tall windows looking on the garden",
+			"a marble arch, carved with the Cassalanter arms",
+			"a wall of polished limestone",
+			"a wall hung with portraits of Cassalanters, all with the same cool smile",
+			"the front of the villa, its tall windows framed in carved stone",
+			"a wall hung with a tapestry of a hunting party",
+			"a doorway with gilded mouldings",
+			"a doorway, its frame plain and dark",
+			"a wall papered in blue silk, a great mirror in a gilt frame on it",
+			"a wall papered in blue silk, the portrait of a stern lord over a cold fireplace",
+			"a wall of tall windows with velvet curtains drawn half across",
+			"a wall papered in blue silk",
+			"a panelled wall with a map of the family's holdings, pins in it",
+			"a panelled wall, a narrow barred window in it",
+			"a panelled wall, oddly warm to the touch near the floor",
+			"a panelled wall"
+		],
+		"walls": [
+			[0, 500, 100, 1300, 100],
+			[1, 500, 100, 500, 660],
+			[2, 1300, 100, 1300, 660],
+			[3, 500, 660, 640, 660],
+			[3, 760, 660, 1300, 660],
+			[4, 640, 660, 640, 700],
+			[4, 760, 660, 760, 700],
+			[5, 500, 700, 640, 700],
+			[5, 760, 700, 900, 700],
+			[6, 500, 700, 500, 800],
+			[6, 500, 880, 500, 1000],
+			[7, 500, 1000, 660, 1000],
+			[7, 740, 1000, 900, 1000],
+			[8, 900, 700, 900, 800],
+			[8, 900, 880, 900, 1000],
+			[9, 460, 800, 500, 800],
+			[9, 460, 880, 500, 880],
+			[10, 900, 800, 940, 800],
+			[10, 900, 880, 940, 880],
+			[11, 100, 500, 460, 500],
+			[12, 100, 500, 100, 1000],
+			[13, 100, 1000, 460, 1000],
+			[14, 460, 500, 460, 800],
+			[14, 460, 880, 460, 1000],
+			[15, 940, 700, 1300, 700],
+			[16, 1300, 700, 1300, 1000],
+			[17, 940, 1000, 1300, 1000],
+			[18, 940, 700, 940, 800],
+			[18, 940, 880, 940, 1000]
+		]
+	},
+	"npcs": [
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 9,
+				"dex": 11,
+				"con": 10,
+				"int": 14,
+				"wis": 13,
+				"cha": 12
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "steward-keys",
+						"name": "Steward's Ring of Keys",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.5,
+						"unlocks": [
+							"cassalanter-villa-office-door",
+							"cassalanter-villa-strongbox",
+							"cassalanter-villa-cabinet"
+						]
+					}
+				]
+			},
+			"gold": 25,
+			"mood": "neutral",
+			"id": "cassalanter-villa-steward",
+			"name": "Willifort Crowelle",
+			"description": "a thin, immaculate steward in black, a ring of keys at his belt and not a hair out of place",
+			"race": "human",
+			"gender": "male",
+			"position": {
+				"x": 800,
+				"y": 900
+			},
+			"topics": [
+				{
+					"id": "household",
+					"question": "Whose house is this?",
+					"answer": "You stand in the house of Lord Victoro and Lady Ammalia Cassalanter, of the oldest blood in the North Ward. If you have business with them, I will hear it first. If you have none, the door is behind you."
+				},
+				{
+					"id": "feast",
+					"question": "We heard the family is giving a feast.",
+					"answer": "The Feast of the Moon, for every soul in Waterdeep, rich or poor, at the family's expense. Free wine for all. My lord and lady are very generous. Very."
+				},
+				{
+					"id": "office",
+					"question": "What is behind that door?",
+					"answer": "My office, and the family's accounts. It stays locked. Is there anything else?"
+				},
+				{
+					"id": "children",
+					"question": "How are the twins?",
+					"friendlyOnly": true,
+					"answer": "Master Terenzio and Mistress Elzerina are... in excellent health. Since last year. The lord and lady prayed a great deal, and paid a great deal, and were answered. I should not have said that. Good day."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 2,
+			"abilities": {
+				"str": 9,
+				"dex": 12,
+				"con": 10,
+				"int": 15,
+				"wis": 14,
+				"cha": 16
+			},
+			"hp": {
+				"current": 7,
+				"max": 7
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"gold": 200,
+			"mood": "neutral",
+			"id": "cassalanter-villa-lady-ammalia",
+			"name": "Lady Ammalia Cassalanter",
+			"description": "a poised noblewoman in a gown of pale gold, a fan in one hand and a warm, practised smile",
+			"race": "human",
+			"gender": "female",
+			"position": {
+				"x": 900,
+				"y": 480
+			},
+			"topics": [
+				{
+					"id": "welcome",
+					"question": "Lady Cassalanter?",
+					"answer": "Visitors in the garden! How charming. Crowelle must be napping. You look like people who have travelled; do tell me something of the world outside the North Ward. It is so very quiet here."
+				},
+				{
+					"id": "charity",
+					"question": "You are known for your charity.",
+					"answer": "We give to the temples, the hospice, the poor of the Dock Ward. We have been blessed, and blessings are meant to be shared. You will come to our feast, I hope? Everyone must come."
+				},
+				{
+					"id": "ward",
+					"question": "What do you think of the ward?",
+					"answer": "Old houses, old families, old grudges. The Thanns read too much, the Brossfeathers drink too much. And the new money buys the haunted taverns. Trollskull Tavern, they say, has new owners. I wish them luck."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 9,
+				"dex": 12,
+				"con": 10,
+				"int": 10,
+				"wis": 11,
+				"cha": 10
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"gold": 2,
+			"mood": "friendly",
+			"id": "cassalanter-villa-maid",
+			"name": "Nessa Pilk",
+			"description": "a young maid in a starched apron, dusting the same vase for the third time",
+			"race": "human",
+			"gender": "female",
+			"position": {
+				"x": 280,
+				"y": 815
+			},
+			"topics": [
+				{
+					"id": "work",
+					"question": "Do you like working here?",
+					"answer": "The pay is good, miss, sir. Better than anywhere. Nobody leaves. Well. One girl left. She would not say why."
+				},
+				{
+					"id": "strange",
+					"question": "Is anything strange going on?",
+					"friendlyOnly": true,
+					"answer": "The steward's office smells of brimstone, some mornings. And there is a cellar under it nobody may go in, and the floor above it is warm in winter. I only dust, mind. I do not look."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 2,
+			"abilities": {
+				"str": 14,
+				"dex": 12,
+				"con": 13,
+				"int": 9,
+				"wis": 10,
+				"cha": 9
+			},
+			"hp": {
+				"current": 13,
+				"max": 13
+			},
+			"baseMovement": 6,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "longsword",
+						"name": "Longsword",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 3,
+						"damage": {
+							"count": 1,
+							"sides": 8
+						},
+						"strike": "slash"
+					},
+					"body": {
+						"id": "chain-mail",
+						"name": "Chain Mail",
+						"type": "armor",
+						"quantity": 1,
+						"weight": 55,
+						"armor": "chainMail"
+					}
+				},
+				"carried": []
+			},
+			"gold": 5,
+			"mood": "neutral",
+			"id": "cassalanter-villa-guard",
+			"name": "House Guard",
+			"description": "a guard in a sky-blue tabard over chain mail, a plain sword at his hip, watching you without blinking",
+			"race": "human",
+			"class": "warrior",
+			"gender": "male",
+			"position": {
+				"x": 620,
+				"y": 800
+			},
+			"topics": [
+				{
+					"id": "move",
+					"question": "Hello there.",
+					"answer": "Keep your hands where I can see them and your business with the steward."
+				},
+				{
+					"id": "sword",
+					"question": "Your sword has no crest on it.",
+					"answer": "New issue. Twenty of us got them. The steward said crests were vanity. Move along."
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 620,
+			"y": 955
+		},
+		{
+			"x": 670,
+			"y": 955
+		},
+		{
+			"x": 720,
+			"y": 955
+		},
+		{
+			"x": 770,
+			"y": 955
+		}
+	]
+}

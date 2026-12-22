@@ -1,5 +1,5 @@
 // Draws the pencil sketches of the places of the Dock Ward under their maps: node scripts/waterdeep/places/draw-dock.mjs
-// Each is read from its map (src/lib/mocks/levels/waterdeep/places/<id>/map.ts, through Vite for its $lib imports):
+// Each is read from its map (src/lib/mockSources/level/waterdeep/places/<id>/map.ts, through Vite for its $lib imports):
 // the rooms and their floors, the doors and the objects, so the picture always lines up with them.
 // The things are drawn after what their id says they are: a table, a bar, a barrel, a chest...
 // Writes static/maps/waterdeep/places/<id>.svg, as big as the map
@@ -421,7 +421,7 @@ try {
 	for (const [index, id] of PLACES.entries()) {
 		let module;
 		try {
-			module = await server.ssrLoadModule(`/src/lib/mocks/levels/waterdeep/places/${id}/map.ts`);
+			module = await server.ssrLoadModule(`/src/lib/mockSources/level/waterdeep/places/${id}/map.ts`);
 		} catch {
 			console.log(`${id}: no map yet`);
 			continue;

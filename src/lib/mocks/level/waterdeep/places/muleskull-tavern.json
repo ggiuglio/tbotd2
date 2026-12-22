@@ -1,0 +1,481 @@
+{
+	"id": "muleskull-tavern",
+	"description": "A tavern, home of the Dungsweepers' Guild.",
+	"name": "Muleskull Tavern",
+	"map": {
+		"width": 1200,
+		"height": 900,
+		"doors": [
+			{
+				"id": "muleskull-tavern-exit",
+				"from": {
+					"x": 400,
+					"y": 800
+				},
+				"to": {
+					"x": 480,
+					"y": 800
+				},
+				"description": "the front door of Muleskull Tavern, a bleached mule skull nailed over it",
+				"state": "closed",
+				"leadsTo": "waterdeep-c11"
+			},
+			{
+				"id": "muleskull-tavern-guild-door",
+				"from": {
+					"x": 200,
+					"y": 300
+				},
+				"to": {
+					"x": 270,
+					"y": 300
+				},
+				"description": "a door painted brown, GUILD MEMBERS chalked on it",
+				"state": "open"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/muleskull-tavern.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 1200,
+					"height": 900
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "muleskull-tavern-bar",
+				"center": {
+					"x": 600,
+					"y": 385
+				},
+				"width": 220,
+				"height": 40,
+				"cover": 2,
+				"description": "a bar of old cart planks, scrubbed cleaner than you would think"
+			},
+			{
+				"id": "muleskull-tavern-trophy",
+				"center": {
+					"x": 420,
+					"y": 315
+				},
+				"width": 60,
+				"height": 30,
+				"cover": 2,
+				"description": "the skull of a mule on a shield, a wreath of dried flowers round it",
+				"actions": [
+					{
+						"id": "read",
+						"label": "Read the plaque",
+						"result": "reads: \"Old Bess. Pulled the first cart of the Guild. Kicked a Lord. Never sorry.\""
+					}
+				]
+			},
+			{
+				"id": "muleskull-tavern-table-1",
+				"center": {
+					"x": 250,
+					"y": 460
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table, a bunch of lavender in a cup to fight the smell"
+			},
+			{
+				"id": "muleskull-tavern-table-2",
+				"center": {
+					"x": 430,
+					"y": 520
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table with a game of draughts on it"
+			},
+			{
+				"id": "muleskull-tavern-table-3",
+				"center": {
+					"x": 640,
+					"y": 560
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table, muddy boot prints on the chairs"
+			},
+			{
+				"id": "muleskull-tavern-table-4",
+				"center": {
+					"x": 220,
+					"y": 680
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table carved with brooms"
+			},
+			{
+				"id": "muleskull-tavern-barrel",
+				"center": {
+					"x": 760,
+					"y": 760
+				},
+				"radius": 18,
+				"cover": 2,
+				"description": "a barrel of Muleskull Brown, the house beer"
+			},
+			{
+				"id": "muleskull-tavern-guild-table",
+				"center": {
+					"x": 380,
+					"y": 180
+				},
+				"width": 220,
+				"height": 50,
+				"cover": 1,
+				"description": "the long table of the guild council, a gavel at its head"
+			},
+			{
+				"id": "muleskull-tavern-ledger-stand",
+				"center": {
+					"x": 140,
+					"y": 140
+				},
+				"radius": 12,
+				"cover": 1,
+				"description": "a lectern with the guild's ledger chained to it",
+				"actions": [
+					{
+						"id": "read",
+						"label": "Read the ledger",
+						"result": "reads the streets swept this tenday, ward by ward, and a note in the margin: \"Dock Ward, south lanes: barrels of something left out at night. NOT OURS. Tell the Watch?\""
+					}
+				]
+			},
+			{
+				"id": "muleskull-tavern-dues-chest",
+				"center": {
+					"x": 560,
+					"y": 140
+				},
+				"width": 40,
+				"height": 30,
+				"cover": 2,
+				"description": "the guild's dues chest, painted brown, a golden broom on the lid",
+				"openable": true,
+				"locked": true,
+				"contents": [
+					{
+						"id": "gold-coin",
+						"name": "Gold Coin",
+						"type": "miscellanea",
+						"quantity": 35,
+						"weight": 0.02
+					},
+					{
+						"id": "guild-charter",
+						"name": "Dungsweepers' Guild Charter",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.5
+					}
+				]
+			},
+			{
+				"id": "muleskull-tavern-dung-cart",
+				"center": {
+					"x": 970,
+					"y": 450
+				},
+				"width": 70,
+				"height": 130,
+				"cover": 3,
+				"description": "a dung cart, empty and hosed down, still reeking"
+			},
+			{
+				"id": "muleskull-tavern-shovel-rack",
+				"center": {
+					"x": 1080,
+					"y": 700
+				},
+				"width": 20,
+				"height": 80,
+				"cover": 1,
+				"description": "a rack of shovels and stiff brooms",
+				"secret": {
+					"dc": 14,
+					"description": "a lost ring caught in the bristles of a broom",
+					"items": [
+						{
+							"id": "copper-ring",
+							"name": "Copper Ring",
+							"type": "ring",
+							"quantity": 1,
+							"weight": 0,
+							"price": 2
+						}
+					]
+				}
+			},
+			{
+				"id": "muleskull-tavern-water-barrel",
+				"center": {
+					"x": 880,
+					"y": 760
+				},
+				"radius": 18,
+				"cover": 2,
+				"description": "a barrel of water for washing down the carts"
+			}
+		],
+		"descriptions": [
+			"a wall of plain boards, brooms and shovels nailed up on it as trophies",
+			"the side of a doorway through the thick wall",
+			"a wall hung with the guild's banner, a golden broom on brown",
+			"a wall of rough stone, a wide shutter in it for the carts"
+		],
+		"walls": [
+			[0, 100, 300, 200, 300],
+			[0, 270, 300, 800, 300],
+			[0, 100, 800, 400, 800],
+			[0, 480, 800, 800, 800],
+			[0, 100, 300, 100, 800],
+			[0, 800, 300, 800, 550],
+			[0, 800, 620, 800, 800],
+			[1, 200, 260, 200, 300],
+			[1, 270, 260, 270, 300],
+			[2, 100, 100, 600, 100],
+			[2, 100, 260, 200, 260],
+			[2, 270, 260, 600, 260],
+			[2, 100, 100, 100, 260],
+			[2, 600, 100, 600, 260],
+			[1, 800, 550, 840, 550],
+			[1, 800, 620, 840, 620],
+			[3, 840, 300, 1100, 300],
+			[3, 840, 800, 1100, 800],
+			[3, 840, 300, 840, 550],
+			[3, 840, 620, 840, 800],
+			[3, 1100, 300, 1100, 800]
+		]
+	},
+	"npcs": [
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 11,
+				"dex": 10,
+				"con": 12,
+				"int": 10,
+				"wis": 11,
+				"cha": 13
+			},
+			"hp": {
+				"current": 5,
+				"max": 5
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "ale",
+						"name": "Mug of Muleskull Brown",
+						"type": "miscellanea",
+						"quantity": 12,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "sausage",
+						"name": "Sausage and Bread",
+						"type": "miscellanea",
+						"quantity": 6,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "rations",
+						"name": "Rations",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 2,
+						"forSale": true,
+						"price": 2
+					},
+					{
+						"id": "soap",
+						"name": "Bar of Soap",
+						"type": "miscellanea",
+						"quantity": 5,
+						"weight": 0.2,
+						"forSale": true,
+						"price": 1
+					}
+				]
+			},
+			"gold": 45,
+			"mood": "friendly",
+			"id": "muleskull-tavern-keeper",
+			"token": "/tokens/innkeeper.svg",
+			"name": "Thalvo Brack",
+			"gender": "male",
+			"race": "human",
+			"description": "a jolly, red-nosed man in a leather apron, a sprig of mint behind each ear",
+			"position": {
+				"x": 600,
+				"y": 330
+			},
+			"topics": [
+				{
+					"id": "place",
+					"question": "What kind of place is this?",
+					"answer": "Muleskull Tavern, home of the Most Honourable Guild of Dungsweepers! Laugh if you like. Without us the city would drown in muck in a tenday."
+				},
+				{
+					"id": "smell",
+					"question": "What is that smell?",
+					"answer": "Honest work, friend. We wash before we drink. Mostly. Have a mug of Brown, you stop noticing after the second."
+				},
+				{
+					"id": "ward",
+					"question": "What else is around here?",
+					"answer": "The Shippers' Hall is just by, full of clerks who hold their noses at us. Down the hill the Blushing Mermaid, and further down by the water the Bloody Fist and the Three Pearls."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 9,
+				"dex": 9,
+				"con": 10,
+				"int": 13,
+				"wis": 14,
+				"cha": 12
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "muleskull-tavern-dues-key",
+						"name": "Guild Key",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.1,
+						"unlocks": [
+							"muleskull-tavern-dues-chest"
+						]
+					}
+				]
+			},
+			"gold": 20,
+			"mood": "neutral",
+			"id": "muleskull-tavern-guildmaster",
+			"name": "Orvin Saltbucket",
+			"gender": "male",
+			"race": "human",
+			"description": "a stooped old man in a brown robe with a golden broom embroidered on it, counting coins",
+			"position": {
+				"x": 540,
+				"y": 215
+			},
+			"topics": [
+				{
+					"id": "who",
+					"question": "Who are you?",
+					"answer": "Orvin Saltbucket, Guildmaster of the Dungsweepers, these thirty years. Sit, sit."
+				},
+				{
+					"id": "guild",
+					"question": "What does the guild do?",
+					"answer": "We sweep every street of Waterdeep before dawn, carry the muck out of the gates and sell it to the farms. We see everything, and nobody sees us."
+				},
+				{
+					"id": "barrels",
+					"question": "Seen anything odd on your rounds?",
+					"friendlyOnly": true,
+					"answer": "Barrels left in the south lanes at night, by the harbour, and gone again before the morning carts. My sweepers say they hum. I have told nobody but you."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 7,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"gold": 1,
+			"mood": "friendly",
+			"id": "muleskull-tavern-pip",
+			"name": "Pip Mudd",
+			"gender": "male",
+			"race": "halfling",
+			"description": "a cheerful halfling in muddy boots, hosing down a dung cart",
+			"position": {
+				"x": 900,
+				"y": 620
+			},
+			"topics": [
+				{
+					"id": "work",
+					"question": "How is the work?",
+					"answer": "Smelly, early and honest. Better than the docks: nobody drops a crate on you."
+				},
+				{
+					"id": "xoblob",
+					"question": "Know any good shops around here?",
+					"answer": "The Xoblob Shop, west. Everything purple, and a stuffed eye-monster hanging from the ceiling. I bought a purple sock there. Just the one."
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 410,
+			"y": 760
+		},
+		{
+			"x": 470,
+			"y": 760
+		},
+		{
+			"x": 410,
+			"y": 710
+		},
+		{
+			"x": 470,
+			"y": 710
+		},
+		{
+			"x": 530,
+			"y": 760
+		}
+	]
+}

@@ -1,0 +1,510 @@
+{
+	"id": "bloody-fist",
+	"description": "A tavern.",
+	"name": "The Bloody Fist",
+	"map": {
+		"width": 1300,
+		"height": 900,
+		"doors": [
+			{
+				"id": "bloody-fist-exit",
+				"from": {
+					"x": 300,
+					"y": 800
+				},
+				"to": {
+					"x": 380,
+					"y": 800
+				},
+				"description": "the front door of the Bloody Fist, a red fist daubed on it",
+				"state": "closed",
+				"leadsTo": "waterdeep-c13"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/bloody-fist.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 1300,
+					"height": 900
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "bloody-fist-bar",
+				"center": {
+					"x": 450,
+					"y": 170
+				},
+				"width": 300,
+				"height": 40,
+				"cover": 2,
+				"description": "a bar of heavy oak, dented by heads and fists"
+			},
+			{
+				"id": "bloody-fist-barrel-1",
+				"center": {
+					"x": 710,
+					"y": 140
+				},
+				"radius": 18,
+				"cover": 2,
+				"description": "a barrel of Fist Stout, black and bitter"
+			},
+			{
+				"id": "bloody-fist-barrel-2",
+				"center": {
+					"x": 755,
+					"y": 140
+				},
+				"radius": 18,
+				"cover": 2,
+				"description": "an empty barrel, a fighter's tooth on its lid"
+			},
+			{
+				"id": "bloody-fist-gauntlet-rack",
+				"center": {
+					"x": 125,
+					"y": 600
+				},
+				"width": 30,
+				"height": 120,
+				"cover": 2,
+				"description": "a rack of old fighting gloves and wraps, each with a name burned in the leather",
+				"secret": {
+					"dc": 13,
+					"description": "a pair of studded gloves at the back, better made than the rest",
+					"items": [
+						{
+							"id": "studded-gloves",
+							"name": "Studded Gloves",
+							"type": "weapon",
+							"kind": "Cestus",
+							"quantity": 1,
+							"weight": 1,
+							"damage": {
+								"count": 1,
+								"sides": 4
+							},
+							"damageBonus": 1,
+							"strike": "smash"
+						}
+					]
+				}
+			},
+			{
+				"id": "bloody-fist-table-1",
+				"center": {
+					"x": 220,
+					"y": 350
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table, a broken tooth in a puddle of ale"
+			},
+			{
+				"id": "bloody-fist-table-2",
+				"center": {
+					"x": 420,
+					"y": 330
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table with its legs bound in iron"
+			},
+			{
+				"id": "bloody-fist-table-3",
+				"center": {
+					"x": 620,
+					"y": 330
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table, a betting slip pinned to it with a fork"
+			},
+			{
+				"id": "bloody-fist-table-4",
+				"center": {
+					"x": 250,
+					"y": 560
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table, newly mended with planks of another colour"
+			},
+			{
+				"id": "bloody-fist-table-5",
+				"center": {
+					"x": 500,
+					"y": 560
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table, sticky with spilled stout",
+				"secret": {
+					"dc": 12,
+					"description": "a coin purse dropped by somebody in a hurry",
+					"items": [
+						{
+							"id": "gold-coin",
+							"name": "Gold Coin",
+							"type": "miscellanea",
+							"quantity": 3,
+							"weight": 0.02
+						}
+					]
+				}
+			},
+			{
+				"id": "bloody-fist-table-6",
+				"center": {
+					"x": 680,
+					"y": 620
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table, three chairs and no fourth"
+			},
+			{
+				"id": "bloody-fist-ring-post-1",
+				"center": {
+					"x": 920,
+					"y": 330
+				},
+				"radius": 8,
+				"cover": 1,
+				"description": "a post of the ring, a rope tied to it"
+			},
+			{
+				"id": "bloody-fist-ring-post-2",
+				"center": {
+					"x": 1120,
+					"y": 330
+				},
+				"radius": 8,
+				"cover": 1,
+				"description": "a post of the ring, a rope tied to it"
+			},
+			{
+				"id": "bloody-fist-ring-post-3",
+				"center": {
+					"x": 920,
+					"y": 570
+				},
+				"radius": 8,
+				"cover": 1,
+				"description": "a post of the ring, its rope frayed"
+			},
+			{
+				"id": "bloody-fist-ring-post-4",
+				"center": {
+					"x": 1120,
+					"y": 570
+				},
+				"radius": 8,
+				"cover": 1,
+				"description": "a post of the ring, a bucket of sand beside it"
+			},
+			{
+				"id": "bloody-fist-bench-north",
+				"center": {
+					"x": 1020,
+					"y": 160
+				},
+				"width": 200,
+				"height": 30,
+				"cover": 1,
+				"description": "a long bench for the crowd, scratched with bets"
+			},
+			{
+				"id": "bloody-fist-bench-south",
+				"center": {
+					"x": 1020,
+					"y": 740
+				},
+				"width": 200,
+				"height": 30,
+				"cover": 1,
+				"description": "a long bench, someone asleep under it earlier"
+			},
+			{
+				"id": "bloody-fist-odds-board",
+				"center": {
+					"x": 1185,
+					"y": 450
+				},
+				"width": 20,
+				"height": 120,
+				"cover": 1,
+				"description": "a board of slate with the odds chalked up",
+				"actions": [
+					{
+						"id": "read",
+						"label": "Read the odds",
+						"result": "reads: \"BRUSK v. ANY COMER, 3 TO 1. Bets with Nalla only.\""
+					}
+				]
+			}
+		],
+		"descriptions": [
+			"a wall of black planks, splashed with old stains nobody scrubs off",
+			"the side of a doorway through the thick wall",
+			"a stone wall chalked with the names and tallies of fighters"
+		],
+		"walls": [
+			[0, 100, 100, 800, 100],
+			[0, 100, 800, 300, 800],
+			[0, 380, 800, 800, 800],
+			[0, 100, 100, 100, 800],
+			[0, 800, 100, 800, 400],
+			[0, 800, 470, 800, 800],
+			[1, 800, 400, 840, 400],
+			[1, 800, 470, 840, 470],
+			[2, 840, 100, 1200, 100],
+			[2, 840, 800, 1200, 800],
+			[2, 840, 100, 840, 400],
+			[2, 840, 470, 840, 800],
+			[2, 1200, 100, 1200, 800]
+		]
+	},
+	"npcs": [
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 2,
+			"abilities": {
+				"str": 15,
+				"dex": 9,
+				"con": 15,
+				"int": 10,
+				"wis": 11,
+				"cha": 9
+			},
+			"hp": {
+				"current": 13,
+				"max": 13
+			},
+			"baseMovement": 7,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "club",
+						"name": "Club",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 2,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "smash"
+					}
+				},
+				"carried": [
+					{
+						"id": "stout",
+						"name": "Mug of Fist Stout",
+						"type": "miscellanea",
+						"quantity": 10,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "ale",
+						"name": "Mug of Ale",
+						"type": "miscellanea",
+						"quantity": 8,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "bandage",
+						"name": "Bandages",
+						"type": "miscellanea",
+						"quantity": 5,
+						"weight": 0.2,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "rations",
+						"name": "Rations",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 2,
+						"forSale": true,
+						"price": 2
+					},
+					{
+						"id": "healing-potion",
+						"name": "Potion of Healing",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 30
+					}
+				]
+			},
+			"gold": 70,
+			"mood": "neutral",
+			"id": "bloody-fist-keeper",
+			"token": "/tokens/innkeeper.svg",
+			"name": "Harga Bloodknuckle",
+			"gender": "female",
+			"race": "dwarf",
+			"description": "a broad dwarf woman with a flattened nose and knuckles like walnuts, pouring stout",
+			"position": {
+				"x": 450,
+				"y": 125
+			},
+			"topics": [
+				{
+					"id": "place",
+					"question": "What kind of place is this?",
+					"answer": "The Bloody Fist. You drink, you watch the fights, you bet if you are a fool. You want to fight, you go in the ring like an honest person."
+				},
+				{
+					"id": "fist",
+					"question": "Why the name?",
+					"answer": "I won this house in that ring, twenty years back. Broke both hands doing it. The fist on the door is my own, in my own blood."
+				},
+				{
+					"id": "ward",
+					"question": "Anything else around here?",
+					"answer": "The Three Pearls is next door, near enough: fancy folk and fancy prices. The Blushing Mermaid up the hill. Muleskull Tavern north, if you like the smell of dung."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 2,
+			"abilities": {
+				"str": 17,
+				"dex": 11,
+				"con": 15,
+				"int": 8,
+				"wis": 9,
+				"cha": 10
+			},
+			"hp": {
+				"current": 15,
+				"max": 15
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"gold": 12,
+			"mood": "neutral",
+			"id": "bloody-fist-brusk",
+			"name": "Brusk",
+			"gender": "male",
+			"race": "human",
+			"class": "warrior",
+			"description": "a huge bare-chested docker, his fists wrapped in bloody rags, rolling his shoulders in the ring",
+			"position": {
+				"x": 1020,
+				"y": 450
+			},
+			"topics": [
+				{
+					"id": "fight",
+					"question": "Who are you?",
+					"answer": "Brusk. Champion of the Fist, eleven nights running. You want to be twelve?"
+				},
+				{
+					"id": "work",
+					"question": "What do you do by day?",
+					"answer": "Haul crates on the docks for the Shippers' Hall. Crates that clink and crates that slosh. I do not ask which is which."
+				},
+				{
+					"id": "secret",
+					"question": "Ever been beaten?",
+					"friendlyOnly": true,
+					"answer": "Once. A little gnome from that purple shop, the Xoblob. Kicked me where it counts and I never saw him again. Do not tell Nalla."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 8,
+				"dex": 14,
+				"con": 10,
+				"int": 14,
+				"wis": 12,
+				"cha": 13
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 7,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"gold": 90,
+			"mood": "neutral",
+			"id": "bloody-fist-nalla",
+			"name": "Nalla Fenk",
+			"gender": "female",
+			"race": "halfling",
+			"description": "a quick-eyed halfling with a slate, a stub of chalk and a fat purse",
+			"position": {
+				"x": 900,
+				"y": 690
+			},
+			"topics": [
+				{
+					"id": "bets",
+					"question": "Taking bets?",
+					"answer": "Always. Brusk at three to one against anyone. Bring gold, not promises."
+				},
+				{
+					"id": "odds",
+					"question": "Who has a chance against Brusk?",
+					"answer": "Nobody who walked in through that door tonight. Unless you lot fancy it. I would give you five to one."
+				},
+				{
+					"id": "rumours",
+					"question": "What do you hear, taking all those bets?",
+					"friendlyOnly": true,
+					"answer": "That the Shipwrights are building a ship nobody ordered, and paying for it in Calishite gold. Ask at the Shipwrights' House, if you can get past the clerk."
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 310,
+			"y": 760
+		},
+		{
+			"x": 370,
+			"y": 760
+		},
+		{
+			"x": 310,
+			"y": 710
+		},
+		{
+			"x": 370,
+			"y": 710
+		},
+		{
+			"x": 430,
+			"y": 760
+		}
+	]
+}

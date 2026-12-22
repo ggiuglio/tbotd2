@@ -1,0 +1,552 @@
+{
+	"id": "aurora-trades",
+	"description": "A shop of Aurora's Realms on the High Road.",
+	"name": "Aurora's Realms Shop",
+	"map": {
+		"width": 1020,
+		"height": 700,
+		"doors": [
+			{
+				"id": "aurora-trades-exit",
+				"from": {
+					"x": 360,
+					"y": 600
+				},
+				"to": {
+					"x": 440,
+					"y": 600
+				},
+				"description": "the shop door, a bell on a spring above it",
+				"state": "closed",
+				"leadsTo": "waterdeep-c8"
+			},
+			{
+				"id": "aurora-trades-stock-door",
+				"from": {
+					"x": 700,
+					"y": 150
+				},
+				"to": {
+					"x": 700,
+					"y": 220
+				},
+				"description": "the stockroom door, marked STAFF ONLY",
+				"state": "open"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/aurora-trades.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 1020,
+					"height": 700
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "aurora-trades-counter",
+				"center": {
+					"x": 400,
+					"y": 280
+				},
+				"width": 440,
+				"height": 40,
+				"cover": 2,
+				"description": "a long counter of oak, an order book and a stack of order slips on it"
+			},
+			{
+				"id": "aurora-trades-shelves-1",
+				"center": {
+					"x": 270,
+					"y": 114
+				},
+				"width": 260,
+				"height": 24,
+				"cover": 1,
+				"description": "shelves of boxes, every one labelled with a number from the catalogue"
+			},
+			{
+				"id": "aurora-trades-shelves-2",
+				"center": {
+					"x": 560,
+					"y": 114
+				},
+				"width": 220,
+				"height": 24,
+				"cover": 1,
+				"description": "shelves of lanterns, rope, flasks and tinderboxes"
+			},
+			{
+				"id": "aurora-trades-catalogue",
+				"center": {
+					"x": 230,
+					"y": 430
+				},
+				"width": 50,
+				"height": 34,
+				"cover": 1,
+				"description": "a thick catalogue of Aurora's Whole Realms on a reading stand",
+				"actions": [
+					{
+						"id": "read",
+						"label": "Leaf through the catalogue",
+						"result": "leafs through hundreds of pages: tents, saddles, alchemist's kits, a folding boat \"for the discerning adventurer\", and a whole chapter of things to deliver to anywhere in the Realms, for a fee"
+					}
+				]
+			},
+			{
+				"id": "aurora-trades-table",
+				"center": {
+					"x": 560,
+					"y": 440
+				},
+				"width": 100,
+				"height": 50,
+				"cover": 1,
+				"description": "a display table of the season's novelties: self-lighting candles and a music box"
+			},
+			{
+				"id": "aurora-trades-board",
+				"center": {
+					"x": 110,
+					"y": 330
+				},
+				"width": 12,
+				"height": 70,
+				"cover": 0,
+				"description": "a board of orders waiting to be collected",
+				"actions": [
+					{
+						"id": "read",
+						"label": "Read the orders",
+						"result": "reads names and numbers: \"Thann, 3 trunks\", \"Ilsa B., 40 tankards\", \"Felzoun (Mrs.), brandy, discreet\""
+					}
+				]
+			},
+			{
+				"id": "aurora-trades-crate-1",
+				"center": {
+					"x": 880,
+					"y": 150
+				},
+				"width": 40,
+				"height": 40,
+				"cover": 2,
+				"description": "a crate stencilled AURORA'S - THIS WAY UP, upside down",
+				"openable": true,
+				"contents": [
+					{
+						"id": "lantern",
+						"name": "Hooded Lantern",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 2
+					},
+					{
+						"id": "oil",
+						"name": "Flask of Oil",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 1
+					}
+				]
+			},
+			{
+				"id": "aurora-trades-crate-2",
+				"center": {
+					"x": 880,
+					"y": 300
+				},
+				"width": 40,
+				"height": 40,
+				"cover": 2,
+				"description": "a crate of bedrolls",
+				"openable": true,
+				"contents": [
+					{
+						"id": "bedroll",
+						"name": "Bedroll",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 7
+					}
+				]
+			},
+			{
+				"id": "aurora-trades-crate-3",
+				"center": {
+					"x": 880,
+					"y": 440
+				},
+				"width": 40,
+				"height": 40,
+				"cover": 2,
+				"description": "a crate addressed to a mage in Neverwinter, buzzing faintly"
+			},
+			{
+				"id": "aurora-trades-strongbox",
+				"center": {
+					"x": 880,
+					"y": 570
+				},
+				"width": 50,
+				"height": 30,
+				"cover": 1,
+				"description": "the shop's strongbox, the day's takings in it",
+				"openable": true,
+				"locked": true,
+				"contents": [
+					{
+						"id": "gold-coin",
+						"name": "Gold Coin",
+						"type": "miscellanea",
+						"quantity": 35,
+						"weight": 0.02
+					}
+				]
+			},
+			{
+				"id": "aurora-trades-sacks",
+				"center": {
+					"x": 780,
+					"y": 560
+				},
+				"width": 40,
+				"height": 40,
+				"cover": 2,
+				"description": "sacks of packing straw"
+			}
+		],
+		"descriptions": [
+			"a wall of pigeonholes from floor to ceiling, each with a brass number",
+			"a wall papered with the pages of old catalogues",
+			"a shop window onto the High Road, AURORA'S REALMS painted on it in gold",
+			"a shop window onto the High Road, packages stacked for collection behind it",
+			"a plain wall",
+			"a plain wall, a price list of the delivery service nailed to it",
+			"the jamb of the stockroom door",
+			"a brick wall",
+			"a brick wall, a loading hatch bolted shut in it"
+		],
+		"walls": [
+			[0, 100, 100, 700, 100],
+			[1, 100, 100, 100, 600],
+			[2, 100, 600, 360, 600],
+			[3, 440, 600, 700, 600],
+			[4, 700, 100, 700, 150],
+			[5, 700, 220, 700, 600],
+			[6, 700, 150, 740, 150],
+			[6, 700, 220, 740, 220],
+			[7, 740, 100, 920, 100],
+			[8, 920, 100, 920, 600],
+			[7, 740, 600, 920, 600],
+			[7, 740, 100, 740, 150],
+			[7, 740, 220, 740, 600]
+		]
+	},
+	"npcs": [
+		{
+			"id": "aurora-trades-clerk",
+			"name": "Wenna Holloway",
+			"description": "a brisk young woman with ink on her fingers and a pencil behind each ear",
+			"type": "PNG",
+			"size": "medium",
+			"gender": "female",
+			"position": {
+				"x": 400,
+				"y": 228
+			},
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 13,
+				"wis": 10,
+				"cha": 12
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "rope",
+						"name": "Rope, 15 m",
+						"type": "miscellanea",
+						"quantity": 5,
+						"weight": 10,
+						"forSale": true,
+						"price": 2
+					},
+					{
+						"id": "torch",
+						"name": "Torch",
+						"type": "miscellanea",
+						"quantity": 10,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "lantern",
+						"name": "Hooded Lantern",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 2,
+						"forSale": true,
+						"price": 6
+					},
+					{
+						"id": "oil",
+						"name": "Flask of Oil",
+						"type": "miscellanea",
+						"quantity": 6,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "rations",
+						"name": "Rations",
+						"type": "miscellanea",
+						"quantity": 10,
+						"weight": 2,
+						"forSale": true,
+						"price": 2
+					},
+					{
+						"id": "bedroll",
+						"name": "Bedroll",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 7,
+						"forSale": true,
+						"price": 2
+					},
+					{
+						"id": "thieves-tools",
+						"name": "Thieves' Tools",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 1,
+						"lockpickBonus": 2,
+						"forSale": true,
+						"price": 30
+					},
+					{
+						"id": "healing-potion",
+						"name": "Potion of Healing",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 30
+					},
+					{
+						"id": "dagger",
+						"name": "Dagger",
+						"type": "weapon",
+						"quantity": 3,
+						"weight": 1,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "slash",
+						"forSale": true,
+						"price": 3
+					},
+					{
+						"id": "shortsword",
+						"name": "Shortsword",
+						"type": "weapon",
+						"quantity": 2,
+						"weight": 2,
+						"damage": {
+							"count": 1,
+							"sides": 6
+						},
+						"strike": "slash",
+						"forSale": true,
+						"price": 12
+					},
+					{
+						"id": "longsword",
+						"name": "Longsword",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 3,
+						"damage": {
+							"count": 1,
+							"sides": 8
+						},
+						"strike": "slash",
+						"forSale": true,
+						"price": 18
+					},
+					{
+						"id": "shortbow",
+						"name": "Shortbow",
+						"type": "twoHandedWeapon",
+						"quantity": 2,
+						"weight": 2,
+						"ranged": true,
+						"range": 9,
+						"damage": {
+							"count": 1,
+							"sides": 6
+						},
+						"strike": "arrow",
+						"forSale": true,
+						"price": 25
+					},
+					{
+						"id": "arrow",
+						"name": "Arrow",
+						"type": "miscellanea",
+						"quantity": 40,
+						"weight": 0.05,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "shield",
+						"name": "Shield",
+						"type": "shield",
+						"quantity": 2,
+						"weight": 6,
+						"armorClassBonus": 2,
+						"forSale": true,
+						"price": 10
+					},
+					{
+						"id": "leather-armor",
+						"name": "Leather Armor",
+						"type": "armor",
+						"quantity": 2,
+						"weight": 10,
+						"armor": "leather",
+						"forSale": true,
+						"price": 10
+					},
+					{
+						"id": "chain-mail",
+						"name": "Chain Mail",
+						"type": "armor",
+						"quantity": 1,
+						"weight": 40,
+						"armor": "chainMail",
+						"forSale": true,
+						"price": 75
+					}
+				]
+			},
+			"gold": 120,
+			"mood": "friendly",
+			"topics": [
+				{
+					"id": "shop",
+					"question": "How does this shop work?",
+					"answer": "You choose from the catalogue, you give me the number, I fetch it. What is on the shelves you have today. What is not, Aurora's sends for, from the great warehouse, in a tenday or two."
+				},
+				{
+					"id": "aurora",
+					"question": "Who is Aurora?",
+					"answer": "The lady who owns all of this: shops like this one up and down the Sword Coast, all selling from the same book. I have never met her. Nobody I know has. The catalogue comes every spring, though."
+				},
+				{
+					"id": "directions",
+					"question": "Where are we, exactly?",
+					"answer": "On the High Road, in the Trades Ward. Felzoun's Folly is a few doors down, if you want a drink after spending all your money. The Dripping Dagger, north of here, if you need a bed."
+				},
+				{
+					"id": "crate",
+					"question": "Why is that crate in the back buzzing?",
+					"friendlyOnly": true,
+					"answer": "Do not ask me. It came addressed to a wizard in Neverwinter and the carter would not take it any further. It has been buzzing for a month. Do not open it."
+				}
+			]
+		},
+		{
+			"id": "aurora-trades-porter",
+			"name": "Gorm",
+			"description": "a big, slow-moving half-orc porter with a crate on each shoulder and a gentle face",
+			"type": "PNG",
+			"size": "medium",
+			"gender": "male",
+			"race": "half-orc",
+			"position": {
+				"x": 800,
+				"y": 380
+			},
+			"level": 1,
+			"abilities": {
+				"str": 16,
+				"dex": 10,
+				"con": 14,
+				"int": 8,
+				"wis": 10,
+				"cha": 10
+			},
+			"hp": {
+				"current": 9,
+				"max": 9
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "strongbox-key",
+						"name": "Iron Key",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.1,
+						"unlocks": [
+							"aurora-trades-strongbox"
+						]
+					}
+				]
+			},
+			"gold": 1,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "work",
+					"question": "Busy?",
+					"answer": "Always. Crates come in, crates go out. Some come back. Those are the worst."
+				},
+				{
+					"id": "walkways",
+					"question": "How do you get it all through the crowds?",
+					"answer": "By the walkways, up top, when it is light things. Heavy things go by cart at night. The Trades Ward never sleeps, so neither does Gorm."
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 330,
+			"y": 560
+		},
+		{
+			"x": 380,
+			"y": 560
+		},
+		{
+			"x": 430,
+			"y": 560
+		},
+		{
+			"x": 480,
+			"y": 560
+		}
+	]
+}

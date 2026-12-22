@@ -1,6 +1,6 @@
 // Draws the pencil sketches under the maps of the places of the Southern Ward and the City of the Dead:
 // node scripts/waterdeep/places/draw-southern.mjs
-// Each is drawn from its own map (src/lib/mocks/levels/waterdeep/places/<id>/map.ts, loaded through Vite for its
+// Each is drawn from its own map (src/lib/mockSources/level/waterdeep/places/<id>/map.ts, loaded through Vite for its
 // imports): the floors it lists, its walls and its objects, each drawn by what its id says it is (a table, a barrel,
 // a sarcophagus...). Change the map and run this again. Written to static/maps/waterdeep/places/<id>.svg
 import { createServer } from 'vite';
@@ -557,7 +557,7 @@ const server = await createServer({
 	root: process.cwd(), logLevel: 'error', server: { middlewareMode: true }, appType: 'custom' });
 try {
 	for (const [index, id] of PLACES.entries()) {
-		const module = await server.ssrLoadModule(`/src/lib/mocks/levels/waterdeep/places/${id}/map.ts`);
+		const module = await server.ssrLoadModule(`/src/lib/mockSources/level/waterdeep/places/${id}/map.ts`);
 		draw(id, module, 300 + index * 17);
 	}
 } finally {

@@ -3,10 +3,11 @@
     python3 scripts/waterdeep/trace.py path/to/waterdeep.jpg
 
 Needs numpy, opencv-python-headless and shapely. Writes:
-- src/lib/mocks/levels/waterdeep/tiles/<id>.json: each level's walls, ways on to its neighbours and starting spots
+- src/lib/mockSources/level/waterdeep/tiles/<id>.json: each level's walls, ways on to its neighbours and starting spots
+  (the game reads them once scripts/build-mocks.mjs has written them to src/lib/mocks)
 - scripts/waterdeep/shapes/<id>.json: the shapes to draw its background from, see draw.mjs (not kept in git)
 - static/maps/waterdeep/overview.svg: the whole city, small and plain, for the minimap
-- src/lib/mocks/levels/waterdeep/names.json: the names of the streets, for the minimap
+- src/lib/mocks/level/waterdeep/names.json: the names of the streets, for the minimap
 
 How: the picture is split into what can be walked on (streets, squares, open ground: light) and what cannot
 (roofs, trees, the sea: dark or blue-green), cleaned of lettering and of gaps too narrow for anyone, and the
@@ -27,7 +28,8 @@ from shapely.geometry import LineString, MultiLineString, Point, Polygon, box
 from shapely.ops import unary_union
 
 ROOT = Path(__file__).resolve().parents[2]
-LEVELS = ROOT / 'src/lib/mocks/levels/waterdeep/tiles'
+LEVELS = ROOT / 'src/lib/mockSources/level/waterdeep/tiles'
+MOCKS = ROOT / 'src/lib/mocks/level/waterdeep'
 OVERVIEW = ROOT / 'static/maps/waterdeep/overview.svg'
 # The names written on the map, read by labels.py
 LABELS = json.loads((Path(__file__).resolve().parent / 'labels.json').read_text())
@@ -456,7 +458,7 @@ def main(picture_path):
         for l in NAMES
         if l['show']
     ]
-    (LEVELS.parent / 'names.json').write_text(json.dumps(names, separators=(',', ':'), ensure_ascii=False))
+    (MOCKS / 'names.json').write_text(json.dumps(names, separators=(',', ':'), ensure_ascii=False))
     print('drawn shapes:', len(drawn))
 
     tile_w = width * SCALE / COLS

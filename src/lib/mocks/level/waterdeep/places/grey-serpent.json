@@ -1,0 +1,529 @@
+{
+	"id": "grey-serpent",
+	"description": "A tavern.",
+	"name": "The Grey Serpent",
+	"map": {
+		"width": 1100,
+		"height": 700,
+		"doors": [
+			{
+				"id": "grey-serpent-exit",
+				"from": {
+					"x": 400,
+					"y": 600
+				},
+				"to": {
+					"x": 480,
+					"y": 600
+				},
+				"description": "the front door, a grey serpent painted coiling round it",
+				"state": "closed",
+				"leadsTo": "waterdeep-d10"
+			},
+			{
+				"id": "grey-serpent-kitchen-door",
+				"from": {
+					"x": 750,
+					"y": 180
+				},
+				"to": {
+					"x": 750,
+					"y": 250
+				},
+				"description": "a kitchen door with a hatch in it",
+				"state": "open"
+			},
+			{
+				"id": "grey-serpent-snug-door",
+				"from": {
+					"x": 750,
+					"y": 470
+				},
+				"to": {
+					"x": 750,
+					"y": 540
+				},
+				"description": "a low door into the snug",
+				"state": "open"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/grey-serpent.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 1100,
+					"height": 700
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "grey-serpent-bar",
+				"center": {
+					"x": 320,
+					"y": 190
+				},
+				"width": 320,
+				"height": 50,
+				"cover": 2,
+				"description": "a long bar carved along its front with a grey sea serpent, its head rearing at the end",
+				"actions": [
+					{
+						"id": "touch",
+						"label": "Rub the serpent's nose",
+						"result": "rubs the worn wooden nose, as every sailor does for luck. The keeper nods: 'Now you'll come home dry'"
+					}
+				]
+			},
+			{
+				"id": "grey-serpent-shelves",
+				"center": {
+					"x": 320,
+					"y": 111
+				},
+				"width": 260,
+				"height": 20,
+				"cover": 0,
+				"description": "shelves of rum, ale jugs and pickled eggs"
+			},
+			{
+				"id": "grey-serpent-hearth",
+				"center": {
+					"x": 115,
+					"y": 330
+				},
+				"width": 30,
+				"height": 110,
+				"cover": 1,
+				"description": "a hearth of sea-rounded stones"
+			},
+			{
+				"id": "grey-serpent-figurehead",
+				"center": {
+					"x": 150,
+					"y": 500
+				},
+				"radius": 26,
+				"cover": 3,
+				"description": "a ship's figurehead of a grey serpent, salvaged from a wreck, propped in the corner",
+				"secret": {
+					"dc": 14,
+					"description": "a hollow behind the serpent's jaw, with an old purse in it",
+					"items": [
+						{
+							"id": "gold-coin",
+							"name": "Gold Coin",
+							"type": "miscellanea",
+							"quantity": 8,
+							"weight": 0.02
+						}
+					]
+				}
+			},
+			{
+				"id": "grey-serpent-table-1",
+				"center": {
+					"x": 590,
+					"y": 200
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table made from a cable drum"
+			},
+			{
+				"id": "grey-serpent-table-2",
+				"center": {
+					"x": 290,
+					"y": 380
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table, a knife stuck upright in it"
+			},
+			{
+				"id": "grey-serpent-table-3",
+				"center": {
+					"x": 480,
+					"y": 400
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table with a game of knucklebones"
+			},
+			{
+				"id": "grey-serpent-table-4",
+				"center": {
+					"x": 650,
+					"y": 420
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table, empty but for a ring of spilled rum"
+			},
+			{
+				"id": "grey-serpent-stove",
+				"center": {
+					"x": 970,
+					"y": 170
+				},
+				"width": 40,
+				"height": 100,
+				"cover": 2,
+				"description": "an iron stove, a pot of fish chowder on it"
+			},
+			{
+				"id": "grey-serpent-worktable",
+				"center": {
+					"x": 870,
+					"y": 135
+				},
+				"width": 80,
+				"height": 40,
+				"cover": 1,
+				"description": "a worktable with a pile of gutted herring"
+			},
+			{
+				"id": "grey-serpent-barrel",
+				"center": {
+					"x": 970,
+					"y": 315
+				},
+				"radius": 18,
+				"cover": 2,
+				"description": "a barrel of salt herring",
+				"openable": true,
+				"contents": [
+					{
+						"id": "salt-herring",
+						"name": "Salt Herring",
+						"type": "miscellanea",
+						"quantity": 6,
+						"weight": 0.5
+					}
+				]
+			},
+			{
+				"id": "grey-serpent-table-snug",
+				"center": {
+					"x": 895,
+					"y": 470
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a small table in the snug, a candle burnt to a stub"
+			},
+			{
+				"id": "grey-serpent-sea-chest",
+				"center": {
+					"x": 955,
+					"y": 578
+				},
+				"width": 60,
+				"height": 30,
+				"cover": 1,
+				"description": "a sailor's sea chest, initials burnt into the lid",
+				"openable": true,
+				"contents": [
+					{
+						"id": "spyglass",
+						"name": "Spyglass",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 1,
+						"price": 100
+					},
+					{
+						"id": "rope",
+						"name": "Rope, 15 m",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 10
+					}
+				]
+			}
+		],
+		"descriptions": [
+			"a wall of grey-washed planks, a fishing net strung across it",
+			"a grey-washed wall hung with old harpoons and a painted oar",
+			"a window of bottle-glass onto the street",
+			"a grey plank wall",
+			"a grey plank wall, a ship in a bottle on a bracket",
+			"the jamb of the kitchen hatch-door",
+			"the jamb of the snug door",
+			"a stone wall black with grease",
+			"a stone wall with strings of onions",
+			"a stone wall",
+			"a wall of dark panelling",
+			"a wall of dark panelling, a chart of the Sea of Swords pinned to it"
+		],
+		"walls": [
+			[0, 100, 100, 750, 100],
+			[1, 100, 100, 100, 600],
+			[2, 100, 600, 400, 600],
+			[2, 480, 600, 750, 600],
+			[3, 750, 100, 750, 180],
+			[4, 750, 250, 750, 470],
+			[3, 750, 540, 750, 600],
+			[5, 750, 180, 790, 180],
+			[5, 750, 250, 790, 250],
+			[6, 750, 470, 790, 470],
+			[6, 750, 540, 790, 540],
+			[7, 790, 100, 1000, 100],
+			[8, 1000, 100, 1000, 350],
+			[9, 790, 350, 1000, 350],
+			[9, 790, 100, 790, 180],
+			[9, 790, 250, 790, 350],
+			[10, 790, 390, 1000, 390],
+			[11, 1000, 390, 1000, 600],
+			[10, 790, 600, 1000, 600],
+			[10, 790, 390, 790, 470],
+			[10, 790, 540, 790, 600]
+		]
+	},
+	"npcs": [
+		{
+			"id": "grey-serpent-keeper",
+			"token": "/tokens/innkeeper.svg",
+			"name": "Tamsin Greywater",
+			"description": "a weathered woman with a sailor's tattoos up both arms and a voice that carries over any storm",
+			"type": "PNG",
+			"size": "medium",
+			"gender": "female",
+			"position": {
+				"x": 320,
+				"y": 142
+			},
+			"level": 1,
+			"abilities": {
+				"str": 12,
+				"dex": 10,
+				"con": 12,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"hp": {
+				"current": 6,
+				"max": 6
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "club",
+						"name": "Club",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 2,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "smash"
+					},
+					{
+						"id": "ale",
+						"name": "Mug of Ale",
+						"type": "miscellanea",
+						"quantity": 10,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "rum",
+						"name": "Tot of Rum",
+						"type": "miscellanea",
+						"quantity": 10,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "chowder",
+						"name": "Bowl of Fish Chowder",
+						"type": "miscellanea",
+						"quantity": 6,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "rations",
+						"name": "Rations",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 2,
+						"forSale": true,
+						"price": 2
+					},
+					{
+						"id": "rope",
+						"name": "Rope, 15 m",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 10,
+						"forSale": true,
+						"price": 2
+					}
+				]
+			},
+			"gold": 50,
+			"mood": "friendly",
+			"topics": [
+				{
+					"id": "serpent",
+					"question": "Why the Grey Serpent?",
+					"answer": "My father sailed the Sea of Swords for thirty years and swore he saw a grey serpent as long as his ship off the Mintarn coast. Nobody believed him, so he carved it on his bar where they would have to look at it."
+				},
+				{
+					"id": "ward",
+					"question": "Sailors, this far from the docks?",
+					"answer": "Sailors who swallowed the anchor and went into trade. The Trades Ward is where you end up once you have money and a bad back. We still drink like sailors, mind."
+				},
+				{
+					"id": "directions",
+					"question": "What else is around here?",
+					"answer": "West, toward the High Road, is the Plinth, the temple of every god: tall enough to see from the sea. The Unicorn's Horn by it, for the rich. The Bowels of the Earth, under the street there, if you are looking for hired blades."
+				}
+			]
+		},
+		{
+			"id": "grey-serpent-cook",
+			"name": "Brask",
+			"description": "a silent dwarf in a fish-scaled apron, gutting herring faster than the eye can follow",
+			"type": "PNG",
+			"size": "medium",
+			"gender": "male",
+			"race": "dwarf",
+			"position": {
+				"x": 880,
+				"y": 300
+			},
+			"level": 1,
+			"abilities": {
+				"str": 12,
+				"dex": 10,
+				"con": 13,
+				"int": 10,
+				"wis": 10,
+				"cha": 8
+			},
+			"hp": {
+				"current": 7,
+				"max": 7
+			},
+			"baseMovement": 7,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "gutting-knife",
+						"name": "Gutting Knife",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 1,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "slash"
+					}
+				},
+				"carried": []
+			},
+			"gold": 2,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "chowder",
+					"question": "Is the chowder good?",
+					"answer": "Yes."
+				},
+				{
+					"id": "herring",
+					"question": "Where does the fish come from?",
+					"answer": "Docks, before dawn. I walk. Through the Field Ward is quicker, but you come back with fewer fish and fewer teeth."
+				}
+			]
+		},
+		{
+			"id": "grey-serpent-sailor",
+			"name": "One-Eye Morl",
+			"description": "an old sailor with a patch over one eye and a clay pipe, telling the snug wall a story",
+			"type": "PNG",
+			"size": "medium",
+			"gender": "male",
+			"position": {
+				"x": 895,
+				"y": 535
+			},
+			"level": 1,
+			"abilities": {
+				"str": 9,
+				"dex": 10,
+				"con": 10,
+				"int": 10,
+				"wis": 12,
+				"cha": 12
+			},
+			"hp": {
+				"current": 5,
+				"max": 5
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "pipe",
+						"name": "Clay Pipe",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.1
+					}
+				]
+			},
+			"gold": 3,
+			"mood": "friendly",
+			"topics": [
+				{
+					"id": "eye",
+					"question": "How did you lose the eye?",
+					"answer": "Which time I tell it? A kraken, a pirate queen, or a cork from a bottle of Tethyrian bubbly. Buy me a rum and you can pick."
+				},
+				{
+					"id": "chest",
+					"question": "Is that your sea chest?",
+					"answer": "It is, and nothing in it worth more than the spyglass. Take a look through it if you like, but put it back: it was my captain's."
+				},
+				{
+					"id": "serpent",
+					"question": "Is the grey serpent real?",
+					"friendlyOnly": true,
+					"answer": "I was on that ship. I saw it. Long as the ship and grey as a winter sea, and it looked at us like we were not worth the bother. I have never told Tamsin. Let her think her father mad: it is kinder than the truth."
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 360,
+			"y": 560
+		},
+		{
+			"x": 410,
+			"y": 560
+		},
+		{
+			"x": 460,
+			"y": 560
+		},
+		{
+			"x": 510,
+			"y": 560
+		}
+	]
+}

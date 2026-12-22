@@ -1,0 +1,9 @@
+{
+	"id": "darkhold-gate",
+	"name": "The gate of Darkhold",
+	"start": "darkhold-gate",
+	"main": {
+		"npcs": []
+	},
+	"places": []
+}

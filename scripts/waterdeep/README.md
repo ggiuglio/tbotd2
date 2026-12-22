@@ -11,6 +11,8 @@ well inside the other, with a note saying what it is and an optional width (16 b
 2. Fix: add or change an opening in `openings.json`, and preview again until the street is clear.
 3. Apply: `python3 scripts/waterdeep/retrace.py waterdeep-d14 [more tiles]` traces again, keeps the result for the
    tiles named only, and redraws their backgrounds. Name every tile the fix touches, both sides of an edge it crosses.
+4. Publish: `node scripts/build-mocks.mjs` writes the traced tiles (in `src/lib/mockSources`) to the maps the game
+   reads (in `src/lib/mocks`). Until then the game still shows the old streets.
 
 The Python scripts need numpy, opencv-python-headless and shapely, e.g. in a virtual environment:
 `python3 -m venv .venv && .venv/bin/pip install numpy opencv-python-headless shapely`, then run them with

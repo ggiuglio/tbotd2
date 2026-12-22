@@ -1,0 +1,610 @@
+{
+	"id": "jade-dancer",
+	"description": "A tavern and festhall with a magical statue that dances.",
+	"name": "The Jade Dancer",
+	"map": {
+		"width": 1400,
+		"height": 1000,
+		"doors": [
+			{
+				"id": "jade-dancer-exit",
+				"from": {
+					"x": 460,
+					"y": 900
+				},
+				"to": {
+					"x": 540,
+					"y": 900
+				},
+				"description": "the front door of the Jade Dancer, a jade-green dancer painted on it, out to the street",
+				"state": "closed",
+				"leadsTo": "waterdeep-d11"
+			},
+			{
+				"id": "jade-dancer-dressing-door",
+				"from": {
+					"x": 940,
+					"y": 260
+				},
+				"to": {
+					"x": 940,
+					"y": 330
+				},
+				"description": "a narrow door marked \"Dancers only\" in chalk",
+				"state": "open"
+			},
+			{
+				"id": "jade-dancer-parlour-door",
+				"from": {
+					"x": 940,
+					"y": 640
+				},
+				"to": {
+					"x": 940,
+					"y": 710
+				},
+				"description": "a door hung with a heavy green curtain, drawn aside",
+				"state": "open"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/jade-dancer.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 1400,
+					"height": 1000
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "jade-dancer-statue",
+				"center": {
+					"x": 500,
+					"y": 330
+				},
+				"radius": 45,
+				"cover": 4,
+				"description": "a life-sized statue of a dancing woman carved from green jade, on a round dais; now and then she turns slowly on her toes",
+				"actions": [
+					{
+						"id": "watch",
+						"label": "Watch her dance",
+						"result": "watches the jade dancer: she rises on her toes, sweeps her arms and spins, light as silk, then is still again"
+					}
+				],
+				"secret": {
+					"dc": 14,
+					"description": "tiny elven runes worn into the dais, an old charm to make the stone dance at music"
+				}
+			},
+			{
+				"id": "jade-dancer-bar",
+				"center": {
+					"x": 800,
+					"y": 220
+				},
+				"width": 200,
+				"height": 40,
+				"cover": 3,
+				"description": "a long bar of dark wood, rings of wine on its top",
+				"actions": [
+					{
+						"id": "drink",
+						"label": "Order a cup of wine",
+						"result": "sips a thin, sweet Amnian red: not good, not bad"
+					}
+				]
+			},
+			{
+				"id": "jade-dancer-shelves",
+				"center": {
+					"x": 800,
+					"y": 112
+				},
+				"width": 180,
+				"height": 20,
+				"cover": 1,
+				"description": "shelves of bottles and cups behind the bar"
+			},
+			{
+				"id": "jade-dancer-musicians-bench",
+				"center": {
+					"x": 500,
+					"y": 150
+				},
+				"width": 120,
+				"height": 30,
+				"cover": 1,
+				"description": "the musicians' bench, a lute and a drum left on it"
+			},
+			{
+				"id": "jade-dancer-hearth",
+				"center": {
+					"x": 118,
+					"y": 480
+				},
+				"width": 36,
+				"height": 100,
+				"cover": 2,
+				"description": "a tiled hearth, a few coals glowing"
+			},
+			{
+				"id": "jade-dancer-barrel-1",
+				"center": {
+					"x": 140,
+					"y": 140
+				},
+				"radius": 16,
+				"cover": 2,
+				"description": "a barrel of cheap ale"
+			},
+			{
+				"id": "jade-dancer-barrel-2",
+				"center": {
+					"x": 140,
+					"y": 180
+				},
+				"radius": 16,
+				"cover": 2,
+				"description": "a barrel of watered wine"
+			},
+			{
+				"id": "jade-dancer-table-1",
+				"center": {
+					"x": 250,
+					"y": 250
+				},
+				"radius": 30,
+				"cover": 2,
+				"description": "a round table scattered with dice"
+			},
+			{
+				"id": "jade-dancer-table-2",
+				"center": {
+					"x": 250,
+					"y": 480
+				},
+				"radius": 30,
+				"cover": 2,
+				"description": "a round table, a forgotten cloak over a stool",
+				"secret": {
+					"dc": 12,
+					"description": "a few coins in the forgotten cloak",
+					"items": [
+						{
+							"id": "gold-coin",
+							"name": "Gold Coin",
+							"type": "miscellanea",
+							"quantity": 3,
+							"weight": 0.02
+						}
+					]
+				}
+			},
+			{
+				"id": "jade-dancer-table-3",
+				"center": {
+					"x": 720,
+					"y": 480
+				},
+				"radius": 30,
+				"cover": 2,
+				"description": "a round table with a vase of paper flowers"
+			},
+			{
+				"id": "jade-dancer-table-4",
+				"center": {
+					"x": 250,
+					"y": 700
+				},
+				"radius": 30,
+				"cover": 2,
+				"description": "a round table, its top carved with names"
+			},
+			{
+				"id": "jade-dancer-table-5",
+				"center": {
+					"x": 720,
+					"y": 700
+				},
+				"radius": 30,
+				"cover": 2,
+				"description": "a round table with half-empty cups"
+			},
+			{
+				"id": "jade-dancer-wardrobe",
+				"center": {
+					"x": 1120,
+					"y": 122
+				},
+				"width": 160,
+				"height": 40,
+				"cover": 3,
+				"description": "a long wardrobe of painted wood, stuffed with costumes",
+				"openable": true,
+				"contents": [
+					{
+						"id": "silk-veil",
+						"name": "Green Silk Veil",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 0.1,
+						"price": 3
+					},
+					{
+						"id": "jade-hairpin",
+						"name": "Jade Hairpin",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0,
+						"price": 15
+					}
+				]
+			},
+			{
+				"id": "jade-dancer-mirror-table",
+				"center": {
+					"x": 1278,
+					"y": 280
+				},
+				"width": 40,
+				"height": 100,
+				"cover": 2,
+				"description": "a table with a tall mirror, pots of paint and powder on it"
+			},
+			{
+				"id": "jade-dancer-chest",
+				"center": {
+					"x": 1240,
+					"y": 420
+				},
+				"width": 60,
+				"height": 36,
+				"cover": 2,
+				"description": "a small chest painted with dancers, locked with a brass lock",
+				"openable": true,
+				"locked": true,
+				"contents": [
+					{
+						"id": "gold-coin",
+						"name": "Gold Coin",
+						"type": "miscellanea",
+						"quantity": 22,
+						"weight": 0.02
+					},
+					{
+						"id": "silver-ring",
+						"name": "Silver Ring",
+						"type": "ring",
+						"quantity": 1,
+						"weight": 0,
+						"price": 20
+					}
+				]
+			},
+			{
+				"id": "jade-dancer-divan-1",
+				"center": {
+					"x": 1120,
+					"y": 525
+				},
+				"width": 200,
+				"height": 40,
+				"cover": 2,
+				"description": "a long divan heaped with green cushions"
+			},
+			{
+				"id": "jade-dancer-divan-2",
+				"center": {
+					"x": 1275,
+					"y": 700
+				},
+				"width": 40,
+				"height": 200,
+				"cover": 2,
+				"description": "a long divan heaped with green cushions",
+				"actions": [
+					{
+						"id": "lounge",
+						"label": "Lounge",
+						"result": "sinks into the cushions and, for a moment, forgets the road"
+					}
+				]
+			},
+			{
+				"id": "jade-dancer-low-table",
+				"center": {
+					"x": 1120,
+					"y": 700
+				},
+				"radius": 28,
+				"cover": 1,
+				"description": "a low table with a water pipe and a bowl of dates"
+			},
+			{
+				"id": "jade-dancer-brazier",
+				"center": {
+					"x": 980,
+					"y": 860
+				},
+				"radius": 14,
+				"cover": 1,
+				"description": "a brass brazier burning sweet incense"
+			}
+		],
+		"descriptions": [
+			"a wall painted with green-robed dancers, the paint flaking",
+			"a panelled wall hung with paper lanterns",
+			"the street front, its windows of green glass",
+			"a panelled wall behind the bar",
+			"a panelled wall hung with a painted silk of a dancing woman",
+			"a panelled wall",
+			"the jamb of a doorway",
+			"a wall pinned with old playbills",
+			"a wall hung with costumes on pegs",
+			"a plain plastered wall",
+			"a wall hung with green silk",
+			"a shuttered window onto a yard"
+		],
+		"walls": [
+			[0, 100, 100, 900, 100],
+			[1, 100, 100, 100, 900],
+			[2, 100, 900, 460, 900],
+			[2, 540, 900, 900, 900],
+			[3, 900, 100, 900, 260],
+			[4, 900, 330, 900, 640],
+			[5, 900, 710, 900, 900],
+			[6, 900, 260, 940, 260],
+			[6, 900, 330, 940, 330],
+			[6, 900, 640, 940, 640],
+			[6, 900, 710, 940, 710],
+			[7, 940, 100, 1300, 100],
+			[8, 1300, 100, 1300, 460],
+			[9, 940, 460, 1300, 460],
+			[9, 940, 100, 940, 260],
+			[9, 940, 330, 940, 460],
+			[10, 940, 500, 1300, 500, 1300, 900],
+			[11, 940, 900, 1300, 900],
+			[10, 940, 500, 940, 640],
+			[10, 940, 710, 940, 900]
+		]
+	},
+	"npcs": [
+		{
+			"id": "jade-dancer-keeper",
+			"token": "/tokens/innkeeper.svg",
+			"name": "Orvan Tull",
+			"description": "a plump man in a green waistcoat, polishing cups and humming along with no music",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 800,
+				"y": 155
+			},
+			"level": 1,
+			"race": "human",
+			"gender": "male",
+			"abilities": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 11,
+				"wis": 10,
+				"cha": 12
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "club",
+						"name": "Club",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 2,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "smash"
+					},
+					{
+						"id": "ale",
+						"name": "Mug of Ale",
+						"type": "miscellanea",
+						"quantity": 8,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "wine",
+						"name": "Cup of Amnian Wine",
+						"type": "miscellanea",
+						"quantity": 6,
+						"weight": 1,
+						"forSale": true,
+						"price": 2
+					},
+					{
+						"id": "rations",
+						"name": "Rations",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 2,
+						"forSale": true,
+						"price": 2
+					}
+				]
+			},
+			"gold": 60,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "statue",
+					"question": "Does that statue really dance?",
+					"answer": "Every night, and twice when the lute is good. Elf-work, they say, older than the city wall. Look all you like, but hands off: she is the house."
+				},
+				{
+					"id": "place",
+					"question": "What sort of place is this?",
+					"answer": "A festhall for folk off the road: caravan guards, drovers, merchants with dust still on them. Dancing, wine, a soft seat. No brawling: for that, go to the Full Cup."
+				},
+				{
+					"id": "ward",
+					"question": "Where else is there to go around here?",
+					"answer": "South, towards the Gate, the Full Cup for haulers, the Spouting Fish, and the Sword's Rest if you want a bed. West, Bellister's Hand sells everything a caravan needs."
+				}
+			]
+		},
+		{
+			"id": "jade-dancer-dancer",
+			"name": "Sefla Mirrin",
+			"description": "a slender dancer in green silks, tying ribbons on her ankles",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 1080,
+				"y": 380
+			},
+			"level": 1,
+			"race": "half-elf",
+			"gender": "female",
+			"abilities": {
+				"str": 8,
+				"dex": 14,
+				"con": 10,
+				"int": 10,
+				"wis": 11,
+				"cha": 14
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "brass-key",
+						"name": "Little Brass Key",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0,
+						"unlocks": [
+							"jade-dancer-chest"
+						]
+					}
+				]
+			},
+			"gold": 5,
+			"mood": "friendly",
+			"topics": [
+				{
+					"id": "dance",
+					"question": "Do you dance with the statue?",
+					"answer": "Around her. She leads, though. When she turns, we turn: the crowd thinks we practised it for months."
+				},
+				{
+					"id": "collector",
+					"question": "Anything strange going on lately?",
+					"friendlyOnly": true,
+					"answer": "A man in a grey cloak has come three nights running, asking what the statue weighs and when we close. Orvan laughs at it. I don't."
+				},
+				{
+					"id": "gate",
+					"question": "What is this ward like?",
+					"answer": "Dust and wagons. Everyone coming up from the south comes through the South Gate, so you hear every tongue there is on these streets."
+				}
+			]
+		},
+		{
+			"id": "jade-dancer-caravan-master",
+			"name": "Haddo Breem",
+			"description": "a sunburnt caravan master with his boots off, a cup of wine in his fist",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 1180,
+				"y": 620
+			},
+			"level": 1,
+			"race": "human",
+			"gender": "male",
+			"abilities": {
+				"str": 11,
+				"dex": 10,
+				"con": 12,
+				"int": 11,
+				"wis": 12,
+				"cha": 10
+			},
+			"hp": {
+				"current": 5,
+				"max": 5
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "dagger",
+						"name": "Dagger",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 1,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "slash"
+					}
+				]
+			},
+			"gold": 35,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "road",
+					"question": "Where are you headed?",
+					"answer": "Back down the Trade Way to Amn, in ten days, with wool and Waterdeep glass. I could use more guards: the road past Daggerford has had bandits this spring."
+				},
+				{
+					"id": "outfit",
+					"question": "Where would we get gear for the road?",
+					"answer": "Bellister's Hand. Old Bellister has rope, packs and blades, and he does not cheat you more than is decent."
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 440,
+			"y": 850
+		},
+		{
+			"x": 500,
+			"y": 850
+		},
+		{
+			"x": 560,
+			"y": 850
+		},
+		{
+			"x": 470,
+			"y": 795
+		},
+		{
+			"x": 530,
+			"y": 795
+		}
+	]
+}

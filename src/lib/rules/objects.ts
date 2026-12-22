@@ -8,7 +8,7 @@ import type {
 	ObjectAction,
 	MapObject
 } from '$lib/engine/types';
-import { log } from '$lib/log/logger';
+import { log } from '$lib/controls/gameControls/log/logger';
 import { checkOpportunityAttack } from './attack';
 import { REACH } from './characters';
 import { abilityCheck } from './checks';

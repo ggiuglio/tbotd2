@@ -1,0 +1,385 @@
+{
+	"id": "waterdeep-a15",
+	"name": "Waterdeep A15: Stormhaven Island",
+	"map": {
+		"width": 7120,
+		"height": 3628,
+		"doors": [
+			{
+				"id": "waterdeep-a15-n1",
+				"from": {
+					"x": 6682,
+					"y": 0
+				},
+				"to": {
+					"x": 6795,
+					"y": 0
+				},
+				"description": "the way on to the north",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-a14"
+			},
+			{
+				"id": "waterdeep-a15-n2",
+				"from": {
+					"x": 6837,
+					"y": 0
+				},
+				"to": {
+					"x": 7120,
+					"y": 0
+				},
+				"description": "the way on to the north, into Stormhaven Island",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-a14"
+			},
+			{
+				"id": "waterdeep-a15-e1",
+				"from": {
+					"x": 7120,
+					"y": 0
+				},
+				"to": {
+					"x": 7120,
+					"y": 260
+				},
+				"description": "the way on to the east, into Deepwater Isle",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-b15"
+			},
+			{
+				"id": "waterdeep-a15-e2",
+				"from": {
+					"x": 7120,
+					"y": 260
+				},
+				"to": {
+					"x": 7120,
+					"y": 519
+				},
+				"description": "the way on to the east",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-b15"
+			},
+			{
+				"id": "waterdeep-a15-e3",
+				"from": {
+					"x": 7120,
+					"y": 519
+				},
+				"to": {
+					"x": 7120,
+					"y": 779
+				},
+				"description": "the way on to the east",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-b15"
+			},
+			{
+				"id": "waterdeep-a15-e4",
+				"from": {
+					"x": 7120,
+					"y": 779
+				},
+				"to": {
+					"x": 7120,
+					"y": 1039
+				},
+				"description": "the way on to the east",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-b15"
+			},
+			{
+				"id": "waterdeep-a15-e5",
+				"from": {
+					"x": 7120,
+					"y": 1451
+				},
+				"to": {
+					"x": 7120,
+					"y": 1744
+				},
+				"description": "the way on to the east",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-b15"
+			},
+			{
+				"id": "waterdeep-a15-e6",
+				"from": {
+					"x": 7120,
+					"y": 1744
+				},
+				"to": {
+					"x": 7120,
+					"y": 2037
+				},
+				"description": "the way on to the east",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-b15"
+			},
+			{
+				"id": "waterdeep-a15-e7",
+				"from": {
+					"x": 7120,
+					"y": 2037
+				},
+				"to": {
+					"x": 7120,
+					"y": 2331
+				},
+				"description": "the way on to the east",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-b15"
+			},
+			{
+				"id": "waterdeep-a15-e8",
+				"from": {
+					"x": 7120,
+					"y": 2331
+				},
+				"to": {
+					"x": 7120,
+					"y": 2624
+				},
+				"description": "the way on to the east",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "waterdeep-b15"
+			}
+		],
+		"objects": [],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/waterdeep-a15.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 7120,
+					"height": 3628
+				}
+			}
+		],
+		"descriptions": [
+			"the waterline, waves slapping at the stones",
+			"the rough stone wall of a harbour fort",
+			"a stone breakwater"
+		],
+		"walls": [
+			[0, 0, 0, 0, 3628],
+			[1, 6780, 160, 6837, 0],
+			[2, 6795, 0, 6732, 100, 6728, 156, 6808, 304, 6800, 508, 6936, 656, 6924, 580, 6852, 532, 6852, 300, 6780, 160],
+			[2, 5956, 576, 6324, 944, 6300, 988, 6372, 1072, 6416, 1076, 6464, 1132, 6672, 1168, 6920, 1360, 7056, 1396, 7120, 1451],
+			[2, 7120, 2624, 7076, 2624, 6928, 2524, 6796, 2616, 6728, 2536, 6628, 2556, 6444, 2472, 6404, 2424, 6424, 2372, 6340, 2360, 6252, 2160, 6208, 2132, 6144, 2148, 6000, 2004, 5904, 1824, 5908, 1628, 5852, 1648, 5800, 1604, 5820, 1516, 5740, 1480, 5752, 1412, 5652, 1336, 5640, 876, 5716, 836, 5664, 740, 5580, 704, 5568, 648, 5632, 632, 5740, 712, 5844, 852, 6000, 888, 6000, 844, 5920, 804, 5852, 668, 5872, 584, 5956, 576],
+			[1, 7120, 1039, 6724, 832, 6700, 792, 6732, 656, 6556, 520, 6484, 348, 6536, 292, 6544, 216, 6604, 180, 6608, 96, 6682, 0]
+		]
+	},
+	"partyStart": [
+		{
+			"x": 6756,
+			"y": 1920
+		},
+		{
+			"x": 6804,
+			"y": 1920
+		},
+		{
+			"x": 6708,
+			"y": 1920
+		},
+		{
+			"x": 6756,
+			"y": 1968
+		}
+	],
+	"arrivals": {
+		"waterdeep-a14-s1": [
+			{
+				"x": 6744,
+				"y": 24
+			},
+			{
+				"x": 6696,
+				"y": 24
+			},
+			{
+				"x": 6720,
+				"y": 60
+			},
+			{
+				"x": 6672,
+				"y": 60
+			}
+		],
+		"waterdeep-a14-s2": [
+			{
+				"x": 6984,
+				"y": 24
+			},
+			{
+				"x": 6924,
+				"y": 24
+			},
+			{
+				"x": 7032,
+				"y": 24
+			},
+			{
+				"x": 6864,
+				"y": 24
+			}
+		],
+		"waterdeep-b15-w1": [
+			{
+				"x": 7092,
+				"y": 132
+			},
+			{
+				"x": 7092,
+				"y": 72
+			},
+			{
+				"x": 7092,
+				"y": 180
+			},
+			{
+				"x": 7092,
+				"y": 24
+			}
+		],
+		"waterdeep-b15-w2": [
+			{
+				"x": 7092,
+				"y": 384
+			},
+			{
+				"x": 7092,
+				"y": 336
+			},
+			{
+				"x": 7092,
+				"y": 444
+			},
+			{
+				"x": 7092,
+				"y": 288
+			}
+		],
+		"waterdeep-b15-w3": [
+			{
+				"x": 7092,
+				"y": 648
+			},
+			{
+				"x": 7092,
+				"y": 600
+			},
+			{
+				"x": 7092,
+				"y": 696
+			},
+			{
+				"x": 7092,
+				"y": 540
+			}
+		],
+		"waterdeep-b15-w4": [
+			{
+				"x": 7092,
+				"y": 912
+			},
+			{
+				"x": 7092,
+				"y": 852
+			},
+			{
+				"x": 7092,
+				"y": 960
+			},
+			{
+				"x": 7092,
+				"y": 804
+			}
+		],
+		"waterdeep-b15-w5": [
+			{
+				"x": 7092,
+				"y": 1596
+			},
+			{
+				"x": 7092,
+				"y": 1536
+			},
+			{
+				"x": 7092,
+				"y": 1656
+			},
+			{
+				"x": 7092,
+				"y": 1476
+			}
+		],
+		"waterdeep-b15-w6": [
+			{
+				"x": 7092,
+				"y": 1896
+			},
+			{
+				"x": 7092,
+				"y": 1836
+			},
+			{
+				"x": 7092,
+				"y": 1944
+			},
+			{
+				"x": 7092,
+				"y": 1776
+			}
+		],
+		"waterdeep-b15-w7": [
+			{
+				"x": 7092,
+				"y": 2184
+			},
+			{
+				"x": 7092,
+				"y": 2124
+			},
+			{
+				"x": 7092,
+				"y": 2244
+			},
+			{
+				"x": 7092,
+				"y": 2064
+			}
+		],
+		"waterdeep-b15-w8": [
+			{
+				"x": 7092,
+				"y": 2472
+			},
+			{
+				"x": 7092,
+				"y": 2424
+			},
+			{
+				"x": 7092,
+				"y": 2532
+			},
+			{
+				"x": 7092,
+				"y": 2364
+			}
+		]
+	}
+}

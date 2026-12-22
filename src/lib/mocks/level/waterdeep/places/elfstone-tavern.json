@@ -1,0 +1,395 @@
+{
+	"id": "elfstone-tavern",
+	"description": "A tavern.",
+	"name": "The Elfstone Tavern",
+	"map": {
+		"width": 1200,
+		"height": 800,
+		"doors": [
+			{
+				"id": "elfstone-tavern-exit",
+				"from": {
+					"x": 360,
+					"y": 600
+				},
+				"to": {
+					"x": 430,
+					"y": 600
+				},
+				"description": "the front door of the Elfstone Tavern, carved with a leaf, out to the street",
+				"state": "closed",
+				"leadsTo": "waterdeep-c8"
+			},
+			{
+				"id": "elfstone-tavern-garden-door",
+				"from": {
+					"x": 740,
+					"y": 300
+				},
+				"to": {
+					"x": 740,
+					"y": 380
+				},
+				"description": "a garden gate of woven willow, standing open",
+				"state": "open"
+			}
+		],
+		"objects": [
+			{
+				"id": "elfstone-tavern-bar",
+				"center": {
+					"x": 400,
+					"y": 195
+				},
+				"width": 300,
+				"height": 45,
+				"cover": 3,
+				"description": "a bar of pale ash wood, smooth as silk, with a row of slender green bottles"
+			},
+			{
+				"id": "elfstone-tavern-bar-shelf",
+				"center": {
+					"x": 400,
+					"y": 110
+				},
+				"width": 260,
+				"height": 16,
+				"cover": 1,
+				"description": "shelves of elven wines, each bottle labelled in a fine flowing hand"
+			},
+			{
+				"id": "elfstone-tavern-table-1",
+				"center": {
+					"x": 200,
+					"y": 300
+				},
+				"radius": 32,
+				"cover": 2,
+				"description": "a round table inlaid with a ring of silver leaves"
+			},
+			{
+				"id": "elfstone-tavern-table-2",
+				"center": {
+					"x": 590,
+					"y": 320
+				},
+				"radius": 32,
+				"cover": 2,
+				"description": "a round table with a bowl of fresh fruit on it"
+			},
+			{
+				"id": "elfstone-tavern-table-3",
+				"center": {
+					"x": 230,
+					"y": 490
+				},
+				"radius": 32,
+				"cover": 2,
+				"description": "a round table, a harp case leaning against it"
+			},
+			{
+				"id": "elfstone-tavern-table-4",
+				"center": {
+					"x": 590,
+					"y": 500
+				},
+				"radius": 32,
+				"cover": 2,
+				"description": "a round table by the window, green light falling across it"
+			},
+			{
+				"id": "elfstone-tavern-tree",
+				"center": {
+					"x": 950,
+					"y": 230
+				},
+				"radius": 65,
+				"cover": 4,
+				"description": "an old tree with silver leaves that whisper with no wind"
+			},
+			{
+				"id": "elfstone-tavern-elfstone",
+				"center": {
+					"x": 960,
+					"y": 460
+				},
+				"width": 50,
+				"height": 50,
+				"cover": 4,
+				"description": "the elfstone: a grey standing stone, taller than a man, carved all over with elven runes that seem to shift when not looked at",
+				"secret": {
+					"dc": 13,
+					"description": "among the runes, one line is newer than the rest: \"Remember Myth Drannor\"; behind a loose sliver of stone at its foot, someone left a gift for the next reader",
+					"items": [
+						{
+							"id": "elfstone-tavern-moonstone",
+							"name": "Moonstone",
+							"type": "miscellanea",
+							"quantity": 1,
+							"weight": 0.1
+						}
+					]
+				},
+				"actions": [
+					{
+						"id": "touch",
+						"label": "Touch the stone",
+						"result": "lays a hand on the elfstone: it is warm, and for a moment there is the sound of a forest that is not there"
+					}
+				]
+			},
+			{
+				"id": "elfstone-tavern-garden-bench",
+				"center": {
+					"x": 800,
+					"y": 500
+				},
+				"width": 30,
+				"height": 80,
+				"cover": 1,
+				"description": "a stone bench under a rose arbour"
+			},
+			{
+				"id": "elfstone-tavern-garden-table",
+				"center": {
+					"x": 1030,
+					"y": 530
+				},
+				"radius": 30,
+				"cover": 2,
+				"description": "a stone garden table with a lantern of glowing moths"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/elfstone-tavern.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 1200,
+					"height": 800
+				}
+			}
+		],
+		"descriptions": [
+			"a wall of pale wood panels carved with leaves and running deer",
+			"the front wall, with tall leaded windows of green glass",
+			"an archway of living wood, its branches grown together overhead",
+			"the high garden wall, grown over with ivy and night-blooming flowers"
+		],
+		"walls": [
+			[0, 100, 100, 700, 100],
+			[1, 100, 600, 360, 600],
+			[1, 430, 600, 700, 600],
+			[0, 100, 100, 100, 600],
+			[0, 700, 100, 700, 300],
+			[0, 700, 380, 700, 600],
+			[2, 700, 300, 740, 300],
+			[2, 700, 380, 740, 380],
+			[3, 740, 100, 1100, 100],
+			[3, 740, 600, 1100, 600],
+			[3, 740, 100, 740, 300],
+			[3, 740, 380, 740, 600],
+			[3, 1100, 100, 1100, 600]
+		]
+	},
+	"npcs": [
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 14,
+				"con": 10,
+				"int": 10,
+				"wis": 13,
+				"cha": 13
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"mood": "friendly",
+			"gold": 90,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "elfstone-tavern-elverquisst",
+						"name": "Glass of Elverquisst",
+						"type": "miscellanea",
+						"quantity": 6,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 10
+					},
+					{
+						"id": "ale",
+						"name": "Mug of Ale",
+						"type": "miscellanea",
+						"quantity": 10,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "elfstone-tavern-waybread",
+						"name": "Elven Waybread",
+						"type": "miscellanea",
+						"quantity": 6,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 3
+					},
+					{
+						"id": "healing-potion",
+						"name": "Potion of Healing",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 30
+					}
+				]
+			},
+			"id": "elfstone-tavern-mirri",
+			"name": "Mirri Amastacia",
+			"description": "a tall moon elf with silver hair braided with leaves, polishing a glass that is already clean",
+			"race": "elf",
+			"gender": "female",
+			"position": {
+				"x": 400,
+				"y": 145
+			},
+			"topics": [
+				{
+					"id": "place",
+					"question": "What is this place?",
+					"answer": "A house for elves far from the forests, and for anyone who can drink quietly. Few of my kin stay in the city long. The garden helps."
+				},
+				{
+					"id": "stone",
+					"question": "What is the elfstone?",
+					"answer": "A stone carried from Myth Drannor before it fell, they say. Those who listen hear the old forest in it. Touch it, if you wish: it does not mind."
+				},
+				{
+					"id": "ward",
+					"question": "What should we see in the Castle Ward?",
+					"answer": "The Spires of the Morning at dawn, when the light catches them. The Font of Knowledge, if you read. Leave the Blackstaff's tower alone unless you are asked."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 13,
+				"con": 10,
+				"int": 10,
+				"wis": 10,
+				"cha": 15
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"mood": "friendly",
+			"gold": 6,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"id": "elfstone-tavern-tellan",
+			"name": "Tellan Sunfeather",
+			"description": "a young half-elf bard with a lute, humming a tune and changing the words every time",
+			"race": "half-elf",
+			"gender": "male",
+			"class": "bard",
+			"position": {
+				"x": 850,
+				"y": 420
+			},
+			"topics": [
+				{
+					"id": "song",
+					"question": "What are you playing?",
+					"answer": "A song about the Yawning Portal, and the fools who go down its well. I keep needing new verses: the fools keep coming back with new stories, when they come back."
+				},
+				{
+					"id": "rumour",
+					"question": "Heard anything in the city?",
+					"answer": "They say the Open Lord still hears petitions at the Palace every tenday. Anyone may go in and ask. Few are heard."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 14,
+				"wis": 15,
+				"cha": 10
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"mood": "neutral",
+			"gold": 10,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"id": "elfstone-tavern-aerendil",
+			"name": "Aerendil",
+			"description": "an ancient elf in a grey cloak sitting by the elfstone, eyes closed, perfectly still",
+			"race": "elf",
+			"gender": "male",
+			"position": {
+				"x": 1030,
+				"y": 440
+			},
+			"topics": [
+				{
+					"id": "who",
+					"question": "Are you sleeping?",
+					"answer": "Listening. The stone remembers trees that were cut down before your grandmother's grandmother was born."
+				},
+				{
+					"id": "runes",
+					"question": "What do the runes say?",
+					"answer": "Names, mostly. Those who left the forest. Look closely, and you may find a line that is new.",
+					"friendlyOnly": true
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 328,
+			"y": 555
+		},
+		{
+			"x": 373,
+			"y": 555
+		},
+		{
+			"x": 418,
+			"y": 555
+		},
+		{
+			"x": 463,
+			"y": 555
+		}
+	]
+}

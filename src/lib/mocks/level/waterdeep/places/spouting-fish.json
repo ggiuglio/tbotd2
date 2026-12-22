@@ -1,0 +1,445 @@
+{
+	"id": "spouting-fish",
+	"description": "A tavern.",
+	"name": "The Spouting Fish",
+	"map": {
+		"width": 1100,
+		"height": 800,
+		"doors": [
+			{
+				"id": "spouting-fish-exit",
+				"from": {
+					"x": 360,
+					"y": 700
+				},
+				"to": {
+					"x": 440,
+					"y": 700
+				},
+				"description": "the front door of the Spouting Fish, a wooden fish hanging over it, out to the street",
+				"state": "closed",
+				"leadsTo": "waterdeep-d13"
+			},
+			{
+				"id": "spouting-fish-kitchen-door",
+				"from": {
+					"x": 740,
+					"y": 180
+				},
+				"to": {
+					"x": 740,
+					"y": 250
+				},
+				"description": "the kitchen door, standing open for the heat",
+				"state": "open"
+			},
+			{
+				"id": "spouting-fish-snug-door",
+				"from": {
+					"x": 740,
+					"y": 540
+				},
+				"to": {
+					"x": 740,
+					"y": 610
+				},
+				"description": "a low door into the snug",
+				"state": "open"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/spouting-fish.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 1100,
+					"height": 800
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "spouting-fish-fountain",
+				"center": {
+					"x": 400,
+					"y": 330
+				},
+				"radius": 40,
+				"cover": 3,
+				"description": "a round stone basin, a carved fish rearing in the middle of it and spouting water from its mouth",
+				"actions": [
+					{
+						"id": "coin",
+						"label": "Toss a coin for luck",
+						"result": "tosses a coin into the basin: it sinks among the others with a wink of gold"
+					}
+				],
+				"secret": {
+					"dc": 12,
+					"description": "a few coins on the bottom of the basin that nobody has fished out yet",
+					"items": [
+						{
+							"id": "gold-coin",
+							"name": "Gold Coin",
+							"type": "miscellanea",
+							"quantity": 3,
+							"weight": 0.02
+						}
+					]
+				}
+			},
+			{
+				"id": "spouting-fish-bar",
+				"center": {
+					"x": 180,
+					"y": 300
+				},
+				"width": 40,
+				"height": 240,
+				"cover": 3,
+				"description": "a bar of salvaged ship's timbers, a brass rail along it",
+				"actions": [
+					{
+						"id": "drink",
+						"label": "Order a pint",
+						"result": "drinks a pint of salty brown ale, said to be brewed with seawater"
+					}
+				]
+			},
+			{
+				"id": "spouting-fish-keg-1",
+				"center": {
+					"x": 130,
+					"y": 130
+				},
+				"radius": 16,
+				"cover": 2,
+				"description": "a keg of brown ale"
+			},
+			{
+				"id": "spouting-fish-keg-2",
+				"center": {
+					"x": 130,
+					"y": 670
+				},
+				"radius": 16,
+				"cover": 2,
+				"description": "a keg of cider"
+			},
+			{
+				"id": "spouting-fish-table-1",
+				"center": {
+					"x": 550,
+					"y": 200
+				},
+				"radius": 28,
+				"cover": 2,
+				"description": "a round table made from a barrel lid"
+			},
+			{
+				"id": "spouting-fish-table-2",
+				"center": {
+					"x": 550,
+					"y": 450
+				},
+				"radius": 28,
+				"cover": 2,
+				"description": "a round table, a game of cards abandoned on it"
+			},
+			{
+				"id": "spouting-fish-table-3",
+				"center": {
+					"x": 280,
+					"y": 560
+				},
+				"radius": 28,
+				"cover": 2,
+				"description": "a round table with a lamp in a fish-shaped holder"
+			},
+			{
+				"id": "spouting-fish-table-4",
+				"center": {
+					"x": 580,
+					"y": 610
+				},
+				"radius": 28,
+				"cover": 2,
+				"description": "a round table, sticky with cider"
+			},
+			{
+				"id": "spouting-fish-hearth",
+				"center": {
+					"x": 870,
+					"y": 118
+				},
+				"width": 120,
+				"height": 36,
+				"cover": 3,
+				"description": "a hearth with a kettle of fish stew on the hook"
+			},
+			{
+				"id": "spouting-fish-worktable",
+				"center": {
+					"x": 870,
+					"y": 290
+				},
+				"width": 120,
+				"height": 50,
+				"cover": 2,
+				"description": "a table for gutting fish, the knives in a row"
+			},
+			{
+				"id": "spouting-fish-barrel",
+				"center": {
+					"x": 970,
+					"y": 140
+				},
+				"radius": 16,
+				"cover": 2,
+				"description": "a barrel of salted herring"
+			},
+			{
+				"id": "spouting-fish-snug-table",
+				"center": {
+					"x": 870,
+					"y": 540
+				},
+				"radius": 28,
+				"cover": 2,
+				"description": "a small table in the snug, a pipe left smoking on it"
+			},
+			{
+				"id": "spouting-fish-sea-chest",
+				"center": {
+					"x": 960,
+					"y": 670
+				},
+				"width": 50,
+				"height": 36,
+				"cover": 2,
+				"description": "an old sea chest, a sailor's name burned into the lid",
+				"openable": true,
+				"contents": [
+					{
+						"id": "rope",
+						"name": "Rope, 15 m",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 10
+					},
+					{
+						"id": "scrimshaw",
+						"name": "Scrimshaw Whale Tooth",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.5,
+						"price": 10
+					}
+				]
+			}
+		],
+		"descriptions": [
+			"a wall hung with nets, floats and a sawfish's snout",
+			"a wall of blue-painted boards behind the bar",
+			"the street front, round windows like portholes",
+			"a blue-painted wall",
+			"a blue-painted wall with a painting of a ship in a storm",
+			"the jamb of a doorway",
+			"a sooty wall, strings of dried fish hanging from it",
+			"a sooty wall",
+			"a panelled wall, a ship's wheel nailed to it",
+			"a panelled wall",
+			"a shuttered window"
+		],
+		"walls": [
+			[0, 100, 100, 700, 100],
+			[1, 100, 100, 100, 700],
+			[2, 100, 700, 360, 700],
+			[2, 440, 700, 700, 700],
+			[3, 700, 100, 700, 180],
+			[4, 700, 250, 700, 540],
+			[3, 700, 610, 700, 700],
+			[5, 700, 180, 740, 180],
+			[5, 700, 250, 740, 250],
+			[5, 700, 540, 740, 540],
+			[5, 700, 610, 740, 610],
+			[6, 740, 100, 1000, 100],
+			[7, 1000, 100, 1000, 380],
+			[7, 740, 380, 1000, 380],
+			[7, 740, 100, 740, 180],
+			[7, 740, 250, 740, 380],
+			[8, 740, 420, 1000, 420],
+			[9, 1000, 420, 1000, 700],
+			[10, 740, 700, 1000, 700],
+			[9, 740, 420, 740, 540],
+			[9, 740, 610, 740, 700]
+		]
+	},
+	"npcs": [
+		{
+			"id": "spouting-fish-keeper",
+			"token": "/tokens/innkeeper.svg",
+			"name": "Ulmo Brask",
+			"description": "a stooped old keeper with a tattooed anchor on each forearm and a cloth over his shoulder",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 130,
+				"y": 300
+			},
+			"level": 1,
+			"race": "human",
+			"gender": "male",
+			"abilities": {
+				"str": 10,
+				"dex": 9,
+				"con": 11,
+				"int": 10,
+				"wis": 12,
+				"cha": 11
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "club",
+						"name": "Belaying Pin",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 2,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "smash"
+					},
+					{
+						"id": "ale",
+						"name": "Pint of Brown Ale",
+						"type": "miscellanea",
+						"quantity": 8,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "rations",
+						"name": "Fish Stew and Bread",
+						"type": "miscellanea",
+						"quantity": 5,
+						"weight": 2,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "rations",
+						"name": "Salted Herring, a Week's Worth",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 2,
+						"forSale": true,
+						"price": 2
+					}
+				]
+			},
+			"gold": 40,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "fish",
+					"question": "Why does the fish spout?",
+					"answer": "A wizard drank here forty years back and could not pay. Gave me the fish instead. It has never run dry, not even the summer the wells did. Best bargain I ever made."
+				},
+				{
+					"id": "gate",
+					"question": "What comes through the South Gate?",
+					"answer": "Everything from the south: Amnian wine, Calishite spice, Tethyrian horses, and the dust of a thousand miles. And now and then trouble, in a nice cloak."
+				},
+				{
+					"id": "bed",
+					"question": "Do you have rooms?",
+					"answer": "Not a one. For a bed, try the Sword's Rest, down the street: clean straw and a bolt on every door."
+				}
+			]
+		},
+		{
+			"id": "spouting-fish-sailor",
+			"name": "Marga Kettleby",
+			"description": "a weathered old woman in a sailor's coat, puffing on a clay pipe",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 850,
+				"y": 640
+			},
+			"level": 1,
+			"race": "human",
+			"gender": "female",
+			"abilities": {
+				"str": 9,
+				"dex": 10,
+				"con": 10,
+				"int": 11,
+				"wis": 13,
+				"cha": 10
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"gold": 3,
+			"mood": "friendly",
+			"topics": [
+				{
+					"id": "who",
+					"question": "A sailor, this far from the docks?",
+					"answer": "Forty years at sea. Now I want to hear wagons instead of waves. The fish keeps me company."
+				},
+				{
+					"id": "dead",
+					"question": "Anything to see in the city?",
+					"answer": "Go and walk in the City of the Dead, north past the Trades Ward. Prettiest park in Waterdeep, full of the rich and buried. Be out before the gates shut at dusk."
+				},
+				{
+					"id": "chest",
+					"question": "Is that your chest?",
+					"friendlyOnly": true,
+					"answer": "Was my husband's. Rope and a tooth he carved. Take what you need, dear: he would have liked that."
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 340,
+			"y": 655
+		},
+		{
+			"x": 400,
+			"y": 655
+		},
+		{
+			"x": 460,
+			"y": 655
+		},
+		{
+			"x": 370,
+			"y": 600
+		},
+		{
+			"x": 430,
+			"y": 600
+		}
+	]
+}

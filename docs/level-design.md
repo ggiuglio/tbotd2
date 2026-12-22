@@ -1,6 +1,9 @@
 # Level design notes
 
-Rules to follow when drawing a level (`src/lib/mocks/levels/*/map.ts`), and why.
+Rules to follow when drawing a level (`src/lib/mockSources/level/*/map.ts`), and why.
+
+The maps are written in `src/lib/mockSources`; the game reads the JSON in `src/lib/mocks`, written from them by
+`node scripts/build-mocks.mjs`. Run it after changing a map, a character or a campaign.
 
 ## Scale
 
@@ -27,7 +30,7 @@ wall, and a short passage joins the two at the plank door.
 
 ## Doors to other levels
 
-A door with `leadsTo` set to the id of a level (see `src/lib/mocks/levels.ts`) is entered instead of
+A door with `leadsTo` set to the id of another map or place of the level (see `Level` in `src/lib/level/types.ts`) is entered instead of
 opened: the whole party moves to that level, on its `partyStart` spots, keeping hit points, inventory
 and gold. Nobody can leave while a hostile NPC is in play. The level left is kept as it is (doors,
 containers, revealed sections, NPCs and bodies) and found that way when the party comes back, until the
@@ -54,7 +57,7 @@ run it again.
 
 The picture is kept as scripts/waterdeep/waterdeep.jpg.
 
-src/lib/mocks/levels/waterdeep/wards.json holds the wards (neighbourhoods) of the city: for each, a short description
+src/lib/mocks/level/waterdeep/wards.json holds the wards (neighbourhoods) of the city: for each, a short description
 of what it is like, its border, and the tiles it covers (`tileWards` lists the wards on each tile, largest first). It also
 holds the landmarks: the Walking Statues, squares and courts, the gates and what lies outside the walls, each with its
 ward and tile. The borders are approximate, read by hand off the map: change them in scripts/waterdeep/wards.py and run
@@ -84,16 +87,16 @@ Names it reads wrong are put right in its FIXES.
 The taverns, shops, temples and other places of the city the party can go into are listed in
 scripts/waterdeep/places.py, with where each stands on the map of the city. Run after trace.py, it puts a door for
 each on the front of the nearest house of its tile, with spots in the street in front of it, and writes
-src/lib/mocks/levels/waterdeep/places.json; draw.mjs then writes each place's name on its building.
+src/lib/mocks/level/waterdeep/places.json; draw.mjs then writes each place's name on its building.
 
     python3 scripts/waterdeep/places.py
     node scripts/waterdeep/check-places.mjs [place ids...]   # checks the places' own levels
 
-Each place's own level is in src/lib/mocks/levels/waterdeep/places/<id>/index.ts, exporting `level`: it is found
+Each place's own level is in src/lib/mockSources/level/waterdeep/places/<id>/index.ts, exporting `area`: it is found
 on its own, and only then does its door appear in the city. Its front door has `leadsTo: streetOf('<id>')`; coming
 back out, the party stands in front of the place's door in the city. Its ids are prefixed with the place's id. The
 pencil backgrounds of the places are drawn by scripts/waterdeep/places/draw-<ward>.mjs.
 
 A place can lead to an older level instead of one of its own (LEVELS in places.py): the Drunken Calf, in the
 Southern Ward, is the inn of the crypt level, whose front door leads back out to it. A new game starts at its door
-(DEFAULT_LEVEL in src/lib/mocks/levels.ts).
+(START_PLACE in src/lib/mockSources/level/waterdeep/index.ts).

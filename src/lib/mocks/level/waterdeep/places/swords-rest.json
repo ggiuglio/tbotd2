@@ -1,0 +1,695 @@
+{
+	"id": "swords-rest",
+	"description": "An inn.",
+	"name": "The Sword's Rest",
+	"map": {
+		"width": 1500,
+		"height": 1100,
+		"doors": [
+			{
+				"id": "swords-rest-exit",
+				"from": {
+					"x": 410,
+					"y": 1000
+				},
+				"to": {
+					"x": 490,
+					"y": 1000
+				},
+				"description": "the front door of the Sword's Rest, a sword painted over it, out to the street",
+				"state": "closed",
+				"leadsTo": "waterdeep-d13"
+			},
+			{
+				"id": "swords-rest-room-1-door",
+				"from": {
+					"x": 200,
+					"y": 460
+				},
+				"to": {
+					"x": 270,
+					"y": 460
+				},
+				"description": "a plank door with a 1 burned into it",
+				"state": "open"
+			},
+			{
+				"id": "swords-rest-room-2-door",
+				"from": {
+					"x": 600,
+					"y": 460
+				},
+				"to": {
+					"x": 670,
+					"y": 460
+				},
+				"description": "a plank door with a 2 burned into it",
+				"state": "open"
+			},
+			{
+				"id": "swords-rest-keeper-door",
+				"from": {
+					"x": 1100,
+					"y": 460
+				},
+				"to": {
+					"x": 1170,
+					"y": 460
+				},
+				"description": "a stout door marked \"Private\"",
+				"state": "open"
+			},
+			{
+				"id": "swords-rest-kitchen-door",
+				"from": {
+					"x": 840,
+					"y": 720
+				},
+				"to": {
+					"x": 840,
+					"y": 790
+				},
+				"description": "the kitchen door, worn smooth around the latch",
+				"state": "open"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/swords-rest.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 1500,
+					"height": 1100
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "swords-rest-bar",
+				"center": {
+					"x": 700,
+					"y": 800
+				},
+				"width": 40,
+				"height": 200,
+				"cover": 3,
+				"description": "a bar of heavy oak, notched along its edge by idle knives",
+				"actions": [
+					{
+						"id": "drink",
+						"label": "Order an ale",
+						"result": "drinks a mug of honest, cool ale"
+					}
+				]
+			},
+			{
+				"id": "swords-rest-hearth",
+				"center": {
+					"x": 118,
+					"y": 750
+				},
+				"width": 36,
+				"height": 120,
+				"cover": 2,
+				"description": "a big stone hearth, a fire crackling"
+			},
+			{
+				"id": "swords-rest-sword",
+				"center": {
+					"x": 122,
+					"y": 860
+				},
+				"radius": 14,
+				"cover": 0,
+				"description": "a notched longsword hung on two pegs by the hearth: the sword the inn is named for",
+				"secret": {
+					"dc": 14,
+					"description": "a name scratched on the crossguard, \"Garrow\", and under it \"Laid down, not given up\""
+				}
+			},
+			{
+				"id": "swords-rest-table-1",
+				"center": {
+					"x": 260,
+					"y": 640
+				},
+				"radius": 30,
+				"cover": 2,
+				"description": "a round table, a guard's helmet upturned on it as a bowl for nuts"
+			},
+			{
+				"id": "swords-rest-table-2",
+				"center": {
+					"x": 480,
+					"y": 640
+				},
+				"radius": 30,
+				"cover": 2,
+				"description": "a round table with a candle in a bottle"
+			},
+			{
+				"id": "swords-rest-table-3",
+				"center": {
+					"x": 260,
+					"y": 860
+				},
+				"radius": 30,
+				"cover": 2,
+				"description": "a round table, scored with a game of mill"
+			},
+			{
+				"id": "swords-rest-table-4",
+				"center": {
+					"x": 560,
+					"y": 860
+				},
+				"radius": 30,
+				"cover": 2,
+				"description": "a round table with three empty mugs"
+			},
+			{
+				"id": "swords-rest-bed-1",
+				"center": {
+					"x": 135,
+					"y": 200
+				},
+				"width": 60,
+				"height": 100,
+				"cover": 1,
+				"description": "a narrow bed with a straw mattress and a grey blanket",
+				"actions": [
+					{
+						"id": "rest",
+						"label": "Lie down",
+						"result": "stretches out on the straw mattress: lumpy, but it does not move like a wagon"
+					}
+				]
+			},
+			{
+				"id": "swords-rest-room-1-chest",
+				"center": {
+					"x": 380,
+					"y": 140
+				},
+				"width": 50,
+				"height": 34,
+				"cover": 2,
+				"description": "a plain chest at the foot of the wall",
+				"openable": true,
+				"contents": [
+					{
+						"id": "candle",
+						"name": "Candle Stub",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 0.1
+					}
+				]
+			},
+			{
+				"id": "swords-rest-bed-2",
+				"center": {
+					"x": 500,
+					"y": 180
+				},
+				"width": 60,
+				"height": 100,
+				"cover": 1,
+				"description": "a narrow bed, the blanket kicked off",
+				"actions": [
+					{
+						"id": "rest",
+						"label": "Lie down",
+						"result": "stretches out on the straw mattress: lumpy, but it does not move like a wagon"
+					}
+				]
+			},
+			{
+				"id": "swords-rest-bed-3",
+				"center": {
+					"x": 760,
+					"y": 180
+				},
+				"width": 60,
+				"height": 100,
+				"cover": 1,
+				"description": "a narrow bed, neatly made",
+				"actions": [
+					{
+						"id": "rest",
+						"label": "Lie down",
+						"result": "stretches out on the straw mattress: lumpy, but it does not move like a wagon"
+					}
+				]
+			},
+			{
+				"id": "swords-rest-room-2-chest",
+				"center": {
+					"x": 630,
+					"y": 130
+				},
+				"width": 50,
+				"height": 34,
+				"cover": 2,
+				"description": "a traveller's chest with a padlock, initials painted on it: T.V.",
+				"openable": true,
+				"locked": true,
+				"contents": [
+					{
+						"id": "silver-dagger",
+						"name": "Silver Dagger",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 1,
+						"attackBonus": 1,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "slash",
+						"price": 30
+					},
+					{
+						"id": "gold-coin",
+						"name": "Gold Coin",
+						"type": "miscellanea",
+						"quantity": 9,
+						"weight": 0.02
+					}
+				]
+			},
+			{
+				"id": "swords-rest-bed-4",
+				"center": {
+					"x": 1360,
+					"y": 180
+				},
+				"width": 60,
+				"height": 100,
+				"cover": 1,
+				"description": "the keeper's bed, a wolfskin over it",
+				"actions": [
+					{
+						"id": "rest",
+						"label": "Lie down",
+						"result": "stretches out on the straw mattress: lumpy, but it does not move like a wagon"
+					}
+				]
+			},
+			{
+				"id": "swords-rest-desk",
+				"center": {
+					"x": 1000,
+					"y": 140
+				},
+				"width": 120,
+				"height": 40,
+				"cover": 2,
+				"description": "a desk with the inn's ledger open on it, every guest in a careful hand",
+				"secret": {
+					"dc": 12,
+					"description": "a note in the ledger: \"T.V., room 2, paid a month ahead in Amnian gold, never seen by day\""
+				}
+			},
+			{
+				"id": "swords-rest-strongbox",
+				"center": {
+					"x": 1350,
+					"y": 420
+				},
+				"width": 50,
+				"height": 36,
+				"cover": 2,
+				"description": "an iron strongbox bolted to the floor",
+				"openable": true,
+				"locked": true,
+				"contents": [
+					{
+						"id": "gold-coin",
+						"name": "Gold Coin",
+						"type": "miscellanea",
+						"quantity": 40,
+						"weight": 0.02
+					},
+					{
+						"id": "ruby",
+						"name": "Ruby",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0,
+						"price": 100
+					}
+				]
+			},
+			{
+				"id": "swords-rest-oven",
+				"center": {
+					"x": 1382,
+					"y": 750
+				},
+				"width": 36,
+				"height": 140,
+				"cover": 3,
+				"description": "a bread oven and a fire, a spit across it"
+			},
+			{
+				"id": "swords-rest-worktable",
+				"center": {
+					"x": 1120,
+					"y": 750
+				},
+				"width": 160,
+				"height": 60,
+				"cover": 2,
+				"description": "a long worktable, a joint of mutton on it"
+			},
+			{
+				"id": "swords-rest-barrel-1",
+				"center": {
+					"x": 1360,
+					"y": 540
+				},
+				"radius": 16,
+				"cover": 2,
+				"description": "a water barrel"
+			},
+			{
+				"id": "swords-rest-barrel-2",
+				"center": {
+					"x": 1318,
+					"y": 540
+				},
+				"radius": 16,
+				"cover": 2,
+				"description": "a barrel of flour"
+			},
+			{
+				"id": "swords-rest-crate",
+				"center": {
+					"x": 1360,
+					"y": 960
+				},
+				"width": 34,
+				"height": 34,
+				"cover": 2,
+				"description": "a crate of onions"
+			}
+		],
+		"descriptions": [
+			"a timbered wall",
+			"a timbered wall hung with the shields of guards who never came back for them",
+			"a timbered wall, a chalked map of the Trade Way on it",
+			"the street front, its windows barred",
+			"a timbered wall behind the bar",
+			"a plastered wall",
+			"a plastered wall, a small shuttered window",
+			"the jamb of a doorway",
+			"a wall hung with an old guardsman's cloak and helm",
+			"a sooty stone wall",
+			"a sooty stone wall, a back door bricked up long ago"
+		],
+		"walls": [
+			[0, 100, 500, 200, 500],
+			[1, 270, 500, 600, 500],
+			[0, 670, 500, 800, 500],
+			[2, 100, 500, 100, 1000],
+			[3, 100, 1000, 410, 1000],
+			[3, 490, 1000, 800, 1000],
+			[4, 800, 500, 800, 720],
+			[4, 800, 790, 800, 1000],
+			[5, 100, 100, 420, 100],
+			[6, 100, 100, 100, 460],
+			[5, 420, 100, 420, 460],
+			[5, 100, 460, 200, 460],
+			[5, 270, 460, 420, 460],
+			[7, 200, 460, 200, 500],
+			[7, 270, 460, 270, 500],
+			[5, 460, 100, 800, 100],
+			[5, 460, 100, 460, 460],
+			[6, 800, 100, 800, 460],
+			[5, 460, 460, 600, 460],
+			[5, 670, 460, 800, 460],
+			[7, 600, 460, 600, 500],
+			[7, 670, 460, 670, 500],
+			[8, 840, 100, 1400, 100],
+			[5, 840, 100, 840, 460],
+			[5, 1400, 100, 1400, 460],
+			[5, 840, 460, 1100, 460],
+			[5, 1170, 460, 1400, 460],
+			[7, 1100, 460, 1100, 500],
+			[7, 1170, 460, 1170, 500],
+			[9, 840, 500, 1100, 500],
+			[9, 1170, 500, 1400, 500],
+			[10, 1400, 500, 1400, 1000],
+			[9, 840, 1000, 1400, 1000],
+			[9, 840, 500, 840, 720],
+			[9, 840, 790, 840, 1000],
+			[7, 800, 720, 840, 720],
+			[7, 800, 790, 840, 790]
+		]
+	},
+	"npcs": [
+		{
+			"id": "swords-rest-keeper",
+			"token": "/tokens/innkeeper.svg",
+			"name": "Garrow Hune",
+			"description": "a grizzled, one-eyed man with a soldier's back, wiping the bar with slow care",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 760,
+				"y": 800
+			},
+			"level": 1,
+			"race": "human",
+			"gender": "male",
+			"abilities": {
+				"str": 12,
+				"dex": 10,
+				"con": 12,
+				"int": 10,
+				"wis": 12,
+				"cha": 10
+			},
+			"hp": {
+				"current": 6,
+				"max": 6
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "club",
+						"name": "Club",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 2,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "smash"
+					},
+					{
+						"id": "silver-key",
+						"name": "Strongbox Key",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0,
+						"unlocks": [
+							"swords-rest-strongbox"
+						]
+					},
+					{
+						"id": "ale",
+						"name": "Mug of Ale",
+						"type": "miscellanea",
+						"quantity": 8,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "rations",
+						"name": "Rations",
+						"type": "miscellanea",
+						"quantity": 6,
+						"weight": 2,
+						"forSale": true,
+						"price": 2
+					},
+					{
+						"id": "torch",
+						"name": "Torch",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "healing-potion",
+						"name": "Potion of Healing",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 25
+					}
+				]
+			},
+			"gold": 70,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "name",
+					"question": "Why the Sword's Rest?",
+					"answer": "Twenty years guarding caravans to Amn and back. That is my sword by the fire. It rests, I pour. Guards drink half price, so long as they leave their quarrels on the road."
+				},
+				{
+					"id": "rooms",
+					"question": "Any rooms free?",
+					"answer": "Room one has old Kessen, room two is let to a quiet fellow who keeps odd hours. Come back in a tenday and I may have a bed."
+				},
+				{
+					"id": "guest",
+					"question": "Who is the quiet fellow in room two?",
+					"friendlyOnly": true,
+					"answer": "Calls himself Voss. Paid a month ahead in Amnian gold, goes out after dark and comes back before dawn. I do not ask. But I lock my strongbox now."
+				},
+				{
+					"id": "ward",
+					"question": "What is nearby?",
+					"answer": "The Spouting Fish next door for a drink with a view of a fish. North, the Full Cup and the Jade Dancer. West, Bellister's Hand for gear."
+				}
+			]
+		},
+		{
+			"id": "swords-rest-cook",
+			"name": "Pell Ashby",
+			"description": "a skinny young cook, flour to the elbows",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 1000,
+				"y": 900
+			},
+			"level": 1,
+			"race": "halfling",
+			"gender": "male",
+			"abilities": {
+				"str": 8,
+				"dex": 13,
+				"con": 10,
+				"int": 10,
+				"wis": 10,
+				"cha": 11
+			},
+			"hp": {
+				"current": 3,
+				"max": 3
+			},
+			"baseMovement": 7,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"gold": 1,
+			"mood": "friendly",
+			"topics": [
+				{
+					"id": "food",
+					"question": "Anything good to eat?",
+					"answer": "Mutton tonight, and bread I made this morning. Garrow says I burn it. Garrow is wrong."
+				},
+				{
+					"id": "night",
+					"question": "Heard anything at night?",
+					"answer": "Footsteps on the stairs before dawn, light as a cat's. The fellow in room two. Gives me the shivers."
+				}
+			]
+		},
+		{
+			"id": "swords-rest-old-guard",
+			"name": "Kessen Marl",
+			"description": "an old caravan guard with a white beard and a limp, mending a boot on his bed",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 300,
+				"y": 320
+			},
+			"level": 1,
+			"race": "human",
+			"gender": "male",
+			"abilities": {
+				"str": 11,
+				"dex": 9,
+				"con": 11,
+				"int": 10,
+				"wis": 13,
+				"cha": 10
+			},
+			"hp": {
+				"current": 5,
+				"max": 5
+			},
+			"baseMovement": 7,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "dagger",
+						"name": "Dagger",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 1,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "slash"
+					}
+				]
+			},
+			"gold": 8,
+			"mood": "friendly",
+			"topics": [
+				{
+					"id": "road",
+					"question": "What is the road south like?",
+					"answer": "Long. The Trade Way runs south from the Gate to Daggerford and on to Amn. Bandits in the Wood of Sharp Teeth, trolls on the Fields of the Dead. Good pay, though."
+				},
+				{
+					"id": "leg",
+					"question": "What happened to your leg?",
+					"answer": "Orc arrow, past Boareskyr Bridge. Garrow carried me two miles to the wagons. So I sleep here, and he does not charge me."
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 390,
+			"y": 950
+		},
+		{
+			"x": 450,
+			"y": 950
+		},
+		{
+			"x": 510,
+			"y": 950
+		},
+		{
+			"x": 420,
+			"y": 895
+		},
+		{
+			"x": 480,
+			"y": 895
+		}
+	]
+}

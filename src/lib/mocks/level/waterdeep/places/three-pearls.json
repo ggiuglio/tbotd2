@@ -1,0 +1,547 @@
+{
+	"id": "three-pearls",
+	"description": "A nightclub.",
+	"name": "The Three Pearls",
+	"map": {
+		"width": 1200,
+		"height": 1000,
+		"doors": [
+			{
+				"id": "three-pearls-exit",
+				"from": {
+					"x": 420,
+					"y": 900
+				},
+				"to": {
+					"x": 500,
+					"y": 900
+				},
+				"description": "the lacquered front door of the Three Pearls, three pearls of white glass set in it",
+				"state": "closed",
+				"leadsTo": "waterdeep-c13"
+			},
+			{
+				"id": "three-pearls-lounge-door",
+				"from": {
+					"x": 820,
+					"y": 250
+				},
+				"to": {
+					"x": 820,
+					"y": 320
+				},
+				"description": "a door padded with green velvet, a silk rope across it",
+				"state": "open"
+			},
+			{
+				"id": "three-pearls-dressing-door",
+				"from": {
+					"x": 820,
+					"y": 680
+				},
+				"to": {
+					"x": 820,
+					"y": 750
+				},
+				"description": "a plain door with a star painted on it",
+				"state": "open"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/three-pearls.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 1200,
+					"height": 1000
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "three-pearls-stage",
+				"center": {
+					"x": 460,
+					"y": 180
+				},
+				"width": 300,
+				"height": 100,
+				"cover": 1,
+				"description": "a stage behind three huge pearly shells, opened like clams, each big enough for a singer",
+				"actions": [
+					{
+						"id": "sing",
+						"label": "Sing on the stage",
+						"result": "steps into a shell and sings: the room falls quiet, then claps, mostly out of politeness"
+					}
+				]
+			},
+			{
+				"id": "three-pearls-bar",
+				"center": {
+					"x": 180,
+					"y": 560
+				},
+				"width": 40,
+				"height": 260,
+				"cover": 2,
+				"description": "a bar of black marble, glasses of every colour lined along it"
+			},
+			{
+				"id": "three-pearls-table-1",
+				"center": {
+					"x": 380,
+					"y": 400
+				},
+				"radius": 28,
+				"cover": 1,
+				"description": "a little round table with a candle in a shell"
+			},
+			{
+				"id": "three-pearls-table-2",
+				"center": {
+					"x": 560,
+					"y": 400
+				},
+				"radius": 28,
+				"cover": 1,
+				"description": "a little round table, a fan of peacock feathers left on it"
+			},
+			{
+				"id": "three-pearls-table-3",
+				"center": {
+					"x": 720,
+					"y": 450
+				},
+				"radius": 28,
+				"cover": 1,
+				"description": "a little round table with two glasses of green wine"
+			},
+			{
+				"id": "three-pearls-table-4",
+				"center": {
+					"x": 380,
+					"y": 620
+				},
+				"radius": 28,
+				"cover": 1,
+				"description": "a little round table, a mask of a noble's masquerade dropped under it",
+				"secret": {
+					"dc": 13,
+					"description": "an earring lost under the table, a real pearl in it",
+					"items": [
+						{
+							"id": "pearl-earring",
+							"name": "Pearl Earring",
+							"type": "miscellanea",
+							"quantity": 1,
+							"weight": 0,
+							"price": 15
+						}
+					]
+				}
+			},
+			{
+				"id": "three-pearls-table-5",
+				"center": {
+					"x": 600,
+					"y": 640
+				},
+				"radius": 28,
+				"cover": 1,
+				"description": "a little round table, very close to the next one"
+			},
+			{
+				"id": "three-pearls-divan",
+				"center": {
+					"x": 980,
+					"y": 140
+				},
+				"width": 160,
+				"height": 40,
+				"cover": 1,
+				"description": "a long divan of green velvet, piled with cushions"
+			},
+			{
+				"id": "three-pearls-lounge-table",
+				"center": {
+					"x": 980,
+					"y": 250
+				},
+				"radius": 24,
+				"cover": 1,
+				"description": "a low table of mother-of-pearl, a hookah on it"
+			},
+			{
+				"id": "three-pearls-cabinet",
+				"center": {
+					"x": 1080,
+					"y": 420
+				},
+				"width": 30,
+				"height": 60,
+				"cover": 2,
+				"description": "a cabinet of the best wines",
+				"openable": true,
+				"contents": [
+					{
+						"id": "elverquisst",
+						"name": "Bottle of Elverquisst",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 1.5,
+						"price": 40
+					},
+					{
+						"id": "wine",
+						"name": "Bottle of Tethyrian Red",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 1.5,
+						"price": 6
+					}
+				]
+			},
+			{
+				"id": "three-pearls-mirror-table",
+				"center": {
+					"x": 1070,
+					"y": 640
+				},
+				"width": 40,
+				"height": 100,
+				"cover": 1,
+				"description": "a dressing table under a mirror ringed with candles, pots of paint on it"
+			},
+			{
+				"id": "three-pearls-wardrobe",
+				"center": {
+					"x": 980,
+					"y": 870
+				},
+				"width": 100,
+				"height": 30,
+				"cover": 2,
+				"description": "a wardrobe stuffed with costumes, sequins spilling out",
+				"openable": true,
+				"contents": [
+					{
+						"id": "costume",
+						"name": "Mermaid Costume",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 3,
+						"price": 10
+					},
+					{
+						"id": "feather-boa",
+						"name": "Feather Boa",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 0.5,
+						"price": 2
+					},
+					{
+						"id": "gold-coin",
+						"name": "Gold Coin",
+						"type": "miscellanea",
+						"quantity": 5,
+						"weight": 0.02
+					}
+				]
+			}
+		],
+		"descriptions": [
+			"a wall hung with sea-green silk, glass lamps shaped like shells glowing on it",
+			"the side of a doorway through the thick wall",
+			"a wall of dark velvet, a painting of three pearls in a gilt frame",
+			"a plain wall pinned with playbills and feathers"
+		],
+		"walls": [
+			[0, 100, 100, 820, 100],
+			[0, 100, 900, 420, 900],
+			[0, 500, 900, 820, 900],
+			[0, 100, 100, 100, 900],
+			[0, 820, 100, 820, 250],
+			[0, 820, 320, 820, 680],
+			[0, 820, 750, 820, 900],
+			[1, 820, 250, 860, 250],
+			[1, 820, 320, 860, 320],
+			[2, 860, 100, 1100, 100],
+			[2, 860, 500, 1100, 500],
+			[2, 860, 100, 860, 250],
+			[2, 860, 320, 860, 500],
+			[2, 1100, 100, 1100, 500],
+			[1, 820, 680, 860, 680],
+			[1, 820, 750, 860, 750],
+			[3, 860, 540, 1100, 540],
+			[3, 860, 900, 1100, 900],
+			[3, 860, 540, 860, 680],
+			[3, 860, 750, 860, 900],
+			[3, 1100, 540, 1100, 900]
+		]
+	},
+	"npcs": [
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 9,
+				"dex": 13,
+				"con": 10,
+				"int": 14,
+				"wis": 13,
+				"cha": 16
+			},
+			"hp": {
+				"current": 5,
+				"max": 5
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"gold": 200,
+			"mood": "neutral",
+			"id": "three-pearls-owner",
+			"name": "Oriel Ammaranth",
+			"gender": "female",
+			"race": "elf",
+			"description": "an elegant moon elf in a gown of grey silk, three pearls at her throat, watching the room from her divan",
+			"position": {
+				"x": 960,
+				"y": 380
+			},
+			"topics": [
+				{
+					"id": "club",
+					"question": "What is this place?",
+					"answer": "The Three Pearls. Music, wine and the best company in the Dock Ward. Nobles come down the hill to feel dangerous, and leave feeling rich. Everybody wins."
+				},
+				{
+					"id": "pearls",
+					"question": "Why three pearls?",
+					"answer": "One for each of my lovers. Two are dead and one is a Lord of Waterdeep. I will let you guess which is which."
+				},
+				{
+					"id": "black-pearl",
+					"question": "Have you heard of a pearl that whispers?",
+					"friendlyOnly": true,
+					"answer": "Ah. A black pearl that whispers belongs to the sea, to the things beneath it. If one has come ashore, something will come looking for it. I would pay well to have it before they do."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 8,
+				"dex": 12,
+				"con": 10,
+				"int": 11,
+				"wis": 10,
+				"cha": 16
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"gold": 15,
+			"mood": "friendly",
+			"id": "three-pearls-singer",
+			"name": "Seren Silvershell",
+			"gender": "female",
+			"race": "human",
+			"description": "a singer in a dress of sequins like fish scales, humming scales by the stage",
+			"position": {
+				"x": 460,
+				"y": 265
+			},
+			"topics": [
+				{
+					"id": "song",
+					"question": "Will you sing for us?",
+					"answer": "At midnight, darling, in the middle shell. Stay and you will hear the Ballad of the Drowned Lord."
+				},
+				{
+					"id": "nobles",
+					"question": "Who comes here?",
+					"answer": "Nobles in masks, captains with fat purses, and a factor from the Shippers' Hall who tips in Calishite gold. Generous, that one. Nervous, too."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 14,
+				"con": 10,
+				"int": 11,
+				"wis": 11,
+				"cha": 13
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "wine",
+						"name": "Glass of Green Wine",
+						"type": "miscellanea",
+						"quantity": 10,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 3
+					},
+					{
+						"id": "pearl-cocktail",
+						"name": "Pearl of the Harbor",
+						"type": "miscellanea",
+						"quantity": 6,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 5
+					},
+					{
+						"id": "oysters",
+						"name": "Plate of Oysters",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 1,
+						"forSale": true,
+						"price": 4
+					},
+					{
+						"id": "elverquisst",
+						"name": "Glass of Elverquisst",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 20
+					}
+				]
+			},
+			"gold": 30,
+			"mood": "neutral",
+			"id": "three-pearls-bartender",
+			"token": "/tokens/innkeeper.svg",
+			"name": "Jesk",
+			"gender": "male",
+			"race": "half-elf",
+			"description": "a slick half-elf in a waistcoat of green silk, shaking a cocktail",
+			"position": {
+				"x": 130,
+				"y": 560
+			},
+			"topics": [
+				{
+					"id": "drink",
+					"question": "What is good here?",
+					"answer": "The Pearl of the Harbor: rum, lime and a secret. Five gold. Yes, five. This is not the Bloody Fist."
+				},
+				{
+					"id": "ward",
+					"question": "Where else is there to go?",
+					"answer": "The Bloody Fist is a door away, if you want your teeth loosened. The Blushing Mermaid up the hill, if you want your purse lightened. Here, we do both, but politely."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 2,
+			"abilities": {
+				"str": 16,
+				"dex": 10,
+				"con": 14,
+				"int": 9,
+				"wis": 11,
+				"cha": 9
+			},
+			"hp": {
+				"current": 14,
+				"max": 14
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "club",
+						"name": "Club",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 2,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "smash"
+					}
+				},
+				"carried": []
+			},
+			"gold": 6,
+			"mood": "neutral",
+			"id": "three-pearls-doorman",
+			"name": "Kordo",
+			"gender": "male",
+			"race": "half-orc",
+			"class": "warrior",
+			"description": "a massive half-orc in a silk coat that is far too tight, standing by the door with folded arms",
+			"position": {
+				"x": 640,
+				"y": 840
+			},
+			"topics": [
+				{
+					"id": "rules",
+					"question": "Any rules?",
+					"answer": "Be nice. Tip the singer. Do not touch the pearls."
+				},
+				{
+					"id": "lounge",
+					"question": "Can we go into the lounge?",
+					"answer": "If the lady invites you. Talk nice to her and she might."
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 430,
+			"y": 860
+		},
+		{
+			"x": 490,
+			"y": 860
+		},
+		{
+			"x": 430,
+			"y": 810
+		},
+		{
+			"x": 490,
+			"y": 810
+		},
+		{
+			"x": 550,
+			"y": 860
+		}
+	]
+}

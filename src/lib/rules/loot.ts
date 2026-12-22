@@ -1,7 +1,7 @@
 import { characterRadius } from '$lib/engine/characters';
 import { distance } from '$lib/engine/geometry';
 import type { Character, EquipmentSlot, Item } from '$lib/engine/types';
-import { log } from '$lib/log/logger';
+import { log } from '$lib/controls/gameControls/log/logger';
 import { REACH } from './characters';
 import { findCharacter, spendQuickActionTime, updateCharacter, type GameState } from './game';
 import { addItem, isGold, removeItem, unequip } from './inventory';

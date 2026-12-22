@@ -1,0 +1,585 @@
+{
+	"id": "felzouns-folly",
+	"description": "A tavern.",
+	"name": "Felzoun's Folly",
+	"map": {
+		"width": 1250,
+		"height": 750,
+		"doors": [
+			{
+				"id": "felzouns-folly-exit",
+				"from": {
+					"x": 200,
+					"y": 650
+				},
+				"to": {
+					"x": 280,
+					"y": 650
+				},
+				"description": "the front door, under a sign of a tower with no top",
+				"state": "closed",
+				"leadsTo": "waterdeep-c8"
+			},
+			{
+				"id": "felzouns-folly-card-room-door",
+				"from": {
+					"x": 800,
+					"y": 180
+				},
+				"to": {
+					"x": 800,
+					"y": 250
+				},
+				"description": "a door covered in green baize",
+				"state": "open"
+			},
+			{
+				"id": "felzouns-folly-store-door",
+				"from": {
+					"x": 800,
+					"y": 520
+				},
+				"to": {
+					"x": 800,
+					"y": 590
+				},
+				"description": "the storeroom door, propped open with a wedge",
+				"state": "open"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/felzouns-folly.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 1250,
+					"height": 750
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "felzouns-folly-bar",
+				"center": {
+					"x": 450,
+					"y": 190
+				},
+				"width": 300,
+				"height": 50,
+				"cover": 2,
+				"description": "a bar of pale ash, its brass rail polished to a shine"
+			},
+			{
+				"id": "felzouns-folly-shelves",
+				"center": {
+					"x": 450,
+					"y": 111
+				},
+				"width": 240,
+				"height": 20,
+				"cover": 0,
+				"description": "shelves of bottles from every corner of the Realms, half of them empty for show"
+			},
+			{
+				"id": "felzouns-folly-hearth",
+				"center": {
+					"x": 115,
+					"y": 260
+				},
+				"width": 30,
+				"height": 110,
+				"cover": 1,
+				"description": "a tiled hearth, a pair of iron cats guarding the fire"
+			},
+			{
+				"id": "felzouns-folly-stair-column",
+				"center": {
+					"x": 600,
+					"y": 420
+				},
+				"radius": 45,
+				"cover": 4,
+				"description": "a spiral stair winding round a stone column, up to a ceiling with no hole in it",
+				"actions": [
+					{
+						"id": "climb",
+						"label": "Climb the stair",
+						"result": "climbs twelve steps and bumps their head on the ceiling, where someone has painted a sky full of stars: Felzoun ran out of money for the second floor"
+					}
+				]
+			},
+			{
+				"id": "felzouns-folly-table-1",
+				"center": {
+					"x": 230,
+					"y": 330
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table with a candle stuck in a bottle"
+			},
+			{
+				"id": "felzouns-folly-table-2",
+				"center": {
+					"x": 230,
+					"y": 490
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table, sticky with spilled wine"
+			},
+			{
+				"id": "felzouns-folly-table-3",
+				"center": {
+					"x": 400,
+					"y": 370
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table with a bowl of salted nuts",
+				"secret": {
+					"dc": 12,
+					"description": "a few coins dropped down the side of the bench",
+					"items": [
+						{
+							"id": "gold-coin",
+							"name": "Gold Coin",
+							"type": "miscellanea",
+							"quantity": 2,
+							"weight": 0.02
+						}
+					]
+				}
+			},
+			{
+				"id": "felzouns-folly-table-4",
+				"center": {
+					"x": 420,
+					"y": 540
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table where a merchant left his ledger"
+			},
+			{
+				"id": "felzouns-folly-portrait",
+				"center": {
+					"x": 785,
+					"y": 390
+				},
+				"width": 10,
+				"height": 50,
+				"cover": 0,
+				"description": "a portrait of a plump man in wizard robes, labelled FELZOUN, THE BUILDER",
+				"actions": [
+					{
+						"id": "read",
+						"label": "Read the plaque",
+						"result": "reads: \"He built it as high as his purse would reach.\" Someone has scratched underneath: \"and not one step higher\""
+					}
+				]
+			},
+			{
+				"id": "felzouns-folly-card-table",
+				"center": {
+					"x": 1000,
+					"y": 250
+				},
+				"radius": 45,
+				"cover": 1,
+				"description": "a card table covered in green cloth, a deck of painted cards fanned on it",
+				"actions": [
+					{
+						"id": "play",
+						"label": "Cut the deck",
+						"result": "cuts the deck: the Tower, upside down. The dealer smiles"
+					}
+				]
+			},
+			{
+				"id": "felzouns-folly-strongbox",
+				"center": {
+					"x": 1110,
+					"y": 135
+				},
+				"width": 40,
+				"height": 30,
+				"cover": 1,
+				"description": "the house's strongbox, bolted to the floor",
+				"openable": true,
+				"locked": true,
+				"contents": [
+					{
+						"id": "gold-coin",
+						"name": "Gold Coin",
+						"type": "miscellanea",
+						"quantity": 40,
+						"weight": 0.02
+					},
+					{
+						"id": "ivory-dice",
+						"name": "Ivory Dice",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 0.1,
+						"price": 5
+					}
+				]
+			},
+			{
+				"id": "felzouns-folly-bench",
+				"center": {
+					"x": 1000,
+					"y": 380
+				},
+				"width": 160,
+				"height": 20,
+				"cover": 1,
+				"description": "a padded bench along the wall for those waiting for a seat"
+			},
+			{
+				"id": "felzouns-folly-barrel-1",
+				"center": {
+					"x": 1115,
+					"y": 480
+				},
+				"radius": 18,
+				"cover": 2,
+				"description": "a barrel of ale"
+			},
+			{
+				"id": "felzouns-folly-barrel-2",
+				"center": {
+					"x": 1070,
+					"y": 480
+				},
+				"radius": 18,
+				"cover": 2,
+				"description": "a barrel of ale"
+			},
+			{
+				"id": "felzouns-folly-barrel-3",
+				"center": {
+					"x": 1025,
+					"y": 480
+				},
+				"radius": 18,
+				"cover": 2,
+				"description": "a barrel of cider, chalked \"do not touch\""
+			},
+			{
+				"id": "felzouns-folly-crate",
+				"center": {
+					"x": 920,
+					"y": 610
+				},
+				"width": 40,
+				"height": 40,
+				"cover": 2,
+				"description": "a crate of wine bottles packed in straw",
+				"openable": true,
+				"contents": [
+					{
+						"id": "wine",
+						"name": "Bottle of Wine",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 2,
+						"price": 3
+					}
+				]
+			}
+		],
+		"descriptions": [
+			"a wall of good brick, the plaster painted with climbing roses",
+			"a brick wall with a long crack someone has painted a vine over",
+			"a bow window onto the street",
+			"a row of small panes onto the street, steamed up",
+			"a panelled wall",
+			"a panelled wall, a portrait hung on it",
+			"the jamb of a green baize door",
+			"the jamb of the storeroom door",
+			"a wall hung with green velvet, a little moth-eaten",
+			"a wall hung with green velvet",
+			"a bare brick wall",
+			"a bare brick wall, damp at the foot"
+		],
+		"walls": [
+			[0, 100, 100, 800, 100],
+			[1, 100, 100, 100, 650],
+			[2, 100, 650, 200, 650],
+			[3, 280, 650, 800, 650],
+			[4, 800, 100, 800, 180],
+			[5, 800, 250, 800, 520],
+			[4, 800, 590, 800, 650],
+			[6, 800, 180, 840, 180],
+			[6, 800, 250, 840, 250],
+			[7, 800, 520, 840, 520],
+			[7, 800, 590, 840, 590],
+			[8, 840, 100, 1150, 100],
+			[9, 1150, 100, 1150, 400],
+			[9, 840, 400, 1150, 400],
+			[9, 840, 100, 840, 180],
+			[9, 840, 250, 840, 400],
+			[10, 840, 440, 1150, 440],
+			[11, 1150, 440, 1150, 650],
+			[10, 840, 650, 1150, 650],
+			[10, 840, 440, 840, 520],
+			[10, 840, 590, 840, 650]
+		]
+	},
+	"npcs": [
+		{
+			"id": "felzouns-folly-keeper",
+			"token": "/tokens/innkeeper.svg",
+			"name": "Marga Felzoun",
+			"description": "a small, sharp-eyed woman in a lace collar, the builder's widow",
+			"type": "PNG",
+			"size": "medium",
+			"gender": "female",
+			"position": {
+				"x": 450,
+				"y": 142
+			},
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 12,
+				"wis": 10,
+				"cha": 12
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "club",
+						"name": "Club",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 2,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "smash"
+					},
+					{
+						"id": "ale",
+						"name": "Mug of Ale",
+						"type": "miscellanea",
+						"quantity": 10,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "wine",
+						"name": "Bottle of Wine",
+						"type": "miscellanea",
+						"quantity": 5,
+						"weight": 2,
+						"forSale": true,
+						"price": 3
+					},
+					{
+						"id": "zzar",
+						"name": "Glass of Zzar",
+						"type": "miscellanea",
+						"quantity": 5,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 2
+					},
+					{
+						"id": "rations",
+						"name": "Rations",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 2,
+						"forSale": true,
+						"price": 2
+					}
+				]
+			},
+			"gold": 70,
+			"mood": "friendly",
+			"topics": [
+				{
+					"id": "folly",
+					"question": "Why is it called a folly?",
+					"answer": "My husband meant to build a tower: a taproom on every floor, he said. He built the stair first, ran out of coin, and the guild of masons would not lend him another copper. So we have a stair to the ceiling and a name the whole ward laughs at."
+				},
+				{
+					"id": "felzoun",
+					"question": "Where is Felzoun now?",
+					"answer": "Under a stone in the City of the Dead, and still owing the masons. I paid them. I kept the name: it brings in the curious."
+				},
+				{
+					"id": "directions",
+					"question": "What else is there around here?",
+					"answer": "Aurora's shop is just along the High Road: anything you need for the road, if you can wait for it to be fetched. The Dripping Dagger, north, is a decent inn. The Unicorn's Horn, south, is a better one, if you have the purse."
+				},
+				{
+					"id": "cards",
+					"question": "Who plays in the back room?",
+					"answer": "Merchants losing what they made today. Dace runs the table. Keep your hands above the cloth and you will be welcome."
+				}
+			]
+		},
+		{
+			"id": "felzouns-folly-dealer",
+			"name": "Dace the Dealer",
+			"description": "a lean half-elf in a velvet waistcoat, shuffling cards without looking at them",
+			"type": "PNG",
+			"size": "medium",
+			"gender": "male",
+			"race": "half-elf",
+			"position": {
+				"x": 1000,
+				"y": 325
+			},
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 14,
+				"con": 10,
+				"int": 10,
+				"wis": 10,
+				"cha": 13
+			},
+			"hp": {
+				"current": 5,
+				"max": 5
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "dagger",
+						"name": "Dagger",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 1,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "slash"
+					}
+				},
+				"carried": [
+					{
+						"id": "strongbox-key",
+						"name": "Small Brass Key",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.1,
+						"unlocks": [
+							"felzouns-folly-strongbox"
+						]
+					}
+				]
+			},
+			"gold": 15,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "game",
+					"question": "What is the game?",
+					"answer": "Three Dragon Ante. A gold to sit down. The house takes a tenth, and the house always takes its tenth."
+				},
+				{
+					"id": "rumour",
+					"question": "Heard anything interesting at the table?",
+					"answer": "A gem cutter lost his shop last night and said the Guild of Jewellers would not lift a finger for him. Guilds are only friends to those who pay their dues on time."
+				},
+				{
+					"id": "cheats",
+					"question": "Does anyone cheat here?",
+					"friendlyOnly": true,
+					"answer": "Everyone. The trick is to cheat less than me. Between us, the cider barrel in the store is not cider: that is where Marga keeps the good brandy."
+				}
+			]
+		},
+		{
+			"id": "felzouns-folly-bard",
+			"name": "Pip Larkwhistle",
+			"description": "a halfling with a battered lute, tuning it badly and humming well",
+			"type": "PNG",
+			"size": "medium",
+			"gender": "male",
+			"race": "halfling",
+			"position": {
+				"x": 690,
+				"y": 250
+			},
+			"level": 1,
+			"abilities": {
+				"str": 8,
+				"dex": 13,
+				"con": 10,
+				"int": 10,
+				"wis": 10,
+				"cha": 14
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 7,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "lute",
+						"name": "Lute",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 2,
+						"price": 35
+					}
+				]
+			},
+			"gold": 2,
+			"mood": "friendly",
+			"topics": [
+				{
+					"id": "song",
+					"question": "Play us something.",
+					"answer": "One about Felzoun, then: \"He built a stair to the stars, my friends, and the stars sent him the bill...\" Marga hates that one. Everyone else loves it."
+				},
+				{
+					"id": "walkways",
+					"question": "What is new in the ward?",
+					"answer": "A walkway between two shops on the Street of Silks fell down on Tuesday, with a fishmonger on it. Fish everywhere. The guilds are arguing about who pays. Nobody asked the fishmonger."
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 160,
+			"y": 610
+		},
+		{
+			"x": 210,
+			"y": 610
+		},
+		{
+			"x": 260,
+			"y": 610
+		},
+		{
+			"x": 310,
+			"y": 610
+		}
+	]
+}

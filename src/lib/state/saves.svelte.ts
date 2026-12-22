@@ -1,4 +1,4 @@
-import { level } from '$lib/mocks/levels';
+import { area } from '$lib/level/levels';
 import { restore, snapshot, type GameSnapshot } from './level';
 
 // A game saved by the player, with what the list of saves shows about it
@@ -8,7 +8,7 @@ export type SavedGame = {
 	// Milliseconds since the epoch
 	savedAt: number;
 	// Of the level being played when it was saved
-	levelName: string;
+	mapName: string;
 	round: number;
 	game: GameSnapshot;
 };
@@ -20,10 +20,20 @@ const VERSION = 1;
 
 type Stored = { version: number; saves: SavedGame[] };
 
+// A game saved when a map was still called a level has its id and its name under the old names: under the new ones
+function renamed(saved: SavedGame): SavedGame {
+	const old = saved as SavedGame & { levelName?: string; game: { levelId?: string } };
+	return {
+		...saved,
+		mapName: saved.mapName ?? old.levelName ?? '',
+		game: { ...saved.game, mapId: saved.game.mapId ?? old.game.levelId ?? '' }
+	};
+}
+
 function read(): SavedGame[] {
 	try {
 		const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null') as Stored | null;
-		return stored?.version === VERSION && Array.isArray(stored.saves) ? stored.saves : [];
+		return stored?.version === VERSION && Array.isArray(stored.saves) ? stored.saves.map(renamed) : [];
 	} catch {
 		// No storage, e.g. in a private window, or something else under the key
 		return [];
@@ -42,7 +52,7 @@ class SavesStore {
 			id: overwriteId ?? crypto.randomUUID(),
 			name,
 			savedAt: Date.now(),
-			levelName: level(game.levelId).name,
+			mapName: area(game.mapId).name,
 			round: game.turns.round,
 			game
 		};

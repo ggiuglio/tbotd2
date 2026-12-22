@@ -1,0 +1,544 @@
+{
+	"id": "hanged-man",
+	"description": "A tavern.",
+	"name": "The Hanged Man",
+	"map": {
+		"width": 1100,
+		"height": 800,
+		"doors": [
+			{
+				"id": "hanged-man-exit",
+				"from": {
+					"x": 380,
+					"y": 700
+				},
+				"to": {
+					"x": 460,
+					"y": 700
+				},
+				"description": "the front door of the Hanged Man, a wooden figure dangling from a rope above it",
+				"state": "closed",
+				"leadsTo": "waterdeep-b11"
+			},
+			{
+				"id": "hanged-man-snug-door",
+				"from": {
+					"x": 720,
+					"y": 520
+				},
+				"to": {
+					"x": 720,
+					"y": 590
+				},
+				"description": "a door with a curtain behind it, a sign: SNUG. KNOCK.",
+				"state": "open"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/hanged-man.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 1100,
+					"height": 800
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "hanged-man-bar",
+				"center": {
+					"x": 180,
+					"y": 300
+				},
+				"width": 40,
+				"height": 240,
+				"cover": 2,
+				"description": "a narrow bar, a noose hanging over it for a lamp hook"
+			},
+			{
+				"id": "hanged-man-gallows",
+				"center": {
+					"x": 450,
+					"y": 340
+				},
+				"radius": 14,
+				"cover": 2,
+				"description": "the post of the old harbour gallows, black with age, the inn built round it",
+				"actions": [
+					{
+						"id": "read",
+						"label": "Read the names carved on it",
+						"result": "reads dozens of names cut into the wood, the last one fresh: \"Jarvo the Knife, who swore he never did it\""
+					}
+				]
+			},
+			{
+				"id": "hanged-man-table-1",
+				"center": {
+					"x": 330,
+					"y": 200
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table, a single candle burning on it"
+			},
+			{
+				"id": "hanged-man-table-2",
+				"center": {
+					"x": 560,
+					"y": 230
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table carved with a little gallows"
+			},
+			{
+				"id": "hanged-man-table-3",
+				"center": {
+					"x": 330,
+					"y": 500
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table with a deck of greasy cards",
+				"secret": {
+					"dc": 13,
+					"description": "a marked card tucked under the table's rim, and a few coins with it",
+					"items": [
+						{
+							"id": "gold-coin",
+							"name": "Gold Coin",
+							"type": "miscellanea",
+							"quantity": 3,
+							"weight": 0.02
+						}
+					]
+				}
+			},
+			{
+				"id": "hanged-man-table-4",
+				"center": {
+					"x": 560,
+					"y": 460
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a round table, two mugs of cold tea"
+			},
+			{
+				"id": "hanged-man-stove",
+				"center": {
+					"x": 880,
+					"y": 125
+				},
+				"width": 120,
+				"height": 40,
+				"cover": 3,
+				"description": "a black stove, a cauldron of mutton broth on it"
+			},
+			{
+				"id": "hanged-man-worktable",
+				"center": {
+					"x": 850,
+					"y": 270
+				},
+				"width": 80,
+				"height": 40,
+				"cover": 1,
+				"description": "a chopping table, the knife still in it"
+			},
+			{
+				"id": "hanged-man-cupboard",
+				"center": {
+					"x": 975,
+					"y": 280
+				},
+				"width": 30,
+				"height": 80,
+				"cover": 2,
+				"description": "a pantry cupboard",
+				"openable": true,
+				"contents": [
+					{
+						"id": "rations",
+						"name": "Rations",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 2
+					},
+					{
+						"id": "cheese",
+						"name": "Wheel of Cheese",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 3,
+						"price": 2
+					}
+				]
+			},
+			{
+				"id": "hanged-man-snug-table",
+				"center": {
+					"x": 880,
+					"y": 520
+				},
+				"radius": 30,
+				"cover": 1,
+				"description": "a little table with a lamp and a pair of jeweller's scales"
+			},
+			{
+				"id": "hanged-man-settle",
+				"center": {
+					"x": 880,
+					"y": 665
+				},
+				"width": 120,
+				"height": 30,
+				"cover": 1,
+				"description": "a high-backed settle with a worn cushion"
+			},
+			{
+				"id": "hanged-man-coffer",
+				"center": {
+					"x": 975,
+					"y": 440
+				},
+				"width": 30,
+				"height": 30,
+				"cover": 2,
+				"description": "a small iron-bound coffer in the corner",
+				"openable": true,
+				"locked": true,
+				"contents": [
+					{
+						"id": "gold-coin",
+						"name": "Gold Coin",
+						"type": "miscellanea",
+						"quantity": 20,
+						"weight": 0.02
+					},
+					{
+						"id": "silver-candlestick",
+						"name": "Silver Candlestick",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 2,
+						"price": 10
+					},
+					{
+						"id": "signet-ring",
+						"name": "Noble's Signet Ring",
+						"type": "ring",
+						"quantity": 1,
+						"weight": 0,
+						"price": 25
+					}
+				]
+			}
+		],
+		"descriptions": [
+			"a dark-panelled wall hung with nooses, manacles and old wanted posters",
+			"the side of a doorway through the thick wall",
+			"a whitewashed wall gone yellow with grease",
+			"a wall of dark panels, a single shuttered lamp on it"
+		],
+		"walls": [
+			[0, 100, 100, 720, 100],
+			[0, 100, 700, 380, 700],
+			[0, 460, 700, 720, 700],
+			[0, 100, 100, 100, 700],
+			[0, 720, 100, 720, 180],
+			[0, 720, 250, 720, 520],
+			[0, 720, 590, 720, 700],
+			[1, 720, 180, 760, 180],
+			[1, 720, 250, 760, 250],
+			[2, 760, 100, 1000, 100],
+			[2, 760, 360, 1000, 360],
+			[2, 760, 100, 760, 180],
+			[2, 760, 250, 760, 360],
+			[2, 1000, 100, 1000, 360],
+			[1, 720, 520, 760, 520],
+			[1, 720, 590, 760, 590],
+			[3, 760, 400, 1000, 400],
+			[3, 760, 700, 1000, 700],
+			[3, 760, 400, 760, 520],
+			[3, 760, 590, 760, 700],
+			[3, 1000, 400, 1000, 700]
+		]
+	},
+	"npcs": [
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 9,
+				"dex": 10,
+				"con": 10,
+				"int": 12,
+				"wis": 14,
+				"cha": 10
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "ale",
+						"name": "Mug of Ale",
+						"type": "miscellanea",
+						"quantity": 8,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "gin",
+						"name": "Cup of Gallows Gin",
+						"type": "miscellanea",
+						"quantity": 6,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "broth",
+						"name": "Bowl of Mutton Broth",
+						"type": "miscellanea",
+						"quantity": 5,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "candle",
+						"name": "Candle",
+						"type": "miscellanea",
+						"quantity": 6,
+						"weight": 0.1,
+						"forSale": true,
+						"price": 1
+					}
+				]
+			},
+			"gold": 50,
+			"mood": "neutral",
+			"id": "hanged-man-keeper",
+			"token": "/tokens/innkeeper.svg",
+			"name": "Widow Halvenna",
+			"gender": "female",
+			"race": "human",
+			"description": "a gaunt woman in mourning black, polishing the same tankard over and over",
+			"position": {
+				"x": 130,
+				"y": 300
+			},
+			"topics": [
+				{
+					"id": "place",
+					"question": "Why is it called the Hanged Man?",
+					"answer": "That post in the middle of the room was the harbour gallows. My husband built the house round it. He said nobody would rob a place that had hanged so many. Somebody did, and killed him for it."
+				},
+				{
+					"id": "gallows",
+					"question": "Who carved the names on the post?",
+					"answer": "Their friends, after. The last is Jarvo the Knife. They hanged him last month for a killing at the Shippers' Hall. He swore he never did it. I believe him."
+				},
+				{
+					"id": "ward",
+					"question": "What else is near?",
+					"answer": "The Skewered Serpent, a stone's throw away, all sailors and sea stories. The Shipwrights' House across the lane. The purple shop, Xoblob's, if you have coin to waste."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 13,
+				"dex": 10,
+				"con": 12,
+				"int": 8,
+				"wis": 10,
+				"cha": 8
+			},
+			"hp": {
+				"current": 6,
+				"max": 6
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "cleaver",
+						"name": "Cleaver",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 2,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "slash"
+					}
+				},
+				"carried": []
+			},
+			"gold": 2,
+			"mood": "neutral",
+			"id": "hanged-man-cook",
+			"name": "Durn",
+			"gender": "male",
+			"race": "human",
+			"description": "a bald, sweating cook with burn scars up both arms, stirring the broth",
+			"position": {
+				"x": 900,
+				"y": 200
+			},
+			"topics": [
+				{
+					"id": "food",
+					"question": "What is cooking?",
+					"answer": "Mutton broth. Was mutton broth yesterday. Will be tomorrow."
+				},
+				{
+					"id": "fish",
+					"question": "Where do you buy your fish?",
+					"answer": "Felhaur's, south of here. Best in the ward, he says. He has been odd lately: keeps his ice chest locked and talks to it."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 8,
+				"dex": 14,
+				"con": 10,
+				"int": 14,
+				"wis": 12,
+				"cha": 14
+			},
+			"hp": {
+				"current": 6,
+				"max": 6
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "dagger",
+						"name": "Dagger",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 1,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "slash"
+					}
+				},
+				"carried": [
+					{
+						"id": "hanged-man-coffer-key",
+						"name": "Small Brass Key",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.1,
+						"unlocks": [
+							"hanged-man-coffer"
+						]
+					},
+					{
+						"id": "thieves-tools",
+						"name": "Thieves' Tools",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 1,
+						"lockpickBonus": 2,
+						"forSale": true,
+						"price": 30
+					},
+					{
+						"id": "silver-ring",
+						"name": "Silver Ring",
+						"type": "ring",
+						"quantity": 1,
+						"weight": 0,
+						"forSale": true,
+						"price": 20
+					},
+					{
+						"id": "spyglass",
+						"name": "Spyglass",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 1,
+						"forSale": true,
+						"price": 40
+					}
+				]
+			},
+			"gold": 75,
+			"mood": "neutral",
+			"id": "hanged-man-saelra",
+			"name": "Saelra Mistwhisper",
+			"gender": "female",
+			"race": "half-elf",
+			"description": "an elegant half-elf in grey silks, weighing a ring on a tiny pair of scales",
+			"position": {
+				"x": 820,
+				"y": 600
+			},
+			"topics": [
+				{
+					"id": "who",
+					"question": "Who are you?",
+					"answer": "A buyer of things, darling. And a seller of things. Nothing more."
+				},
+				{
+					"id": "trade",
+					"question": "What do you buy?",
+					"answer": "Anything that shines and has no owner waiting at the door. I pay fair, for this ward. I sell some useful tools too."
+				},
+				{
+					"id": "jarvo",
+					"question": "Do you know who really did the killing at the Shippers' Hall?",
+					"friendlyOnly": true,
+					"answer": "A clerk of the Hall sold me a dead man's signet ring the day after. Ask yourself how a clerk came by it. I keep it in my coffer, in case it matters to someone."
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 390,
+			"y": 660
+		},
+		{
+			"x": 450,
+			"y": 660
+		},
+		{
+			"x": 390,
+			"y": 610
+		},
+		{
+			"x": 450,
+			"y": 610
+		},
+		{
+			"x": 510,
+			"y": 660
+		}
+	]
+}

@@ -1,6 +1,6 @@
 import { canSee, type Sighting } from '$lib/engine/sight';
 import type { Character } from '$lib/engine/types';
-import { log } from '$lib/log/logger';
+import { log } from '$lib/controls/gameControls/log/logger';
 import type { GameState } from './game';
 
 // Looking takes no time and changes nothing: the log describes what is in sight,

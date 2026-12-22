@@ -1,0 +1,468 @@
+{
+	"id": "crawling-spider",
+	"description": "A dim tavern.",
+	"name": "The Crawling Spider",
+	"map": {
+		"width": 1100,
+		"height": 700,
+		"doors": [
+			{
+				"id": "crawling-spider-exit",
+				"from": {
+					"x": 200,
+					"y": 600
+				},
+				"to": {
+					"x": 270,
+					"y": 600
+				},
+				"description": "the low front door of the Crawling Spider, out to the street",
+				"state": "closed",
+				"leadsTo": "waterdeep-b8"
+			},
+			{
+				"id": "crawling-spider-curtain",
+				"from": {
+					"x": 840,
+					"y": 150
+				},
+				"to": {
+					"x": 840,
+					"y": 220
+				},
+				"description": "a moth-eaten curtain over the way to the back room, held aside on a nail",
+				"state": "open"
+			}
+		],
+		"objects": [
+			{
+				"id": "crawling-spider-bar",
+				"center": {
+					"x": 700,
+					"y": 400
+				},
+				"width": 50,
+				"height": 260,
+				"cover": 3,
+				"description": "a long, stained bar, the wood worn pale where elbows rest"
+			},
+			{
+				"id": "crawling-spider-bar-shelf",
+				"center": {
+					"x": 785,
+					"y": 400
+				},
+				"width": 20,
+				"height": 200,
+				"cover": 1,
+				"description": "shelves of unlabelled bottles behind the bar, some of them very dusty"
+			},
+			{
+				"id": "crawling-spider-keg",
+				"center": {
+					"x": 760,
+					"y": 560
+				},
+				"radius": 18,
+				"cover": 2,
+				"description": "a keg of thin, sour ale"
+			},
+			{
+				"id": "crawling-spider-booth-bench",
+				"center": {
+					"x": 130,
+					"y": 330
+				},
+				"width": 30,
+				"height": 90,
+				"cover": 1,
+				"description": "a high-backed booth bench, the cushions split"
+			},
+			{
+				"id": "crawling-spider-booth-table",
+				"center": {
+					"x": 190,
+					"y": 330
+				},
+				"width": 60,
+				"height": 90,
+				"cover": 2,
+				"description": "a booth table deep in shadow, carved with a spider in a web"
+			},
+			{
+				"id": "crawling-spider-table-1",
+				"center": {
+					"x": 220,
+					"y": 180
+				},
+				"radius": 30,
+				"cover": 2,
+				"description": "a small round table, a stub of candle guttering on it"
+			},
+			{
+				"id": "crawling-spider-table-2",
+				"center": {
+					"x": 400,
+					"y": 200
+				},
+				"radius": 30,
+				"cover": 2,
+				"description": "a small round table with three cups and nobody at it"
+			},
+			{
+				"id": "crawling-spider-table-3",
+				"center": {
+					"x": 300,
+					"y": 450
+				},
+				"radius": 30,
+				"cover": 2,
+				"description": "a small round table, wobbling on a short leg"
+			},
+			{
+				"id": "crawling-spider-table-4",
+				"center": {
+					"x": 470,
+					"y": 360
+				},
+				"radius": 30,
+				"cover": 2,
+				"description": "a small round table in the dark middle of the room"
+			},
+			{
+				"id": "crawling-spider-table-5",
+				"center": {
+					"x": 520,
+					"y": 520
+				},
+				"radius": 30,
+				"cover": 2,
+				"description": "a small round table by the bar, a knife stuck in it"
+			},
+			{
+				"id": "crawling-spider-dice-table",
+				"center": {
+					"x": 920,
+					"y": 230
+				},
+				"radius": 35,
+				"cover": 2,
+				"description": "a dice table with a felt top worn through, a lamp hanging low over it"
+			},
+			{
+				"id": "crawling-spider-crate",
+				"center": {
+					"x": 875,
+					"y": 365
+				},
+				"width": 30,
+				"height": 30,
+				"cover": 2,
+				"description": "a crate marked \"turnips\", which it does not smell of"
+			},
+			{
+				"id": "crawling-spider-barrel",
+				"center": {
+					"x": 965,
+					"y": 365
+				},
+				"radius": 17,
+				"cover": 2,
+				"description": "an old wine barrel, empty by the sound of it",
+				"openable": true,
+				"contents": [],
+				"secret": {
+					"dc": 14,
+					"description": "the barrel has a false bottom: under it, a purse somebody hid in a hurry",
+					"items": [
+						{
+							"id": "gold-coin",
+							"name": "Gold Coin",
+							"type": "miscellanea",
+							"quantity": 15,
+							"weight": 0.02
+						},
+						{
+							"id": "crawling-spider-signet",
+							"name": "Signet Ring with a Spider",
+							"type": "ring",
+							"quantity": 1,
+							"weight": 0.1
+						}
+					]
+				}
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/crawling-spider.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 1100,
+					"height": 700
+				}
+			}
+		],
+		"descriptions": [
+			"a low wall of soot-black timber, cobwebs thick in every corner, a carved wooden spider crawling across it",
+			"the front wall, its one window painted over black",
+			"a narrow passage, the boards sticky underfoot",
+			"the bare plank wall of the back room, scratched with tallies of old debts"
+		],
+		"walls": [
+			[0, 100, 100, 800, 100],
+			[1, 100, 600, 200, 600],
+			[1, 270, 600, 800, 600],
+			[0, 100, 100, 100, 600],
+			[0, 800, 100, 800, 150],
+			[0, 800, 220, 800, 600],
+			[2, 800, 150, 840, 150],
+			[2, 800, 220, 840, 220],
+			[3, 840, 100, 1000, 100],
+			[3, 840, 400, 1000, 400],
+			[3, 840, 100, 840, 150],
+			[3, 840, 220, 840, 400],
+			[3, 1000, 100, 1000, 400]
+		]
+	},
+	"npcs": [
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 13,
+				"con": 10,
+				"int": 10,
+				"wis": 12,
+				"cha": 10
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"mood": "neutral",
+			"gold": 60,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "club",
+						"name": "Club",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 2,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "smash"
+					}
+				},
+				"carried": [
+					{
+						"id": "ale",
+						"name": "Mug of Ale",
+						"type": "miscellanea",
+						"quantity": 10,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "crawling-spider-spiderwine",
+						"name": "Bottle of Spiderwine",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 1.5,
+						"forSale": true,
+						"price": 4
+					},
+					{
+						"id": "rations",
+						"name": "Rations",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 2,
+						"forSale": true,
+						"price": 2
+					},
+					{
+						"id": "torch",
+						"name": "Torch",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "dagger",
+						"name": "Dagger",
+						"type": "weapon",
+						"quantity": 2,
+						"weight": 1,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "slash",
+						"forSale": true,
+						"price": 3
+					}
+				]
+			},
+			"id": "crawling-spider-ulvira",
+			"name": "Ulvira Ninefingers",
+			"token": "/tokens/innkeeper.svg",
+			"description": "a lean half-elf woman with a missing finger and a stare that weighs your purse",
+			"race": "half-elf",
+			"gender": "female",
+			"position": {
+				"x": 750,
+				"y": 400
+			},
+			"topics": [
+				{
+					"id": "place",
+					"question": "Quiet place you have here.",
+					"answer": "That is what folk pay for. Drink, sit in the dark, mind your own. The Watch does not come in here, and nobody here wants them to."
+				},
+				{
+					"id": "name",
+					"question": "Why the Crawling Spider?",
+					"answer": "Because everything in Waterdeep crawls in here sooner or later. And because of the spiders."
+				},
+				{
+					"id": "back",
+					"question": "What goes on in the back room?",
+					"answer": "Dice. And Saeth, who knows things. Ask her nicely and pay her better."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"mood": "neutral",
+			"gold": 1,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"id": "crawling-spider-drunk",
+			"name": "Old Hobbe",
+			"description": "a red-nosed old carter slumped over a cup, talking to it",
+			"race": "human",
+			"gender": "male",
+			"position": {
+				"x": 300,
+				"y": 500
+			},
+			"topics": [
+				{
+					"id": "castle",
+					"question": "Which way to the Castle?",
+					"answer": "Up! Everything in this ward is up. Castle up the mountain, Palace below it, and the Blackstaff's tower over by the wall where you never go."
+				},
+				{
+					"id": "rumour",
+					"question": "Heard any news?",
+					"answer": "Gems! The jewellers had a strongbox go missing from the House of Gems and they say it was nobody. Nobody walked in, nobody walked out. Now they search everyone."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 14,
+				"con": 10,
+				"int": 12,
+				"wis": 10,
+				"cha": 12
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"mood": "neutral",
+			"gold": 40,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "dagger",
+						"name": "Dagger",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 1,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "slash"
+					}
+				},
+				"carried": []
+			},
+			"id": "crawling-spider-saeth",
+			"name": "Saeth the Quiet",
+			"description": "a hooded woman at the dice table, shuffling coins across her knuckles without looking at them",
+			"race": "human",
+			"gender": "female",
+			"position": {
+				"x": 920,
+				"y": 300
+			},
+			"topics": [
+				{
+					"id": "who",
+					"question": "They say you know things.",
+					"answer": "They say a lot. I know who drinks where, who owes whom, and which guards look the other way at the Castle gate."
+				},
+				{
+					"id": "secret",
+					"question": "Anything worth knowing?",
+					"answer": "The House of Gems keeps its best stones behind the counter in a strongbox, and only the appraiser carries the key. Not that I would ever try.",
+					"friendlyOnly": true
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 165,
+			"y": 555
+		},
+		{
+			"x": 210,
+			"y": 555
+		},
+		{
+			"x": 255,
+			"y": 555
+		},
+		{
+			"x": 300,
+			"y": 555
+		}
+	]
+}

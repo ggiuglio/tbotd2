@@ -7,7 +7,7 @@ import { PAPER, PENCIL, begin, between, circle, f, fill, jit, rand, raw, save, s
 
 const SHAPES = new URL('./shapes/', import.meta.url);
 // The places the party can go into, from places.py: their names are written on the building, behind the door
-const PLACES = JSON.parse(readFileSync(new URL('../../src/lib/mocks/levels/waterdeep/places.json', import.meta.url))).places;
+const PLACES = JSON.parse(readFileSync(new URL('../../src/lib/mocks/level/waterdeep/places.json', import.meta.url))).places;
 
 // The outline of a shape and its holes as one SVG path, holes cut out
 function pathOf({ outer, holes }) {

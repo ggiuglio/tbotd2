@@ -1,0 +1,623 @@
+{
+	"id": "the-plinth",
+	"description": "A towering temple open to all the faiths.",
+	"name": "The Plinth",
+	"map": {
+		"width": 1600,
+		"height": 1400,
+		"doors": [
+			{
+				"id": "the-plinth-exit",
+				"from": {
+					"x": 760,
+					"y": 1300
+				},
+				"to": {
+					"x": 840,
+					"y": 1300
+				},
+				"description": "the bronze doors of the temple, never locked",
+				"state": "closed",
+				"leadsTo": "waterdeep-c10"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/the-plinth.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 1600,
+					"height": 1400
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "the-plinth-great-plinth",
+				"center": {
+					"x": 800,
+					"y": 500
+				},
+				"radius": 90,
+				"cover": 4,
+				"description": "the Plinth: a vast pillar of white stone, the whole tower of the temple resting on it",
+				"actions": [
+					{
+						"id": "look",
+						"label": "Look up",
+						"result": "looks up along the pillar into the dark of the tower, where lamps hang at every floor, and far above a single window lets in a coin of daylight"
+					}
+				]
+			},
+			{
+				"id": "the-plinth-pillar-1",
+				"center": {
+					"x": 520,
+					"y": 260
+				},
+				"radius": 25,
+				"cover": 4,
+				"description": "a slender pillar holding up the gallery"
+			},
+			{
+				"id": "the-plinth-pillar-2",
+				"center": {
+					"x": 1080,
+					"y": 260
+				},
+				"radius": 25,
+				"cover": 4,
+				"description": "a slender pillar holding up the gallery"
+			},
+			{
+				"id": "the-plinth-pillar-3",
+				"center": {
+					"x": 520,
+					"y": 500
+				},
+				"radius": 25,
+				"cover": 4,
+				"description": "a slender pillar holding up the gallery"
+			},
+			{
+				"id": "the-plinth-pillar-4",
+				"center": {
+					"x": 1080,
+					"y": 500
+				},
+				"radius": 25,
+				"cover": 4,
+				"description": "a slender pillar holding up the gallery"
+			},
+			{
+				"id": "the-plinth-pillar-5",
+				"center": {
+					"x": 520,
+					"y": 740
+				},
+				"radius": 25,
+				"cover": 4,
+				"description": "a slender pillar holding up the gallery"
+			},
+			{
+				"id": "the-plinth-pillar-6",
+				"center": {
+					"x": 1080,
+					"y": 740
+				},
+				"radius": 25,
+				"cover": 4,
+				"description": "a slender pillar holding up the gallery"
+			},
+			{
+				"id": "the-plinth-pew-1",
+				"center": {
+					"x": 670,
+					"y": 720
+				},
+				"width": 130,
+				"height": 24,
+				"cover": 1,
+				"description": "a pew of plain wood"
+			},
+			{
+				"id": "the-plinth-pew-2",
+				"center": {
+					"x": 930,
+					"y": 720
+				},
+				"width": 130,
+				"height": 24,
+				"cover": 1,
+				"description": "a pew of plain wood"
+			},
+			{
+				"id": "the-plinth-pew-3",
+				"center": {
+					"x": 670,
+					"y": 820
+				},
+				"width": 130,
+				"height": 24,
+				"cover": 1,
+				"description": "a pew of plain wood"
+			},
+			{
+				"id": "the-plinth-pew-4",
+				"center": {
+					"x": 930,
+					"y": 820
+				},
+				"width": 130,
+				"height": 24,
+				"cover": 1,
+				"description": "a pew of plain wood"
+			},
+			{
+				"id": "the-plinth-shrine-lathander",
+				"center": {
+					"x": 320,
+					"y": 260
+				},
+				"width": 34,
+				"height": 70,
+				"cover": 2,
+				"description": "the shrine of Lathander, the Morninglord: a rose-gold sunburst over a bowl of fresh flowers",
+				"actions": [
+					{
+						"id": "pray",
+						"label": "Pray",
+						"result": "feels warmth on their face, as of a sunrise"
+					}
+				]
+			},
+			{
+				"id": "the-plinth-shrine-tymora",
+				"center": {
+					"x": 320,
+					"y": 500
+				},
+				"width": 34,
+				"height": 70,
+				"cover": 2,
+				"description": "the shrine of Tymora, Lady Luck: a silver coin as big as a shield, worn bright by touching hands",
+				"actions": [
+					{
+						"id": "pray",
+						"label": "Pray",
+						"result": "touches the coin for luck. It is warm"
+					}
+				]
+			},
+			{
+				"id": "the-plinth-shrine-tyr",
+				"center": {
+					"x": 320,
+					"y": 740
+				},
+				"width": 34,
+				"height": 70,
+				"cover": 2,
+				"description": "the shrine of Tyr, the Even-Handed: a warhammer laid across a scale, a blindfold over it",
+				"actions": [
+					{
+						"id": "pray",
+						"label": "Pray",
+						"result": "kneels before the scale; the priests say Tyr hears every honest oath"
+					}
+				]
+			},
+			{
+				"id": "the-plinth-shrine-selune",
+				"center": {
+					"x": 1280,
+					"y": 260
+				},
+				"width": 34,
+				"height": 70,
+				"cover": 2,
+				"description": "the shrine of Selûne, the Moonmaiden: a pale disc of moonstone ringed by seven stars",
+				"actions": [
+					{
+						"id": "pray",
+						"label": "Pray",
+						"result": "feels calm settle over them like moonlight"
+					}
+				]
+			},
+			{
+				"id": "the-plinth-shrine-oghma",
+				"center": {
+					"x": 1280,
+					"y": 500
+				},
+				"width": 34,
+				"height": 70,
+				"cover": 2,
+				"description": "the shrine of Oghma, the Lord of Knowledge: an open book of blank pages, a quill beside it",
+				"actions": [
+					{
+						"id": "pray",
+						"label": "Pray",
+						"result": "writes a question in the blank book. When they look again, the page is blank"
+					}
+				]
+			},
+			{
+				"id": "the-plinth-shrine-chauntea",
+				"center": {
+					"x": 1280,
+					"y": 740
+				},
+				"width": 34,
+				"height": 70,
+				"cover": 2,
+				"description": "the shrine of Chauntea, the Great Mother: a sheaf of wheat and a loaf of bread, fresh every morning",
+				"actions": [
+					{
+						"id": "pray",
+						"label": "Pray",
+						"result": "smells bread and turned earth, and is no longer hungry"
+					}
+				]
+			},
+			{
+				"id": "the-plinth-shrine-gond",
+				"center": {
+					"x": 620,
+					"y": 120
+				},
+				"width": 70,
+				"height": 34,
+				"cover": 2,
+				"description": "the shrine of Gond, the Wonderbringer: a great cogwheel of brass that turns by itself, slowly",
+				"actions": [
+					{
+						"id": "pray",
+						"label": "Pray",
+						"result": "watches the cogwheel turn and suddenly understands how a lock works, for a moment"
+					}
+				]
+			},
+			{
+				"id": "the-plinth-shrine-waukeen",
+				"center": {
+					"x": 980,
+					"y": 120
+				},
+				"width": 70,
+				"height": 34,
+				"cover": 2,
+				"description": "the shrine of Waukeen, the Merchant's Friend: a golden coin on a pillar of stacked ledgers, much visited in this ward",
+				"actions": [
+					{
+						"id": "pray",
+						"label": "Pray",
+						"result": "leaves a copper on the ledgers, as every merchant of the Trades Ward does before a deal"
+					}
+				]
+			},
+			{
+				"id": "the-plinth-font",
+				"center": {
+					"x": 800,
+					"y": 1140
+				},
+				"radius": 32,
+				"cover": 2,
+				"description": "a font of holy water, blessed by every priest of the temple in turn",
+				"actions": [
+					{
+						"id": "bless",
+						"label": "Wet your brow",
+						"result": "wets their brow. The water is cold, and smells faintly of every incense in the temple at once"
+					}
+				]
+			},
+			{
+				"id": "the-plinth-offering-box",
+				"center": {
+					"x": 650,
+					"y": 1100
+				},
+				"width": 34,
+				"height": 28,
+				"cover": 1,
+				"description": "an offering box of iron, its slot polished by coins",
+				"openable": true,
+				"locked": true,
+				"contents": [
+					{
+						"id": "gold-coin",
+						"name": "Gold Coin",
+						"type": "miscellanea",
+						"quantity": 18,
+						"weight": 0.02
+					}
+				]
+			},
+			{
+				"id": "the-plinth-candle-rack",
+				"center": {
+					"x": 950,
+					"y": 1100
+				},
+				"width": 60,
+				"height": 24,
+				"cover": 1,
+				"description": "a rack of votive candles, dozens of them burning"
+			}
+		],
+		"descriptions": [
+			"a wall of pale stone rising out of sight, stained glass of every faith high above",
+			"a wall of pale stone, banners of the gods hanging the height of ten men",
+			"a wall of pale stone carved with the names of donors",
+			"the side of a tall archway",
+			"a wall of plain stone",
+			"a wall of plain stone hung with votive tablets",
+			"the temple front, a carved relief of many hands raised together"
+		],
+		"walls": [
+			[0, 300, 100, 1300, 100],
+			[1, 300, 100, 300, 1000],
+			[1, 1300, 100, 1300, 1000],
+			[2, 300, 1000, 700, 1000],
+			[2, 900, 1000, 1300, 1000],
+			[3, 700, 1000, 700, 1040],
+			[3, 900, 1000, 900, 1040],
+			[4, 600, 1040, 700, 1040],
+			[4, 900, 1040, 1000, 1040],
+			[5, 600, 1040, 600, 1300],
+			[5, 1000, 1040, 1000, 1300],
+			[6, 600, 1300, 760, 1300],
+			[6, 840, 1300, 1000, 1300]
+		]
+	},
+	"npcs": [
+		{
+			"id": "the-plinth-priest",
+			"name": "Brother Anselm Toll",
+			"description": "a tall, stooped priest in grey robes, a quill-and-scroll badge of Oghma on his breast and ink on his cuffs",
+			"type": "PNG",
+			"size": "medium",
+			"gender": "male",
+			"class": "priest",
+			"position": {
+				"x": 800,
+				"y": 640
+			},
+			"level": 3,
+			"abilities": {
+				"str": 9,
+				"dex": 10,
+				"con": 11,
+				"int": 14,
+				"wis": 15,
+				"cha": 12
+			},
+			"hp": {
+				"current": 12,
+				"max": 12
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "mace",
+						"name": "Mace",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 4,
+						"damage": {
+							"count": 1,
+							"sides": 6
+						},
+						"strike": "smash"
+					}
+				},
+				"carried": [
+					{
+						"id": "holy-water",
+						"name": "Flask of Holy Water",
+						"type": "miscellanea",
+						"quantity": 5,
+						"weight": 1,
+						"forSale": true,
+						"price": 15
+					},
+					{
+						"id": "healing-potion",
+						"name": "Potion of Healing",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 25
+					},
+					{
+						"id": "candle",
+						"name": "Votive Candle",
+						"type": "miscellanea",
+						"quantity": 10,
+						"weight": 0.2,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "holy-symbol",
+						"name": "Holy Symbol",
+						"type": "amulet",
+						"quantity": 3,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 5
+					},
+					{
+						"id": "offering-key",
+						"name": "Iron Key",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.1,
+						"unlocks": [
+							"the-plinth-offering-box"
+						]
+					}
+				]
+			},
+			"gold": 20,
+			"mood": "friendly",
+			"topics": [
+				{
+					"id": "plinth",
+					"question": "What is the Plinth?",
+					"answer": "A temple for every god who will share a roof, and a few who do it grudgingly. Each faith keeps its shrine; the priests take turns keeping the house. This tenday it is my turn, Oghma help me."
+				},
+				{
+					"id": "tower",
+					"question": "Why build it so tall?",
+					"answer": "So that every god could see it, the founders said. The tower stands on the one great pillar, the Plinth itself. The masons say it should have fallen down a century ago. We say that is rather the point."
+				},
+				{
+					"id": "healing",
+					"question": "Can you help the wounded?",
+					"answer": "The temple sells holy water and potions blessed at every altar, at a fair price. The gods give freely; candles, alas, are not free."
+				},
+				{
+					"id": "field-ward",
+					"question": "Do you help the poor of the city?",
+					"friendlyOnly": true,
+					"answer": "We send bread to the Field Ward every morning, out past the inner wall where the Watch will not go. Lately our carts have come back with the bread untouched: people are afraid to come out to the cart. Something is wrong out there, near the slaughterhouse."
+				}
+			]
+		},
+		{
+			"id": "the-plinth-acolyte",
+			"name": "Mira Dawnsong",
+			"description": "a young acolyte in the rose-and-gold of Lathander, sweeping the vestibule and humming a morning hymn",
+			"type": "PNG",
+			"size": "medium",
+			"gender": "female",
+			"position": {
+				"x": 720,
+				"y": 1190
+			},
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 10,
+				"wis": 13,
+				"cha": 12
+			},
+			"hp": {
+				"current": 5,
+				"max": 5
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "broom",
+						"name": "Broom",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 2
+					}
+				]
+			},
+			"gold": 0,
+			"mood": "friendly",
+			"topics": [
+				{
+					"id": "welcome",
+					"question": "Where should we go?",
+					"answer": "Through the arch, and to whichever god you need. Lathander for a new start, Tymora for luck, Tyr for justice, Waukeen for business, and the others round the walls. Brother Anselm is by the Plinth if you need a priest."
+				},
+				{
+					"id": "ward",
+					"question": "What is around the temple?",
+					"answer": "The Unicorn's Horn, for the rich; the Bowels of the Earth, for sellswords; the House of the Fine Carvers a little north. The ward is all shops and guilds, and the walkways overhead, so look up as well as down."
+				}
+			]
+		},
+		{
+			"id": "the-plinth-pilgrim",
+			"name": "Hrolf Stonebrow",
+			"description": "a grey-bearded dwarf in a travel-stained cloak, kneeling before the scale of Tyr",
+			"type": "PNG",
+			"size": "medium",
+			"gender": "male",
+			"race": "dwarf",
+			"position": {
+				"x": 370,
+				"y": 740
+			},
+			"level": 2,
+			"abilities": {
+				"str": 14,
+				"dex": 9,
+				"con": 15,
+				"int": 10,
+				"wis": 13,
+				"cha": 9
+			},
+			"hp": {
+				"current": 15,
+				"max": 15
+			},
+			"baseMovement": 7,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "warhammer",
+						"name": "Warhammer",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 2,
+						"damage": {
+							"count": 1,
+							"sides": 8
+						},
+						"strike": "smash"
+					}
+				},
+				"carried": []
+			},
+			"gold": 12,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "oath",
+					"question": "What brings you here?",
+					"answer": "An oath. I swore to see my brother's killer judged. Tyr has heard it three times now. Perhaps the fourth time he will answer."
+				},
+				{
+					"id": "killer",
+					"question": "Who killed your brother?",
+					"answer": "A thief, in the Field Ward. My brother drove a meat cart for the butchers. They found the cart and the horse. Him they found three days later, in the river, and the Watch said it was not their ward."
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 725,
+			"y": 1260
+		},
+		{
+			"x": 775,
+			"y": 1260
+		},
+		{
+			"x": 825,
+			"y": 1260
+		},
+		{
+			"x": 875,
+			"y": 1260
+		}
+	]
+}

@@ -1,0 +1,311 @@
+{
+	"id": "free-play",
+	"name": "Free play",
+	"characters": [
+		{
+			"id": "borin",
+			"token": "/tokens/borin.svg",
+			"name": "Borin",
+			"description": "a broad-shouldered dwarf warrior in dented chain mail, longsword and shield ready",
+			"type": "PG",
+			"size": "medium",
+			"level": 1,
+			"race": "dwarf",
+			"class": "warrior",
+			"gender": "male",
+			"abilities": {
+				"str": 18,
+				"dex": 12,
+				"con": 16,
+				"int": 10,
+				"wis": 10,
+				"cha": 8
+			},
+			"skills": {
+				"endurance": 3,
+				"intimidation": 2,
+				"perception": 1
+			},
+			"feats": [
+				"toughness"
+			],
+			"hp": {
+				"current": 23,
+				"max": 23
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "longsword",
+						"name": "Longsword",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 3,
+						"damage": {
+							"count": 1,
+							"sides": 8
+						},
+						"strike": "slash"
+					},
+					"leftHand": {
+						"id": "shield",
+						"name": "Shield",
+						"type": "shield",
+						"quantity": 1,
+						"weight": 6,
+						"armorClassBonus": 2
+					},
+					"body": {
+						"id": "chain-mail",
+						"name": "Chain Mail",
+						"type": "armor",
+						"quantity": 1,
+						"weight": 55,
+						"armor": "chainMail"
+					}
+				},
+				"carried": [
+					{
+						"id": "rations",
+						"name": "Rations",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 2
+					},
+					{
+						"id": "healing-potion",
+						"name": "Potion of Healing",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.5
+					}
+				]
+			},
+			"gold": 20
+		},
+		{
+			"id": "aria",
+			"token": "/tokens/aria.svg",
+			"name": "Aria",
+			"description": "a lithe elf thief in dark leathers, a blade at each hip and a bow across her back",
+			"type": "PG",
+			"size": "medium",
+			"level": 1,
+			"race": "elf",
+			"class": "thief",
+			"gender": "female",
+			"abilities": {
+				"str": 10,
+				"dex": 18,
+				"con": 12,
+				"int": 14,
+				"wis": 12,
+				"cha": 12
+			},
+			"skills": {
+				"stealth": 2,
+				"sleightOfHand": 2,
+				"perception": 1,
+				"investigation": 1
+			},
+			"feats": [
+				"stealthy"
+			],
+			"spells": [
+				"magicMissile",
+				"burningHands",
+				"acidSplash",
+				"iceKnife",
+				"thunderwave"
+			],
+			"hp": {
+				"current": 13,
+				"max": 13
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "shortsword",
+						"name": "Shortsword",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 2,
+						"damage": {
+							"count": 1,
+							"sides": 6
+						},
+						"strike": "slash"
+					},
+					"leftHand": {
+						"id": "dagger",
+						"name": "Dagger",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 1,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "slash"
+					},
+					"body": {
+						"id": "leather-armor",
+						"name": "Leather Armor",
+						"type": "armor",
+						"quantity": 1,
+						"weight": 10,
+						"armor": "leather"
+					}
+				},
+				"carried": [
+					{
+						"id": "shortbow",
+						"name": "Shortbow",
+						"type": "twoHandedWeapon",
+						"quantity": 1,
+						"weight": 2,
+						"ranged": true,
+						"range": 9,
+						"damage": {
+							"count": 1,
+							"sides": 6
+						},
+						"strike": "arrow"
+					},
+					{
+						"id": "arrow",
+						"name": "Arrow",
+						"type": "miscellanea",
+						"quantity": 20,
+						"weight": 0.05
+					},
+					{
+						"id": "thieves-tools",
+						"name": "Thieves' Tools",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 1,
+						"lockpickBonus": 4
+					},
+					{
+						"id": "healing-potion",
+						"name": "Potion of Healing",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.5
+					}
+				]
+			},
+			"gold": 15
+		},
+		{
+			"id": "cedric",
+			"token": "/tokens/cedric.svg",
+			"name": "Cedric",
+			"description": "a tall paladin in polished plate, a warhammer at his belt and a sunburst on his shield",
+			"type": "PG",
+			"size": "medium",
+			"level": 1,
+			"race": "human",
+			"class": "paladin",
+			"gender": "male",
+			"abilities": {
+				"str": 16,
+				"dex": 10,
+				"con": 14,
+				"int": 10,
+				"wis": 12,
+				"cha": 16
+			},
+			"skills": {
+				"diplomacy": 3,
+				"insight": 2,
+				"endurance": 1
+			},
+			"feats": [
+				"negotiator"
+			],
+			"hp": {
+				"current": 18,
+				"max": 18
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "warhammer",
+						"name": "Warhammer",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 2,
+						"damage": {
+							"count": 1,
+							"sides": 8
+						},
+						"strike": "smash"
+					},
+					"leftHand": {
+						"id": "shield",
+						"name": "Shield",
+						"type": "shield",
+						"quantity": 1,
+						"weight": 6,
+						"armorClassBonus": 2
+					},
+					"body": {
+						"id": "plate-armor",
+						"name": "Plate Armor",
+						"type": "armor",
+						"quantity": 1,
+						"weight": 65,
+						"armor": "plate"
+					},
+					"neck": {
+						"id": "holy-symbol",
+						"name": "Holy Symbol of the Dawn",
+						"type": "amulet",
+						"quantity": 1,
+						"weight": 0
+					}
+				},
+				"carried": [
+					{
+						"id": "healing-potion",
+						"name": "Potion of Healing",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 0.5
+					}
+				]
+			},
+			"gold": 30
+		}
+	],
+	"chapters": [
+		{
+			"id": "free-play-waterdeep",
+			"name": "Waterdeep",
+			"intro": "A party of adventurers in Waterdeep, with no story to follow.",
+			"team": [
+				"borin",
+				"aria",
+				"cedric"
+			],
+			"scenes": [
+				{
+					"id": "free-play",
+					"name": "Free play",
+					"description": "The city of Waterdeep lies open: its streets, its taverns, and whatever is under them.",
+					"characters": [
+						"borin",
+						"aria",
+						"cedric"
+					],
+					"level": "waterdeep"
+				}
+			]
+		}
+	]
+}

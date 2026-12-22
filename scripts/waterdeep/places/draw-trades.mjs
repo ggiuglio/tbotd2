@@ -470,7 +470,7 @@ try {
 	for (const [index, id] of PLACES.entries()) {
 		let module;
 		try {
-			module = await server.ssrLoadModule(`/src/lib/mocks/levels/waterdeep/places/${id}/map.ts`);
+			module = await server.ssrLoadModule(`/src/lib/mockSources/level/waterdeep/places/${id}/map.ts`);
 		} catch (error) {
 			console.log(`${id}: no map yet (${error.message.split('\n')[0]})`);
 			continue;

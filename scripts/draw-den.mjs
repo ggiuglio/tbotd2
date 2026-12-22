@@ -1,5 +1,5 @@
 // Draws the pencil sketch of the ogre's den: node scripts/draw-den.mjs
-// It lines up with the walls, doors and objects of the den in src/lib/mocks/levels/crypt/map.ts:
+// It lines up with the walls, doors and objects of the den in src/lib/mockSources/level/crypt/map.ts:
 // when those move, move them here too
 import {
 	PENCIL,

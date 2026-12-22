@@ -1,6 +1,6 @@
 // Draws the pencil sketches of the alchemist's tower, in Darkhold: node scripts/draw-mage-tower.mjs
 // The garden, then the two floors of the tower. They line up with the walls, doors and objects in
-// src/lib/mocks/campaigns/ub/darkhold/tower-garden.ts and tower.ts: when those move, move them here too
+// src/lib/mockSources/campaign/ub/darkhold/tower-garden.ts and tower.ts: when those move, move them here too
 import {
 	PAPER,
 	PENCIL,

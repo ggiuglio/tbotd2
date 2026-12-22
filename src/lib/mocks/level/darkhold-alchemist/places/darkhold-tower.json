@@ -1,0 +1,313 @@
+{
+	"id": "darkhold-tower",
+	"description": "The tower of a rival alchemist: his laboratory on the ground floor, his study above.",
+	"name": "The alchemist's tower",
+	"map": {
+		"width": 1600,
+		"height": 860,
+		"doors": [
+			{
+				"id": "tower-way-out",
+				"from": {
+					"x": 431.7,
+					"y": 688.1
+				},
+				"to": {
+					"x": 368.3,
+					"y": 688.1
+				},
+				"description": "the door of the tower, out to the garden",
+				"state": "closed",
+				"leadsTo": "darkhold-tower-garden"
+			},
+			{
+				"id": "stairs-door",
+				"from": {
+					"x": 943.1,
+					"y": 470
+				},
+				"to": {
+					"x": 943.1,
+					"y": 390
+				},
+				"description": "the door at the top of the stairs, a line of candlelight under it",
+				"state": "closed",
+				"reveals": [
+					"upper"
+				]
+			}
+		],
+		"objects": [
+			{
+				"id": "workbench",
+				"center": {
+					"x": 400,
+					"y": 300
+				},
+				"width": 170,
+				"height": 50,
+				"description": "a long workbench crowded with alembics, retorts and flasks, one of them still bubbling",
+				"cover": 2
+			},
+			{
+				"id": "cauldron",
+				"center": {
+					"x": 245,
+					"y": 450
+				},
+				"radius": 32,
+				"description": "an iron cauldron over a dying fire, crusted with something green",
+				"cover": 2
+			},
+			{
+				"id": "lab-chest",
+				"center": {
+					"x": 545,
+					"y": 540
+				},
+				"width": 50,
+				"height": 34,
+				"description": "a stout chest bound in brass",
+				"cover": 1,
+				"openable": true,
+				"contents": [
+					{
+						"id": "healing-potion",
+						"name": "Potion of Healing",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 0.5
+					},
+					{
+						"id": "alchemist-fire",
+						"name": "Alchemist's Fire",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 1
+					}
+				]
+			},
+			{
+				"id": "lab-crate",
+				"center": {
+					"x": 255,
+					"y": 590
+				},
+				"width": 36,
+				"height": 36,
+				"description": "a crate of empty bottles packed in straw",
+				"cover": 2
+			},
+			{
+				"id": "desk",
+				"center": {
+					"x": 1250,
+					"y": 300
+				},
+				"width": 120,
+				"height": 56,
+				"description": "the alchemist's writing desk, heaped with papers round a candle burning low",
+				"cover": 2,
+				"openable": true,
+				"contents": [
+					{
+						"id": "compromising-documents",
+						"name": "Compromising Documents",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 1
+					}
+				]
+			},
+			{
+				"id": "globe",
+				"center": {
+					"x": 1090,
+					"y": 360
+				},
+				"radius": 18,
+				"description": "a celestial globe on a brass stand",
+				"cover": 1
+			},
+			{
+				"id": "bed",
+				"center": {
+					"x": 1330,
+					"y": 545
+				},
+				"width": 120,
+				"height": 70,
+				"description": "a canopied bed, its curtains drawn back and its sheets thrown off",
+				"cover": 1
+			},
+			{
+				"id": "bookcase",
+				"center": {
+					"x": 1075,
+					"y": 540
+				},
+				"width": 30,
+				"height": 110,
+				"description": "a tall bookcase of treatises on poisons and their cures",
+				"cover": 4
+			}
+		],
+		"sections": [
+			{
+				"id": "ground",
+				"name": "the laboratory",
+				"revealed": true,
+				"areas": [
+					{
+						"x": 140,
+						"y": 170,
+						"width": 520,
+						"height": 520
+					},
+					{
+						"x": 660,
+						"y": 390,
+						"width": 280,
+						"height": 80
+					}
+				]
+			},
+			{
+				"id": "upper",
+				"name": "the study",
+				"areas": [
+					{
+						"x": 940,
+						"y": 170,
+						"width": 520,
+						"height": 520
+					}
+				]
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/darkhold/tower-ground.svg",
+				"area": {
+					"x": 130,
+					"y": 160,
+					"width": 820,
+					"height": 540
+				}
+			},
+			{
+				"src": "/maps/darkhold/tower-upper.svg",
+				"area": {
+					"x": 940,
+					"y": 170,
+					"width": 520,
+					"height": 520
+				}
+			}
+		],
+		"descriptions": [
+			"the curved wall of the laboratory, lined with shelves of jars, powders and pickled things",
+			"the curved wall of the study, hung with star charts",
+			"the stone wall of the stairs, worn smooth by a hand along it"
+		],
+		"walls": [
+			[0, 656.9, 470, 638.1, 534.4, 603.5, 591.9, 555.2, 638.6, 496.7, 671.4, 431.7, 688.1],
+			[0, 368.3, 688.1, 302.8, 671.2, 243.9, 637.9, 195.5, 590.6, 161, 532.4, 142.7, 467.3, 141.8, 399.7, 158.3, 334.1, 191.3, 275, 238.3, 226.4, 296.3, 191.6, 361.3, 172.9, 429, 171.6, 494.7, 187.8, 553.9, 220.5, 602.8, 267.3, 637.9, 325.1, 656.9, 390],
+			[1, 943.1, 390, 962, 325.4, 996.8, 267.7, 1045.3, 221, 1104.2, 188.3, 1169.5, 171.8, 1236.8, 172.6, 1301.7, 190.7, 1359.8, 224.9, 1407.1, 272.8, 1440.5, 331.2, 1457.8, 396.3, 1457.8, 463.7, 1440.5, 528.8, 1407.1, 587.2, 1359.8, 635.1, 1301.7, 669.3, 1236.8, 687.4, 1169.5, 688.2, 1104.2, 671.7, 1045.3, 639, 996.8, 592.3, 962, 534.6, 943.1, 470],
+			[2, 656.9, 390, 943.1, 390],
+			[2, 656.9, 470, 943.1, 470]
+		]
+	},
+	"npcs": [
+		{
+			"id": "alchemist",
+			"token": "/tokens/alchemist.svg",
+			"name": "Master Quillon",
+			"description": "a thin old alchemist in a stained robe, ink on his fingers and his eyes red from reading",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 1250,
+				"y": 370
+			},
+			"level": 3,
+			"gender": "male",
+			"abilities": {
+				"str": 8,
+				"dex": 12,
+				"con": 10,
+				"int": 17,
+				"wis": 13,
+				"cha": 11
+			},
+			"hp": {
+				"current": 9,
+				"max": 9
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "dagger",
+						"name": "Dagger",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 1,
+						"damage": {
+							"count": 1,
+							"sides": 4
+						},
+						"strike": "slash"
+					}
+				},
+				"carried": [
+					{
+						"id": "healing-potion",
+						"name": "Potion of Healing",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.5
+					}
+				]
+			},
+			"gold": 40,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "papers",
+					"question": "I hear you have been writing about me.",
+					"answer": "Two years of it, Rondel. The blackmail, the robberies, the murders... and poor Verrick. The Council reads it all at dawn."
+				},
+				{
+					"id": "competition",
+					"question": "Shall we talk about fair competition?",
+					"answer": "Fair? You ate Verrick! You ate him, and then you sold his recipes under your own name!"
+				},
+				{
+					"id": "where",
+					"question": "Where are the papers?",
+					"friendlyOnly": true,
+					"answer": "On my desk, under the candle. Take them and go, and let an old man finish his night in peace."
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 375,
+			"y": 630
+		},
+		{
+			"x": 425,
+			"y": 630
+		},
+		{
+			"x": 330,
+			"y": 600
+		},
+		{
+			"x": 470,
+			"y": 600
+		}
+	]
+}

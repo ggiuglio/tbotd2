@@ -1,0 +1,476 @@
+{
+	"id": "house-of-gems",
+	"description": "The hall of the Jewelers' Guild.",
+	"name": "The House of Gems",
+	"map": {
+		"width": 1100,
+		"height": 760,
+		"doors": [
+			{
+				"id": "house-of-gems-exit",
+				"from": {
+					"x": 410,
+					"y": 560
+				},
+				"to": {
+					"x": 490,
+					"y": 560
+				},
+				"description": "the bronze-bound front door of the House of Gems, out to the street",
+				"state": "closed",
+				"leadsTo": "waterdeep-c7"
+			},
+			{
+				"id": "house-of-gems-office-door",
+				"from": {
+					"x": 840,
+					"y": 150
+				},
+				"to": {
+					"x": 840,
+					"y": 220
+				},
+				"description": "the door of the guildmaster's office, ajar",
+				"state": "open"
+			}
+		],
+		"objects": [
+			{
+				"id": "house-of-gems-counter",
+				"center": {
+					"x": 450,
+					"y": 260
+				},
+				"width": 400,
+				"height": 44,
+				"cover": 3,
+				"description": "a long counter of black stone topped with velvet, scales and loupes laid out on it"
+			},
+			{
+				"id": "house-of-gems-strongbox",
+				"center": {
+					"x": 700,
+					"y": 150
+				},
+				"width": 60,
+				"height": 40,
+				"cover": 3,
+				"description": "an iron strongbox bolted to the floor, with three locks",
+				"openable": true,
+				"locked": true,
+				"contents": [
+					{
+						"id": "house-of-gems-emerald",
+						"name": "Uncut Emerald",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 0.1
+					},
+					{
+						"id": "house-of-gems-star-ruby",
+						"name": "Star Ruby",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.1
+					},
+					{
+						"id": "gold-coin",
+						"name": "Gold Coin",
+						"type": "miscellanea",
+						"quantity": 200,
+						"weight": 0.02
+					}
+				],
+				"trap": {
+					"dc": 15,
+					"description": "a needle in the middle lock, its tip dark with something"
+				}
+			},
+			{
+				"id": "house-of-gems-tools",
+				"center": {
+					"x": 180,
+					"y": 150
+				},
+				"width": 60,
+				"height": 30,
+				"cover": 2,
+				"description": "a cabinet of jeweller's tools: files, tongs, polishing wheels"
+			},
+			{
+				"id": "house-of-gems-column-1",
+				"center": {
+					"x": 250,
+					"y": 400
+				},
+				"radius": 18,
+				"cover": 4,
+				"description": "a slim column of green marble"
+			},
+			{
+				"id": "house-of-gems-column-2",
+				"center": {
+					"x": 650,
+					"y": 400
+				},
+				"radius": 18,
+				"cover": 4,
+				"description": "a slim column of green marble"
+			},
+			{
+				"id": "house-of-gems-case-1",
+				"center": {
+					"x": 170,
+					"y": 470
+				},
+				"width": 80,
+				"height": 50,
+				"cover": 2,
+				"description": "a glass case of rings and brooches, each with a tiny price tag in gold ink"
+			},
+			{
+				"id": "house-of-gems-case-2",
+				"center": {
+					"x": 730,
+					"y": 470
+				},
+				"width": 80,
+				"height": 50,
+				"cover": 2,
+				"description": "a glass case of uncut stones, labelled with the mines they came from"
+			},
+			{
+				"id": "house-of-gems-case-3",
+				"center": {
+					"x": 165,
+					"y": 330
+				},
+				"width": 50,
+				"height": 70,
+				"cover": 2,
+				"description": "a glass case with a single great sapphire on a cushion, \"not for sale\" on a card"
+			},
+			{
+				"id": "house-of-gems-desk",
+				"center": {
+					"x": 940,
+					"y": 180
+				},
+				"width": 80,
+				"height": 44,
+				"cover": 2,
+				"description": "the guildmaster's desk, a ledger open on it"
+			},
+			{
+				"id": "house-of-gems-ledgers",
+				"center": {
+					"x": 985,
+					"y": 300
+				},
+				"width": 20,
+				"height": 100,
+				"cover": 2,
+				"description": "shelves of ledgers going back two hundred years"
+			},
+			{
+				"id": "house-of-gems-office-cabinet",
+				"center": {
+					"x": 870,
+					"y": 320
+				},
+				"width": 40,
+				"height": 40,
+				"cover": 2,
+				"description": "a cabinet with a small brass lock, unlocked",
+				"openable": true,
+				"contents": [
+					{
+						"id": "house-of-gems-ledger",
+						"name": "Ledger of the Jewelers' Guild",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 3
+					},
+					{
+						"id": "house-of-gems-wax",
+						"name": "Stick of Sealing Wax",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 0.1
+					}
+				]
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/house-of-gems.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 1100,
+					"height": 760
+				}
+			}
+		],
+		"descriptions": [
+			"a wall of white marble veined with gold, hung with the charters of the guild",
+			"the front wall of white marble, its windows barred with gilded iron",
+			"a short marble passage",
+			"a panelled wall, a portrait of a stern jeweller on it"
+		],
+		"walls": [
+			[0, 100, 100, 800, 100],
+			[1, 100, 560, 410, 560],
+			[1, 490, 560, 800, 560],
+			[0, 100, 100, 100, 560],
+			[0, 800, 100, 800, 150],
+			[0, 800, 220, 800, 560],
+			[2, 800, 150, 840, 150],
+			[2, 800, 220, 840, 220],
+			[3, 840, 100, 1000, 100],
+			[3, 840, 360, 1000, 360],
+			[3, 840, 100, 840, 150],
+			[3, 840, 220, 840, 360],
+			[3, 1000, 100, 1000, 360]
+		]
+	},
+	"npcs": [
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 13,
+				"con": 10,
+				"int": 14,
+				"wis": 12,
+				"cha": 10
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"mood": "neutral",
+			"gold": 300,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "house-of-gems-strongbox-key",
+						"name": "Strongbox Key",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.1,
+						"unlocks": [
+							"house-of-gems-strongbox"
+						]
+					},
+					{
+						"id": "house-of-gems-moonstone",
+						"name": "Moonstone",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 0.1,
+						"forSale": true,
+						"price": 50
+					},
+					{
+						"id": "house-of-gems-pearl",
+						"name": "Pearl",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 0.1,
+						"forSale": true,
+						"price": 100
+					},
+					{
+						"id": "house-of-gems-garnet",
+						"name": "Garnet",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 0.1,
+						"forSale": true,
+						"price": 100
+					},
+					{
+						"id": "house-of-gems-silver-ring",
+						"name": "Silver Ring",
+						"type": "ring",
+						"quantity": 1,
+						"weight": 0.1,
+						"forSale": true,
+						"price": 25
+					},
+					{
+						"id": "house-of-gems-amber-amulet",
+						"name": "Amber Amulet",
+						"type": "amulet",
+						"quantity": 1,
+						"weight": 0.2,
+						"forSale": true,
+						"price": 60
+					}
+				]
+			},
+			"id": "house-of-gems-appraiser",
+			"name": "Appraiser Tamsin Goldeye",
+			"description": "a neat gnome with a jeweller's loupe screwed into one eye, which makes the other look very small",
+			"race": "gnome",
+			"gender": "female",
+			"position": {
+				"x": 450,
+				"y": 200
+			},
+			"topics": [
+				{
+					"id": "guild",
+					"question": "What is the House of Gems?",
+					"answer": "The hall of the Jewelers' Guild. No stone is cut, set or sold in Waterdeep without our mark, and none of ours is ever false. We buy, too, if you bring anything worth the look."
+				},
+				{
+					"id": "theft",
+					"question": "We heard something went missing here.",
+					"answer": "Rumour. A misplaced box, found again. Nothing leaves this hall that we do not let leave, and the strongbox has three locks and one key, which is on me."
+				},
+				{
+					"id": "ward",
+					"question": "Where else should we go in the ward?",
+					"answer": "The Map House, two streets over, if you mean to go looking for stones yourselves. Then come back and sell them to me."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 2,
+			"class": "warrior",
+			"abilities": {
+				"str": 14,
+				"dex": 12,
+				"con": 12,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"hp": {
+				"current": 12,
+				"max": 12
+			},
+			"baseMovement": 9,
+			"mood": "neutral",
+			"gold": 5,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "spear",
+						"name": "Spear",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 3,
+						"damage": {
+							"count": 1,
+							"sides": 6
+						},
+						"strike": "poke"
+					},
+					"body": {
+						"id": "chain-mail",
+						"name": "Chain Mail",
+						"type": "armor",
+						"quantity": 1,
+						"weight": 55,
+						"armor": "chainMail"
+					}
+				},
+				"carried": []
+			},
+			"id": "house-of-gems-guard",
+			"name": "Guild Guard",
+			"description": "a big man in a gilded breastplate over chain, watching hands more than faces",
+			"race": "human",
+			"gender": "male",
+			"position": {
+				"x": 560,
+				"y": 500
+			},
+			"topics": [
+				{
+					"id": "rules",
+					"question": "Anything we should know?",
+					"answer": "Look all you like. Touch nothing behind the glass. Keep your hands where I can see them."
+				},
+				{
+					"id": "castle",
+					"question": "Seen anything odd lately?",
+					"answer": "Guild business is guild business. If you want the law, the Castle is up the hill."
+				}
+			]
+		},
+		{
+			"type": "PNG",
+			"size": "medium",
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 10,
+				"con": 13,
+				"int": 13,
+				"wis": 10,
+				"cha": 10
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"mood": "neutral",
+			"gold": 150,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"id": "house-of-gems-guildmaster",
+			"name": "Guildmaster Orrin Vell",
+			"description": "a stout dwarf with rings on every finger and a beard clasped in gold, frowning at a ledger",
+			"race": "dwarf",
+			"gender": "male",
+			"position": {
+				"x": 930,
+				"y": 250
+			},
+			"topics": [
+				{
+					"id": "who",
+					"question": "You are the guildmaster?",
+					"answer": "For eleven years, and the House has not lost a stone in all of them. Whatever the taverns say."
+				},
+				{
+					"id": "job",
+					"question": "Any work for capable folk?",
+					"answer": "Perhaps. A courier of ours was robbed on the road from Mirabar. If you hear of a star sapphire for sale in the Dock Ward, tell me first, and there is gold in it.",
+					"friendlyOnly": true
+				}
+			]
+		}
+	],
+	"partyStart": [
+		{
+			"x": 383,
+			"y": 515
+		},
+		{
+			"x": 428,
+			"y": 515
+		},
+		{
+			"x": 473,
+			"y": 515
+		},
+		{
+			"x": 518,
+			"y": 515
+		}
+	]
+}

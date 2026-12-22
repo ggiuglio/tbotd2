@@ -1,0 +1,292 @@
+{
+	"id": "cassalanter-crypt",
+	"description": "The mausoleum of the Cassalanter family, its crypts in a space of their own beyond the door.",
+	"name": "The Cassalanter Crypt",
+	"map": {
+		"width": 1000,
+		"height": 950,
+		"doors": [
+			{
+				"id": "cassalanter-crypt-exit",
+				"from": {
+					"x": 460,
+					"y": 850
+				},
+				"to": {
+					"x": 540,
+					"y": 850
+				},
+				"description": "the marble front door of the mausoleum, out to the park",
+				"state": "closed",
+				"leadsTo": "waterdeep-c8"
+			},
+			{
+				"id": "cassalanter-crypt-inner-door",
+				"from": {
+					"x": 460,
+					"y": 600
+				},
+				"to": {
+					"x": 540,
+					"y": 600
+				},
+				"description": "the inner door, open on a hall that is far too big for the mausoleum",
+				"state": "open"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/cassalanter-crypt.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 1000,
+					"height": 950
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "cassalanter-crypt-urn-1",
+				"center": {
+					"x": 385,
+					"y": 640
+				},
+				"radius": 14,
+				"cover": 1,
+				"description": "a marble urn of white lilies, fresh"
+			},
+			{
+				"id": "cassalanter-crypt-urn-2",
+				"center": {
+					"x": 615,
+					"y": 640
+				},
+				"radius": 14,
+				"cover": 1,
+				"description": "a marble urn of white lilies, fresh"
+			},
+			{
+				"id": "cassalanter-crypt-bench",
+				"center": {
+					"x": 380,
+					"y": 760
+				},
+				"width": 30,
+				"height": 100,
+				"cover": 1,
+				"description": "a marble bench for mourners"
+			},
+			{
+				"id": "cassalanter-crypt-niche-1",
+				"center": {
+					"x": 180,
+					"y": 114
+				},
+				"width": 50,
+				"height": 24,
+				"cover": 0,
+				"description": "a burial niche sealed with a slab: \"Aldon Cassalanter\""
+			},
+			{
+				"id": "cassalanter-crypt-niche-2",
+				"center": {
+					"x": 280,
+					"y": 114
+				},
+				"width": 50,
+				"height": 24,
+				"cover": 0,
+				"description": "a burial niche sealed with a slab: \"Thessaly Cassalanter\""
+			},
+			{
+				"id": "cassalanter-crypt-niche-3",
+				"center": {
+					"x": 380,
+					"y": 114
+				},
+				"width": 50,
+				"height": 24,
+				"cover": 0,
+				"description": "a burial niche sealed with a slab: \"Mirion Cassalanter\""
+			},
+			{
+				"id": "cassalanter-crypt-niche-4",
+				"center": {
+					"x": 620,
+					"y": 114
+				},
+				"width": 50,
+				"height": 24,
+				"cover": 0,
+				"description": "a burial niche sealed with a slab: \"Corwin Cassalanter\""
+			},
+			{
+				"id": "cassalanter-crypt-niche-5",
+				"center": {
+					"x": 720,
+					"y": 114
+				},
+				"width": 50,
+				"height": 24,
+				"cover": 0,
+				"description": "a burial niche sealed with a slab: \"Ysolde Cassalanter\""
+			},
+			{
+				"id": "cassalanter-crypt-niche-6",
+				"center": {
+					"x": 820,
+					"y": 114
+				},
+				"width": 50,
+				"height": 24,
+				"cover": 0,
+				"description": "a burial niche sealed with a slab: \"Bram Cassalanter\""
+			},
+			{
+				"id": "cassalanter-crypt-shrine",
+				"center": {
+					"x": 500,
+					"y": 200
+				},
+				"width": 120,
+				"height": 50,
+				"cover": 3,
+				"description": "the family shrine, a marble table with a gilded winged horse and a ledger of the dead",
+				"secret": {
+					"dc": 15,
+					"description": "under the shrine, scratched small into the stone, a three-pointed sigil, and in a hollow behind it a folded parchment signed in red",
+					"items": [
+						{
+							"id": "infernal-contract",
+							"name": "Parchment Signed in Red",
+							"type": "miscellanea",
+							"quantity": 1,
+							"weight": 0,
+							"price": 5
+						}
+					]
+				}
+			},
+			{
+				"id": "cassalanter-crypt-sarcophagus-1",
+				"center": {
+					"x": 220,
+					"y": 320
+				},
+				"width": 60,
+				"height": 120,
+				"cover": 3,
+				"description": "a sarcophagus of grey stone, a knight carved on the lid"
+			},
+			{
+				"id": "cassalanter-crypt-sarcophagus-2",
+				"center": {
+					"x": 380,
+					"y": 320
+				},
+				"width": 60,
+				"height": 120,
+				"cover": 3,
+				"description": "a sarcophagus of grey stone, a lady with a book carved on the lid"
+			},
+			{
+				"id": "cassalanter-crypt-sarcophagus-3",
+				"center": {
+					"x": 620,
+					"y": 320
+				},
+				"width": 60,
+				"height": 120,
+				"cover": 3,
+				"description": "a sarcophagus of grey stone, a child with a dove carved on the lid"
+			},
+			{
+				"id": "cassalanter-crypt-sarcophagus-4",
+				"center": {
+					"x": 780,
+					"y": 320
+				},
+				"width": 60,
+				"height": 120,
+				"cover": 3,
+				"description": "the sarcophagus of the founder of the house, banded with gilded iron and locked",
+				"openable": true,
+				"locked": true,
+				"contents": [
+					{
+						"id": "gold-coin",
+						"name": "Gold Coin",
+						"type": "miscellanea",
+						"quantity": 15,
+						"weight": 0.02
+					},
+					{
+						"id": "silver-ring",
+						"name": "Signet of the Winged Horse",
+						"type": "ring",
+						"quantity": 1,
+						"weight": 0,
+						"price": 40
+					}
+				]
+			},
+			{
+				"id": "cassalanter-crypt-lamp",
+				"center": {
+					"x": 500,
+					"y": 460
+				},
+				"radius": 16,
+				"cover": 1,
+				"description": "a bronze lamp on a stand that burns with no oil, a cold blue flame"
+			}
+		],
+		"descriptions": [
+			"a wall of grey stone set with burial niches",
+			"a grey stone wall: it gives off no echo at all",
+			"a grey stone wall carved with the Cassalanter arms, a winged horse",
+			"the jamb of the inner door, where the stone seems to shimmer",
+			"a white marble wall",
+			"a white marble wall, a stained-glass window of a winged horse"
+		],
+		"walls": [
+			[0, 100, 100, 900, 100],
+			[1, 100, 100, 100, 560],
+			[1, 900, 100, 900, 560],
+			[2, 100, 560, 460, 560],
+			[2, 540, 560, 900, 560],
+			[3, 460, 560, 460, 600],
+			[3, 540, 560, 540, 600],
+			[4, 350, 600, 460, 600],
+			[4, 540, 600, 650, 600],
+			[5, 350, 600, 350, 850],
+			[5, 650, 600, 650, 850],
+			[4, 350, 850, 460, 850],
+			[4, 540, 850, 650, 850]
+		]
+	},
+	"npcs": [],
+	"partyStart": [
+		{
+			"x": 440,
+			"y": 800
+		},
+		{
+			"x": 500,
+			"y": 800
+		},
+		{
+			"x": 560,
+			"y": 800
+		},
+		{
+			"x": 470,
+			"y": 745
+		},
+		{
+			"x": 530,
+			"y": 745
+		}
+	]
+}

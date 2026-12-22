@@ -1,0 +1,352 @@
+{
+	"id": "melvars-chapbooks",
+	"description": "A bookshop.",
+	"name": "Melvar's Chapbooks and Folios",
+	"map": {
+		"width": 960,
+		"height": 620,
+		"doors": [
+			{
+				"id": "melvars-chapbooks-exit",
+				"from": {
+					"x": 300,
+					"y": 520
+				},
+				"to": {
+					"x": 380,
+					"y": 520
+				},
+				"description": "the shop door, a bell above it and a sign of an open book",
+				"state": "closed",
+				"leadsTo": "waterdeep-b5"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/melvars-chapbooks.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 960,
+					"height": 620
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "melvars-chapbooks-case-1",
+				"center": {
+					"x": 190,
+					"y": 290
+				},
+				"width": 30,
+				"height": 170,
+				"cover": 4,
+				"description": "a freestanding case of chapbooks: romances, ballads and lurid tales of Undermountain"
+			},
+			{
+				"id": "melvars-chapbooks-case-2",
+				"center": {
+					"x": 290,
+					"y": 290
+				},
+				"width": 30,
+				"height": 170,
+				"cover": 4,
+				"description": "a freestanding case of histories and genealogies of the noble houses"
+			},
+			{
+				"id": "melvars-chapbooks-north-case",
+				"center": {
+					"x": 380,
+					"y": 115
+				},
+				"width": 200,
+				"height": 30,
+				"cover": 2,
+				"description": "low shelves of maps and travellers' accounts"
+			},
+			{
+				"id": "melvars-chapbooks-reading-table",
+				"center": {
+					"x": 400,
+					"y": 300
+				},
+				"radius": 34,
+				"cover": 1,
+				"description": "a round reading table, a lamp and a heap of open books on it",
+				"secret": {
+					"dc": 12,
+					"description": "a folded note used as a bookmark in \"Mazes of the Wizards\": \"Blue Alley: the dolphin tile is safe, the door at the end is painted\""
+				}
+			},
+			{
+				"id": "melvars-chapbooks-counter",
+				"center": {
+					"x": 540,
+					"y": 300
+				},
+				"width": 36,
+				"height": 160,
+				"cover": 3,
+				"description": "a counter stacked with books waiting to be shelved, a ledger and a pot of quills"
+			},
+			{
+				"id": "melvars-chapbooks-rare-case",
+				"center": {
+					"x": 825,
+					"y": 210
+				},
+				"width": 40,
+				"height": 140,
+				"cover": 2,
+				"description": "a glass case of rare folios, a spellbook with a broken clasp among them",
+				"openable": true,
+				"locked": true,
+				"contents": [
+					{
+						"id": "spellbook-fragment",
+						"name": "Spellbook Fragment",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 1
+					},
+					{
+						"id": "map-of-undermountain",
+						"name": "Map of Undermountain (first level)",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.2
+					}
+				]
+			},
+			{
+				"id": "melvars-chapbooks-armchair",
+				"center": {
+					"x": 745,
+					"y": 265
+				},
+				"radius": 20,
+				"cover": 1,
+				"description": "a worn armchair, a moth-eaten blanket over its arm",
+				"actions": [
+					{
+						"id": "sit",
+						"label": "Sit and read",
+						"result": "settles in with a book; the street noise fades and an hour slips away"
+					}
+				]
+			}
+		],
+		"descriptions": [
+			"shelves of chapbooks to the rafters, a ladder on a rail in front of them",
+			"shelves of folios bound in calf, their spines lettered in gold",
+			"a bow window piled with books, the titles faded by the sun",
+			"shelves of maps rolled in pigeonholes",
+			"a short passage, a sign: \"Rare Books, Ask First\"",
+			"a wall of locked glass-fronted cases",
+			"a small round window of bullseye glass",
+			"a panelled wall"
+		],
+		"walls": [
+			[0, 100, 100, 640, 100],
+			[1, 100, 100, 100, 520],
+			[2, 100, 520, 300, 520],
+			[2, 380, 520, 640, 520],
+			[3, 640, 100, 640, 120],
+			[3, 640, 180, 640, 520],
+			[4, 640, 120, 680, 120],
+			[4, 640, 180, 680, 180],
+			[5, 680, 100, 860, 100],
+			[6, 860, 100, 860, 320],
+			[5, 680, 320, 860, 320],
+			[7, 680, 100, 680, 120],
+			[7, 680, 180, 680, 320]
+		]
+	},
+	"npcs": [
+		{
+			"id": "melvars-chapbooks-melvar",
+			"name": "Melvar Quillon",
+			"description": "a stooped, cheerful bookseller with spectacles on his forehead and another pair on his nose",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 595,
+				"y": 300
+			},
+			"level": 1,
+			"abilities": {
+				"str": 8,
+				"dex": 9,
+				"con": 9,
+				"int": 15,
+				"wis": 13,
+				"cha": 11
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "melvars-key",
+						"name": "Melvar's Key",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0,
+						"unlocks": [
+							"melvars-chapbooks-rare-case"
+						]
+					},
+					{
+						"id": "chapbook",
+						"name": "Chapbook of Ballads",
+						"type": "miscellanea",
+						"quantity": 6,
+						"weight": 0.2,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "map-of-waterdeep",
+						"name": "Map of Waterdeep",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 0.2,
+						"forSale": true,
+						"price": 10
+					},
+					{
+						"id": "journal",
+						"name": "Blank Journal",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 1,
+						"forSale": true,
+						"price": 5
+					},
+					{
+						"id": "ink-and-quill",
+						"name": "Ink and Quill",
+						"type": "miscellanea",
+						"quantity": 5,
+						"weight": 0.2,
+						"forSale": true,
+						"price": 2
+					},
+					{
+						"id": "scroll-case",
+						"name": "Scroll Case",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 1,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "book-of-heraldry",
+						"name": "Book of the Noble Houses",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 3,
+						"forSale": true,
+						"price": 25
+					}
+				]
+			},
+			"gold": 70,
+			"mood": "friendly",
+			"topics": [
+				{
+					"id": "shop",
+					"question": "What do you sell?",
+					"answer": "Chapbooks for a copper, folios for a fortune, maps for everything between. The rare books are in the back; I keep the key on me, for my sins."
+				},
+				{
+					"id": "blue-alley",
+					"question": "Do you have anything on Blue Alley?",
+					"answer": "Three books, all contradicting each other. The one thing they agree on: the alley was made by a wizard as a joke, and the joke is on whoever walks in."
+				},
+				{
+					"id": "house",
+					"question": "Where can we learn about magic?",
+					"answer": "The House of Wonder, up the street: the temple of Mystra. They lend books to the worthy and charge the rest. I sell the rest."
+				}
+			],
+			"gender": "male",
+			"race": "human"
+		},
+		{
+			"id": "melvars-chapbooks-aspirant",
+			"name": "Ysolde Tharn",
+			"description": "a young aspirant of Mystra in a blue robe, reading three books at once",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 400,
+				"y": 380
+			},
+			"level": 1,
+			"abilities": {
+				"str": 8,
+				"dex": 12,
+				"con": 9,
+				"int": 14,
+				"wis": 12,
+				"cha": 10
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"gold": 10,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "mystra",
+					"question": "You serve Mystra?",
+					"answer": "I hope to. Aspirants study at the House of Wonder for seven years before the priests let us near the Weave. Until then, I read."
+				},
+				{
+					"id": "wonder",
+					"question": "What is the House of Wonder like?",
+					"answer": "Doors that are not always where you left them, and a font of light that shows you what you need, not what you want. Visitors are welcome in the nave."
+				}
+			],
+			"gender": "female",
+			"race": "elf",
+			"class": "aspirant"
+		}
+	],
+	"partyStart": [
+		{
+			"x": 250,
+			"y": 475
+		},
+		{
+			"x": 300,
+			"y": 475
+		},
+		{
+			"x": 350,
+			"y": 475
+		},
+		{
+			"x": 400,
+			"y": 475
+		},
+		{
+			"x": 450,
+			"y": 475
+		}
+	]
+}

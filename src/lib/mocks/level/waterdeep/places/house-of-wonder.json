@@ -1,0 +1,597 @@
+{
+	"id": "house-of-wonder",
+	"description": "The temple of Mystra, goddess of magic.",
+	"name": "The House of Wonder",
+	"map": {
+		"width": 1420,
+		"height": 860,
+		"doors": [
+			{
+				"id": "house-of-wonder-exit",
+				"from": {
+					"x": 560,
+					"y": 760
+				},
+				"to": {
+					"x": 640,
+					"y": 760
+				},
+				"description": "the great door of the House of Wonder, of pale wood bound in silver, glowing runes in its panels",
+				"state": "closed",
+				"leadsTo": "waterdeep-b5"
+			},
+			{
+				"id": "house-of-wonder-library-door",
+				"from": {
+					"x": 1040,
+					"y": 140
+				},
+				"to": {
+					"x": 1040,
+					"y": 200
+				},
+				"description": "a door of blue glass, open, a rune of silence over it",
+				"state": "open"
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/waterdeep/places/house-of-wonder.svg",
+				"area": {
+					"x": 0,
+					"y": 0,
+					"width": 1420,
+					"height": 860
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "house-of-wonder-altar",
+				"center": {
+					"x": 600,
+					"y": 160
+				},
+				"width": 160,
+				"height": 50,
+				"cover": 3,
+				"description": "the altar of Mystra, a slab of blue crystal with a ring of seven stars hovering above it",
+				"actions": [
+					{
+						"id": "pray",
+						"label": "Pray to Mystra",
+						"result": "bows their head; for a moment the stars above the altar seem to turn and look"
+					}
+				],
+				"secret": {
+					"dc": 16,
+					"description": "the stars do not hover: each hangs on a thread of force fine as spider silk, the work of a mage of great skill"
+				}
+			},
+			{
+				"id": "house-of-wonder-font",
+				"center": {
+					"x": 600,
+					"y": 320
+				},
+				"radius": 40,
+				"cover": 2,
+				"description": "the Font of the Weave, a basin of silver filled with light instead of water",
+				"actions": [
+					{
+						"id": "gaze",
+						"label": "Gaze into the font",
+						"result": "looks into the light and sees, just for a heartbeat, a blue alley with a dolphin tile in its floor"
+					},
+					{
+						"id": "touch",
+						"label": "Touch the light",
+						"result": "dips a hand in: it tingles to the elbow, and every hair on the arm stands up"
+					}
+				]
+			},
+			{
+				"id": "house-of-wonder-column-1",
+				"center": {
+					"x": 360,
+					"y": 260
+				},
+				"radius": 24,
+				"cover": 4,
+				"description": "a column of blue-veined marble, runes climbing it in a spiral that seems to move when not watched"
+			},
+			{
+				"id": "house-of-wonder-column-2",
+				"center": {
+					"x": 360,
+					"y": 420
+				},
+				"radius": 24,
+				"cover": 4,
+				"description": "a column of blue-veined marble, runes climbing it in a spiral that seems to move when not watched"
+			},
+			{
+				"id": "house-of-wonder-column-3",
+				"center": {
+					"x": 360,
+					"y": 580
+				},
+				"radius": 24,
+				"cover": 4,
+				"description": "a column of blue-veined marble, runes climbing it in a spiral that seems to move when not watched"
+			},
+			{
+				"id": "house-of-wonder-column-4",
+				"center": {
+					"x": 840,
+					"y": 260
+				},
+				"radius": 24,
+				"cover": 4,
+				"description": "a column of blue-veined marble, runes climbing it in a spiral that seems to move when not watched"
+			},
+			{
+				"id": "house-of-wonder-column-5",
+				"center": {
+					"x": 840,
+					"y": 420
+				},
+				"radius": 24,
+				"cover": 4,
+				"description": "a column of blue-veined marble, runes climbing it in a spiral that seems to move when not watched"
+			},
+			{
+				"id": "house-of-wonder-column-6",
+				"center": {
+					"x": 840,
+					"y": 580
+				},
+				"radius": 24,
+				"cover": 4,
+				"description": "a column of blue-veined marble, runes climbing it in a spiral that seems to move when not watched"
+			},
+			{
+				"id": "house-of-wonder-pew-1",
+				"center": {
+					"x": 490,
+					"y": 480
+				},
+				"width": 120,
+				"height": 22,
+				"cover": 1,
+				"description": "a pew of pale wood, a star of seven points carved on its end"
+			},
+			{
+				"id": "house-of-wonder-pew-2",
+				"center": {
+					"x": 710,
+					"y": 480
+				},
+				"width": 120,
+				"height": 22,
+				"cover": 1,
+				"description": "a pew of pale wood, a star of seven points carved on its end"
+			},
+			{
+				"id": "house-of-wonder-pew-3",
+				"center": {
+					"x": 490,
+					"y": 560
+				},
+				"width": 120,
+				"height": 22,
+				"cover": 1,
+				"description": "a pew of pale wood, a star of seven points carved on its end"
+			},
+			{
+				"id": "house-of-wonder-pew-4",
+				"center": {
+					"x": 710,
+					"y": 560
+				},
+				"width": 120,
+				"height": 22,
+				"cover": 1,
+				"description": "a pew of pale wood, a star of seven points carved on its end"
+			},
+			{
+				"id": "house-of-wonder-pew-5",
+				"center": {
+					"x": 490,
+					"y": 640
+				},
+				"width": 120,
+				"height": 22,
+				"cover": 1,
+				"description": "a pew of pale wood, a star of seven points carved on its end"
+			},
+			{
+				"id": "house-of-wonder-pew-6",
+				"center": {
+					"x": 710,
+					"y": 640
+				},
+				"width": 120,
+				"height": 22,
+				"cover": 1,
+				"description": "a pew of pale wood, a star of seven points carved on its end"
+			},
+			{
+				"id": "house-of-wonder-offerings",
+				"center": {
+					"x": 900,
+					"y": 720
+				},
+				"radius": 20,
+				"cover": 2,
+				"description": "an offering box of silver, its slot shaped like a star",
+				"trap": {
+					"dc": 13,
+					"description": "a faint rune on the lid: a ward that marks with blue light any hand that takes rather than gives"
+				}
+			},
+			{
+				"id": "house-of-wonder-lectern",
+				"center": {
+					"x": 1180,
+					"y": 280
+				},
+				"radius": 22,
+				"cover": 1,
+				"description": "a lectern holding a great tome that turns its own pages, slowly",
+				"secret": {
+					"dc": 14,
+					"description": "a page on wizards' follies: Blue Alley was made by a wizard named Asmund as a test for apprentices; its last door is a painted one"
+				}
+			},
+			{
+				"id": "house-of-wonder-reading-table",
+				"center": {
+					"x": 1180,
+					"y": 410
+				},
+				"width": 160,
+				"height": 50,
+				"cover": 1,
+				"description": "a long reading table, inkwells and crystal lamps along it"
+			},
+			{
+				"id": "house-of-wonder-scroll-chest",
+				"center": {
+					"x": 1285,
+					"y": 150
+				},
+				"radius": 20,
+				"cover": 2,
+				"description": "a chest of scrolls lent to visitors, a ledger beside it",
+				"openable": true,
+				"contents": [
+					{
+						"id": "scroll-of-light",
+						"name": "Scroll of Light",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0
+					},
+					{
+						"id": "treatise-on-wards",
+						"name": "Treatise on Wards",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 1
+					}
+				]
+			}
+		],
+		"descriptions": [
+			"a wall of blue stone behind the altar, the seven stars of Mystra glowing faintly in it",
+			"tall windows of blue glass, scenes of the goddess teaching the first wizards",
+			"a wall of white stone, offerings of candles in niches along it",
+			"tall windows of blue glass, the Weave drawn as a net of stars",
+			"a short passage, its walls covered in tiny script",
+			"shelves of spellbooks behind a lattice of silver wire",
+			"shelves of scrolls in brass cases, each sealed with blue wax",
+			"shelves of treatises on the Art, a ladder leaning on them",
+			"shelves of books, floor to ceiling"
+		],
+		"walls": [
+			[0, 200, 100, 1000, 100],
+			[1, 200, 100, 200, 760],
+			[2, 200, 760, 560, 760],
+			[2, 640, 760, 1000, 760],
+			[3, 1000, 100, 1000, 140],
+			[3, 1000, 200, 1000, 760],
+			[4, 1000, 140, 1040, 140],
+			[4, 1000, 200, 1040, 200],
+			[5, 1040, 100, 1320, 100],
+			[6, 1320, 100, 1320, 480],
+			[7, 1040, 480, 1320, 480],
+			[8, 1040, 100, 1040, 140],
+			[8, 1040, 200, 1040, 480]
+		]
+	},
+	"npcs": [
+		{
+			"id": "house-of-wonder-priestess",
+			"name": "Loremaster Seralin",
+			"description": "a serene priestess in robes of midnight blue, tiny stars of light drifting around her hands",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 600,
+				"y": 225
+			},
+			"level": 3,
+			"abilities": {
+				"str": 9,
+				"dex": 10,
+				"con": 11,
+				"int": 15,
+				"wis": 16,
+				"cha": 13
+			},
+			"hp": {
+				"current": 14,
+				"max": 14
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"gold": 40,
+			"mood": "friendly",
+			"topics": [
+				{
+					"id": "mystra",
+					"question": "Who is Mystra?",
+					"answer": "The Lady of Mysteries, mother of all magic. Every spell ever cast is woven from her Weave. We tend her house, teach those who would learn, and watch those who misuse the Art."
+				},
+				{
+					"id": "font",
+					"question": "What is the font?",
+					"answer": "The Font of the Weave. It shows what you need to see. It is rarely what you wanted to see."
+				},
+				{
+					"id": "blue-alley",
+					"question": "Do you know Blue Alley?",
+					"answer": "A wizard's jest, a maze for testing apprentices, left behind when its maker died. The traps are cruel but rarely deadly. Mind the door at its end: not every door opens."
+				},
+				{
+					"id": "temples",
+					"question": "What other temples are in the ward?",
+					"friendlyOnly": true,
+					"answer": "The Temple of Beauty, of Sune, to the north: lovely, and they will tell you so. We get on well, as long as nobody asks which goddess is the more beautiful."
+				}
+			],
+			"gender": "female",
+			"race": "human",
+			"class": "priest"
+		},
+		{
+			"id": "house-of-wonder-acolyte",
+			"name": "Acolyte Bram",
+			"description": "a round-faced acolyte at a little table by the door, selling charms and scrolls",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 900,
+				"y": 660
+			},
+			"level": 1,
+			"abilities": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": [
+					{
+						"id": "healing-potion",
+						"name": "Potion of Healing",
+						"type": "miscellanea",
+						"quantity": 4,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 25
+					},
+					{
+						"id": "holy-water",
+						"name": "Flask of Holy Water",
+						"type": "miscellanea",
+						"quantity": 3,
+						"weight": 1,
+						"forSale": true,
+						"price": 15
+					},
+					{
+						"id": "scroll-of-light",
+						"name": "Scroll of Light",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 0,
+						"forSale": true,
+						"price": 10
+					},
+					{
+						"id": "blessed-candle",
+						"name": "Blessed Candle",
+						"type": "miscellanea",
+						"quantity": 6,
+						"weight": 0.5,
+						"forSale": true,
+						"price": 1
+					},
+					{
+						"id": "chalk",
+						"name": "Stick of Chalk",
+						"type": "miscellanea",
+						"quantity": 10,
+						"weight": 0,
+						"forSale": true,
+						"price": 1
+					}
+				]
+			},
+			"gold": 30,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "sell",
+					"question": "What do you have?",
+					"answer": "Blessed candles, chalk for circles, potions brewed in the temple and a few scrolls the loremasters have copied. All proceeds to the House."
+				},
+				{
+					"id": "library",
+					"question": "May we use the library?",
+					"answer": "The nave and the library are open to all who come in peace. Do not touch the shelves behind the silver wire; they touch back."
+				}
+			],
+			"gender": "male",
+			"race": "human"
+		},
+		{
+			"id": "house-of-wonder-guardian",
+			"name": "Guardian Dovan",
+			"description": "a temple guardian in a blue tabard over chain mail, a staff topped with a silver star in his hand",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 470,
+				"y": 715
+			},
+			"level": 2,
+			"abilities": {
+				"str": 13,
+				"dex": 11,
+				"con": 13,
+				"int": 10,
+				"wis": 12,
+				"cha": 10
+			},
+			"hp": {
+				"current": 13,
+				"max": 13
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "quarterstaff",
+						"name": "Star Staff",
+						"type": "twoHandedWeapon",
+						"quantity": 1,
+						"weight": 4,
+						"damage": {
+							"count": 1,
+							"sides": 6
+						},
+						"strike": "smash"
+					},
+					"body": {
+						"id": "chain-mail",
+						"name": "Chain Mail",
+						"type": "armor",
+						"quantity": 1,
+						"weight": 55,
+						"armor": "chainMail"
+					}
+				},
+				"carried": []
+			},
+			"gold": 10,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "rules",
+					"question": "Are we welcome?",
+					"answer": "All are welcome who come in peace. Spells are not cast in the nave without leave of a loremaster."
+				},
+				{
+					"id": "ward",
+					"question": "What is around here?",
+					"answer": "Tammerbund's glass and Melvar's books just down the street; the Field of Triumph to the south. And Blue Alley, which you should leave alone."
+				}
+			],
+			"gender": "male",
+			"race": "human",
+			"class": "guard"
+		},
+		{
+			"id": "house-of-wonder-librarian",
+			"name": "Brother Ilvan",
+			"description": "an ancient librarian with a beard to his belt, whispering to the books as he shelves them",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 1120,
+				"y": 180
+			},
+			"level": 1,
+			"abilities": {
+				"str": 7,
+				"dex": 8,
+				"con": 9,
+				"int": 16,
+				"wis": 14,
+				"cha": 10
+			},
+			"hp": {
+				"current": 4,
+				"max": 4
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {},
+				"carried": []
+			},
+			"gold": 10,
+			"mood": "neutral",
+			"topics": [
+				{
+					"id": "books",
+					"question": "What is in the library?",
+					"answer": "Everything worth knowing about the Art, and a great deal that is not. Whisper, please. Some of the books are asleep."
+				},
+				{
+					"id": "tome",
+					"question": "What is the book on the lectern?",
+					"answer": "The Tome of Follies: every foolish thing a wizard has done in Waterdeep. It is never finished."
+				}
+			],
+			"gender": "male",
+			"race": "human"
+		}
+	],
+	"partyStart": [
+		{
+			"x": 530,
+			"y": 715
+		},
+		{
+			"x": 580,
+			"y": 715
+		},
+		{
+			"x": 630,
+			"y": 715
+		},
+		{
+			"x": 680,
+			"y": 715
+		},
+		{
+			"x": 730,
+			"y": 715
+		}
+	]
+}
