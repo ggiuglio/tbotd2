@@ -269,3 +269,71 @@ token('ogre', 109, () => {
 	line(33, 25, 43, 53, { w: 1.6, o: 0.85, j: 0.4 });
 	for (const t of [0.2, 0.45, 0.7]) line(31 + t * 10, 26 + t * 28, 36 + t * 10, 24.5 + t * 28, { w: 1.2, o: 0.8, passes: 1, over: 0 });
 });
+
+// --- The orc guard: a low brow, small eyes, one tusk whole and one broken, a topknot, his club over a shoulder
+
+token('orc', 110, () => {
+	const club = blob([[70, 66], [74, 26], [82, 12], [93, 16], [92, 32], [84, 66]], 0.2);
+	shade(club, 70, 10, 24, 58, { gap: 3.5 });
+	for (const [x, y] of [[80, 20], [88, 26], [83, 34]]) {
+		line(x, y, x + 5, y - 4, { w: 2, o: 0.9, passes: 1, over: 0 });
+	}
+	const hide = blob([[4, 100], [9, 78], [27, 68], [73, 68], [91, 78], [96, 100]], 0.2);
+	shade(hide, 4, 66, 92, 34, { gap: 3.5 });
+	curve([[20, 82], [26, 90], [22, 98]], { ...THIN, w: 1.3 });
+	curve([[80, 82], [74, 90], [78, 98]], { ...THIN, w: 1.3 });
+	const ear = [[25, 40], [10, 34], [14, 44], [25, 54]];
+	blob(ear, 0.16, { w: 2.4, step: 40 });
+	blob(mirror(ear), 0.16, { w: 2.4, step: 40 });
+	const head = blob([[27, 30], [36, 16], [50, 13], [64, 16], [73, 30], [76, 50], [68, 70], [50, 77], [32, 70], [24, 50]], 0.2);
+	shade(head, 58, 13, 20, 64, { o: 0.45 });
+	// The topknot, tied with a cord
+	blob([[44, 15], [42, 5], [50, 1], [58, 5], [56, 15]], 0.45, { w: 2.2, step: 40 });
+	line(44, 13, 56, 13, { w: 2.2, o: 0.9, passes: 1 });
+	// A heavy brow over small mean eyes, a flat nose
+	curve([[29, 38], [40, 35], [48, 39.5]], { w: 4.5 });
+	curve([[52, 39.5], [60, 35], [71, 38]], { w: 4.5 });
+	for (const x of [40, 60]) {
+		disc(x, 44, 3.6, 0, { w: 1.8 });
+		dot(x, 44.5, 1.5, 0.95);
+	}
+	curve([[46, 48], [44, 56], [50, 58], [56, 56], [54, 48]], { w: 2.4 });
+	dot(47.5, 55, 1.2, 0.9);
+	dot(52.5, 55, 1.2, 0.9);
+	// The jaw, a tusk whole on one side and broken on the other
+	curve([[35, 66], [50, 63.5], [65, 66]], { w: 3 });
+	blob([[37, 67], [35, 55], [41.5, 59], [43, 67]], 0, { w: 2.2, step: 40 });
+	blob([[57, 67], [58, 61], [63, 61.5], [63, 67]], 0, { w: 2.2, step: 40 });
+	// A scar across the cheek
+	line(60, 50, 70, 60, { w: 1.6, o: 0.85, j: 0.3 });
+	for (const t of [0.25, 0.55, 0.85]) line(59 + t * 10, 54 + t * 10, 63 + t * 10, 50 + t * 10, { w: 1.1, o: 0.8, passes: 1, over: 0 });
+});
+
+// --- The alchemist: a thin old face under a hood, spectacles, a long wispy beard, and a flask held up
+
+token('alchemist', 111, () => {
+	const robe = blob([[8, 100], [14, 80], [32, 70], [68, 70], [86, 80], [92, 100]], 0.16);
+	shade(robe, 8, 68, 84, 32, { gap: 4 });
+	const hood = blob([[20, 64], [18, 36], [28, 14], [50, 5], [72, 14], [82, 36], [80, 64], [66, 58], [50, 60], [34, 58]], 0.3);
+	shade(hood, 18, 5, 64, 60, { gap: 3.5, o: 0.4 });
+	const face = blob([[34, 26], [50, 19], [66, 26], [67, 44], [61, 58], [50, 63], [39, 58], [33, 44]]);
+	shade(face, 58, 22, 10, 36, { gap: 3, o: 0.35 });
+	// The beard, long and thin, over the robe
+	const beard = blob([[38, 54], [36, 70], [42, 86], [50, 96], [58, 86], [64, 70], [62, 54], [50, 61]], 0.04, { j: 1.2 });
+	for (let x = 40; x <= 60; x += 4) curve([[x, 60], [x + jit(2), 74], [50 + (x - 50) * 0.4, 90]], { ...THIN, w: 1.1, j: 0.8 });
+	void beard;
+	// Spectacles, and the eyes behind them
+	for (const x of [42, 58]) {
+		circle(x, 40, 6, { w: 2, o: 0.9, j: 0.2, passes: 2 });
+		dot(x, 40.5, 1.6, 0.95);
+	}
+	line(48, 40, 52, 40, { w: 1.8, o: 0.9, passes: 1 });
+	curve([[35, 32], [41, 30], [47, 32.5]], { w: 2 });
+	curve([[53, 32.5], [59, 30], [65, 32]], { w: 2 });
+	curve([[50, 43], [47.5, 51], [52, 52]], { ...THIN, w: 1.8 });
+	curve([[44, 56], [50, 57.5], [56, 56]], { ...THIN, w: 1.6 });
+	// The flask in his hand, with something bubbling in it
+	const flask = blob([[78, 98], [72, 88], [72, 78], [77, 72], [77, 62], [85, 62], [85, 72], [90, 78], [90, 88], [84, 98]], 0.04, { w: 2.4, step: 40 });
+	shade(flask, 70, 82, 22, 18, { gap: 2.8, o: 0.55 });
+	for (const [x, y, r] of [[80, 78, 1.8], [84, 72, 1.3], [81, 67, 1]]) circle(x, y, r, { w: 1, o: 0.8, j: 0.1, passes: 1 });
+});

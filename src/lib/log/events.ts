@@ -125,6 +125,7 @@ export type LogEvent =
 	| { type: 'lockPicked'; actor: Character; door: Door; check: CheckResult }
 	| { type: 'doorBroken'; actor: Character; door: Door; check: CheckResult }
 	| { type: 'cannotLeave'; actor: Character; door: Door }
+	| { type: 'refusedToLeave'; actor: Character; refusal: string }
 	// Commerce
 	| { type: 'askedToTrade'; actor: Character; npc: Character }
 	| { type: 'refusedToTrade'; actor: Character }

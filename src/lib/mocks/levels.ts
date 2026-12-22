@@ -1,4 +1,5 @@
 import type { Character, GameMap, Point } from '$lib/engine/types';
+import { campaignLevels } from './campaigns';
 import { npcs as cryptNpcs, partyStart as cryptPartyStart } from './levels/crypt/characters';
 import { map as cryptMap } from './levels/crypt/map';
 import { npcs as experimentNpcs, partyStart as experimentPartyStart } from './levels/experiment/characters';
@@ -26,7 +27,8 @@ export type Level = {
 // the street's doors lead to Waterdeep and the old manor (see Door.leadsTo); ?level= in the page URL goes straight to
 // one: the crypt is the adventure (the Drunken Calf, its crypt and the goblin lair), the experiment a testing ground,
 // and waterdeep-a1 to waterdeep-d16 the city of Waterdeep, each tile leading on to its neighbours and to the places
-// on it (taverns, temples, ...), each a level by its own id, see levels/waterdeep/places
+// on it (taverns, temples, ...), each a level by its own id, see levels/waterdeep/places. The levels of the chapters of the
+// campaigns join them, see campaigns/
 const START = place('drunken-calf');
 
 export const levels: Record<string, Level> = {
@@ -42,7 +44,8 @@ export const levels: Record<string, Level> = {
 				: { name, map, npcs: [], partyStart, arrivals }
 		])
 	),
-	...placeLevels
+	...placeLevels,
+	...campaignLevels
 };
 
 // Where a new game starts: Waterdeep, in the Southern Ward, at the door of the Drunken Calf (the inn of the crypt)

@@ -15,7 +15,7 @@
 	import { animationStore } from '$lib/state/animation.svelte';
 	import { charactersStore } from '$lib/state/characters.svelte';
 	import { apply, game } from '$lib/state/game';
-	import { levelUrl } from '$lib/state/level';
+	import { throughUrl } from '$lib/state/level';
 	import { mapStore } from '$lib/state/map.svelte';
 	import { turnsStore } from '$lib/state/turns.svelte';
 
@@ -45,7 +45,7 @@
 	function enter() {
 		if (!character || !door || !canAct) return;
 		const level = leaveThrough(game(), character, door);
-		if (level) goto(levelUrl(level, door.id));
+		if (level) goto(throughUrl(level, door.id));
 	}
 </script>
 

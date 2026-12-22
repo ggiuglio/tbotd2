@@ -24,7 +24,7 @@
 	import { tick, untrack } from 'svelte';
 	import { page } from '$app/state';
 	import { DEFAULT_LEVEL } from '$lib/mocks/levels';
-	import { levelUrl, loadLevel } from '$lib/state/level';
+	import { loadLevel, throughUrl } from '$lib/state/level';
 	import { charactersStore } from '$lib/state/characters.svelte';
 	import { apply, game } from '$lib/state/game';
 	import { mapStore } from '$lib/state/map.svelte';
@@ -507,7 +507,7 @@
 		else if (auto.kind === 'enterDoor') {
 			// The page loads the level in ?level=, see loadLevel()
 			const level = leaveThrough(game(), actor, auto.door);
-			if (level) goto(levelUrl(level, auto.door.id));
+			if (level) goto(throughUrl(level, auto.door.id));
 		} else if (auto.kind === 'openObject') {
 			const { state, done } = open(game(), actor, auto.object);
 			apply(state);

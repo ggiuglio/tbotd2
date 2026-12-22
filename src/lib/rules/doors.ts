@@ -54,15 +54,29 @@ export function closeDoor(state: GameState, actor: Character, door: Door): DoorR
 }
 
 // Going through a door that leads to another level takes the whole party there: returns the id of that level,
-// or undefined when the actor cannot leave. The door must be within reach and not locked, and nobody leaves
-// in the middle of a fight. Loading the level is up to the caller, see loadLevel()
+// or undefined when the actor cannot leave. The door must be within reach and not locked, nobody leaves
+// in the middle of a fight, and not without what the door requires. Loading the level is up to the caller,
+// see loadLevel()
 export function leaveThrough(state: GameState, actor: Character, door: Door): string | undefined {
 	if (!door.leadsTo || door.state === 'locked' || !checkReach(actor, door)) return undefined;
 	if (inCombat(state.map, state.characters)) {
 		log({ type: 'cannotLeave', actor, door });
 		return undefined;
 	}
+	const { requires } = door;
+	const party = state.characters.filter((c) => c.type === 'PG' && !c.dead);
+	if (requires && !party.some((c) => carries(c, requires.item))) {
+		const refuser = party.find((c) => c.id === requires.by) ?? actor;
+		log({ type: 'refusedToLeave', actor: refuser, refusal: requires.refusal });
+		return undefined;
+	}
 	return door.leadsTo;
+}
+
+// Whether the character has an item with this id, held, worn or carried
+function carries(character: Character, itemId: string): boolean {
+	const { equipped, carried } = character.inventory;
+	return [...Object.values(equipped), ...carried].some((i) => i?.id === itemId);
 }
 
 // The actor's items that can unlock some door: keys and skeleton keys

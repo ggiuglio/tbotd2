@@ -61,6 +61,10 @@ export type Door = {
 	// Not a door but a way on, e.g. where a street runs off the edge of the map into the next level: there is
 	// nothing to open, only to go through (it has leadsTo, and stays closed). Described and drawn as such
 	passage?: boolean;
+	// Doors with leadsTo only: nobody goes through until someone in the party carries the item with this id. The party
+	// member with the id by (the one trying, when by is missing, dead or not in the party) says so, e.g. that they
+	// 'will not leave without the documents'
+	requires?: { item: string; by?: string; refusal: string };
 };
 
 // A part of the level, e.g. a floor of a dungeon with its rooms: until revealed it is hidden on the map,

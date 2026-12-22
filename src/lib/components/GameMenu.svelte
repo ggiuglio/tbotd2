@@ -1,13 +1,14 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
+	import { findScene } from '$lib/mocks/campaigns';
 	import { level } from '$lib/mocks/levels';
-	import { restartGame, snapshot } from '$lib/state/level';
+	import { playingScene, restartGame, snapshot } from '$lib/state/level';
 	import { savesStore, type SavedGame } from '$lib/state/saves.svelte';
 	import { INTERACTIONS, settingsStore } from '$lib/state/settings.svelte';
 
 	// The game menu: a button in the top left corner opens a dialog in the middle of the view, which offers to save
-	// the game (as a new save or over an old one), load a save, change the settings, or restart from the beginning.
-	// Each is shown in that same dialog, with a way back to the options
+	// the game (as a new save or over an old one), load a save, change the settings, restart from the beginning (of the
+	// scene played, if any), or go to the campaigns. Each is shown in that same dialog, with a way back to the options
 
 	let {
 		canSave
@@ -25,6 +26,9 @@
 
 	let saves = $derived(savesStore.list);
 
+	// The title of the scene of a campaign being played, read when the dialog opens: there is none in free play
+	let sceneTitle = $state<string | undefined>();
+
 	// What a new save is called when no name is typed
 	function defaultName(): string {
 		const game = snapshot();
@@ -35,6 +39,10 @@
 		name = '';
 		failed = false;
 		deleting = null;
+		sceneTitle = (() => {
+			const ref = playingScene();
+			return ref && findScene(ref)?.scene.title;
+		})();
 		dialog = which;
 	}
 
@@ -147,6 +155,7 @@
 						</button>
 						<button class="action option" onclick={() => show('load')}>Load</button>
 						<button class="action option" onclick={() => show('settings')}>Settings</button>
+						<a class="action option text-center" href="/campaigns">Campaigns</a>
 						<button class="action option danger" onclick={() => show('restart')}>Restart</button>
 					</div>
 				{:else if dialog === 'settings'}
@@ -169,7 +178,12 @@
 						{/each}
 					</fieldset>
 				{:else if dialog === 'restart'}
-					<p>Start again from the street with a fresh party? The game being played is lost unless it was saved.</p>
+					<p>
+						{sceneTitle
+							? `Start “${sceneTitle}” again from its beginning?`
+							: 'Start again from the street with a fresh party?'}
+						The game being played is lost unless it was saved.
+					</p>
 					<div class="flex justify-end gap-3">
 						<button class="action" onclick={() => show('menu')}>Cancel</button>
 						<button class="action danger" onclick={restart}>Restart</button>

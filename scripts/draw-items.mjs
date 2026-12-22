@@ -733,3 +733,53 @@ item('sunburst-key', 266, () => {
 		dot(cx, cy, 2.2, 0.85);
 	});
 });
+
+// --- The things of the alchemist's tower, in Darkhold
+
+// A club with iron spikes driven through its head
+item('spiked-club', 216, () => {
+	const R = frame(40);
+	for (const [y, side] of [[-46, -1], [-34, 1], [-22, -1], [-40, 1], [-28, -1], [-14, 1]]) {
+		const root = side * 9;
+		solid(R([[root, y - 3.5], [root + side * 11, y], [root, y + 3.5]]), 0.35, { w: 1.8 });
+	}
+	club(R, [[-4, 54], [-6, 10], [-11, -30], [-10, -50], [0, -57], [10, -50], [11, -30], [6, 10], [4, 54]], 0.18);
+	for (const [x, y] of [[-3, -42], [4, -30], [-4, -18], [3, -8]]) dot(...R.at(x, y), 2.2, 0.9);
+	for (const y of [36, 41, 46]) seg(R.at(-5, y + 1), R.at(5, y - 1), { w: 1.6, j: 0.2 });
+});
+
+// A round flask of something that burns, a rag stuffed in its neck for a wick
+item('alchemist-fire', 247, () => {
+	solid([[44, 26], [56, 26], [56, 42], [44, 42]], 0, { w: 2.4 });
+	disc(50, 64, 26, 0);
+	hatch(22, 52, 56, 40, { shape: circleShape(50, 64, 24.5), gap: 2.6, w: 1.2, o: 0.6 });
+	curve([[26, 54], [37, 50], [50, 55], [63, 59], [74, 53]], { w: 2, j: 0.4 });
+	// The rag, and a lick of flame from it
+	blob([[44, 28], [42, 18], [47, 12], [53, 15], [58, 22], [56, 29]], 0.2, { w: 2.2, step: 40 });
+	curve([[52, 13], [55, 7], [53, 1]], { ...THIN, w: 1.6 });
+	curve([[48, 13], [46, 8], [49, 3]], { ...THIN, w: 1.4 });
+	for (const [x, y, r] of [[40, 72, 2.4], [57, 76, 1.8], [61, 66, 1.4]]) {
+		fill(circleShape(x, y, r), PAPER);
+		circle(x, y, r, { w: 1.1, o: 0.8, j: 0.2, passes: 1 });
+	}
+});
+
+// A sheaf of papers, the top one written close and sealed with wax, tied with a cord
+item('compromising-documents', 248, () => {
+	const back = frame(-14);
+	solid(back([[-26, -34], [26, -34], [26, 34], [-26, 34]]), 0.06, { w: 2 });
+	const middle = frame(8);
+	solid(middle([[-26, -34], [26, -34], [26, 34], [-26, 34]]), 0.03, { w: 2 });
+	const top = frame(-3);
+	solid(top([[-26, -36], [26, -36], [26, 36], [-26, 36]]), 0, { w: 2.4 });
+	for (let y = -26; y <= 18; y += 6.5) {
+		const end = y === 18 ? 6 : 20 - (Math.abs(y) % 3) * 3;
+		seg(top.at(-19, y), top.at(end, y + jit(0.6)), { w: 1.3, o: 0.7, j: 0.5 });
+	}
+	// The cord round them, and the seal
+	seg(top.at(-28, 4), top.at(28, 4), { w: 2.4, o: 0.9, j: 0.3 });
+	disc(...top.at(12, 24), 8, 0.6, { w: 2.2 });
+	circle(...top.at(12, 24), 4.5, { w: 1.2, o: 0.85, j: 0.2, passes: 1 });
+	curve([top.at(6, 30), top.at(2, 38), top.at(6, 44)], { ...THIN, w: 1.6 });
+	curve([top.at(16, 31), top.at(20, 39), top.at(17, 45)], { ...THIN, w: 1.6 });
+});

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { SCENE_END } from '$lib/campaigns/types';
 	import type { Door, GameMap, Point } from '$lib/engine/types';
 	import { isRevealedAt } from '$lib/engine/sections';
 	import { level } from '$lib/mocks/levels';
@@ -40,7 +41,7 @@
 				x: clamp(mid.x * zoom, half, map.width * zoom - half),
 				y: clamp(mid.y * zoom, half, map.height * zoom - half),
 				angle: door.passage ? edgeAngle(mid) : 0,
-				label: door.passage ? `Go on to ${name}` : `Enter ${name}`
+				label: door.leadsTo === SCENE_END ? 'Leave' : door.passage ? `Go on to ${name}` : `Enter ${name}`
 			};
 		})
 	);
@@ -48,6 +49,7 @@
 	// The place the door is of, by its own name, e.g. the Drunken Calf rather than its level, which has the crypt too;
 	// else the level it leads to
 	function destination(door: Door): string {
+		if (door.leadsTo === SCENE_END) return '';
 		return PLACES.find((p) => p.door.id === door.id)?.name ?? level(door.leadsTo!).name;
 	}
 
