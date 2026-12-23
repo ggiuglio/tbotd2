@@ -61,6 +61,7 @@
 				"unaware": true,
 				"facing": 113,
 				"viewMeters": 20,
+				"viewAngle": 130,
 				"topics": [
 					{
 						"id": "master",

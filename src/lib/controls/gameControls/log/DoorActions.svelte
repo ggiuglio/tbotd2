@@ -62,7 +62,7 @@
 				› Open
 			</button>
 		{:else}
-			{#each keys(character) as key (key.id)}
+			{#each door.noLock ? [] : keys(character) as key (key.id)}
 				<button
 					class="option"
 					disabled={!canAct}
@@ -71,11 +71,13 @@
 					› Unlock with {key.name}
 				</button>
 			{/each}
-			<button class="option" disabled={!canAct} onclick={() => run((c, d) => pickLock(game(), c, d))}>
-				› Pick the lock
-			</button>
+			{#if !door.noLock}
+				<button class="option" disabled={!canAct} onclick={() => run((c, d) => pickLock(game(), c, d))}>
+					› Pick the lock
+				</button>
+			{/if}
 			<button class="option" disabled={!canAct} onclick={() => run((c, d) => breakDoor(game(), c, d))}>
-				› Break it down
+				› {door.noLock ? 'Force it open' : 'Break it down'}
 			</button>
 		{/if}
 	</div>

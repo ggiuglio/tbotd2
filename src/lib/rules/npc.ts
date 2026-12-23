@@ -1,10 +1,13 @@
 import { characterRadius } from '$lib/engine/characters';
-import { pathLength, PIXELS_PER_METER, truncatePath } from '$lib/engine/geometry';
+import { distance, pathLength, PIXELS_PER_METER, segmentDistance, truncatePath } from '$lib/engine/geometry';
+import { fits } from '$lib/engine/movement';
 import { findPathNextTo } from '$lib/engine/pathfinding';
+import { isRevealedAt } from '$lib/engine/sections';
 import { canSeeCharacter } from '$lib/engine/sight';
-import type { Character, Point } from '$lib/engine/types';
+import type { Character, Door, GameMap, Point } from '$lib/engine/types';
 import { attack } from './attack';
 import { areEnemies, areFriends, edgeDistance, heldAttacks, isDead, usableAttacks } from './combat';
+import { inReachOfDoor, openDoor } from './doors';
 import { availableActions, type GameState } from './game';
 import { log } from '$lib/controls/gameControls/log/logger';
 import { activeId, endTurn } from './turns';
@@ -25,6 +28,9 @@ export type NpcStep = { state: GameState; path: Point[] | null };
 // - otherwise it walks to where it can attack the target (its weapon's reach), if one move gets it
 //   there with time left to attack
 // - otherwise an aggressive NPC walks towards it with both its moves, a defensive one stays
+// An NPC that hunts (see Character.hunts) with no enemy in sight goes for the closest one in play all the same.
+// When there is no way next to it, it opens the closed doors in its way (locked ones stop it), and comes as close
+// as those in the way let it: see pursue().
 // When there is nothing left to do, the turn ends
 export function npcStep(state: GameState, npc: Character): NpcStep {
 	// Only when the NPC has nothing to do: ending the turn writes it in the log
@@ -34,7 +40,7 @@ export function npcStep(state: GameState, npc: Character): NpcStep {
 	// Without the standard action left, there is no spell to cast and no attack to walk to
 	if (!availableActions(state).standard) return stay();
 
-	const target = closestInSight(state, npc);
+	const target = closestInSight(state, npc) ?? quarry(state, npc);
 	if (!target) return stay();
 
 	const spell = spellFor(state, npc, target);
@@ -46,7 +52,7 @@ export function npcStep(state: GameState, npc: Character): NpcStep {
 	}
 
 	const way = routeToReach(state, npc, target);
-	if (!way) return stay();
+	if (!way) return (npc.hunts && pursue(state, npc, target)) || stay();
 	const { route, short } = way;
 	const meters = pathLength(npc.position, route) / PIXELS_PER_METER;
 	if (!canMoveAndAttack(state, npc, meters) && npc.attitude !== 'aggressive') return stay();
@@ -86,6 +92,70 @@ function closestInSight(state: GameState, npc: Character): Character | undefined
 	return state.characters
 		.filter((c) => !isDead(c) && areEnemies(npc, c) && canSeeCharacter(state.map, npc, c))
 		.sort((a, b) => edgeDistance(npc, a) - edgeDistance(npc, b))[0];
+}
+
+// Who a hunting NPC goes for with no enemy in sight: the closest living one in play, as the crow flies
+function quarry(state: GameState, npc: Character): Character | undefined {
+	if (!npc.hunts) return undefined;
+	return state.characters
+		.filter((c) => !isDead(c) && areEnemies(npc, c) && isRevealedAt(state.map, c.position))
+		.sort((a, b) => distance(npc.position, a.position) - distance(npc.position, b.position))[0];
+}
+
+// The map as it would be with its closed doors open: those that lead to another level, never opened, stay shut
+function withDoorsOpen(map: GameMap): GameMap {
+	return { ...map, doors: map.doors.map((d) => (d.state === 'closed' && !d.leadsTo ? { ...d, state: 'open' } : d)) };
+}
+
+// The first closed door the route goes through
+function doorOnTheWay(map: GameMap, start: Point, route: Point[]): Door | undefined {
+	const closed = map.doors.filter((d) => d.state === 'closed' && !d.leadsTo);
+	let from = start;
+	for (const to of route) {
+		const leg = from;
+		const crossed = closed
+			.filter((d) => segmentDistance(leg, to, d.from, d.to) < 1)
+			.sort((a, b) => doorDistance(leg, a) - doorDistance(leg, b))[0];
+		if (crossed) return crossed;
+		from = to;
+	}
+	return undefined;
+}
+
+function doorDistance(point: Point, door: Door): number {
+	return distance(point, { x: (door.from.x + door.to.x) / 2, y: (door.from.y + door.to.y) / 2 });
+}
+
+// How short a walk towards the target is not worth making, in pixels
+const MIN_APPROACH = 10;
+
+// No way leads next to the target as things stand: a hunting NPC takes the way there would be with the closed doors
+// open and nobody else standing in it. It opens the first of those doors when it is within reach, and otherwise
+// walks that way as far as it is free: up to the door, or up behind whoever is in the way. Null when there is no
+// such way either (a locked door stops it), or nothing to gain or no time left for it
+function pursue(state: GameState, npc: Character, target: Character): NpcStep | null {
+	const route = findPathNextTo(withDoorsOpen(state.map), [npc, target], npc, {
+		center: target.position,
+		radius: characterRadius(target)
+	});
+	if (!route) return null;
+	const door = doorOnTheWay(state.map, npc.position, route);
+	if (door && inReachOfDoor(npc, door)) {
+		const { state: opened, done } = openDoor(state, npc, door);
+		return done ? { state: opened, path: null } : null;
+	}
+	const length = pathLength(npc.position, route);
+	let free = 0;
+	for (let walked = REACH_STEP; walked <= length; walked += REACH_STEP) {
+		const at = truncatePath(npc.position, route, walked).at(-1)!;
+		if (!fits(state.map, state.characters, npc, at)) break;
+		free = walked;
+		if (door && inReachOfDoor({ ...npc, position: at }, door)) break;
+	}
+	if (free < MIN_APPROACH) return null;
+	const cut = truncatePath(npc.position, route, free);
+	const result = walk(state, npc, cut, movementAvailable(state, npc), target.position, target.name, true);
+	return result.path ? result : null;
 }
 
 // Whether one move of the given meters leaves the NPC time to attack: a move that needs

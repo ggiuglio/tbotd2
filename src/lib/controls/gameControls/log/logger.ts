@@ -130,6 +130,10 @@ export function describe(event: LogEvent): LogEntry {
 		}
 		case 'noticed':
 			return entry(event.seen ? `notices ${event.seen.name}!` : 'is caught unaware no longer');
+		case 'sawLeaving':
+			return entry(`sees ${event.runaway.name} trying to leave!`);
+		case 'alarmRaised':
+			return entry(`raises the alarm: ${event.others === 1 ? '1 more turns' : `${event.others} more turn`} hostile`);
 
 		case 'outOfReach':
 			return entry(`is too far away to reach ${event.name}`);

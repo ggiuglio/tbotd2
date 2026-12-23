@@ -1,6 +1,7 @@
 import { isUnaware } from '$lib/engine/characters';
 import type { Character } from '$lib/engine/types';
 import { log } from '$lib/controls/gameControls/log/logger';
+import { turnHostile } from './band';
 import { armorClass } from './characters';
 import { check, type CheckResult } from './checks';
 import {
@@ -89,12 +90,6 @@ function strike(
 		state = checkVictimDead(state, victimId);
 	}
 	return state;
-}
-
-// An NPC turns hostile; party members have no mood to change
-function turnHostile(state: GameState, victimId: string): GameState {
-	const victim = findCharacter(state, victimId);
-	return updateCharacter(state, { ...victim, mood: victim.mood && 'hostile' });
 }
 
 // What being hit does to an NPC's temper, e.g. by a spell that cannot miss: it turns hostile and aggressive

@@ -8,6 +8,80 @@ const CELL_SIZE = 10;
 // How far (in cells) to look around the start and target for a cell to hook onto the grid
 const HOOK_RANGE = 2;
 
+// The map cut into cells for one mover: which ones it fits in, and which of those it can walk to from where it
+// stands. Made once for a search, however many targets are tried in it
+type Grid = { cols: number; rows: number; walkable: Uint8Array; reachable: Uint8Array };
+
+function center(grid: Grid, cell: number): Point {
+	return {
+		x: (cell % grid.cols) * CELL_SIZE + CELL_SIZE / 2,
+		y: Math.floor(cell / grid.cols) * CELL_SIZE + CELL_SIZE / 2
+	};
+}
+
+// Cells near a point that the mover can walk to from that point in a straight line, or from them to the point
+function hooks(
+	grid: Grid,
+	map: GameMap,
+	characters: Character[],
+	mover: Character,
+	point: Point,
+	towardsPoint: boolean
+): number[] {
+	const col = Math.floor(point.x / CELL_SIZE);
+	const row = Math.floor(point.y / CELL_SIZE);
+	const result: number[] = [];
+	for (let r = row - HOOK_RANGE; r <= row + HOOK_RANGE; r++) {
+		for (let c = col - HOOK_RANGE; c <= col + HOOK_RANGE; c++) {
+			if (r < 0 || c < 0 || r >= grid.rows || c >= grid.cols) continue;
+			const cell = r * grid.cols + c;
+			if (!grid.walkable[cell]) continue;
+			const clear = towardsPoint
+				? isPathClear(map, characters, mover, center(grid, cell), point)
+				: isPathClear(map, characters, mover, point, center(grid, cell));
+			if (clear) result.push(cell);
+		}
+	}
+	return result;
+}
+
+// Whether the step from a cell to the one next to it, dc columns and dr rows away, can be walked: the cell there
+// is walkable, and a diagonal step cuts no corner
+function canStep(grid: Grid, col: number, row: number, dc: number, dr: number): boolean {
+	const c = col + dc;
+	const r = row + dr;
+	if (r < 0 || c < 0 || r >= grid.rows || c >= grid.cols) return false;
+	if (!grid.walkable[r * grid.cols + c]) return false;
+	return dr === 0 || dc === 0 || (grid.walkable[row * grid.cols + c] === 1 && grid.walkable[r * grid.cols + col] === 1);
+}
+
+function buildGrid(map: GameMap, characters: Character[], mover: Character): Grid {
+	const cols = Math.ceil(map.width / CELL_SIZE);
+	const rows = Math.ceil(map.height / CELL_SIZE);
+	const grid: Grid = { cols, rows, walkable: new Uint8Array(cols * rows), reachable: new Uint8Array(cols * rows) };
+	for (let cell = 0; cell < grid.walkable.length; cell++) {
+		grid.walkable[cell] = fits(map, characters, mover, center(grid, cell)) ? 1 : 0;
+	}
+	// Everything that can be walked to from the start, so a target cut off from it is told without a search
+	const queue = hooks(grid, map, characters, mover, mover.position, false);
+	for (const cell of queue) grid.reachable[cell] = 1;
+	while (queue.length > 0) {
+		const cell = queue.pop()!;
+		const col = cell % cols;
+		const row = Math.floor(cell / cols);
+		for (let dr = -1; dr <= 1; dr++) {
+			for (let dc = -1; dc <= 1; dc++) {
+				if ((dr === 0 && dc === 0) || !canStep(grid, col, row, dc, dr)) continue;
+				const next = (row + dr) * cols + col + dc;
+				if (grid.reachable[next]) continue;
+				grid.reachable[next] = 1;
+				queue.push(next);
+			}
+		}
+	}
+	return grid;
+}
+
 // Returns the waypoints to walk through to reach the target (the target is the last one),
 // or null when there is no way to get there
 export function findPath(
@@ -16,43 +90,25 @@ export function findPath(
 	mover: Character,
 	target: Point
 ): Point[] | null {
+	return findPathWith(map, characters, mover, target, () => buildGrid(map, characters, mover));
+}
+
+// The same, with the grid made only when a straight line does not do, by the function given
+function findPathWith(
+	map: GameMap,
+	characters: Character[],
+	mover: Character,
+	target: Point,
+	gridOf: () => Grid
+): Point[] | null {
 	const start = mover.position;
 	if (isPathClear(map, characters, mover, start, target)) return [target];
 	if (!fits(map, characters, mover, target)) return null;
 
-	const cols = Math.ceil(map.width / CELL_SIZE);
-	const rows = Math.ceil(map.height / CELL_SIZE);
-	const center = (cell: number): Point => ({
-		x: (cell % cols) * CELL_SIZE + CELL_SIZE / 2,
-		y: Math.floor(cell / cols) * CELL_SIZE + CELL_SIZE / 2
-	});
-
-	const walkable = new Uint8Array(cols * rows);
-	for (let cell = 0; cell < walkable.length; cell++) {
-		walkable[cell] = fits(map, characters, mover, center(cell)) ? 1 : 0;
-	}
-
-	// Cells near a point that the mover can walk to from that point in a straight line
-	const hooks = (point: Point, towardsPoint: boolean): number[] => {
-		const col = Math.floor(point.x / CELL_SIZE);
-		const row = Math.floor(point.y / CELL_SIZE);
-		const result: number[] = [];
-		for (let r = row - HOOK_RANGE; r <= row + HOOK_RANGE; r++) {
-			for (let c = col - HOOK_RANGE; c <= col + HOOK_RANGE; c++) {
-				if (r < 0 || c < 0 || r >= rows || c >= cols) continue;
-				const cell = r * cols + c;
-				if (!walkable[cell]) continue;
-				const clear = towardsPoint
-					? isPathClear(map, characters, mover, center(cell), point)
-					: isPathClear(map, characters, mover, point, center(cell));
-				if (clear) result.push(cell);
-			}
-		}
-		return result;
-	};
-
-	const startCells = hooks(start, false);
-	const goalCells = new Set(hooks(target, true));
+	const grid = gridOf();
+	const { cols, rows } = grid;
+	const startCells = hooks(grid, map, characters, mover, start, false);
+	const goalCells = new Set(hooks(grid, map, characters, mover, target, true).filter((cell) => grid.reachable[cell]));
 	if (startCells.length === 0 || goalCells.size === 0) return null;
 
 	// A* over the grid, 8 directions
@@ -60,8 +116,8 @@ export function findPath(
 	const cameFrom = new Int32Array(cols * rows).fill(-1);
 	const open = new MinHeap();
 	for (const cell of startCells) {
-		cost[cell] = distance(start, center(cell));
-		open.push(cell, cost[cell] + distance(center(cell), target));
+		cost[cell] = distance(start, center(grid, cell));
+		open.push(cell, cost[cell] + distance(center(grid, cell), target));
 	}
 
 	let reached = -1;
@@ -75,27 +131,20 @@ export function findPath(
 		const row = Math.floor(cell / cols);
 		for (let dr = -1; dr <= 1; dr++) {
 			for (let dc = -1; dc <= 1; dc++) {
-				if (dr === 0 && dc === 0) continue;
-				const c = col + dc;
-				const r = row + dr;
-				if (r < 0 || c < 0 || r >= rows || c >= cols) continue;
-				const next = r * cols + c;
-				if (!walkable[next]) continue;
-				// No cutting corners on diagonals
-				if (dr !== 0 && dc !== 0 && (!walkable[row * cols + c] || !walkable[r * cols + col]))
-					continue;
+				if ((dr === 0 && dc === 0) || !canStep(grid, col, row, dc, dr)) continue;
+				const next = (row + dr) * cols + col + dc;
 				const nextCost = cost[cell] + (dr !== 0 && dc !== 0 ? Math.SQRT2 : 1) * CELL_SIZE;
 				if (nextCost >= cost[next]) continue;
 				cost[next] = nextCost;
 				cameFrom[next] = cell;
-				open.push(next, nextCost + distance(center(next), target));
+				open.push(next, nextCost + distance(center(grid, next), target));
 			}
 		}
 	}
 	if (reached === -1) return null;
 
 	const points: Point[] = [target];
-	for (let cell = reached; cell !== -1; cell = cameFrom[cell]) points.push(center(cell));
+	for (let cell = reached; cell !== -1; cell = cameFrom[cell]) points.push(center(grid, cell));
 	points.push(start);
 	points.reverse();
 
@@ -176,8 +225,11 @@ export function findPathNextTo(
 		.filter((spot) => fits(map, characters, mover, spot));
 	spots.sort((a, b) => distance(mover.position, a) - distance(mover.position, b));
 
+	// One grid for all the spots, made when the first of them needs it
+	let grid: Grid | undefined;
+	const gridOf = () => (grid ??= buildGrid(map, characters, mover));
 	for (const spot of spots) {
-		const path = findPath(map, characters, mover, spot);
+		const path = findPathWith(map, characters, mover, spot, gridOf);
 		if (path) return path;
 	}
 	return null;

@@ -177,6 +177,20 @@
 							</label>
 						{/each}
 					</fieldset>
+					<fieldset class="flex flex-col gap-2">
+						<legend class="mb-2 font-bold">Testing</legend>
+						<label class="flex cursor-pointer items-baseline gap-3">
+							<input
+								type="checkbox"
+								checked={settingsStore.testMode}
+								onchange={(event) => (settingsStore.testMode = event.currentTarget.checked)}
+							/>
+							<span>
+								Test mode
+								<span class="block text-sm opacity-60">A campaign lists all its scenes, each to be played straight away.</span>
+							</span>
+						</label>
+					</fieldset>
 				{:else if dialog === 'restart'}
 					<p>
 						{sceneTitle

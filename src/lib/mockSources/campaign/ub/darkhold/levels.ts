@@ -1,7 +1,7 @@
 import type { GameMap, Point } from '$lib/engine/types';
 import type { SourceLevel } from '$lib/mockSources/types';
-import { map as cryptMap } from '$lib/mockSources/level/crypt/map';
 import { map as streetMap } from '$lib/mockSources/level/street/map';
+import { hall, HALL_ID } from './hall-of-justice';
 import { tower } from './tower';
 import { garden, GARDEN_ID, TOWER_ID } from './tower-garden';
 
@@ -43,8 +43,17 @@ export const darkholdLevels: SourceLevel[] = [
 			}
 		]
 	},
-	// For now the Drunken Calf
-	placeholder(TZEL_LEVEL, "Tzel's house", cryptMap, [{ x: 170, y: 290 }]),
+	// Scene 2: the Hall of Justice, Tzel's office and the prison under it, all on one map
+	{
+		id: TZEL_LEVEL,
+		name: 'The Hall of Justice',
+		start: HALL_ID,
+		main: {
+			maps: [{ id: HALL_ID, name: hall.name, map: hall.map, partyStart: hall.partyStart }],
+			npcs: hall.npcs.map((npc) => ({ ...npc, tile: HALL_ID }))
+		},
+		places: []
+	},
 	// For now the street in front of the old manor
 	placeholder(GATE_LEVEL, 'The gate of Darkhold', streetMap, [
 		{ x: 180, y: 400 },

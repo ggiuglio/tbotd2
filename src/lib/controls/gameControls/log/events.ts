@@ -109,6 +109,10 @@ export type LogEvent =
 	  }
 	// An NPC is no longer unaware: it saw the character, or was hurt
 	| { type: 'noticed'; actor: Character; seen?: Character }
+	// An NPC that kept the party somewhere saw the character walk out of there, see Character.keepsIn
+	| { type: 'sawLeaving'; actor: Character; runaway: Character }
+	// An NPC turned hostile, and so many others of its band with it
+	| { type: 'alarmRaised'; actor: Character; others: number }
 	// Objects
 	| { type: 'outOfReach'; actor: Character; name: string }
 	| {

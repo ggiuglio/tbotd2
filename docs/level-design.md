@@ -34,7 +34,7 @@ A hostile NPC with `unaware: true` has not noticed the party: it lets its turns 
 attacks, and shows the cone of its view in green, opening the way it faces. Give it `facing`, in degrees
 clockwise from east (0 east, 90 south, 180 west, 270 north; east when omitted). The cone is 90 degrees wide
 and 10 m long (`VIEW_ANGLE` and `VIEW_METERS` in `src/lib/engine/characters.ts`); give the NPC `viewMeters`
-for a longer or shorter one.
+for a longer or shorter one, `viewAngle` for a wider or narrower one.
 
 - A party member moving where the NPC could see it (no wall or closed door between them) rolls Stealth:
   DC 16 when the move crosses the cone, DC 10 otherwise. A failure makes the NPC aware. A move hidden by
@@ -50,8 +50,39 @@ for a longer or shorter one.
 The cone is drawn cut short where walls and closed doors stand in its way.
 
 Example: the orc guard of the alchemist's garden stands at the tower's door, on its west side, looking
-south across the garden (`facing: 113`, `viewMeters: 20`): walking straight at him crosses his cone, going round the tower the other
+south across the garden (`facing: 113`, `viewMeters: 20`, `viewAngle: 130`): walking straight at him crosses his cone, going round the tower the other
 way comes up behind him.
+
+## Guards: bands, keeping the party in, hunting
+
+- NPCs with the same `band` stand together: when one of them turns hostile (attacked, hit by a spell, taunted) the
+  living ones all do, wherever they are on the map. Those in sections not yet revealed are found hostile there.
+- A neutral or friendly NPC with `keepsIn` (a rectangle of the map) keeps the party there: as soon as a party member
+  ends a move outside it, the NPC turns hostile, and its band with it. Opening the door is not leaving.
+- A hostile NPC only goes for enemies it can see. One with `hunts: true` goes for the closest in play even out of
+  sight: it opens the closed doors in its way (locked ones stop it, and so do doors that lead to another level), and
+  when others block the way it comes up behind them. Give it `attitude: 'aggressive'`, or it only moves when one move
+  gets it within reach.
+- A `defensive` NPC holds its post: it only leaves it to strike someone one move away, until it is hit.
+- A single character blocks a corridor less than about 3.2 m (80 px) wider than itself: 100 px is plugged by one
+  guard, 140 px by two side by side.
+
+Example: in the Hall of Justice (`darkhold/hall-of-justice.ts`) the captain and his man keep Tzel in his office, the
+three in the guardroom hunt, and the two at the main door are defensive. The guards move 6 m to Tzel's 9, and the
+three start far enough for a man who runs at once to reach the stairs before them.
+
+## Hidden ways and ways of escape
+
+- An object's `secret` can hold a `door`: found by inspecting the object (Intelligence against the `dc`), it is added
+  to the doors of the map. Give it `leadsTo`, and lay it across the object that hides it, so it blocks nothing more.
+- A door with `escape: true` can be gone through in the middle of a fight; through any other, nobody leaves while a
+  hostile NPC that has noticed the party is in play.
+
+- A locked door with `noLock: true` has no lock to pick or to turn a key in, e.g. a grate: it can only be forced open,
+  with the Strength check against its `breakDC`.
+
+Example: the drain of the torture chamber hides the shaft out of the Hall, the end of the scene, under a grate to be
+forced open (Strength against 15).
 
 ## Doors to other levels
 

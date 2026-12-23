@@ -56,11 +56,11 @@ export function closeDoor(state: GameState, actor: Character, door: Door): DoorR
 
 // Going through a door that leads to another level takes the whole party there: returns the id of that level,
 // or undefined when the actor cannot leave. The door must be within reach and not locked, nobody leaves
-// in the middle of a fight (enemies that have not noticed the party are no fight), and not without what the door requires. Loading the level is up to the caller,
+// in the middle of a fight (enemies that have not noticed the party are no fight) but through a way of escape, and not without what the door requires. Loading the level is up to the caller,
 // see loadMap()
 export function leaveThrough(state: GameState, actor: Character, door: Door): string | undefined {
 	if (!door.leadsTo || door.state === 'locked' || !checkReach(actor, door)) return undefined;
-	if (inCombat(state.map, state.characters) && !inStealth(state.map, state.characters)) {
+	if (!door.escape && inCombat(state.map, state.characters) && !inStealth(state.map, state.characters)) {
 		log({ type: 'cannotLeave', actor, door });
 		return undefined;
 	}
@@ -99,7 +99,7 @@ export function lockpickBonus(actor: Character): number {
 
 // A quick action: a key that fits unlocks the door and opens it straight away
 export function unlockWithKey(state: GameState, actor: Character, door: Door, key: Item): DoorResult {
-	if (door.state !== 'locked' || !checkReach(actor, door)) return { state, done: false };
+	if (door.state !== 'locked' || door.noLock || !checkReach(actor, door)) return { state, done: false };
 	const spent = spendQuickActionTime(state, actor, 'unlock the door');
 	if (!spent) return { state, done: false };
 	const fit = fits(key, door);
@@ -110,7 +110,7 @@ export function unlockWithKey(state: GameState, actor: Character, door: Door, ke
 // A standard action: a Dexterity check against the lock, helped by lockpicking tools and feats; on a success the door opens.
 // Picking a lock within an enemy's reach gives it an opportunity attack first, which may drop the actor
 export function pickLock(state: GameState, actor: Character, door: Door): DoorResult {
-	if (door.state !== 'locked' || !checkReach(actor, door)) return { state, done: false };
+	if (door.state !== 'locked' || door.noLock || !checkReach(actor, door)) return { state, done: false };
 	const spent = spendActionTime(state, actor, 'standard', 'pick the lock');
 	if (!spent) return { state, done: false };
 	const { state: struck, fatal } = checkOpportunityAttack(spent, actor);

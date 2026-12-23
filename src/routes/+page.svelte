@@ -10,6 +10,7 @@
 	} from '$lib/graphicEffects/overlays';
 	import CharacterSheet from '$lib/controls/characterControls/CharacterSheet.svelte';
 	import GameMenu from '$lib/controls/gameControls/GameMenu.svelte';
+	import GameOver from '$lib/controls/gameControls/GameOver.svelte';
 	import Minimap from '$lib/controls/gameControls/Minimap.svelte';
 	import MapEffects from '$lib/graphicEffects/MapEffects.svelte';
 	import DoorMarkers from '$lib/graphicEffects/DoorMarkers.svelte';
@@ -188,6 +189,8 @@
 	let characters = $derived(charactersStore.current);
 	let turns = $derived(turnsStore.current);
 	let active = $derived(charactersStore.find(turnsStore.activeId));
+	// The level is lost when nobody in the party is left alive, see GameOver
+	let partyDead = $derived(characters.every((c) => c.type !== 'PG' || c.dead));
 	let animation = $derived(animationStore.current);
 
 	let mode = $state<ActionMode>('move');
@@ -643,6 +646,10 @@
 	     placed by pixels, so nothing can end up outside the window whatever its size; where the room runs out the
 	     turn order scrolls and the bottom bar wraps. The layer lets clicks through to the map: its controls take
 	     them themselves. -->
+	{#if partyDead}
+		<GameOver />
+	{/if}
+
 	<div class="pointer-events-none fixed inset-0 z-20 flex flex-col gap-3 p-4">
 		<div class="flex min-h-0 flex-1 items-start justify-between gap-3">
 			<div class="flex max-h-full min-h-0 flex-col gap-3">

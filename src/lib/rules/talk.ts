@@ -1,6 +1,7 @@
 import { canSeeCharacter } from '$lib/engine/sight';
 import type { Character, Mood, Topic } from '$lib/engine/types';
 import { log } from '$lib/controls/gameControls/log/logger';
+import { turnHostile } from './band';
 import type { CheckResult } from './checks';
 import { skillCheck } from './skills';
 import { findCharacter, spendQuickActionTime, updateCharacter, type GameState } from './game';
@@ -51,7 +52,8 @@ export function taunt(state: GameState, speaker: Character, npc: Character): Tal
 	if (!spent) return { state, done: false };
 	const mood = tauntedMood(npc.mood);
 	log({ type: 'taunted', actor: speaker, npc, before: npc.mood, after: mood });
-	return { state: setMood(spent, npc.id, mood), done: true };
+	// Taunted into hostility, its band turns with it
+	return { state: mood === 'hostile' ? turnHostile(spent, npc.id) : setMood(spent, npc.id, mood), done: true };
 }
 
 // A quick action: a Diplomacy check against the NPC's diplomacy DC, on a success its mood improves one step.

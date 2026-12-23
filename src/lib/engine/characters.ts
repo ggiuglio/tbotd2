@@ -18,7 +18,7 @@ export function characterRadius(character: Character): number {
 }
 
 // How far an NPC sees in front of itself unless it says otherwise (viewMeters), in meters from its edge,
-// and how wide its view opens, in degrees
+// and how wide its view opens (viewAngle), in degrees
 export const VIEW_METERS = 10;
 export const VIEW_ANGLE = 90;
 
@@ -33,7 +33,7 @@ export function viewCone(character: Character): Cone {
 		apex: character.position,
 		direction: ((character.facing ?? 0) * Math.PI) / 180,
 		length: characterRadius(character) + (character.viewMeters ?? VIEW_METERS) * PIXELS_PER_METER,
-		angle: VIEW_ANGLE
+		angle: character.viewAngle ?? VIEW_ANGLE
 	};
 }
 

@@ -21,29 +21,44 @@ export const INTERACTIONS: { key: Interaction; label: string; hint: string }[] =
 const STORAGE_KEY = 'tbotd2:settings';
 const DEFAULT_INTERACTION: Interaction = 'autoAction';
 
-function read(): Interaction {
+type Settings = { interaction: Interaction; testMode: boolean };
+
+function read(): Settings {
 	try {
-		const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null') as { interaction?: string } | null;
+		const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null') as { interaction?: string; testMode?: unknown } | null;
 		const known = INTERACTIONS.find(({ key }) => key === stored?.interaction);
-		return known?.key ?? DEFAULT_INTERACTION;
+		return { interaction: known?.key ?? DEFAULT_INTERACTION, testMode: stored?.testMode === true };
 	} catch {
 		// No storage, e.g. in a private window, or something else under the key
-		return DEFAULT_INTERACTION;
+		return { interaction: DEFAULT_INTERACTION, testMode: false };
 	}
 }
 
 class SettingsStore {
-	#interaction = $state<Interaction>(read());
+	#settings = $state<Settings>(read());
 
 	get interaction() {
-		return this.#interaction;
+		return this.#settings.interaction;
+	}
+
+	set interaction(interaction: Interaction) {
+		this.#store({ ...this.#settings, interaction });
+	}
+
+	// For trying things out: a campaign lists all its scenes, each to be played straight away, see CampaignDetails
+	get testMode() {
+		return this.#settings.testMode;
+	}
+
+	set testMode(testMode: boolean) {
+		this.#store({ ...this.#settings, testMode });
 	}
 
 	// Kept for the next visit when the browser allows it
-	set interaction(interaction: Interaction) {
-		this.#interaction = interaction;
+	#store(settings: Settings) {
+		this.#settings = settings;
 		try {
-			localStorage.setItem(STORAGE_KEY, JSON.stringify({ interaction }));
+			localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
 		} catch {
 			// Not stored: the choice lasts until the page is closed
 		}

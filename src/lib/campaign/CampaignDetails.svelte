@@ -1,10 +1,12 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { loadCampaign } from '$lib/mocks';
+	import { settingsStore } from '$lib/state/settings.svelte';
 	import { campaignCharacters, sceneUrl } from './campaigns';
 
 	// A campaign, by its id: its chapters in order, each with its intro and its team. The scenes are not
-	// shown: they are played in order, and the campaign starts from the first
+	// shown: they are played in order, and the campaign starts from the first. In test mode (see the settings)
+	// each chapter lists its scenes, with a link to the page that introduces each, to play it straight away
 
 	let { id }: { id: string } = $props();
 
@@ -56,6 +58,25 @@
 							<p>{paragraph}</p>
 						{/each}
 					</div>
+
+					{#if settingsStore.testMode}
+						<div class="flex flex-col gap-2 border-t-2 border-dashed border-[#2b2b3a]/40 pt-4">
+							<p class="text-sm uppercase tracking-widest opacity-60">Scenes (test mode)</p>
+							<ol class="flex list-decimal flex-col gap-1 pl-6 text-lg">
+								{#each chapter.scenes as scene (scene.id)}
+									<li>
+										<a
+											class="underline decoration-2 underline-offset-4 hover:opacity-60"
+											href={sceneUrl({ campaign: campaign.id, scene: scene.id })}
+										>
+											{scene.name}
+										</a>
+										<span class="opacity-70">· {names(scene.characters)}</span>
+									</li>
+								{/each}
+							</ol>
+						</div>
+					{/if}
 				</section>
 			{/each}
 		{/if}

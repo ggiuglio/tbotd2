@@ -126,7 +126,7 @@ function doorAction(actor: Character, door: Door): AutoAction | undefined {
 	if (door.leadsTo && door.state !== 'locked') return { kind: 'enterDoor', door };
 	if (door.state === 'open') return { kind: 'closeDoor', door };
 	if (door.state === 'closed') return { kind: 'openDoor', door };
-	if (door.state === 'locked') {
+	if (door.state === 'locked' && !door.noLock) {
 		const key = keys(actor).find((k) => fits(k, door));
 		if (key) return { kind: 'unlockDoor', door, key };
 	}

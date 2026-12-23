@@ -125,11 +125,12 @@ const orc: Character = {
 	gold: 6,
 	mood: 'hostile',
 	attitude: 'defensive',
-	// On guard in the night, looking south across the garden, from the wall of the tower on his left round to
-	// the south-west: whoever comes from the gate on this side of the tower crosses his view
+	// On guard in the night, looking south across the garden with a wide view, from the wall of the tower on his left
+	// round to the west: whoever comes from the gate on this side of the tower crosses his view
 	unaware: true,
 	facing: 113,
 	viewMeters: 20,
+	viewAngle: 130,
 	topics: [
 		{ id: 'master', question: 'Who lives in the tower?', answer: 'Master. Master sleeps. Nobody goes in. Nobody.' },
 		{ id: 'pay', question: 'How much does he pay you?', answer: 'Not enough. Never enough. But he makes the fire, and the fire is warm.' }

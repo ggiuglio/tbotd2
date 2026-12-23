@@ -3,6 +3,7 @@ import { shapeGap } from '$lib/engine/geometry';
 import type {
 	Character,
 	Discovery,
+	Door,
 	EquipmentSlot,
 	Item,
 	ObjectAction,
@@ -63,7 +64,16 @@ function search(
 	const found = hidden && abilityCheck(actor, ability, hidden.dc).success ? hidden : undefined;
 	log({ type: 'searched', actor, object: obj, kind, found });
 	if (found?.items?.length) state = revealItems(state, actor, obj, found);
+	if (found?.door) state = revealDoor(state, obj, found.door);
 	return { state, done: true };
+}
+
+// A hidden way found becomes a door of the map, to go through from then on; it is found only once
+function revealDoor(state: GameState, obj: MapObject, door: Door): GameState {
+	const current = findObject(state, obj.id);
+	state = updateObject(state, { ...current, secret: current.secret && { ...current.secret, door: undefined } });
+	if (state.map.doors.some((d) => d.id === door.id)) return state;
+	return { ...state, map: { ...state.map, doors: [...state.map.doors, door] } };
 }
 
 // Found hidden items go into the object's contents, which can then be opened; they are found only once

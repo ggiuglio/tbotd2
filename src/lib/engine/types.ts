@@ -12,8 +12,9 @@ export type Wall = { from: Point; to: Point; description: string };
 export type Cover = 0 | 1 | 2 | 3 | 4;
 
 // Something found by a successful check against the DC: a trap, or a hidden detail.
-// Hidden items, e.g. a key under a loose stone, are added to the object's contents when found
-export type Discovery = { dc: number; description: string; items?: Item[] };
+// Hidden items, e.g. a key under a loose stone, are added to the object's contents when found.
+// A hidden way, e.g. a shaft under a grate, is added to the doors of the map when found
+export type Discovery = { dc: number; description: string; items?: Item[]; door?: Door };
 
 // Something special a character can do with an object, e.g. sit in a chair: the log tells what happens
 export type ObjectAction = { id: string; label: string; result: string };
@@ -53,6 +54,9 @@ export type Door = {
 	// DCs of the Dexterity check to pick its lock and the Strength check to break it, defaults when omitted
 	lockDC?: number;
 	breakDC?: number;
+	// Locked doors only: there is no lock to pick or to turn a key in, e.g. a heavy grate: it can only be forced
+	// open, with the Strength check
+	noLock?: boolean;
 	// The sections revealed the first time the door is opened, see Section
 	reveals?: string[];
 	// The id of the level on the other side, e.g. 'crypt': the door is not opened but entered,
@@ -65,6 +69,8 @@ export type Door = {
 	// member with the id by (the one trying, when by is missing, dead or not in the party) says so, e.g. that they
 	// 'will not leave without the documents'
 	requires?: { item: string; by?: string; refusal: string };
+	// Doors with leadsTo only: a way out that can be taken in the middle of a fight, e.g. a secret passage to flee through
+	escape?: boolean;
 };
 
 // A part of the level, e.g. a floor of a dungeon with its rooms: until revealed it is hidden on the map,
@@ -243,6 +249,17 @@ export type Character = {
 	facing?: number;
 	// NPCs only: how far it sees while unaware, in meters from its edge; VIEW_METERS when omitted
 	viewMeters?: number;
+	// NPCs only: how wide its view opens while unaware, in degrees; VIEW_ANGLE when omitted
+	viewAngle?: number;
+	// NPCs only: those with the same band stand together. When one turns hostile, e.g. attacked, they all do,
+	// wherever they are: see turnHostile()
+	band?: string;
+	// NPCs that are not hostile only: the part of the map it keeps the party in, e.g. a room it guards someone in.
+	// It turns hostile, with its band, as soon as a party member walks out of it: see watchParty()
+	keepsIn?: Rect;
+	// Hostile NPCs only: it comes for the party even with none of them in sight, opening the closed doors
+	// in its way, e.g. a guard after the alarm: see npcStep()
+	hunts?: boolean;
 	// NPCs only: what they can be asked about in a conversation
 	topics?: Topic[];
 	// Set when the HP reach 0: the body stays on the map, out of the turn order, and can no longer act,

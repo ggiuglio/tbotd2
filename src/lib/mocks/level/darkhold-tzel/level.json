@@ -1,9 +1,804 @@
 {
 	"id": "darkhold-tzel",
-	"name": "Tzel's house",
-	"start": "darkhold-tzel",
+	"name": "The Hall of Justice",
+	"start": "darkhold-hall-of-justice",
 	"main": {
-		"npcs": []
+		"npcs": [
+			{
+				"id": "guard-captain",
+				"token": "/tokens/guard-captain.svg",
+				"name": "Captain Varrin",
+				"description": "the captain of the guard in a studded jerkin, a warrant in one hand and the other resting on the hilt of his sword",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 400,
+					"y": 325
+				},
+				"level": 2,
+				"gender": "male",
+				"abilities": {
+					"str": 13,
+					"dex": 11,
+					"con": 12,
+					"int": 11,
+					"wis": 12,
+					"cha": 13
+				},
+				"hp": {
+					"current": 12,
+					"max": 12
+				},
+				"baseMovement": 6,
+				"inventory": {
+					"equipped": {
+						"rightHand": {
+							"id": "longsword",
+							"name": "Longsword",
+							"type": "weapon",
+							"quantity": 1,
+							"weight": 3,
+							"damage": {
+								"count": 1,
+								"sides": 8
+							},
+							"strike": "slash"
+						},
+						"body": {
+							"id": "leather-armor",
+							"name": "Leather Armor",
+							"type": "armor",
+							"quantity": 1,
+							"weight": 10,
+							"armor": "leather"
+						}
+					},
+					"carried": []
+				},
+				"gold": 15,
+				"mood": "neutral",
+				"band": "hall-guards",
+				"attitude": "aggressive",
+				"hunts": true,
+				"keepsIn": {
+					"x": 200,
+					"y": 140,
+					"width": 400,
+					"height": 330
+				},
+				"topics": [
+					{
+						"id": "what",
+						"question": "To what do I owe the visit, captain?",
+						"answer": "Change of management, prosecutor. The Council was dissolved at dawn, most of it in acid. Your post is abolished, and so are you: fired, and beheaded, effective immediately."
+					},
+					{
+						"id": "appeal",
+						"question": "I assume there is a procedure for appeals.",
+						"answer": "There is. You wrote it yourself: appeals are heard after the sentence is carried out."
+					},
+					{
+						"id": "things",
+						"question": "May I at least put my papers in order?",
+						"answer": "Take your time, the block is not going anywhere. But you do it in this room: one foot out of that door and we skip the ceremony."
+					},
+					{
+						"id": "colleagues",
+						"question": "And my colleagues?",
+						"answer": "The clever ones left in the night. The others are downstairs, three to a cell, waiting their turn after yours."
+					}
+				],
+				"tile": "darkhold-hall-of-justice"
+			},
+			{
+				"id": "office-guard",
+				"token": "/tokens/guard.svg",
+				"name": "Guard",
+				"description": "a guard leaning by the door, looking at the bookcases as if working out what they would fetch",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 478,
+					"y": 422
+				},
+				"level": 1,
+				"gender": "male",
+				"abilities": {
+					"str": 13,
+					"dex": 11,
+					"con": 12,
+					"int": 9,
+					"wis": 10,
+					"cha": 9
+				},
+				"hp": {
+					"current": 9,
+					"max": 9
+				},
+				"baseMovement": 6,
+				"inventory": {
+					"equipped": {
+						"rightHand": {
+							"id": "shortsword",
+							"name": "Shortsword",
+							"type": "weapon",
+							"quantity": 1,
+							"weight": 2,
+							"damage": {
+								"count": 1,
+								"sides": 6
+							},
+							"strike": "slash"
+						},
+						"body": {
+							"id": "leather-armor",
+							"name": "Leather Armor",
+							"type": "armor",
+							"quantity": 1,
+							"weight": 10,
+							"armor": "leather"
+						}
+					},
+					"carried": []
+				},
+				"gold": 3,
+				"mood": "neutral",
+				"band": "hall-guards",
+				"attitude": "aggressive",
+				"hunts": true,
+				"keepsIn": {
+					"x": 200,
+					"y": 140,
+					"width": 400,
+					"height": 330
+				},
+				"topics": [
+					{
+						"id": "orders",
+						"question": "What are your orders?",
+						"answer": "Nobody in, nobody out. You are the nobody out."
+					},
+					{
+						"id": "pay",
+						"question": "Whatever they pay you, I can pay more.",
+						"answer": "They pay on time. The old Council still owes me for the winter."
+					}
+				],
+				"tile": "darkhold-hall-of-justice"
+			},
+			{
+				"id": "door-guard-1",
+				"token": "/tokens/guard.svg",
+				"name": "Door Guard",
+				"description": "a guard planted in front of the main door, his spear level",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 1255,
+					"y": 545
+				},
+				"level": 1,
+				"gender": "male",
+				"abilities": {
+					"str": 13,
+					"dex": 11,
+					"con": 12,
+					"int": 9,
+					"wis": 10,
+					"cha": 9
+				},
+				"hp": {
+					"current": 9,
+					"max": 9
+				},
+				"baseMovement": 6,
+				"inventory": {
+					"equipped": {
+						"rightHand": {
+							"id": "pike",
+							"name": "Spear",
+							"type": "twoHandedWeapon",
+							"quantity": 1,
+							"weight": 6,
+							"reach": "long",
+							"damage": {
+								"count": 1,
+								"sides": 8
+							},
+							"strike": "poke"
+						},
+						"leftHand": {
+							"id": "pike",
+							"name": "Spear",
+							"type": "twoHandedWeapon",
+							"quantity": 1,
+							"weight": 6,
+							"reach": "long",
+							"damage": {
+								"count": 1,
+								"sides": 8
+							},
+							"strike": "poke"
+						},
+						"body": {
+							"id": "leather-armor",
+							"name": "Leather Armor",
+							"type": "armor",
+							"quantity": 1,
+							"weight": 10,
+							"armor": "leather"
+						}
+					},
+					"carried": []
+				},
+				"gold": 3,
+				"mood": "neutral",
+				"band": "hall-guards",
+				"attitude": "defensive",
+				"topics": [
+					{
+						"id": "door",
+						"question": "I was just on my way out.",
+						"answer": "No, you were not."
+					}
+				],
+				"tile": "darkhold-hall-of-justice"
+			},
+			{
+				"id": "door-guard-2",
+				"token": "/tokens/guard.svg",
+				"name": "Door Guard",
+				"description": "a guard planted in front of the main door, chewing something and never blinking",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 1255,
+					"y": 595
+				},
+				"level": 1,
+				"gender": "male",
+				"abilities": {
+					"str": 13,
+					"dex": 11,
+					"con": 12,
+					"int": 9,
+					"wis": 10,
+					"cha": 9
+				},
+				"hp": {
+					"current": 9,
+					"max": 9
+				},
+				"baseMovement": 6,
+				"inventory": {
+					"equipped": {
+						"rightHand": {
+							"id": "pike",
+							"name": "Spear",
+							"type": "twoHandedWeapon",
+							"quantity": 1,
+							"weight": 6,
+							"reach": "long",
+							"damage": {
+								"count": 1,
+								"sides": 8
+							},
+							"strike": "poke"
+						},
+						"leftHand": {
+							"id": "pike",
+							"name": "Spear",
+							"type": "twoHandedWeapon",
+							"quantity": 1,
+							"weight": 6,
+							"reach": "long",
+							"damage": {
+								"count": 1,
+								"sides": 8
+							},
+							"strike": "poke"
+						},
+						"body": {
+							"id": "leather-armor",
+							"name": "Leather Armor",
+							"type": "armor",
+							"quantity": 1,
+							"weight": 10,
+							"armor": "leather"
+						}
+					},
+					"carried": []
+				},
+				"gold": 3,
+				"mood": "neutral",
+				"band": "hall-guards",
+				"attitude": "defensive",
+				"topics": [
+					{
+						"id": "door",
+						"question": "I was just on my way out.",
+						"answer": "No, you were not."
+					}
+				],
+				"tile": "darkhold-hall-of-justice"
+			},
+			{
+				"id": "patrol-guard-1",
+				"token": "/tokens/guard.svg",
+				"name": "Guard",
+				"description": "a guard on his way out of the guardroom, buckling his belt as he walks",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 1100,
+					"y": 195
+				},
+				"level": 1,
+				"gender": "male",
+				"abilities": {
+					"str": 13,
+					"dex": 11,
+					"con": 12,
+					"int": 9,
+					"wis": 10,
+					"cha": 9
+				},
+				"hp": {
+					"current": 9,
+					"max": 9
+				},
+				"baseMovement": 6,
+				"inventory": {
+					"equipped": {
+						"rightHand": {
+							"id": "shortsword",
+							"name": "Shortsword",
+							"type": "weapon",
+							"quantity": 1,
+							"weight": 2,
+							"damage": {
+								"count": 1,
+								"sides": 6
+							},
+							"strike": "slash"
+						},
+						"body": {
+							"id": "leather-armor",
+							"name": "Leather Armor",
+							"type": "armor",
+							"quantity": 1,
+							"weight": 10,
+							"armor": "leather"
+						}
+					},
+					"carried": []
+				},
+				"gold": 3,
+				"mood": "neutral",
+				"band": "hall-guards",
+				"attitude": "aggressive",
+				"hunts": true,
+				"topics": [
+					{
+						"id": "orders",
+						"question": "What are your orders?",
+						"answer": "Nobody in, nobody out. You are the nobody out."
+					},
+					{
+						"id": "pay",
+						"question": "Whatever they pay you, I can pay more.",
+						"answer": "They pay on time. The old Council still owes me for the winter."
+					}
+				],
+				"tile": "darkhold-hall-of-justice"
+			},
+			{
+				"id": "patrol-guard-2",
+				"token": "/tokens/guard.svg",
+				"name": "Guard",
+				"description": "a guard with a broken nose, in no hurry",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 1228,
+					"y": 300
+				},
+				"level": 1,
+				"gender": "male",
+				"abilities": {
+					"str": 13,
+					"dex": 11,
+					"con": 12,
+					"int": 9,
+					"wis": 10,
+					"cha": 9
+				},
+				"hp": {
+					"current": 9,
+					"max": 9
+				},
+				"baseMovement": 6,
+				"inventory": {
+					"equipped": {
+						"rightHand": {
+							"id": "shortsword",
+							"name": "Shortsword",
+							"type": "weapon",
+							"quantity": 1,
+							"weight": 2,
+							"damage": {
+								"count": 1,
+								"sides": 6
+							},
+							"strike": "slash"
+						},
+						"body": {
+							"id": "leather-armor",
+							"name": "Leather Armor",
+							"type": "armor",
+							"quantity": 1,
+							"weight": 10,
+							"armor": "leather"
+						}
+					},
+					"carried": []
+				},
+				"gold": 3,
+				"mood": "neutral",
+				"band": "hall-guards",
+				"attitude": "aggressive",
+				"hunts": true,
+				"topics": [
+					{
+						"id": "orders",
+						"question": "What are your orders?",
+						"answer": "Nobody in, nobody out. You are the nobody out."
+					},
+					{
+						"id": "pay",
+						"question": "Whatever they pay you, I can pay more.",
+						"answer": "They pay on time. The old Council still owes me for the winter."
+					}
+				],
+				"tile": "darkhold-hall-of-justice"
+			},
+			{
+				"id": "patrol-guard-3",
+				"token": "/tokens/guard.svg",
+				"name": "Guard",
+				"description": "a young guard, his helmet too big for him, trying to keep up with the other two",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 1228,
+					"y": 205
+				},
+				"level": 1,
+				"gender": "male",
+				"abilities": {
+					"str": 13,
+					"dex": 11,
+					"con": 12,
+					"int": 9,
+					"wis": 10,
+					"cha": 9
+				},
+				"hp": {
+					"current": 9,
+					"max": 9
+				},
+				"baseMovement": 6,
+				"inventory": {
+					"equipped": {
+						"rightHand": {
+							"id": "shortsword",
+							"name": "Shortsword",
+							"type": "weapon",
+							"quantity": 1,
+							"weight": 2,
+							"damage": {
+								"count": 1,
+								"sides": 6
+							},
+							"strike": "slash"
+						},
+						"body": {
+							"id": "leather-armor",
+							"name": "Leather Armor",
+							"type": "armor",
+							"quantity": 1,
+							"weight": 10,
+							"armor": "leather"
+						}
+					},
+					"carried": []
+				},
+				"gold": 3,
+				"mood": "neutral",
+				"band": "hall-guards",
+				"attitude": "aggressive",
+				"hunts": true,
+				"topics": [
+					{
+						"id": "orders",
+						"question": "What are your orders?",
+						"answer": "Nobody in, nobody out. You are the nobody out."
+					},
+					{
+						"id": "pay",
+						"question": "Whatever they pay you, I can pay more.",
+						"answer": "They pay on time. The old Council still owes me for the winter."
+					}
+				],
+				"tile": "darkhold-hall-of-justice"
+			},
+			{
+				"id": "prisoner-clerk",
+				"token": "/tokens/prisoner.svg",
+				"name": "Old Clerk",
+				"description": "an old clerk of the court in what is left of his robe, ink still on his cuffs",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 1215,
+					"y": 880
+				},
+				"level": 1,
+				"gender": "male",
+				"abilities": {
+					"str": 9,
+					"dex": 10,
+					"con": 9,
+					"int": 11,
+					"wis": 10,
+					"cha": 10
+				},
+				"hp": {
+					"current": 4,
+					"max": 4
+				},
+				"baseMovement": 9,
+				"inventory": {
+					"equipped": {},
+					"carried": []
+				},
+				"gold": 0,
+				"mood": "neutral",
+				"topics": [
+					{
+						"id": "out",
+						"question": "Is there another way out of here?",
+						"answer": "Thirty years I kept the accounts of this place. Every month, so much for lime, so much for rope, and so much for unblocking the drain in the chamber at the end. A drain that blocks is a drain that goes somewhere, prosecutor. Look at it closely."
+					},
+					{
+						"id": "why",
+						"question": "What are you in for?",
+						"answer": "For knowing what everybody was paid. It was a virtue last week."
+					}
+				],
+				"tile": "darkhold-hall-of-justice"
+			},
+			{
+				"id": "prisoner-judge",
+				"token": "/tokens/prisoner.svg",
+				"name": "Judge Halvard",
+				"description": "a judge without his wig, much smaller than he looked on the bench",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 1300,
+					"y": 840
+				},
+				"level": 1,
+				"gender": "male",
+				"abilities": {
+					"str": 9,
+					"dex": 10,
+					"con": 9,
+					"int": 11,
+					"wis": 10,
+					"cha": 10
+				},
+				"hp": {
+					"current": 4,
+					"max": 4
+				},
+				"baseMovement": 9,
+				"inventory": {
+					"equipped": {},
+					"carried": []
+				},
+				"gold": 0,
+				"mood": "neutral",
+				"topics": [
+					{
+						"id": "tzel",
+						"question": "Your Honour.",
+						"answer": "Tzel! You will tell them I always found for the prosecution. Always! It must count for something."
+					},
+					{
+						"id": "guards",
+						"question": "How many guards are there?",
+						"answer": "Two on the main door with spears, they never leave it. The rest go where the shouting is."
+					}
+				],
+				"tile": "darkhold-hall-of-justice"
+			},
+			{
+				"id": "prisoner-scribe",
+				"token": "/tokens/prisoner.svg",
+				"name": "Scribe",
+				"description": "a young scribe hugging her knees in the corner, reciting statutes under her breath",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 1380,
+					"y": 925
+				},
+				"level": 1,
+				"gender": "female",
+				"abilities": {
+					"str": 9,
+					"dex": 10,
+					"con": 9,
+					"int": 11,
+					"wis": 10,
+					"cha": 10
+				},
+				"hp": {
+					"current": 4,
+					"max": 4
+				},
+				"baseMovement": 9,
+				"inventory": {
+					"equipped": {},
+					"carried": []
+				},
+				"gold": 0,
+				"mood": "neutral",
+				"topics": [
+					{
+						"id": "help",
+						"question": "The door is open. Go.",
+						"answer": "Go where? Up those stairs? You first, prosecutor. I will see how it goes for you."
+					}
+				],
+				"tile": "darkhold-hall-of-justice"
+			},
+			{
+				"id": "prisoner-smuggler",
+				"token": "/tokens/prisoner.svg",
+				"name": "Smuggler",
+				"description": "a wiry smuggler Tzel sent down himself, last spring",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 1430,
+					"y": 1340
+				},
+				"level": 1,
+				"gender": "male",
+				"abilities": {
+					"str": 9,
+					"dex": 10,
+					"con": 9,
+					"int": 11,
+					"wis": 10,
+					"cha": 10
+				},
+				"hp": {
+					"current": 4,
+					"max": 4
+				},
+				"baseMovement": 9,
+				"inventory": {
+					"equipped": {},
+					"carried": []
+				},
+				"gold": 0,
+				"mood": "neutral",
+				"topics": [
+					{
+						"id": "remember",
+						"question": "Do I know you?",
+						"answer": "Ten years, you asked for. And now look at us, neighbours. There is justice after all."
+					},
+					{
+						"id": "locks",
+						"question": "How good are these locks?",
+						"answer": "The cells? A patient man with the right tools opens them. The jailer keeps a spare set of keys upstairs, in some office, they say."
+					}
+				],
+				"tile": "darkhold-hall-of-justice"
+			},
+			{
+				"id": "prisoner-councillor",
+				"token": "/tokens/prisoner.svg",
+				"name": "Councillor Brisk",
+				"description": "a councillor of the old regime, still wearing one of his rings of office",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 1520,
+					"y": 1280
+				},
+				"level": 1,
+				"gender": "male",
+				"abilities": {
+					"str": 9,
+					"dex": 10,
+					"con": 9,
+					"int": 11,
+					"wis": 10,
+					"cha": 10
+				},
+				"hp": {
+					"current": 4,
+					"max": 4
+				},
+				"baseMovement": 9,
+				"inventory": {
+					"equipped": {},
+					"carried": []
+				},
+				"gold": 0,
+				"mood": "neutral",
+				"topics": [
+					{
+						"id": "council",
+						"question": "Councillor. What happened?",
+						"answer": "We were outvoted. With crossbows."
+					},
+					{
+						"id": "reward",
+						"question": "What is it worth to you, to get out?",
+						"answer": "Everything I own. Which, as of this morning, is this ring and a strong opinion."
+					}
+				],
+				"tile": "darkhold-hall-of-justice"
+			},
+			{
+				"id": "prisoner-executioner",
+				"token": "/tokens/prisoner.svg",
+				"name": "Former Executioner",
+				"description": "the former executioner, a big sad man who has seen his own tools carried past the door",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 1600,
+					"y": 1350
+				},
+				"level": 1,
+				"gender": "male",
+				"abilities": {
+					"str": 9,
+					"dex": 10,
+					"con": 9,
+					"int": 11,
+					"wis": 10,
+					"cha": 10
+				},
+				"hp": {
+					"current": 4,
+					"max": 4
+				},
+				"baseMovement": 9,
+				"inventory": {
+					"equipped": {},
+					"carried": []
+				},
+				"gold": 0,
+				"mood": "neutral",
+				"topics": [
+					{
+						"id": "chamber",
+						"question": "What is at the end of the corridor?",
+						"answer": "My old room. Do not let them take you there. Mind you, I kept it clean: everything ran to the drain in the middle, and the drain never once backed up."
+					}
+				],
+				"tile": "darkhold-hall-of-justice"
+			}
+		]
 	},
 	"places": []
 }

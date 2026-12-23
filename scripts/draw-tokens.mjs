@@ -525,3 +525,87 @@ token('morgan', 116, () => {
 	// The shadow of the hood across the brow
 	shade(face, 34, 28, 32, 9, { gap: 2.6, o: 0.5 });
 });
+
+// --- The guards of the Hall of Justice: one face under a kettle helmet, a leather jerkin, a spear behind the shoulder
+
+function guardFace() {
+	const face = blob([[33, 40], [50, 37], [67, 40], [68, 56], [61, 70], [50, 75], [39, 70], [32, 56]]);
+	shade(face, 58, 38, 12, 36, { o: 0.3 });
+	// Flat brows, small eyes, a broad nose and a mouth set in a line, stubble on the jaw
+	line(36, 48, 46, 49, { w: 3.4, o: 0.92, j: 0.4 });
+	line(54, 49, 64, 48, { w: 3.4, o: 0.92, j: 0.4 });
+	for (const x of [41.5, 58.5]) dot(x, 53, 1.9, 0.95);
+	curve([[50, 52], [47.5, 61], [52.5, 62]], { ...THIN, w: 1.8 });
+	line(43, 67, 57, 67, { w: 2.4, o: 0.9, j: 0.3 });
+	for (let i = 0; i < 16; i++) dot(between(38, 62), between(68, 73), 0.6, 0.6);
+}
+
+token('guard', 117, () => {
+	// The spear
+	line(86, 100, 82, 22, { w: 3.2, o: 0.9, j: 0.3 });
+	blob([[78, 24], [81.5, 4], [86, 24], [82, 29]], 0.1, { w: 2.2, step: 40 });
+	const jerkin = blob([[6, 100], [12, 82], [30, 73], [70, 73], [88, 82], [94, 100]], 0.3);
+	shade(jerkin, 6, 72, 88, 28, { gap: 3.5 });
+	for (const x of [24, 76]) for (const y of [84, 93]) dot(x, y, 1.5, 0.9);
+	guardFace();
+	// The helmet: a round crown over a wide brim, a rivet in front
+	const crown = blob([[29, 36], [31, 20], [41, 10], [50, 8], [59, 10], [69, 20], [71, 36]], 0.18, { step: 30 });
+	shade(crown, 52, 8, 20, 28, { o: 0.45 });
+	const brim = blob([[18, 41], [30, 34], [50, 32], [70, 34], [82, 41], [70, 43], [50, 41], [30, 43]], 0.3, { step: 30 });
+	void brim;
+	dot(50, 22, 1.8, 0.9);
+	line(50, 9, 50, 32, { ...THIN, w: 1.3 });
+});
+
+// --- The captain of the guard: the same helmet with a crest of horsehair, a heavy moustache, mail, a cloak pinned at the shoulder
+
+token('guard-captain', 118, () => {
+	const mail = blob([[6, 100], [12, 82], [30, 73], [70, 73], [88, 82], [94, 100]], 0.16);
+	shade(mail, 6, 72, 88, 28, { gap: 3.2 });
+	shade(mail, 6, 72, 88, 28, { gap: 3.2, angle: -45 });
+	const cloak = blob([[6, 100], [12, 82], [30, 73], [40, 76], [30, 100]], 0.45, { step: 30 });
+	shade(cloak, 6, 72, 36, 28, { gap: 3, o: 0.5 });
+	disc(34, 78, 4, 0.05, { w: 2 });
+	guardFace();
+	// The moustache, over the mouth and down past its corners
+	blob([[50, 63], [41, 62.5], [35, 70], [40, 68], [50, 67.5], [60, 68], [65, 70], [59, 62.5]], 0.75, { w: 2, step: 30 });
+	const crown = blob([[29, 36], [31, 20], [41, 10], [50, 8], [59, 10], [69, 20], [71, 36]], 0.18, { step: 30 });
+	shade(crown, 52, 8, 20, 28, { o: 0.45 });
+	const brim = blob([[18, 41], [30, 34], [50, 32], [70, 34], [82, 41], [70, 43], [50, 41], [30, 43]], 0.3, { step: 30 });
+	void brim;
+	// The crest, front to back over the crown
+	const crest = blob([[36, 12], [42, 2], [50, 0], [58, 2], [64, 12], [58, 10], [50, 9], [42, 10]], 0.7, { w: 2, step: 30 });
+	void crest;
+	for (const x of [41, 46, 50, 54, 59]) line(x, 9.5, x + (x - 50) * 0.15, 2.5, { w: 1, o: 0.6, passes: 1, over: 0 });
+});
+
+// --- A prisoner: a shaved head, hollow cheeks and sunken eyes, rags, and an iron collar with a link of its chain
+
+token('prisoner', 119, () => {
+	const rags = blob([[10, 100], [17, 84], [33, 77], [67, 77], [83, 84], [90, 100]], 0.1);
+	shade(rags, 10, 76, 80, 24, { gap: 4, o: 0.4 });
+	for (const x of [26, 44, 61, 74]) curve([[x, 84], [x + jit(3), 92], [x + jit(2), 100]], { ...THIN, w: 1.2 });
+	// The collar
+	const collar = blob([[33, 72], [50, 76], [67, 72], [68, 80], [50, 85], [32, 80]], 0.4, { w: 2.4, step: 30 });
+	void collar;
+	disc(50, 89, 4.5, 0, { w: 2.2 });
+	const ear = [[29, 44], [22, 42], [22, 52], [30, 56]];
+	blob(ear, 0, { w: 2.2, step: 40 });
+	blob(mirror(ear), 0, { w: 2.2, step: 40 });
+	const head = blob([[30, 40], [32, 22], [41, 12], [50, 10], [59, 12], [68, 22], [70, 40], [67, 56], [59, 70], [50, 74], [41, 70], [33, 56]]);
+	shade(head, 58, 12, 13, 60, { o: 0.3 });
+	// Stubble over the scalp and the jaw
+	for (let i = 0; i < 40; i++) dot(between(35, 65), between(13, 26), 0.6, 0.55);
+	for (let i = 0; i < 26; i++) dot(between(40, 60), between(63, 72), 0.6, 0.55);
+	// Sunken eyes under worried brows, a thin nose, the cheeks hollow, the mouth turned down
+	for (const x of [41, 59]) {
+		disc(x, 45, 4.6, 0.3, { w: 1.4, passes: 1 });
+		dot(x, 45.5, 1.7, 0.95);
+	}
+	curve([[35, 40], [41, 37], [46, 39.5]], { w: 2.2 });
+	curve([[54, 39.5], [59, 37], [65, 40]], { w: 2.2 });
+	curve([[50, 44], [48.5, 55], [52, 56]], { ...THIN, w: 1.6 });
+	curve([[37, 52], [39, 60], [42, 64]], { ...THIN, w: 1.3 });
+	curve([[63, 52], [61, 60], [58, 64]], { ...THIN, w: 1.3 });
+	curve([[44, 63.5], [50, 61.5], [56, 63.5]], { w: 2.2 });
+});
