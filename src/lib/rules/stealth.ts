@@ -68,8 +68,9 @@ function watch(
 // A party member has walked the path from where it started: a stealth check against each unaware enemy
 // that could see the move, with a bonus for the distance from it. Those whose difficulty it does not reach
 // notice the party.
-// The die is rolled once for each action: a walk that starts a new one (a move action, or the standard action
-// spent on moving, so twice a round at most) rolls it, and the walks that go on with the same action keep the roll
+// One check for each action spent on moving (the move action, or the standard one, so two a round at most): the walk
+// that starts the action rolls the die, and the walks that go on with the same action keep the roll without
+// another check, unless it falls short of what they meet
 export function sneak(state: GameState, mover: Character, start: Point, path: Point[], newAction: boolean): GameState {
 	if (mover.type !== 'PG') return state;
 	if (newAction) state = { ...state, turns: { ...state.turns, stealthRoll: undefined } };
@@ -87,6 +88,9 @@ export function sneak(state: GameState, mover: Character, start: Point, path: Po
 		const modifier = skill + distanceBonus;
 		const total = rolled + modifier;
 		const check: CheckResult = { roll: rolled, modifier, total, dc, against: 'DC', success: total >= dc };
+		// Walking on with the same action is no new check: the roll stands, and is only heard of again
+		// if it no longer is enough, e.g. as the mover walks into a view
+		if (kept !== undefined && check.success) continue;
 		log({
 			type: 'stealthCheck',
 			actor: mover,

@@ -39,8 +39,9 @@ for a longer or shorter one.
 - A party member moving where the NPC could see it (no wall or closed door between them) rolls Stealth:
   DC 16 when the move crosses the cone, DC 10 otherwise. A failure makes the NPC aware. A move hidden by
   walls all the way needs no check. Distance helps: +2 for every 9 m between the two, edge to edge, where
-  the mover comes closest in the NPC's sight. The die is rolled once for each action spent on moving (two a round at
-  most): walking on with the same move action keeps the roll.
+  the mover comes closest in the NPC's sight. There is one check for each action spent on moving (two a round at
+  most): walking on with the same move action keeps the roll, which only counts again if it falls short of
+  what the mover then meets, such as a cone walked into.
 - Any damage makes it aware.
 - An attack on an unaware NPC has +2 to hit and deals double damage.
 - While every hostile NPC in play is unaware the level is in the stealth state: rounds count as in combat,
@@ -49,7 +50,7 @@ for a longer or shorter one.
 The cone is drawn cut short where walls and closed doors stand in its way.
 
 Example: the orc guard of the alchemist's garden stands at the tower's door, on its west side, looking
-towards the gate (`facing: 65`, `viewMeters: 15`): walking straight at him crosses his cone, going round the tower the other
+south across the garden (`facing: 113`, `viewMeters: 20`): walking straight at him crosses his cone, going round the tower the other
 way comes up behind him.
 
 ## Doors to other levels

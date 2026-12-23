@@ -59,8 +59,8 @@
 				"mood": "hostile",
 				"attitude": "defensive",
 				"unaware": true,
-				"facing": 65,
-				"viewMeters": 15,
+				"facing": 113,
+				"viewMeters": 20,
 				"topics": [
 					{
 						"id": "master",
