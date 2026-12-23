@@ -1,5 +1,5 @@
 import { characterRadius, isUnaware, viewCone } from '$lib/engine/characters';
-import { inCone, pathLength, truncatePath } from '$lib/engine/geometry';
+import { distance, inCone, pathLength, PIXELS_PER_METER, truncatePath } from '$lib/engine/geometry';
 import { isRevealedAt } from '$lib/engine/sections';
 import { wallBetween } from '$lib/engine/sight';
 import type { Character, GameMap, Point } from '$lib/engine/types';
@@ -31,26 +31,43 @@ export function inStealth(map: GameMap, characters: Character[]): boolean {
 	return hostile.length > 0 && hostile.every(isUnaware);
 }
 
-// What the mover must roll on stealth for the NPC not to notice the move: STEALTH_DC_IN_VIEW when any of it
-// crosses the cone of the NPC's view, STEALTH_DC otherwise. Null when a wall hides all of it: no check then
-function sneakDC(map: GameMap, npc: Character, mover: Character, start: Point, path: Point[]): number | null {
+// Distance helps: for every so many meters between the mover and the NPC (edge to edge), a bonus to the check
+const DISTANCE_STEP = 9;
+const DISTANCE_BONUS = 2;
+
+// What the NPC makes of the move: the difficulty of the stealth check for it not to notice,
+// STEALTH_DC_IN_VIEW when any of the move crosses the cone of its view and STEALTH_DC otherwise, and the bonus
+// for the distance, counted where the mover comes closest in its sight. Null when a wall hides all of the move:
+// no check then
+function watch(
+	map: GameMap,
+	npc: Character,
+	mover: Character,
+	start: Point,
+	path: Point[]
+): { dc: number; distanceBonus: number } | null {
 	const cone = viewCone(npc);
 	const radius = characterRadius(mover);
 	const total = pathLength(start, path);
 	let dc: number | null = null;
+	let closest = Infinity;
 	for (let travelled = 0; ; travelled += SNEAK_STEP) {
 		const step = Math.min(travelled, total);
 		const at = step === 0 ? start : truncatePath(start, path, step).at(-1)!;
 		if (!wallBetween(map, npc.position, at)) {
-			if (inCone(cone, at, radius)) return STEALTH_DC_IN_VIEW;
-			dc = STEALTH_DC;
+			dc = dc === STEALTH_DC_IN_VIEW || inCone(cone, at, radius) ? STEALTH_DC_IN_VIEW : STEALTH_DC;
+			closest = Math.min(closest, distance(npc.position, at) - characterRadius(npc) - radius);
 		}
-		if (step === total) return dc;
+		if (step === total) break;
 	}
+	if (dc === null) return null;
+	const meters = Math.max(0, closest) / PIXELS_PER_METER;
+	return { dc, distanceBonus: Math.floor(meters / DISTANCE_STEP) * DISTANCE_BONUS };
 }
 
 // A party member has walked the path from where it started: a stealth check against each unaware enemy
-// that could see the move. Those whose difficulty it does not reach notice the party.
+// that could see the move, with a bonus for the distance from it. Those whose difficulty it does not reach
+// notice the party.
 // The die is rolled once for each action: a walk that starts a new one (a move action, or the standard action
 // spent on moving, so twice a round at most) rolls it, and the walks that go on with the same action keep the roll
 export function sneak(state: GameState, mover: Character, start: Point, path: Point[], newAction: boolean): GameState {
@@ -58,20 +75,28 @@ export function sneak(state: GameState, mover: Character, start: Point, path: Po
 	if (newAction) state = { ...state, turns: { ...state.turns, stealthRoll: undefined } };
 	const watchers = unawareNpcs(state.map, state.characters).flatMap((npc) => {
 		if (!areEnemies(npc, mover)) return [];
-		const dc = sneakDC(state.map, npc, mover, start, path);
-		return dc === null ? [] : [{ npc, dc }];
+		const watched = watch(state.map, npc, mover, start, path);
+		return watched ? [{ npc, ...watched }] : [];
 	});
 	if (watchers.length === 0) return state;
-	const hardest = Math.max(...watchers.map((w) => w.dc));
 	const kept = state.turns.stealthRoll;
 	const rolled = kept ?? d20();
 	state = { ...state, turns: { ...state.turns, stealthRoll: rolled } };
-	const modifier = skillBonus(mover, 'stealth');
-	const total = rolled + modifier;
-	const check: CheckResult = { roll: rolled, modifier, total, dc: hardest, against: 'DC', success: total >= hardest };
-	log({ type: 'stealthCheck', actor: mover, check, inView: hardest === STEALTH_DC_IN_VIEW, kept: kept !== undefined });
-	for (const { npc, dc } of watchers) {
-		if (check.total < dc) state = notice(state, npc.id, mover);
+	const skill = skillBonus(mover, 'stealth');
+	for (const { npc, dc, distanceBonus } of watchers) {
+		const modifier = skill + distanceBonus;
+		const total = rolled + modifier;
+		const check: CheckResult = { roll: rolled, modifier, total, dc, against: 'DC', success: total >= dc };
+		log({
+			type: 'stealthCheck',
+			actor: mover,
+			npc,
+			check,
+			inView: dc === STEALTH_DC_IN_VIEW,
+			distanceBonus,
+			kept: kept !== undefined
+		});
+		if (!check.success) state = notice(state, npc.id, mover);
 	}
 	return state;
 }

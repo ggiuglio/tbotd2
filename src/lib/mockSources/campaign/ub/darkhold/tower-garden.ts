@@ -4,7 +4,8 @@ import type { Area } from '$lib/level/types';
 import { pointOnCircle, roundRoomWalls } from '$lib/helpers/roundRoom';
 
 // The garden of the alchemist's tower, at night: a high wall all round with the gate in the south, the tower in the
-// middle, and an orc on guard at its door. scripts/draw-mage-tower.mjs draws it: when something moves here, move it there
+// middle with its door on the west side, out of sight of the gate, and an orc on guard at it, watching the way
+// from the gate: walking straight at him crosses his view, going round the tower the other way comes up behind him. scripts/draw-mage-tower.mjs draws it: when something moves here, move it there
 
 export const GARDEN_ID = 'darkhold-tower-garden';
 export const TOWER_ID = 'darkhold-tower';
@@ -14,8 +15,8 @@ export const DOCUMENTS = 'compromising-documents';
 
 export const TOWER = { x: 1000, y: 700 };
 export const TOWER_RADIUS = 320;
-// The door of the tower faces the gate, from 80 to 100 degrees
-const DOOR_GAP: [number, number] = [80, 100];
+// The door of the tower is on its west side, from 170 to 190 degrees
+const DOOR_GAP: [number, number] = [170, 190];
 
 const GARDEN_WALL = 'the garden wall, twice the height of a man and topped with iron spikes';
 
@@ -91,7 +92,7 @@ const map: GameMap = {
 		},
 		{
 			id: 'brazier',
-			center: { x: 1110, y: 1090 },
+			center: { x: 560, y: 640 },
 			radius: 14,
 			description: 'an iron brazier, its coals glowing: the guard keeps warm by it',
 			cover: 1
@@ -100,7 +101,7 @@ const map: GameMap = {
 	backgrounds: [{ src: '/maps/darkhold/tower-garden.svg', area: { x: 0, y: 0, width: 2000, height: 1600 } }]
 };
 
-// The guard, between the gate and the door of the tower: he holds his ground, and strikes whoever comes close
+// The guard, in front of the door of the tower: he holds his ground, and strikes whoever comes close
 const orc: Character = {
 	id: 'orc-guard',
 	token: '/tokens/orc.svg',
@@ -108,7 +109,7 @@ const orc: Character = {
 	description: 'a scarred orc in hide armour, a spiked club over his shoulder and a tusk broken short',
 	type: 'PNG',
 	size: 'medium',
-	position: { x: 1000, y: 1075 },
+	position: { x: 620, y: 700 },
 	level: 2,
 	gender: 'male',
 	abilities: { str: 16, dex: 10, con: 14, int: 7, wis: 10, cha: 7 },
@@ -124,21 +125,22 @@ const orc: Character = {
 	gold: 6,
 	mood: 'hostile',
 	attitude: 'defensive',
-	// On guard in the night, looking down the path to the gate: the party can try to sneak past him
+	// On guard in the night, looking towards the gate (south-east of him): the party can try to sneak past him
 	unaware: true,
-	facing: 90,
+	facing: 65,
+	viewMeters: 15,
 	topics: [
 		{ id: 'master', question: 'Who lives in the tower?', answer: 'Master. Master sleeps. Nobody goes in. Nobody.' },
 		{ id: 'pay', question: 'How much does he pay you?', answer: 'Not enough. Never enough. But he makes the fire, and the fire is warm.' }
 	]
 };
 
-// Where the party stands coming out of the tower: either side of the door, clear of the guard
+// Where the party stands coming out of the tower: north of the door, clear of the guard and out of his view
 const outOfTower: Point[] = [
-	{ x: 925, y: 1050 },
-	{ x: 1075, y: 1050 },
-	{ x: 880, y: 1090 },
-	{ x: 1150, y: 1020 }
+	{ x: 655, y: 640 },
+	{ x: 615, y: 600 },
+	{ x: 660, y: 590 },
+	{ x: 620, y: 550 }
 ];
 
 export const garden: Area = {

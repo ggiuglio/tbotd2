@@ -120,11 +120,14 @@ export function describe(event: LogEvent): LogEntry {
 				`deals ${event.damage} damage${event.doubled ? ' (doubled, caught unaware)' : ''} to ${event.target.name}, ` +
 					`${event.hp.current}/${event.hp.max} HP left`
 			);
-		case 'stealthCheck':
-			return entry(
-				`${event.kept ? 'keeps sneaking' : 'sneaks'} ${event.inView ? 'across an enemy\'s view' : 'out of the enemy\'s view'}` +
-					`${event.kept ? ', same roll' : ''}: ${formatCheck(event.check)}`
-			);
+		case 'stealthCheck': {
+			const notes = [
+				event.inView ? 'in its view' : 'out of its view',
+				event.distanceBonus ? `+${event.distanceBonus} for the distance` : '',
+				event.kept ? 'same roll' : ''
+			].filter(Boolean);
+			return entry(`sneaks past ${event.npc.name} (${notes.join(', ')}): ${formatCheck(event.check)}`);
+		}
 		case 'noticed':
 			return entry(event.seen ? `notices ${event.seen.name}!` : 'is caught unaware no longer');
 

@@ -77,7 +77,7 @@ function box(cx, cy, width, height, tone = 0.06, options = {}) {
 		}
 	}
 
-	// --- The gravel: from the gate to the door, round the tower, and out to the fountain and the bench
+	// --- The gravel: from the gate to the tower, round it to the door on its west side, and out to the fountain and the bench
 	const gravel = (shape, x, y, width, height, count) => {
 		fill(shape, PAPER);
 		fill(shape, PENCIL, 0.03);
@@ -225,9 +225,9 @@ function box(cx, cy, width, height, tone = 0.06, options = {}) {
 		crack(x + 40, y + 6, 14, 1.3);
 	}
 
-	// --- The brazier, an object at (1110, 1090) with radius 14, glowing coals, and the guard's things by it
+	// --- The brazier, an object at (560, 640) with radius 14, glowing coals, and the guard's things by it
 	{
-		const [cx, cy] = [1110, 1090];
+		const [cx, cy] = [560, 640];
 		stain(cx, cy + 4, 24, 18, 0.1);
 		fill(circleShape(cx, cy, 14), PAPER);
 		fill(circleShape(cx, cy, 14), PENCIL, 0.2);
@@ -238,8 +238,8 @@ function box(cx, cy, width, height, tone = 0.06, options = {}) {
 			fill(circleShape(cx + Math.cos(angle) * far, cy + Math.sin(angle) * far, between(1.5, 3)), PENCIL, 0.75);
 		}
 		for (const angle of [0.4, 2.5, 4.6]) line(...at({ x: cx, y: cy }, 14, (angle * 180) / Math.PI), ...at({ x: cx, y: cy }, 20, (angle * 180) / Math.PI), { w: 2, o: 0.85 });
-		straw(1160, 1112, 22, 12, 16);
-		crate(1168, 1058, 10, 15);
+		straw(510, 662, 22, 12, 16);
+		crate(502, 608, 10, 15);
 	}
 
 	// --- The tower from above: a cone of slates, darker on its north-east side, and the step at its door
@@ -276,18 +276,18 @@ function box(cx, cy, width, height, tone = 0.06, options = {}) {
 		fill(circleShape(TOWER.x, TOWER.y, 14), PAPER);
 		fill(circleShape(TOWER.x, TOWER.y, 14), PENCIL, 0.5);
 		circle(TOWER.x, TOWER.y, 14, { w: 1.8, o: 0.9, j: 0.2 });
-		// The doorstep, the door being between 80 and 100 degrees
-		const [sx1, sy] = at(TOWER, TOWER_RADIUS, 100);
-		const [sx2] = at(TOWER, TOWER_RADIUS, 80);
-		box((sx1 + sx2) / 2, sy + 9, sx2 - sx1 + 14, 16, 0.1, { passes: 2 });
-		stain(TOWER.x, TOWER.y + TOWER_RADIUS + 50, 34, 16, 0.08);
+		// The doorstep, the door being on the west side, between 170 and 190 degrees
+		const [sx, sy1] = at(TOWER, TOWER_RADIUS, 190);
+		const [, sy2] = at(TOWER, TOWER_RADIUS, 170);
+		box(sx - 9, (sy1 + sy2) / 2, 16, sy2 - sy1 + 14, 0.1, { passes: 2 });
+		stain(TOWER.x - TOWER_RADIUS - 50, TOWER.y, 16, 34, 0.08);
 	}
 
 	save('maps/darkhold/tower-garden');
 }
 
 // ============================================================================================
-// The ground floor of the tower: the laboratory, a disc of radius 260 round (400, 430), and the stairs east,
+// The ground floor of the tower: the laboratory, a disc of radius 260 round (400, 430), the door out in the west, and the stairs east,
 // 80 wide, up to the door of the upper floor at x 943
 
 const GROUND = { x: 400, y: 430 };
@@ -329,8 +329,9 @@ function roundEdge(c) {
 	fill(rectShape(STAIRS_FROM - 14, GROUND.y - STAIRS_HALF + 2, 16, 2 * STAIRS_HALF - 4), PAPER);
 	flagstones(STAIRS_FROM - 14, GROUND.y - STAIRS_HALF + 2, 16, 2 * STAIRS_HALF - 4);
 
-	// Shelves of jars round the north and west of the wall
-	for (let degrees = 150; degrees < 345; degrees += 2.2) {
+	// Shelves of jars round the north and the south of the wall, clear of the door in the west and the stairs in the east
+	for (let degrees = 20; degrees < 345; degrees += 2.2) {
+		if (degrees > 160 && degrees < 200) continue;
 		if (degrees > 255 && degrees < 285) continue;
 		const [x1, y1] = at(GROUND, R - 13, degrees);
 		const [x2, y2] = at(GROUND, R - 30, degrees);
@@ -340,10 +341,15 @@ function roundEdge(c) {
 			circle(jx, jy, between(2.5, 4.5), { w: 0.8, o: 0.75, j: 0.3, passes: 1 });
 		}
 	}
-	stroke(
-		Array.from({ length: 40 }, (_, i) => at(GROUND, R - 32, 150 + (i / 39) * 195)),
-		{ w: 1.1, o: 0.75, j: 0.6, step: 20 }
-	);
+	for (const [from, to] of [
+		[20, 160],
+		[200, 345]
+	]) {
+		stroke(
+			Array.from({ length: 40 }, (_, i) => at(GROUND, R - 32, from + (i / 39) * (to - from))),
+			{ w: 1.1, o: 0.75, j: 0.6, step: 20 }
+		);
+	}
 
 	// The workbench, an object at (400, 300), 170 by 50: flasks, alembics, a book left open
 	{
@@ -367,9 +373,9 @@ function roundEdge(c) {
 		line(x + 130, y + 16, x + 130, y + 36, { w: 0.8, o: 0.7, passes: 1, over: 0 });
 	}
 
-	// The cauldron, an object at (245, 450) with radius 32, over a dying fire
+	// The cauldron, an object at (420, 610) with radius 32, over a dying fire
 	{
-		const [cx, cy] = [245, 450];
+		const [cx, cy] = [420, 610];
 		stain(cx, cy, 44, 40, 0.12);
 		for (let i = 0; i < 10; i++) {
 			const angle = (i / 10) * TAU;
@@ -400,17 +406,17 @@ function roundEdge(c) {
 	// The crate of bottles, an object at (255, 590), 36 by 36
 	crate(255, 590, 18, 0);
 	straw(290, 610, 18, 10, 12);
-	// A rug inside the door
+	// A rug inside the door, in the west
 	{
-		const [cx, cy] = [400, 640];
-		fill(ellipseShape(cx, cy, 70, 30), PAPER);
-		fill(ellipseShape(cx, cy, 70, 30), PENCIL, 0.1);
+		const [cx, cy] = [212, 430];
+		fill(ellipseShape(cx, cy, 30, 70), PAPER);
+		fill(ellipseShape(cx, cy, 30, 70), PENCIL, 0.1);
 		stroke(
-			Array.from({ length: 25 }, (_, i) => [cx + Math.cos((i / 24) * TAU) * 70, cy + Math.sin((i / 24) * TAU) * 30]),
+			Array.from({ length: 25 }, (_, i) => [cx + Math.cos((i / 24) * TAU) * 30, cy + Math.sin((i / 24) * TAU) * 70]),
 			{ w: 1.1, o: 0.75, j: 0.5, step: 20 }
 		);
 		stroke(
-			Array.from({ length: 25 }, (_, i) => [cx + Math.cos((i / 24) * TAU) * 58, cy + Math.sin((i / 24) * TAU) * 21]),
+			Array.from({ length: 25 }, (_, i) => [cx + Math.cos((i / 24) * TAU) * 21, cy + Math.sin((i / 24) * TAU) * 58]),
 			{ w: 0.7, o: 0.5, j: 0.4, step: 20, passes: 1 }
 		);
 	}

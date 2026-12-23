@@ -96,9 +96,17 @@ export type LogEvent =
 	// The target's HP after the damage, doubled when it was caught unaware
 	| { type: 'damaged'; actor: Character; target: Character; damage: number; hp: HitPoints; doubled?: boolean }
 	// Stealth
-	// A move an unaware enemy could see, in the cone of its view or out of it. Kept: the roll is the one
-	// already made for this action, not a new one
-	| { type: 'stealthCheck'; actor: Character; check: CheckResult; inView: boolean; kept: boolean }
+	// A move an unaware enemy (the npc) could see, in the cone of its view or out of it, with the bonus for the distance
+	// from it, already in the check. Kept: the roll is the one already made for this action, not a new one
+	| {
+			type: 'stealthCheck';
+			actor: Character;
+			npc: Character;
+			check: CheckResult;
+			inView: boolean;
+			distanceBonus: number;
+			kept: boolean;
+	  }
 	// An NPC is no longer unaware: it saw the character, or was hurt
 	| { type: 'noticed'; actor: Character; seen?: Character }
 	// Objects

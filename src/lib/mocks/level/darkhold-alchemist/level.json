@@ -12,8 +12,8 @@
 				"type": "PNG",
 				"size": "medium",
 				"position": {
-					"x": 1000,
-					"y": 1075
+					"x": 620,
+					"y": 700
 				},
 				"level": 2,
 				"gender": "male",
@@ -59,7 +59,8 @@
 				"mood": "hostile",
 				"attitude": "defensive",
 				"unaware": true,
-				"facing": 90,
+				"facing": 65,
+				"viewMeters": 15,
 				"topics": [
 					{
 						"id": "master",

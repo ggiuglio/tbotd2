@@ -241,6 +241,8 @@ export type Character = {
 	// NPCs only: the way it looks, in degrees clockwise from east (0 east, 90 south, 180 west, 270 north),
 	// east when omitted. Where the cone of its view opens while it is unaware
 	facing?: number;
+	// NPCs only: how far it sees while unaware, in meters from its edge; VIEW_METERS when omitted
+	viewMeters?: number;
 	// NPCs only: what they can be asked about in a conversation
 	topics?: Topic[];
 	// Set when the HP reach 0: the body stays on the map, out of the turn order, and can no longer act,

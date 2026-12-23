@@ -3,7 +3,8 @@ import type { Area } from '$lib/level/types';
 import { pointOnCircle, roundRoomWalls } from '$lib/helpers/roundRoom';
 import { DOCUMENTS, GARDEN_ID } from './tower-garden';
 
-// Inside the alchemist's tower, its two floors side by side: the laboratory on the ground floor west, the study and
+// Inside the alchemist's tower, its two floors side by side: the laboratory on the ground floor west, with the door
+// out to the garden on its west side and the stairs opposite, the study and
 // bedroom upstairs east, and between them the stairs, with a door at the top. Only the alchemist is in, upstairs.
 // scripts/draw-mage-tower.mjs draws it: when something moves here, move it there
 
@@ -13,8 +14,8 @@ export const FLOOR_RADIUS = 260;
 // Half the width of the stairs, and the angle where they leave the round wall of each floor
 export const STAIRS_HALF = 40;
 const STAIRS_ANGLE = (Math.asin(STAIRS_HALF / FLOOR_RADIUS) * 180) / Math.PI;
-// The door out to the garden, south on the ground floor
-const FRONT_GAP: [number, number] = [83, 97];
+// The door out to the garden, west on the ground floor, as it is on the tower seen from the garden
+const FRONT_GAP: [number, number] = [173, 187];
 
 const GROUND_WALL = 'the curved wall of the laboratory, lined with shelves of jars, powders and pickled things';
 const UPPER_WALL = 'the curved wall of the study, hung with star charts';
@@ -65,7 +66,7 @@ const map: GameMap = {
 		},
 		{
 			id: 'cauldron',
-			center: { x: 245, y: 450 },
+			center: { x: 420, y: 610 },
 			radius: 32,
 			description: 'an iron cauldron over a dying fire, crusted with something green',
 			cover: 2
@@ -197,9 +198,9 @@ export const tower: Area = {
 	npcs: [alchemist],
 	// Just inside the door from the garden
 	partyStart: [
-		{ x: 375, y: 630 },
-		{ x: 425, y: 630 },
-		{ x: 330, y: 600 },
-		{ x: 470, y: 600 }
+		{ x: 190, y: 408 },
+		{ x: 190, y: 453 },
+		{ x: 236, y: 388 },
+		{ x: 236, y: 473 }
 	]
 };
