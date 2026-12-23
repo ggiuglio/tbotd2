@@ -28,11 +28,32 @@ Melee attacks are not affected: they already need no wall between the two center
 Example: in the crypt level the ogre's den has its own west wall 40 px east of the goblin lair's east
 wall, and a short passage joins the two at the plank door.
 
+## Unaware NPCs (stealth)
+
+A hostile NPC with `unaware: true` has not noticed the party: it lets its turns pass, makes no opportunity
+attacks, and shows the cone of its view in green, opening the way it faces. Give it `facing`, in degrees
+clockwise from east (0 east, 90 south, 180 west, 270 north; east when omitted). The cone is 90 degrees wide
+and 10 m long (`VIEW_ANGLE` and `VIEW_METERS` in `src/lib/engine/characters.ts`).
+
+- A party member moving where the NPC could see it (no wall or closed door between them) rolls Stealth:
+  DC 16 when the move crosses the cone, DC 10 otherwise. A failure makes the NPC aware. A move hidden by
+  walls all the way needs no check. The die is rolled once for each action spent on moving (two a round at
+  most): walking on with the same move action keeps the roll.
+- Any damage makes it aware.
+- An attack on an unaware NPC has +2 to hit and deals double damage.
+- While every hostile NPC in play is unaware the level is in the stealth state: rounds count as in combat,
+  but only the party acts.
+
+The cone is drawn cut short where walls and closed doors stand in its way.
+
+Example: the orc guard of the alchemist's garden faces the gate (`facing: 90`), with the party starting
+outside his cone.
+
 ## Doors to other levels
 
 A door with `leadsTo` set to the id of another map or place of the level (see `Level` in `src/lib/level/types.ts`) is entered instead of
 opened: the whole party moves to that level, on its `partyStart` spots, keeping hit points, inventory
-and gold. Nobody can leave while a hostile NPC is in play. The level left is kept as it is (doors,
+and gold. Nobody can leave while a hostile NPC that has noticed the party is in play. The level left is kept as it is (doors,
 containers, revealed sections, NPCs and bodies) and found that way when the party comes back, until the
 page is reloaded.
 

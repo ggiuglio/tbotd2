@@ -494,7 +494,12 @@
 		else if (action.kind === 'look') lookAt(sighting);
 		else if (action.kind === 'talk') talkAt(sighting);
 		else if (action.kind === 'attack') attackAt(sighting);
-		else if (action.kind === 'cast') apply(cast(game(), actor, action.spell, target, sighting?.character));
+		else if (action.kind === 'cast') {
+			apply(cast(game(), actor, action.spell, target, sighting?.character));
+			// Once cast, the spell is used up: the cast action is left, so that the next unused spell
+			// is not aimed in its place (its cone would show right after a magic missile)
+			if (mode === 'cast' && !unused.includes(action.spell)) mode = autoOffered ? 'auto' : 'move';
+		}
 		else use(actor, action);
 	}
 
@@ -573,7 +578,7 @@
 
 	function handleEndTurn() {
 		if (active) log({ type: 'turnEnded', actor: active });
-		turnsStore.current = endTurn(turns);
+		turnsStore.current = endTurn(turns, characters);
 	}
 </script>
 

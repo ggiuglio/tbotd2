@@ -7,7 +7,7 @@ export const darkhold: Chapter = {
 	intro: `Darkhold is not a nice place, but the characters in this story aren't either, and with all its defects they call it home.
 
 But you know, home is the place where they don't hang you in the public street, so when it looks like this is going to be the future, our friends immediately start feeling hungry for adventures far, far away.`,
-	team: ['rondel', 'azeem', 'tzel', 'morgan'],
+	team: ['rondel', 'azeem', 'tzel', 'morgan', 'meriadoc'],
 	scenes: [
 		{
 			id: 'rondel-vs-the-free-market',
@@ -33,7 +33,7 @@ So one day Tzel gets a visit from the local guard, who says that he will be fire
 			id: 'so-long-darkhold',
 			name: 'So long, Darkhold',
 			description: 'Work in progress.',
-			characters: ['tzel', 'rondel', 'azeem', 'morgan'],
+			characters: ['tzel', 'rondel', 'azeem', 'morgan', 'meriadoc'],
 			level: GATE_LEVEL
 		}
 	]

@@ -90,9 +90,17 @@ export type LogEvent =
 			attack: AimedAttack;
 			check: CheckResult;
 			opportunity: boolean;
+			// The target had not noticed the party: what that adds to the attack, already in the check
+			unawareBonus?: number;
 	  }
-	// The target's HP after the damage
-	| { type: 'damaged'; actor: Character; target: Character; damage: number; hp: HitPoints }
+	// The target's HP after the damage, doubled when it was caught unaware
+	| { type: 'damaged'; actor: Character; target: Character; damage: number; hp: HitPoints; doubled?: boolean }
+	// Stealth
+	// A move an unaware enemy could see, in the cone of its view or out of it. Kept: the roll is the one
+	// already made for this action, not a new one
+	| { type: 'stealthCheck'; actor: Character; check: CheckResult; inView: boolean; kept: boolean }
+	// An NPC is no longer unaware: it saw the character, or was hurt
+	| { type: 'noticed'; actor: Character; seen?: Character }
 	// Objects
 	| { type: 'outOfReach'; actor: Character; name: string }
 	| {

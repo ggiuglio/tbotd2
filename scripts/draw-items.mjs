@@ -133,6 +133,13 @@ item('longsword', 201, () => sword(frame(45)));
 
 item('shortsword', 202, () => sword(frame(45), { tip: -52, half: 6.5, guardY: 18, guard: 13, grip: 20 }));
 
+// A long thin blade for the point, and a ring to guard the hand
+item('rapier', 268, () => {
+	const R = frame(45);
+	sword(R, { tip: -64, half: 2.4, guardY: 26, guard: 12, grip: 20, fuller: false });
+	curve(R([[-12, 28], [-15, 40], [-6, 50], [0, 51]]), { w: 2.4, j: 0.3 });
+});
+
 item('dagger', 203, () => sword(frame(45), { tip: -48, half: 7.5, guardY: 8, guard: 13, grip: 24 }));
 
 // Pitted and notched, its point broken off
@@ -323,6 +330,16 @@ item('shortbow', 217, () => {
 	solid(R([[12.5, -9], [21, -9], [21, 9], [12.5, 9]]), 0.5, { w: 2 });
 	for (const y of [-5, 0, 5]) seg(R.at(12.5, y), R.at(21, y), { w: 1.1, j: 0.2 });
 	for (const end of [-1, 1]) dot(...R.at(-12, end * 43), 2, 0.9);
+});
+
+// Taller and slimmer than the shortbow, its tips curved back
+item('longbow', 267, () => {
+	const R = frame(15, 50, 50);
+	seg(R.at(-9, -44), R.at(-9, 44), { w: 1.2, j: 0.2, step: 40 });
+	curve(R([[-13, -46], [-8, -44], [5, -28], [11, 0], [5, 28], [-8, 44], [-13, 46]]), { w: 4, j: 0.4 });
+	solid(R([[7.5, -8], [14.5, -8], [14.5, 8], [7.5, 8]]), 0.5, { w: 2 });
+	for (const y of [-4, 0, 4]) seg(R.at(7.5, y), R.at(14.5, y), { w: 1.1, j: 0.2 });
+	for (const end of [-1, 1]) dot(...R.at(-9.5, end * 44), 1.8, 0.9);
 });
 
 function arrow(R) {

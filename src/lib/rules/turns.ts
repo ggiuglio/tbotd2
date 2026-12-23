@@ -22,6 +22,9 @@ export type TurnState = {
 	actions: Actions;
 	// Meters left in the move action under way, 0 when none is
 	movement: number;
+	// The active character's stealth roll (the die alone) for the action under way: one roll for the whole action,
+	// however many walks it is made in, see sneak(). None when it has not needed one yet
+	stealthRoll?: number;
 	// Opportunity attacks each character has made this round, by id; cleared when a new round starts
 	opportunityAttacks: Record<string, number>;
 };
@@ -32,13 +35,31 @@ const MOVEMENT_EPSILON = 0.01;
 // would be hidden under the character, so the next move action is shown instead
 const MIN_MOVEMENT = 1;
 
+// Only the party and the hostile NPCs that have noticed it take turns: a neutral or friendly NPC, and a hostile one
+// still unaware, keeps its place in the order, as it may turn hostile or notice the party, but its turn is passed over
+export function takesTurns(character: Character): boolean {
+	return character.type === 'PG' || (character.mood === 'hostile' && !character.unaware);
+}
+
+// The place in the order of the first character who takes turns, from the given place on and round the order:
+// the place itself when there is none. Wrapped tells whether the end of the order was passed to get there
+function nextTaking(order: string[], from: number, characters: Character[]): { index: number; wrapped: boolean } {
+	for (let i = 0; i < order.length; i++) {
+		const index = (from + i) % order.length;
+		const character = characters.find((c) => c.id === order[index]);
+		if (character && takesTurns(character)) return { index, wrapped: from + i >= order.length };
+	}
+	return { index: from < order.length ? from : 0, wrapped: from >= order.length };
+}
+
 // Everyone rolls initiative, and acts from the highest roll down
 export function startTurns(characters: Character[]): TurnState {
 	const initiative = Object.fromEntries(characters.map((c) => [c.id, rollInitiative(c)]));
+	const order = byInitiative(characters.map((c) => c.id), initiative);
 	return {
-		order: byInitiative(characters.map((c) => c.id), initiative),
+		order,
 		initiative,
-		current: 0,
+		current: nextTaking(order, 0, characters).index,
 		round: 1,
 		actions: FULL_ACTIONS,
 		movement: 0,
@@ -46,11 +67,12 @@ export function startTurns(characters: Character[]): TurnState {
 	};
 }
 
-export function endTurn(state: TurnState): TurnState {
-	const next = state.current + 1;
-	const fresh = { actions: FULL_ACTIONS, movement: 0 };
-	if (next < state.order.length) return { ...state, current: next, ...fresh };
-	return { ...state, current: 0, ...fresh, ...newRound(state) };
+// The turn passes to the next character who takes turns, see takesTurns()
+export function endTurn(state: TurnState, characters: Character[]): TurnState {
+	const { index, wrapped } = nextTaking(state.order, state.current + 1, characters);
+	const fresh = { actions: FULL_ACTIONS, movement: 0, stealthRoll: undefined };
+	if (!wrapped) return { ...state, current: index, ...fresh };
+	return { ...state, current: index, ...fresh, ...newRound(state) };
 }
 
 function newRound(state: TurnState): Pick<TurnState, 'round' | 'opportunityAttacks'> {
@@ -109,16 +131,17 @@ export function spendAction(state: TurnState, block: ActionBlock): TurnState {
 }
 
 // Takes a character out of the order, e.g. when it dies. Another active character stays active;
-// when it is the active one, the next in the order starts its turn
-export function removeFromTurns(state: TurnState, id: string): TurnState {
+// when it is the active one, the next in the order who takes turns starts its turn
+export function removeFromTurns(state: TurnState, id: string, characters: Character[]): TurnState {
 	const index = state.order.indexOf(id);
 	if (index === -1) return state;
 	const order = state.order.filter((o) => o !== id);
 	if (index < state.current) return { ...state, order, current: state.current - 1 };
 	if (index > state.current) return { ...state, order };
-	const fresh = { actions: FULL_ACTIONS, movement: 0 };
-	if (state.current < order.length) return { ...state, order, ...fresh };
-	return { ...state, order, current: 0, ...fresh, ...newRound(state) };
+	const fresh = { actions: FULL_ACTIONS, movement: 0, stealthRoll: undefined };
+	const next = nextTaking(order, state.current, characters);
+	if (!next.wrapped) return { ...state, order, current: next.index, ...fresh };
+	return { ...state, order, current: next.index, ...fresh, ...newRound(state) };
 }
 
 // Outside combat the player picks who acts: the character with this id becomes the active one, with its time whole.
@@ -126,7 +149,7 @@ export function removeFromTurns(state: TurnState, id: string): TurnState {
 export function makeActive(state: TurnState, id: string): TurnState {
 	const index = state.order.indexOf(id);
 	if (index === -1 || index === state.current) return state;
-	return { ...state, current: index, actions: FULL_ACTIONS, movement: 0 };
+	return { ...state, current: index, actions: FULL_ACTIONS, movement: 0, stealthRoll: undefined };
 }
 
 export function activeId(state: TurnState): string | undefined {

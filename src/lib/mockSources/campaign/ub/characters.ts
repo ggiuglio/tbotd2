@@ -27,6 +27,7 @@ const rondel: PartyMember = {
 	gender: 'male',
 	abilities: { str: 12, dex: 16, con: 18, int: 18, wis: 13, cha: 14 },
 	spells: ['magicMissile', 'burningHands'],
+	token: '/tokens/rondel.svg',
 	hp: { current: 12, max: 12 },
 	baseMovement: 9,
 	inventory: { equipped: {}, carried: [] },
@@ -42,6 +43,7 @@ const azeem: PartyMember = {
 	size: 'medium',
 	level: 1,
 	class: 'ranger',
+	token: '/tokens/azeem.svg',
 	abilities: { str: 16, dex: 16, con: 14, int: 12, wis: 14, cha: 10 },
 	hp: { current: 16, max: 16 },
 	baseMovement: 9,
@@ -51,6 +53,62 @@ const azeem: PartyMember = {
 			body: { id: 'leather-armor', name: 'Leather Armor', type: 'armor', quantity: 1, weight: 10, armor: 'leather' }
 		},
 		carried: [shortbow, { id: 'arrow', name: 'Arrow', type: 'miscellanea', quantity: 20, weight: 0.05 }]
+	},
+	gold: 0
+};
+
+const longbow: Item = {
+	id: 'longbow',
+	name: 'Longbow',
+	type: 'twoHandedWeapon',
+	quantity: 1,
+	weight: 3,
+	ranged: true,
+	range: 15,
+	damage: { count: 1, sides: 8 },
+	strike: 'arrow'
+};
+
+// A sorcerer, and sure everyone knows it: his spells, and a longbow in both hands
+const meriadoc: PartyMember = {
+	id: 'meriadoc',
+	name: 'Meriadoc il Magnifico',
+	description: 'a sorcerer with a high opinion of himself',
+	type: 'PG',
+	size: 'medium',
+	level: 1,
+	class: 'sorcerer',
+	gender: 'male',
+	token: '/tokens/meriadoc.svg',
+	abilities: { str: 10, dex: 16, con: 16, int: 14, wis: 12, cha: 17 },
+	spells: ['magicMissile', 'iceKnife'],
+	hp: { current: 11, max: 11 },
+	baseMovement: 9,
+	inventory: {
+		equipped: { rightHand: longbow, leftHand: longbow },
+		carried: [{ id: 'arrow', name: 'Arrow', type: 'miscellanea', quantity: 20, weight: 0.05 }]
+	},
+	gold: 0
+};
+
+const rapier: Item = { id: 'rapier', name: 'Rapier', type: 'weapon', quantity: 1, weight: 2, damage: { count: 1, sides: 8 }, strike: 'poke' };
+
+// "The Sniper", a thief: the longbow in both hands, a rapier at the belt for whoever gets too close
+const morgan: PartyMember = {
+	id: 'morgan',
+	name: 'Morgan "The Sniper"',
+	description: 'a native of Darkhold, who never misses twice',
+	type: 'PG',
+	size: 'medium',
+	level: 1,
+	class: 'thief',
+	token: '/tokens/morgan.svg',
+	abilities: { str: 16, dex: 21, con: 16, int: 16, wis: 12, cha: 10 },
+	hp: { current: 12, max: 12 },
+	baseMovement: 9,
+	inventory: {
+		equipped: { rightHand: longbow, leftHand: longbow },
+		carried: [rapier, { id: 'arrow', name: 'Arrow', type: 'miscellanea', quantity: 20, weight: 0.05 }]
 	},
 	gold: 0
 };
@@ -77,6 +135,7 @@ function blank(id: string, name: string, description: string, gender?: PartyMemb
 export const characters: PartyMember[] = [
 	rondel,
 	azeem,
-	blank('tzel', 'Tzel', 'a prosecutor of Darkhold, out of a job', 'male'),
-	blank('morgan', 'Morgan', 'a native of Darkhold')
+	{ ...blank('tzel', 'Tzel', 'a prosecutor of Darkhold, out of a job', 'male'), token: '/tokens/tzel.svg' },
+	morgan,
+	meriadoc
 ];

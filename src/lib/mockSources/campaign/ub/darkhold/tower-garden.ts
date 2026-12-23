@@ -124,6 +124,9 @@ const orc: Character = {
 	gold: 6,
 	mood: 'hostile',
 	attitude: 'defensive',
+	// On guard in the night, looking down the path to the gate: the party can try to sneak past him
+	unaware: true,
+	facing: 90,
 	topics: [
 		{ id: 'master', question: 'Who lives in the tower?', answer: 'Master. Master sleeps. Nobody goes in. Nobody.' },
 		{ id: 'pay', question: 'How much does he pay you?', answer: 'Not enough. Never enough. But he makes the fire, and the fire is warm.' }

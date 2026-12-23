@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { MOOD_COLOR } from '$lib/engine/render';
 	import type { Character } from '$lib/engine/types';
-	import type { TurnState } from '$lib/rules/turns';
+	import { takesTurns, type TurnState } from '$lib/rules/turns';
 
 	let {
 		turns,
@@ -41,14 +41,22 @@
 				(u): u is { character: Character; nextRound: boolean; acting: boolean } =>
 					u.character !== undefined
 			)
+			// Only those who take turns are listed: in combat the party and the hostile NPCs, outside it the party
+			.filter((u) => (timed ? takesTurns(u.character) : u.character.type === 'PG'))
 	);
+
+	// The stealth state: time counts, but no enemy has noticed the party, so none is waiting for a turn
+	let stealth = $derived(timed && upcoming.every((u) => u.character.type === 'PG'));
 </script>
 
 <!-- Placed by the page, under the game menu; it scrolls when the window is too short for the whole party -->
 <section class="paper ink pointer-events-auto flex min-h-0 w-52 flex-col gap-2 overflow-y-auto p-2">
 	<header class="flex items-center justify-between gap-2 px-1">
 		{#if timed}
-			<span class="font-bold">Round {turns.round}</span>
+			<span class="font-bold leading-tight">
+				Round {turns.round}
+				{#if stealth}<span class="block text-xs font-normal text-green-700">Unnoticed</span>{/if}
+			</span>
 			<button class="end-turn" disabled={!canEndTurn} onclick={onendturn}>End turn</button>
 		{:else}
 			<span class="font-bold">Party</span>

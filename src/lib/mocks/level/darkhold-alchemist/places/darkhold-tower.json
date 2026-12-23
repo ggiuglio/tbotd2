@@ -271,7 +271,11 @@
 				]
 			},
 			"gold": 40,
-			"mood": "neutral",
+			"spells": [
+				"magicMissile",
+				"burningHands"
+			],
+			"mood": "hostile",
 			"topics": [
 				{
 					"id": "papers",

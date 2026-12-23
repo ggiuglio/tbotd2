@@ -9,6 +9,7 @@ import { checkOpportunityAttack } from './attack';
 import { movement } from './characters';
 import { inCombat, opportunityAttacks } from './combat';
 import type { GameState } from './game';
+import { sneak } from './stealth';
 import { movementLeft, spendMovement } from './turns';
 
 // How far a door sticks out of its line, for stopping next to it
@@ -56,6 +57,7 @@ export function walk(
 	stopped ||= short;
 	if (!canSpendMovement(state, mover, meters)) return unmoved;
 
+	const { actions } = state.turns;
 	// Resolved before the move is shown, so the attacks are logged first
 	const { state: struck, fatal } = checkOpportunityAttack(
 		state,
@@ -71,10 +73,14 @@ export function walk(
 		// A dead mover is out of the turn order already: its leftover movement does not matter
 		state = spendMovementTime(state, mover, meters);
 	}
+	// The walk took a block of the turn's time, rather than going on with the move action under way
+	const newAction = state.turns.actions !== actions;
 
 	const destination = path[path.length - 1];
 	state = { ...state, characters: moveCharacter(state.characters, mover.id, destination) };
 	log({ type: 'moved', actor: mover, meters, name, target, destination, stopped });
+	// Enemies that have not noticed the party may notice the move
+	if (!fatal) state = sneak(state, mover, mover.position, path, newAction);
 	return { state, path };
 }
 

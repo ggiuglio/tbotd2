@@ -146,7 +146,8 @@ const map: GameMap = {
 	]
 };
 
-// Up late at his desk, and in no hurry to fight: he would rather talk, or threaten
+// Up late at his desk, and hostile: he knows who breaks into his tower at this hour, and why.
+// He casts his spells first, and only then draws the dagger
 const alchemist: Character = {
 	id: 'alchemist',
 	token: '/tokens/alchemist.svg',
@@ -167,7 +168,8 @@ const alchemist: Character = {
 		carried: [{ id: 'healing-potion', name: 'Potion of Healing', type: 'miscellanea', quantity: 1, weight: 0.5 }]
 	},
 	gold: 40,
-	mood: 'neutral',
+	spells: ['magicMissile', 'burningHands'],
+	mood: 'hostile',
 	topics: [
 		{
 			id: 'papers',

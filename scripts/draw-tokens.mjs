@@ -337,3 +337,191 @@ token('alchemist', 111, () => {
 	shade(flask, 70, 82, 22, 18, { gap: 2.8, o: 0.55 });
 	for (const [x, y, r] of [[80, 78, 1.8], [84, 72, 1.3], [81, 67, 1]]) circle(x, y, r, { w: 1, o: 0.8, j: 0.1, passes: 1 });
 });
+
+// --- Rondel lo Scuro, a gnome wizard: a tall dark hat gone crooked at the tip, big ears, a round nose, a pointed beard
+
+token('rondel', 112, () => {
+	const robe = blob([[14, 100], [20, 86], [36, 79], [64, 79], [80, 86], [86, 100]], 0.4);
+	shade(robe, 14, 78, 72, 22, { gap: 3.2 });
+	const ear = [[30, 52], [8, 40], [14, 55], [29, 64]];
+	blob(ear, 0.04, { w: 2.6, step: 40 });
+	blob(mirror(ear), 0.04, { w: 2.6, step: 40 });
+	curve([[27, 56], [16, 48]], { ...THIN, w: 1.3 });
+	curve([[73, 56], [84, 48]], { ...THIN, w: 1.3 });
+	const face = blob([[30, 46], [50, 42], [70, 46], [72, 60], [64, 74], [50, 79], [36, 74], [28, 60]]);
+	shade(face, 60, 46, 12, 30, { o: 0.3 });
+	// The beard, to a point over the robe
+	blob([[37, 71], [42, 86], [50, 97], [58, 86], [63, 71], [50, 76]], 0.05, { j: 1.2 });
+	for (const x of [43, 47, 53, 57]) curve([[x, 76], [x + jit(1.5), 85], [50 + (x - 50) * 0.3, 93]], { ...THIN, w: 1.1 });
+	// Bushy brows, bright eyes, the nose and a moustache under it
+	for (const x of [41, 59]) {
+		disc(x, 56, 3.6, 0, { w: 1.8 });
+		dot(x + 0.4, 56.4, 1.7, 0.95);
+	}
+	curve([[33, 51], [40, 48], [46, 51.5]], { w: 3.6 });
+	curve([[54, 51.5], [60, 48], [67, 51]], { w: 3.6 });
+	curve([[50, 70], [43, 74], [36, 70]], { w: 3 });
+	curve([[50, 70], [57, 74], [64, 70]], { w: 3 });
+	disc(50, 64, 6.5, 0.05, { w: 2.6 });
+	// The hat: a wide brim and a tall cone, its tip fallen to one side, a band with a buckle
+	const cone = blob([[30, 44], [38, 22], [47, 7], [62, 2], [72, 8], [61, 11], [64, 24], [70, 44]], 0.62, { step: 30 });
+	shade(cone, 28, 0, 46, 46, { gap: 3, o: 0.5 });
+	const brim = blob([[10, 45], [28, 39], [50, 37], [72, 39], [90, 45], [72, 50], [50, 51], [28, 50]], 0.62, { step: 30 });
+	shade(brim, 10, 36, 80, 16, { gap: 3, angle: -45, o: 0.45 });
+	raw(`<path d="M32 38Q50 34 68 38L67 33Q50 29 33 33Z" fill="${PAPER}" fill-opacity="0.85" stroke-width="1.4"/>`);
+	raw(`<rect x="46" y="30.5" width="8" height="6.5" fill="${PENCIL}" fill-opacity="0.9" stroke="none"/>`);
+	raw(`<rect x="48.2" y="32.3" width="3.6" height="3" fill="${PAPER}" stroke="none"/>`);
+	for (const [x, y] of [[44, 20], [56, 17], [52, 26]]) dot(x, y, 1.1, 0.9);
+});
+
+// --- Azeem, a ranger: dark skin, cropped hair under a headband, a short beard, leather, and a bow and arrows on his back
+
+token('azeem', 113, () => {
+	// The bow over one shoulder, the arrows over the other
+	curve([[20, 100], [7, 74], [9, 46], [21, 24]], { w: 3.6 });
+	line(20, 100, 21, 24, { w: 1, o: 0.75, passes: 1, over: 0 });
+	for (const [x, lean] of [[76, 4], [81, 7], [86, 10]]) {
+		line(x, 84, x + lean, 50, { w: 1.6, o: 0.85, j: 0.3 });
+		for (const dy of [0, 4]) {
+			line(x + lean - 3, 55 + dy, x + lean, 52 + dy, { w: 1.2, o: 0.8, passes: 1, over: 0 });
+			line(x + lean + 3, 55 + dy, x + lean, 52 + dy, { w: 1.2, o: 0.8, passes: 1, over: 0 });
+		}
+	}
+	const leather = blob([[6, 100], [12, 80], [31, 71], [69, 71], [88, 80], [94, 100]], 0.22);
+	shade(leather, 6, 70, 88, 30, { gap: 4 });
+	// The strap of the quiver, and the stitching of the collar
+	line(70, 72, 34, 100, { w: 4, o: 0.9, j: 0.4 });
+	curve([[36, 74], [50, 82], [64, 74]], { w: 2.2 });
+	blob([[41, 62], [59, 62], [61, 76], [50, 80], [39, 76]], 0.5);
+	disc(26, 44, 4.6, 0.5, { w: 2.2 });
+	disc(74, 44, 4.6, 0.5, { w: 2.2 });
+	const face = blob([[29, 30], [38, 16], [50, 12], [62, 16], [71, 30], [72, 48], [64, 64], [50, 70], [36, 64], [28, 48]], 0.5);
+	shade(face, 58, 14, 16, 54, { gap: 3, o: 0.4 });
+	// Cropped hair, and the headband across the brow
+	const hair = blob([[28, 30], [31, 17], [41, 9], [50, 7], [59, 9], [69, 17], [72, 30], [61, 24], [50, 22], [39, 24]], 0.82, { step: 30 });
+	void hair;
+	raw(`<path d="M28 31Q50 23 72 31L72 36Q50 28 28 36Z" fill="${PAPER}" fill-opacity="0.9" stroke-width="1.5"/>`);
+	curve([[72, 33], [80, 37], [78, 45]], { w: 2 });
+	// The beard along the jaw, around the mouth
+	raw(`<path d="M30 49Q32 63 41 68Q50 73 59 68Q68 63 70 49Q64 58 58 56Q50 53 42 56Q36 58 30 49Z" fill="${PENCIL}" fill-opacity="0.72" stroke-width="1.6"/>`);
+	// Eyes bright in a dark face, level brows, a broad nose, a firm mouth
+	for (const x of [41, 59]) {
+		raw(`<ellipse cx="${x}" cy="42.5" rx="4.6" ry="3" fill="${PAPER}" stroke-width="1.6"/>`);
+		dot(x, 42.7, 2, 0.98);
+	}
+	line(34, 37.5, 47, 37.5, { w: 3.2, o: 0.95, j: 0.4 });
+	line(66, 37.5, 53, 37.5, { w: 3.2, o: 0.95, j: 0.4 });
+	curve([[45, 51], [47, 46], [50, 52.5], [53, 46], [55, 51]], { w: 2.2 });
+	curve([[50, 41], [49, 47]], { ...THIN, w: 1.4 });
+	line(44, 60, 56, 60, { w: 2.4, o: 0.95, j: 0.3 });
+});
+
+// --- Tzel, a thief: dark hair falling over one eye, a sharp face with half a smile, a scarf, and a dagger held up
+
+token('tzel', 114, () => {
+	// The dagger
+	blob([[83, 70], [81, 40], [85, 26], [89, 40], [87, 70]], 0.03, { w: 2.2, step: 40 });
+	line(85, 34, 85, 68, { ...THIN, w: 1 });
+	line(77, 71, 93, 71, { w: 3.6, o: 0.92, j: 0.3 });
+	line(85, 72, 85, 86, { w: 4.6, o: 0.92, j: 0.3 });
+	const coat = blob([[8, 100], [14, 82], [32, 74], [68, 74], [86, 82], [92, 100]], 0.42);
+	shade(coat, 8, 72, 84, 28, { gap: 3.2 });
+	// The hair behind the face, down to the shoulders
+	const back = blob([[24, 70], [20, 40], [28, 16], [50, 7], [72, 16], [80, 40], [76, 70], [64, 76], [36, 76]], 0.8, { step: 30 });
+	void back;
+	const face = blob([[34, 30], [50, 24], [66, 30], [68, 48], [61, 64], [50, 71], [39, 64], [32, 48]]);
+	shade(face, 58, 30, 12, 38, { o: 0.3 });
+	// The scarf, wound up to the chin
+	const scarf = blob([[30, 72], [36, 64], [50, 70], [64, 64], [70, 72], [66, 84], [50, 88], [34, 84]], 0.2);
+	shade(scarf, 30, 64, 40, 24, { gap: 3, angle: -45, o: 0.45 });
+	curve([[34, 76], [50, 81], [66, 76]], { ...THIN, w: 1.4 });
+	// One eye narrowed, a slanted brow, a thin nose, half a smile
+	curve([[53, 45], [58, 42], [64, 45]], { w: 2.6 });
+	dot(58.5, 44.8, 2.1, 0.95);
+	line(53, 38.5, 66, 37, { w: 2.6, o: 0.92, j: 0.4 });
+	curve([[37, 46], [41, 44], [45, 46]], { w: 2.4 });
+	dot(41.5, 46, 1.8, 0.95);
+	curve([[50, 44], [48, 54], [52, 55]], { ...THIN, w: 1.7 });
+	curve([[43, 61], [50, 62], [58, 58.5]], { w: 2.3 });
+	line(58, 58.5, 60, 56.5, { ...THIN, w: 1.4 });
+	// The fringe, swept across the brow and down over one eye
+	blob([[28, 44], [26, 26], [36, 12], [52, 8], [68, 13], [75, 28], [73, 42], [66, 30], [56, 25], [48, 28], [42, 38], [38, 50], [33, 56]], 0.8, { step: 30 });
+	for (const [a, b] of [[[40, 14], [32, 40]], [[48, 12], [38, 34]], [[58, 12], [66, 26]]]) curve([a, b], { w: 1.2, o: 0.5, passes: 1 });
+});
+
+// --- Meriadoc il Magnifico, a sorcerer: a wide hat with a great feather, a curled moustache and a pointed beard,
+// a high collar, and his longbow behind one shoulder
+
+token('meriadoc', 115, () => {
+	curve([[14, 100], [5, 74], [7, 40], [16, 14]], { w: 3 });
+	line(14, 100, 16, 14, { w: 1, o: 0.75, passes: 1, over: 0 });
+	const doublet = blob([[8, 100], [14, 82], [32, 74], [68, 74], [86, 82], [92, 100]], 0.3);
+	shade(doublet, 8, 72, 84, 28, { gap: 3.5 });
+	line(50, 80, 50, 100, { w: 1.6, o: 0.85, j: 0.3 });
+	for (const y of [85, 92]) dot(50, y, 1.6, 0.95);
+	// The collar, standing up on both sides of the face
+	const collar = [[30, 78], [24, 54], [36, 62], [46, 80]];
+	blob(collar, 0.04, { w: 2.4, step: 40 });
+	blob(mirror(collar), 0.04, { w: 2.4, step: 40 });
+	// Hair in waves down to the collar
+	blob([[27, 66], [25, 40], [34, 30], [66, 30], [75, 40], [73, 66], [66, 70], [34, 70]], 0.6, { step: 30 });
+	const face = blob([[34, 36], [50, 32], [66, 36], [67, 52], [60, 66], [50, 71], [40, 66], [33, 52]]);
+	shade(face, 58, 36, 12, 32, { o: 0.3 });
+	// One brow raised, the moustache curled up at the ends, a small pointed beard
+	for (const x of [42, 58]) dot(x, 48, 2, 0.95);
+	curve([[36, 44], [42, 42.5], [47, 44]], { w: 2.4 });
+	curve([[53, 42], [59, 39], [65, 41.5]], { w: 2.4 });
+	curve([[50, 47], [48, 55], [52, 56]], { ...THIN, w: 1.7 });
+	curve([[50, 59], [43, 62], [37, 59], [35, 55]], { w: 2.6 });
+	curve([[50, 59], [57, 62], [63, 59], [65, 55]], { w: 2.6 });
+	curve([[45, 64.5], [50, 66], [55, 64.5]], { ...THIN, w: 1.6 });
+	blob([[46, 68], [50, 79], [54, 68]], 0.7, { w: 1.8, step: 40 });
+	// The hat: a wide brim tilted to one side, a low crown, and the feather sweeping back over it
+	const crown = blob([[30, 32], [33, 16], [46, 9], [60, 10], [70, 17], [72, 32]], 0.45, { step: 30 });
+	shade(crown, 30, 8, 44, 26, { gap: 3, o: 0.45 });
+	const brim = blob([[6, 40], [26, 29], [50, 27], [76, 26], [96, 30], [78, 38], [50, 39], [26, 41]], 0.45, { step: 30 });
+	shade(brim, 6, 26, 90, 16, { gap: 3, angle: -45, o: 0.4 });
+	const feather = blob([[62, 30], [58, 16], [66, 4], [82, 1], [95, 8], [86, 12], [78, 22], [70, 30]], 0.02, { w: 2, step: 30 });
+	void feather;
+	curve([[64, 29], [70, 16], [90, 6]], { ...THIN, w: 1.4 });
+	for (const t of [0.2, 0.4, 0.6, 0.8]) {
+		const x = 66 + t * 24;
+		const y = 24 - t * 18;
+		line(x, y, x - 5, y - 4, { w: 1, o: 0.7, passes: 1, over: 0 });
+		line(x, y, x + 2, y + 6, { w: 1, o: 0.7, passes: 1, over: 0 });
+	}
+});
+
+// --- Morgan "The Sniper", a thief: a hood, a scarf up over the nose, one eye shut to take aim, the longbow and
+// the arrows behind the shoulders
+
+token('morgan', 116, () => {
+	curve([[86, 100], [95, 74], [93, 40], [84, 14]], { w: 3 });
+	line(86, 100, 84, 14, { w: 1, o: 0.75, passes: 1, over: 0 });
+	for (const [x, lean] of [[24, -4], [19, -7], [14, -10]]) {
+		line(x, 84, x + lean, 50, { w: 1.6, o: 0.85, j: 0.3 });
+		for (const dy of [0, 4]) {
+			line(x + lean - 3, 55 + dy, x + lean, 52 + dy, { w: 1.2, o: 0.8, passes: 1, over: 0 });
+			line(x + lean + 3, 55 + dy, x + lean, 52 + dy, { w: 1.2, o: 0.8, passes: 1, over: 0 });
+		}
+	}
+	const cloak = blob([[10, 100], [18, 80], [36, 71], [64, 71], [82, 80], [90, 100]], 0.5);
+	shade(cloak, 10, 70, 80, 30, { gap: 3.2 });
+	const hood = blob([[23, 66], [20, 38], [30, 15], [50, 6], [70, 15], [80, 38], [77, 66], [64, 76], [50, 80], [36, 76]], 0.5);
+	shade(hood, 20, 6, 60, 74, { gap: 3.2, o: 0.5 });
+	const face = blob([[34, 36], [50, 28], [66, 36], [67, 52], [60, 66], [50, 71], [40, 66], [33, 52]]);
+	void face;
+	// The scarf, over the nose and the mouth
+	const scarf = blob([[32, 51], [42, 49], [50, 46], [58, 49], [68, 51], [66, 66], [58, 74], [50, 77], [42, 74], [34, 66]], 0.28);
+	shade(scarf, 32, 46, 36, 32, { gap: 3, angle: -45, o: 0.45 });
+	curve([[36, 58], [50, 61], [64, 58]], { ...THIN, w: 1.3 });
+	curve([[38, 66], [50, 69], [62, 66]], { ...THIN, w: 1.3 });
+	// One eye open and sharp, the other shut, under level brows
+	raw(`<path d="M37 43Q43 38.5 49 43Q43 46.5 37 43Z" fill="${PAPER}" stroke-width="1.8"/>`);
+	dot(43, 42.8, 2.2, 0.98);
+	curve([[52, 43.5], [58, 45.5], [64, 43]], { w: 2.8 });
+	line(35, 37.5, 48, 37, { w: 2.8, o: 0.92, j: 0.4 });
+	line(65, 38.5, 52, 38, { w: 2.8, o: 0.92, j: 0.4 });
+	// The shadow of the hood across the brow
+	shade(face, 34, 28, 32, 9, { gap: 2.6, o: 0.5 });
+});

@@ -1,4 +1,4 @@
-import { PIXELS_PER_METER } from './geometry';
+import { PIXELS_PER_METER, type Cone } from './geometry';
 import type { Character, CharacterSize } from './types';
 
 // Radius of the character's circle on the map, in meters
@@ -15,6 +15,25 @@ export function sizeRadius(size: CharacterSize): number {
 // In pixels, for the map
 export function characterRadius(character: Character): number {
 	return sizeRadius(character.size) * PIXELS_PER_METER;
+}
+
+// How far an NPC sees in front of itself, in meters from its edge, and how wide its view opens, in degrees
+export const VIEW_METERS = 10;
+export const VIEW_ANGLE = 90;
+
+// A living hostile NPC that has not noticed the party
+export function isUnaware(character: Character): boolean {
+	return character.type === 'PNG' && character.mood === 'hostile' && character.unaware === true && !character.dead;
+}
+
+// The cone of the character's view: from its center, the way it faces
+export function viewCone(character: Character): Cone {
+	return {
+		apex: character.position,
+		direction: ((character.facing ?? 0) * Math.PI) / 180,
+		length: characterRadius(character) + VIEW_METERS * PIXELS_PER_METER,
+		angle: VIEW_ANGLE
+	};
 }
 
 // A two-handed weapon is one item held in both hands, and the rules count on it being the very same one.

@@ -265,6 +265,16 @@ function inSpellRange(caster: Character, spell: Spell, target: Character): boole
 	return edgeDistance(caster, target) <= reach + RANGE_EPSILON;
 }
 
+// Everyone an area spell aimed at the point would catch, apart from the caster; none for a spell cast at one target
+export function spellVictims(state: GameState, caster: Character, spell: Spell, towards: Point): Character[] {
+	const cone = spellCone(caster, spell, towards);
+	if (cone) return coneTargets(state, caster, cone);
+	const cube = spellCube(caster, spell, towards);
+	if (cube) return cubeTargets(state, caster, cube);
+	const burst = spellBurst(spell, towards);
+	return burst ? burstTargets(state, burst) : [];
+}
+
 // Whether the caster still has the spell to cast and the target is one it can be cast at now: alive, in range (for a cone,
 // when aimed straight at it, for a burst when landing on it) and in sight. Nothing is logged
 export function canCastAt(state: GameState, caster: Character, spell: Spell, target: Character): boolean {

@@ -107,7 +107,8 @@ export function describe(event: LogEvent): LogEntry {
 			const verb = event.opportunity ? 'makes an opportunity attack on' : 'attacks';
 			const penalties = [
 				attack.rangePenalty ? `${attack.rangePenalty} range` : '',
-				attack.cover ? `${attack.coverPenalty} for ${attack.cover}/4 cover` : ''
+				attack.cover ? `${attack.coverPenalty} for ${attack.cover}/4 cover` : '',
+				event.unawareBonus ? `+${event.unawareBonus} caught unaware` : ''
 			].filter(Boolean);
 			const notes = penalties.length ? ` (${penalties.join(', ')})` : '';
 			return entry(
@@ -116,8 +117,16 @@ export function describe(event: LogEvent): LogEntry {
 		}
 		case 'damaged':
 			return entry(
-				`deals ${event.damage} damage to ${event.target.name}, ${event.hp.current}/${event.hp.max} HP left`
+				`deals ${event.damage} damage${event.doubled ? ' (doubled, caught unaware)' : ''} to ${event.target.name}, ` +
+					`${event.hp.current}/${event.hp.max} HP left`
 			);
+		case 'stealthCheck':
+			return entry(
+				`${event.kept ? 'keeps sneaking' : 'sneaks'} ${event.inView ? 'across an enemy\'s view' : 'out of the enemy\'s view'}` +
+					`${event.kept ? ', same roll' : ''}: ${formatCheck(event.check)}`
+			);
+		case 'noticed':
+			return entry(event.seen ? `notices ${event.seen.name}!` : 'is caught unaware no longer');
 
 		case 'outOfReach':
 			return entry(`is too far away to reach ${event.name}`);

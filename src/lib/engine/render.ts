@@ -1,7 +1,8 @@
 import { background as backgroundPicture, mapResolution, token as tokenPicture } from './pictures';
-import { characterRadius } from './characters';
+import { characterRadius, isUnaware, viewCone } from './characters';
 import { isPassable } from './doors';
-import { revealedAreas } from './sections';
+import { isRevealedAt, revealedAreas } from './sections';
+import { visibleCone } from './sight';
 import type { Character, CharacterType, Door, GameMap, Mood, Point } from './types';
 
 const TYPE_COLOR: Record<CharacterType, string> = {
@@ -149,6 +150,23 @@ export function render(
 		ctx.moveTo(a2.x, a2.y);
 		ctx.lineTo(b2.x, b2.y);
 		ctx.stroke();
+	}
+
+	// What the NPCs that have not noticed the party see: a green cone the way each faces, cut short by the walls
+	for (const character of characters) {
+		if (!isUnaware(character) || !isRevealedAt(map, character.position)) continue;
+		const [apex, ...outline] = visibleCone(map, viewCone(character));
+		ctx.beginPath();
+		ctx.moveTo(apex.x, apex.y);
+		for (const corner of outline) ctx.lineTo(corner.x, corner.y);
+		ctx.closePath();
+		ctx.fillStyle = 'rgba(46, 125, 50, 0.16)';
+		ctx.fill();
+		ctx.strokeStyle = 'rgba(46, 125, 50, 0.7)';
+		ctx.lineWidth = 1.5;
+		ctx.setLineDash([6, 4]);
+		ctx.stroke();
+		ctx.setLineDash([]);
 	}
 
 	ctx.lineWidth = 3;

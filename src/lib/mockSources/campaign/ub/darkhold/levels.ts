@@ -50,6 +50,7 @@ export const darkholdLevels: SourceLevel[] = [
 		{ x: 180, y: 400 },
 		{ x: 180, y: 450 },
 		{ x: 180, y: 500 },
-		{ x: 180, y: 550 }
+		{ x: 180, y: 550 },
+		{ x: 240, y: 475 }
 	])
 ];

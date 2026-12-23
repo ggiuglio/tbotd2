@@ -1,3 +1,4 @@
+import { isUnaware } from '$lib/engine/characters';
 import type { Character } from '$lib/engine/types';
 import { log } from '$lib/controls/gameControls/log/logger';
 import { armorClass } from './characters';
@@ -12,6 +13,7 @@ import {
 } from './combat';
 import { roll } from './dice';
 import { findCharacter, spendActionTime, updateCharacter, type GameState } from './game';
+import { notice } from './stealth';
 import { recordOpportunityAttack, removeFromTurns } from './turns';
 
 // A standard action: one attack with each held weapon that can hit the victim. Shooting within an enemy's
@@ -76,12 +78,14 @@ function strike(
 	for (const attack of aimed) {
 		const victim = findCharacter(state, victimId);
 		if (isDead(victim)) break;
-		const hit = checkHit(attacker, victim, attack, opportunity);
+		// Caught unaware: easier to hit, and hurt twice as much. The damage makes it aware, so only until the first hit
+		const unaware = isUnaware(victim);
+		const hit = checkHit(attacker, victim, attack, opportunity, unaware);
 		// An attacked NPC turns hostile, hit or miss
 		state = turnHostile(state, victimId);
 		if (!hit.success) continue;
 		state = provoke(state, victimId);
-		state = calculateDamage(state, attacker, victimId, attack);
+		state = calculateDamage(state, attacker, victimId, attack, unaware);
 		state = checkVictimDead(state, victimId);
 	}
 	return state;
@@ -105,41 +109,51 @@ function provoke(state: GameState, victimId: string): GameState {
 	return updateCharacter(state, { ...victim, attitude: 'aggressive' });
 }
 
-// d20 + attack bonus (range and cover penalties included) against the victim's AC
+// Added to the attack on a victim that has not noticed the party, whose damage is also doubled
+const UNAWARE_ATTACK_BONUS = 2;
+const UNAWARE_DAMAGE_MULTIPLIER = 2;
+
+// d20 + attack bonus (range and cover penalties included) against the victim's AC, with the bonus
+// against an unaware victim
 export function checkHit(
 	attacker: Character,
 	victim: Character,
 	attack: AimedAttack,
-	opportunity: boolean
+	opportunity: boolean,
+	unaware = false
 ): CheckResult {
-	const result = check(attack.bonus, armorClass(victim), 'AC');
-	log({ type: 'attackRolled', actor: attacker, target: victim, attack, check: result, opportunity });
+	const unawareBonus = unaware ? UNAWARE_ATTACK_BONUS : 0;
+	const result = check(attack.bonus + unawareBonus, armorClass(victim), 'AC');
+	log({ type: 'attackRolled', actor: attacker, target: victim, attack, check: result, opportunity, unawareBonus });
 	return result;
 }
 
-// The weapon dice + the damage bonus, never below 0, taken off the victim's HP
+// The weapon dice + the damage bonus, never below 0 and doubled on an unaware victim, taken off the victim's HP
 export function calculateDamage(
 	state: GameState,
 	attacker: Character,
 	victimId: string,
-	attack: AimedAttack
+	attack: AimedAttack,
+	unaware = false
 ): GameState {
 	const victim = findCharacter(state, victimId);
 	const dice = attack.weapon.damage;
-	const damage = Math.max(0, (dice ? roll(dice.count, dice.sides) : 0) + attack.damageBonus);
-	return dealDamage(state, attacker, victim, damage);
+	const rolled = Math.max(0, (dice ? roll(dice.count, dice.sides) : 0) + attack.damageBonus);
+	return dealDamage(state, attacker, victim, unaware ? rolled * UNAWARE_DAMAGE_MULTIPLIER : rolled, unaware);
 }
 
-// Takes the damage off the victim's HP, never below 0
+// Takes the damage off the victim's HP, never below 0. Any damage makes an unaware victim notice the party
 export function dealDamage(
 	state: GameState,
 	attacker: Character,
 	victim: Character,
-	damage: number
+	damage: number,
+	doubled = false
 ): GameState {
 	const hp = { ...victim.hp, current: Math.max(0, victim.hp.current - damage) };
-	log({ type: 'damaged', actor: attacker, target: victim, damage, hp });
-	return updateCharacter(state, { ...victim, hp });
+	log({ type: 'damaged', actor: attacker, target: victim, damage, hp, doubled });
+	state = updateCharacter(state, { ...victim, hp });
+	return damage > 0 && hp.current > 0 ? notice(state, victim.id) : state;
 }
 
 // At 0 HP the victim dies: the body stays where it fell, out of the turn order
@@ -149,6 +163,6 @@ export function checkVictimDead(state: GameState, victimId: string): GameState {
 	log({ type: 'died', actor: victim });
 	return {
 		...updateCharacter(state, { ...victim, dead: true }),
-		turns: removeFromTurns(state.turns, victimId)
+		turns: removeFromTurns(state.turns, victimId, state.characters)
 	};
 }

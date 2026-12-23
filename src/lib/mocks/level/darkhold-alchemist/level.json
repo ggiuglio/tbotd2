@@ -58,6 +58,8 @@
 				"gold": 6,
 				"mood": "hostile",
 				"attitude": "defensive",
+				"unaware": true,
+				"facing": 90,
 				"topics": [
 					{
 						"id": "master",

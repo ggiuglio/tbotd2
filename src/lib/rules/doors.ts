@@ -6,6 +6,7 @@ import { checkOpportunityAttack } from './attack';
 import { abilityModifier, REACH } from './characters';
 import { abilityCheck, check as checkAgainst } from './checks';
 import { featLockpickBonus } from './feats';
+import { inStealth } from './stealth';
 import { inCombat } from './combat';
 import { revealBehind } from './sections';
 import { spendActionTime, spendQuickActionTime, type GameState } from './game';
@@ -55,11 +56,11 @@ export function closeDoor(state: GameState, actor: Character, door: Door): DoorR
 
 // Going through a door that leads to another level takes the whole party there: returns the id of that level,
 // or undefined when the actor cannot leave. The door must be within reach and not locked, nobody leaves
-// in the middle of a fight, and not without what the door requires. Loading the level is up to the caller,
+// in the middle of a fight (enemies that have not noticed the party are no fight), and not without what the door requires. Loading the level is up to the caller,
 // see loadMap()
 export function leaveThrough(state: GameState, actor: Character, door: Door): string | undefined {
 	if (!door.leadsTo || door.state === 'locked' || !checkReach(actor, door)) return undefined;
-	if (inCombat(state.map, state.characters)) {
+	if (inCombat(state.map, state.characters) && !inStealth(state.map, state.characters)) {
 		log({ type: 'cannotLeave', actor, door });
 		return undefined;
 	}

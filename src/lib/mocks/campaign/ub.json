@@ -23,6 +23,7 @@
 				"magicMissile",
 				"burningHands"
 			],
+			"token": "/tokens/rondel.svg",
 			"hp": {
 				"current": 12,
 				"max": 12
@@ -42,6 +43,7 @@
 			"size": "medium",
 			"level": 1,
 			"class": "ranger",
+			"token": "/tokens/azeem.svg",
 			"abilities": {
 				"str": 16,
 				"dex": 16,
@@ -129,31 +131,153 @@
 				"equipped": {},
 				"carried": []
 			},
-			"gold": 0
+			"gold": 0,
+			"token": "/tokens/tzel.svg"
 		},
 		{
 			"id": "morgan",
-			"name": "Morgan",
-			"description": "a native of Darkhold",
+			"name": "Morgan \"The Sniper\"",
+			"description": "a native of Darkhold, who never misses twice",
 			"type": "PG",
 			"size": "medium",
 			"level": 1,
+			"class": "thief",
+			"token": "/tokens/morgan.svg",
 			"abilities": {
-				"str": 10,
-				"dex": 10,
-				"con": 10,
-				"int": 10,
-				"wis": 10,
+				"str": 16,
+				"dex": 21,
+				"con": 16,
+				"int": 16,
+				"wis": 12,
 				"cha": 10
 			},
 			"hp": {
-				"current": 10,
-				"max": 10
+				"current": 12,
+				"max": 12
 			},
 			"baseMovement": 9,
 			"inventory": {
-				"equipped": {},
-				"carried": []
+				"equipped": {
+					"rightHand": {
+						"id": "longbow",
+						"name": "Longbow",
+						"type": "twoHandedWeapon",
+						"quantity": 1,
+						"weight": 3,
+						"ranged": true,
+						"range": 15,
+						"damage": {
+							"count": 1,
+							"sides": 8
+						},
+						"strike": "arrow"
+					},
+					"leftHand": {
+						"id": "longbow",
+						"name": "Longbow",
+						"type": "twoHandedWeapon",
+						"quantity": 1,
+						"weight": 3,
+						"ranged": true,
+						"range": 15,
+						"damage": {
+							"count": 1,
+							"sides": 8
+						},
+						"strike": "arrow"
+					}
+				},
+				"carried": [
+					{
+						"id": "rapier",
+						"name": "Rapier",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 2,
+						"damage": {
+							"count": 1,
+							"sides": 8
+						},
+						"strike": "poke"
+					},
+					{
+						"id": "arrow",
+						"name": "Arrow",
+						"type": "miscellanea",
+						"quantity": 20,
+						"weight": 0.05
+					}
+				]
+			},
+			"gold": 0
+		},
+		{
+			"id": "meriadoc",
+			"name": "Meriadoc il Magnifico",
+			"description": "a sorcerer with a high opinion of himself",
+			"type": "PG",
+			"size": "medium",
+			"level": 1,
+			"class": "sorcerer",
+			"gender": "male",
+			"token": "/tokens/meriadoc.svg",
+			"abilities": {
+				"str": 10,
+				"dex": 16,
+				"con": 16,
+				"int": 14,
+				"wis": 12,
+				"cha": 17
+			},
+			"spells": [
+				"magicMissile",
+				"iceKnife"
+			],
+			"hp": {
+				"current": 11,
+				"max": 11
+			},
+			"baseMovement": 9,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "longbow",
+						"name": "Longbow",
+						"type": "twoHandedWeapon",
+						"quantity": 1,
+						"weight": 3,
+						"ranged": true,
+						"range": 15,
+						"damage": {
+							"count": 1,
+							"sides": 8
+						},
+						"strike": "arrow"
+					},
+					"leftHand": {
+						"id": "longbow",
+						"name": "Longbow",
+						"type": "twoHandedWeapon",
+						"quantity": 1,
+						"weight": 3,
+						"ranged": true,
+						"range": 15,
+						"damage": {
+							"count": 1,
+							"sides": 8
+						},
+						"strike": "arrow"
+					}
+				},
+				"carried": [
+					{
+						"id": "arrow",
+						"name": "Arrow",
+						"type": "miscellanea",
+						"quantity": 20,
+						"weight": 0.05
+					}
+				]
 			},
 			"gold": 0
 		}
@@ -167,7 +291,8 @@
 				"rondel",
 				"azeem",
 				"tzel",
-				"morgan"
+				"morgan",
+				"meriadoc"
 			],
 			"scenes": [
 				{
@@ -197,7 +322,8 @@
 						"tzel",
 						"rondel",
 						"azeem",
-						"morgan"
+						"morgan",
+						"meriadoc"
 					],
 					"level": "darkhold-gate"
 				}
