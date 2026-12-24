@@ -162,7 +162,8 @@ class AmbientStore {
 	// Whether the NPC can walk straight to the point: clear of the walls and of everyone as shown, and off the way
 	// of the party walking
 	private canStep(npc: Character, to: Point, shown: Character[], walkers: Walker[]): boolean {
-		return isPathClear(mapStore.current, shown, npc, npc.position, to) && !inWay(npc, to, walkers);
+		const map = mapStore.current;
+		return fits(map, shown, npc, to) && isPathClear(map, shown, npc, npc.position, to) && !inWay(npc, to, walkers);
 	}
 
 	// Where the NPC steps aside to, when it has been kept from walking to the point long enough: across its way,

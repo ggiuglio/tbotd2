@@ -53,12 +53,36 @@ Example: the orc guard of the alchemist's garden stands at the tower's door, on 
 south across the garden (`facing: 113`, `viewMeters: 20`, `viewAngle: 130`): walking straight at him crosses his cone, going round the tower the other
 way comes up behind him.
 
+## Teams
+
+Every character is in a team. The party is one team; all the NPCs of a level are in one team too, unless an NPC
+names another with `team`. Those of one team never fight each other.
+
+- An NPC's `mood` is only how it feels about the party, and each NPC has its own: a Diplomacy check or a taunt
+  changes that one NPC, whatever its team.
+- Two NPC teams fight when either lists the other in `foes`. Their members attack each other on sight, whatever
+  their mood towards the party, and being attacked by another NPC does not turn anyone against the party.
+- Time is counted (combat) while an NPC hostile to the party is in play, or two NPCs of teams at war can see
+  each other.
+
+```ts
+// Tzel gets fired: the guards and the prisoners are at war, the prisoners are friendly to Tzel
+{ ...guard, mood: 'neutral', team: 'hall-guards', foes: ['hall-prisoners'] }
+{ ...prisoner, mood: 'friendly', team: 'hall-prisoners', foes: ['hall-guards'] }
+```
+
+Walking past someone of its own team, a character counts only half of the other's size, so a friend does not
+block a corridor; where it stops it needs the whole room, and those of another team always count whole.
+
+The rules are in `src/lib/rules/teams.ts`. A `band` (below) is something else: who raises the alarm together.
+
 ## Guards: bands, keeping the party in, hunting
 
 - NPCs with the same `band` stand together: when one of them turns hostile (attacked, hit by a spell, taunted) the
   living ones all do, wherever they are on the map. Those in sections not yet revealed are found hostile there.
 - A neutral or friendly NPC with `keepsIn` (a rectangle of the map) keeps the party there: as soon as a party member
-  ends a move outside it, the NPC turns hostile, and its band with it. Opening the door is not leaving.
+  opens a door on the edge of it (opened, unlocked or broken), or ends a move outside it, the NPC turns hostile, and
+  its band with it. This happens once: after it they keep nobody in.
 - A hostile NPC only goes for enemies it can see. One with `hunts: true` goes for the closest in play even out of
   sight: it opens the closed doors in its way (locked ones stop it, and so do doors that lead to another level), and
   when others block the way it comes up behind them. Give it `attitude: 'aggressive'`, or it only moves when one move

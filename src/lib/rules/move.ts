@@ -1,7 +1,7 @@
 import { characterRadius } from '$lib/engine/characters';
 import { distance, pathLength, PIXELS_PER_METER, truncatePath } from '$lib/engine/geometry';
 import { fits, isPathClear, moveCharacter } from '$lib/engine/movement';
-import { findPath, findPathNextTo, isNextTo } from '$lib/engine/pathfinding';
+import { findPath, findPathNear, findPathNextTo, isNextTo } from '$lib/engine/pathfinding';
 import type { Sighting } from '$lib/engine/sight';
 import type { Character, Point, Shape } from '$lib/engine/types';
 import { log } from '$lib/controls/gameControls/log/logger';
@@ -15,6 +15,9 @@ import { movementLeft, spendMovement } from './turns';
 
 // How far a door sticks out of its line, for stopping next to it
 const DOOR_HALF_THICKNESS = 4;
+
+// Clicking where the mover does not fit walks to the closest place it does, within this of the point, in pixels
+const NEARBY = 2 * PIXELS_PER_METER;
 
 // A thing to walk next to: a character, an object, or the middle of a door
 export type Thing = { name: string; shape: Shape };
@@ -56,6 +59,19 @@ export function walk(
 	const unmoved = { state, path: null };
 	let { path, meters, stopped } = limitToMovement(mover, route, left);
 	stopped ||= short;
+	// Cut short it may end among friends it was walking past: it stops before them, where it has room to stand
+	const room = backToRoom(state, mover, path);
+	if (!room) {
+		log({ type: 'cannotGetThere', actor: mover, name });
+		return unmoved;
+	}
+	if (room !== path) {
+		path = room;
+		meters = pathLength(mover.position, path) / PIXELS_PER_METER;
+		stopped = true;
+	}
+	// Nowhere to go is no move: nothing is spent, logged or shown, and an NPC looks for something else to do
+	if (meters < MIN_WALK) return unmoved;
 	if (!canSpendMovement(state, mover, meters)) return unmoved;
 
 	const { actions } = state.turns;
@@ -87,6 +103,24 @@ export function walk(
 	return { state, path };
 }
 
+// A walk shorter than this, in meters, is not made: it would show as a move of 0 m
+const MIN_WALK = 0.05;
+
+// Pixels between the points tried going back along a path for one with room to stand
+const ROOM_STEP = 2;
+
+// The path itself when the mover has room to stand at its end, otherwise cut back to the last point where it has:
+// walking past those of its team it takes less room than standing (see passes()). Null when there is none
+function backToRoom(state: GameState, mover: Character, path: Point[]): Point[] | null {
+	const fitsAt = (at: Point) => fits(state.map, state.characters, mover, at);
+	if (fitsAt(path[path.length - 1])) return path;
+	for (let length = pathLength(mover.position, path) - ROOM_STEP; length > 0; length -= ROOM_STEP) {
+		const cut = truncatePath(mover.position, path, length);
+		if (fitsAt(cut[cut.length - 1])) return cut;
+	}
+	return null;
+}
+
 // How far the mover can still go this turn; unlimited outside combat
 export function movementAvailable(state: GameState, mover: Character): number {
 	return inCombat(state.map, state.characters) ? movementLeft(state.turns, movement(mover)) : Infinity;
@@ -103,7 +137,8 @@ export function checkMovementLeft(state: GameState, mover: Character): number | 
 // What the sighting is to walk next to; null for a wall or bare floor
 export function thingAt(sighting?: Sighting): Thing | null {
 	const character = sighting?.character;
-	if (character) {
+	// A body on the floor is no one to stop next to: it is walked over, to the point clicked
+	if (character && !character.dead) {
 		return {
 			name: character.name,
 			shape: { center: character.position, radius: characterRadius(character) }
@@ -123,7 +158,7 @@ export function thingAt(sighting?: Sighting): Thing | null {
 	return null;
 }
 
-// The waypoints to the target, or next to the thing; null (logged) when already there or no way leads there
+// The waypoints to the target (or as near it as the mover fits, see NEARBY), or next to the thing; null (logged) when already there or no way leads there
 export function findRoute(
 	state: GameState,
 	mover: Character,
@@ -136,7 +171,7 @@ export function findRoute(
 	}
 	const path = thing
 		? findPathNextTo(state.map, state.characters, mover, thing.shape)
-		: findPath(state.map, state.characters, mover, target);
+		: findPathNear(state.map, state.characters, mover, target, NEARBY);
 	if (!path) log({ type: 'cannotGetThere', actor: mover, name: thing?.name });
 	return path;
 }

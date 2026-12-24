@@ -6,7 +6,8 @@ import { isRevealedAt } from '$lib/engine/sections';
 import { canSeeCharacter } from '$lib/engine/sight';
 import type { Character, Door, GameMap, Point } from '$lib/engine/types';
 import { attack } from './attack';
-import { areEnemies, areFriends, edgeDistance, heldAttacks, isDead, usableAttacks } from './combat';
+import { edgeDistance, heldAttacks, isDead, usableAttacks } from './combat';
+import { areEnemies, areFriends } from './teams';
 import { inReachOfDoor, openDoor } from './doors';
 import { availableActions, type GameState } from './game';
 import { log } from '$lib/controls/gameControls/log/logger';
@@ -21,52 +22,69 @@ const REACH_STEP = 2;
 export type NpcStep = { state: GameState; path: Point[] | null };
 
 // One action of the NPC's turn: the page calls it again after each step, until the turn passes.
-// Only hostile NPCs that have noticed the party fight, and only enemies they can see:
-// - the closest enemy in sight is the target; with none in sight, the NPC does nothing
-// - it casts a spell at the target if it has one left that can be cast at it: the one that hurts most
-// - otherwise it attacks the target if it can
-// - otherwise it walks to where it can attack the target (its weapon's reach), if one move gets it
-//   there with time left to attack
-// - otherwise an aggressive NPC walks towards it with both its moves, a defensive one stays
-// An NPC that hunts (see Character.hunts) with no enemy in sight goes for the closest one in play all the same.
-// When there is no way next to it, it opens the closed doors in its way (locked ones stop it), and comes as close
-// as those in the way let it: see pursue().
+// An NPC fights its enemies: the party when it is hostile to it and has noticed it, and the NPCs of the teams
+// at war with its own (see rules/teams.ts). Only enemies it can see:
+// - it casts a spell at the closest enemy it has one left for: the one that hurts most
+// - otherwise it attacks the closest enemy it can attack from where it stands
+// - otherwise it walks towards the closest enemy it finds a way to, to where it can attack it (its weapon's reach):
+//   one it cannot get to, e.g. behind others or a shut door, is passed over for the next closest, and so on.
+//   A defensive NPC only walks when one move gets it there with time left to attack, an aggressive one always
+// - with no enemy in sight, or no way to any, it stays
+// An NPC that hunts (see Character.hunts) also goes for the enemies in play that it cannot see, after those it can.
+// When there is no way next to any of them, it opens the closed doors in its way (locked ones stop it), and comes
+// as close as those in the way let it: see pursue().
 // When there is nothing left to do, the turn ends
 export function npcStep(state: GameState, npc: Character): NpcStep {
 	// Only when the NPC has nothing to do: ending the turn writes it in the log
 	const stay = () => ({ state: finishTurn(state, npc), path: null });
-	if (npc.mood !== 'hostile' || npc.unaware || isDead(npc)) return stay();
+	if (npc.unaware || isDead(npc)) return stay();
 
 	// Without the standard action left, there is no spell to cast and no attack to walk to
 	if (!availableActions(state).standard) return stay();
 
-	const target = closestInSight(state, npc) ?? quarry(state, npc);
-	if (!target) return stay();
+	const targets = enemiesFor(state, npc);
+	if (targets.length === 0) return stay();
 
-	const spell = spellFor(state, npc, target);
-	if (spell) return { state: cast(state, npc, spell, target.position, target), path: null };
+	// Whoever can be hurt from here, the closest first
+	for (const target of targets) {
+		const spell = spellFor(state, npc, target);
+		if (spell) return { state: cast(state, npc, spell, target.position, target), path: null };
+	}
 	if (heldAttacks(npc).length === 0) return stay();
-
-	if (usableAttacks(state.map, state.characters, npc, target).length > 0) {
-		return { state: attack(state, npc, target), path: null };
+	for (const target of targets) {
+		if (usableAttacks(state.map, state.characters, npc, target).length > 0) {
+			return { state: attack(state, npc, target), path: null };
+		}
 	}
 
-	const way = routeToReach(state, npc, target);
-	if (!way) return (npc.hunts && pursue(state, npc, target)) || stay();
-	const { route, short } = way;
-	const meters = pathLength(npc.position, route) / PIXELS_PER_METER;
-	if (!canMoveAndAttack(state, npc, meters) && npc.attitude !== 'aggressive') return stay();
-
+	// Nobody: it walks to the closest it finds a way to, passing over those it cannot get to
 	const left = movementAvailable(state, npc);
-	const result = walk(state, npc, route, left, target.position, target.name, short);
-	if (!result.path) return stay();
-	return result;
+	for (const target of targets) {
+		const way = routeToReach(state, npc, target);
+		if (!way) continue;
+		const { route, short } = way;
+		const meters = pathLength(npc.position, route) / PIXELS_PER_METER;
+		if (!canMoveAndAttack(state, npc, meters) && npc.attitude !== 'aggressive') continue;
+		const result = walk(state, npc, route, left, target.position, target.name, short);
+		if (result.path) return result;
+	}
+	// No way to any of them: one that hunts comes as close as it can to the first it finds a way towards
+	if (npc.hunts) {
+		for (const target of targets) {
+			const step = pursue(state, npc, target);
+			if (step) return step;
+		}
+	}
+	return stay();
 }
 
 // Ends the NPC's turn, unless it is no longer its turn (e.g. it died to an opportunity attack)
 function finishTurn(state: GameState, npc: Character): GameState {
 	if (activeId(state.turns) !== npc.id) return state;
-	log({ type: 'turnEnded', actor: npc });
+	// One that is not after the party and found nobody to fight passes without a word
+	const { actions, movement } = state.turns;
+	const idle = npc.mood !== 'hostile' && actions.standard && actions.move && actions.quick && movement === 0;
+	if (!idle) log({ type: 'turnEnded', actor: npc });
 	return { ...state, turns: endTurn(state.turns, state.characters) };
 }
 
@@ -87,19 +105,18 @@ function averageDamage(spell: Spell): number {
 	return dice.reduce((sum, d) => sum + (d.count * (d.sides + 1)) / 2, bonus);
 }
 
-// The closest living enemy the NPC can see
-function closestInSight(state: GameState, npc: Character): Character | undefined {
-	return state.characters
-		.filter((c) => !isDead(c) && areEnemies(npc, c) && canSeeCharacter(state.map, npc, c))
-		.sort((a, b) => edgeDistance(npc, a) - edgeDistance(npc, b))[0];
-}
-
-// Who a hunting NPC goes for with no enemy in sight: the closest living one in play, as the crow flies
-function quarry(state: GameState, npc: Character): Character | undefined {
-	if (!npc.hunts) return undefined;
-	return state.characters
-		.filter((c) => !isDead(c) && areEnemies(npc, c) && isRevealedAt(state.map, c.position))
-		.sort((a, b) => distance(npc.position, a.position) - distance(npc.position, b.position))[0];
+// Those the NPC goes for, the first one first: the living enemies it can see, the closest first. One that hunts
+// (see Character.hunts) adds those in play that it cannot see, the closest as the crow flies first
+function enemiesFor(state: GameState, npc: Character): Character[] {
+	const enemies = state.characters.filter((c) => !isDead(c) && areEnemies(npc, c));
+	const seen = enemies
+		.filter((c) => canSeeCharacter(state.map, npc, c))
+		.sort((a, b) => edgeDistance(npc, a) - edgeDistance(npc, b));
+	if (!npc.hunts) return seen;
+	const unseen = enemies
+		.filter((c) => !seen.includes(c) && isRevealedAt(state.map, c.position))
+		.sort((a, b) => distance(npc.position, a.position) - distance(npc.position, b.position));
+	return [...seen, ...unseen];
 }
 
 // The map as it would be with its closed doors open: those that lead to another level, never opened, stay shut

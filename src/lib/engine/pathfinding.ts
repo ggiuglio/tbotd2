@@ -1,6 +1,6 @@
 import { distance, pointsAroundShape, shapeGap } from './geometry';
 import { characterRadius } from './characters';
-import { fits, isPathClear } from './movement';
+import { fits, isPathClear, passes } from './movement';
 import type { Character, GameMap, Point, Shape } from './types';
 
 // Size of a grid cell in pixels: smaller is more precise but slower
@@ -8,7 +8,7 @@ const CELL_SIZE = 10;
 // How far (in cells) to look around the start and target for a cell to hook onto the grid
 const HOOK_RANGE = 2;
 
-// The map cut into cells for one mover: which ones it fits in, and which of those it can walk to from where it
+// The map cut into cells for one mover: which ones it can walk through (see passes()), and which of those it can walk to from where it
 // stands. Made once for a search, however many targets are tried in it
 type Grid = { cols: number; rows: number; walkable: Uint8Array; reachable: Uint8Array };
 
@@ -60,7 +60,7 @@ function buildGrid(map: GameMap, characters: Character[], mover: Character): Gri
 	const rows = Math.ceil(map.height / CELL_SIZE);
 	const grid: Grid = { cols, rows, walkable: new Uint8Array(cols * rows), reachable: new Uint8Array(cols * rows) };
 	for (let cell = 0; cell < grid.walkable.length; cell++) {
-		grid.walkable[cell] = fits(map, characters, mover, center(grid, cell)) ? 1 : 0;
+		grid.walkable[cell] = passes(map, characters, mover, center(grid, cell)) ? 1 : 0;
 	}
 	// Everything that can be walked to from the start, so a target cut off from it is told without a search
 	const queue = hooks(grid, map, characters, mover, mover.position, false);
@@ -93,6 +93,38 @@ export function findPath(
 	return findPathWith(map, characters, mover, target, () => buildGrid(map, characters, mover));
 }
 
+// The same, but when the mover does not fit at the target (too close to a wall, an object or someone) it goes
+// to the closest place it fits and can walk to, no farther than the range from the target; null when there is none
+export function findPathNear(
+	map: GameMap,
+	characters: Character[],
+	mover: Character,
+	target: Point,
+	range: number
+): Point[] | null {
+	let grid: Grid | undefined;
+	const gridOf = () => (grid ??= buildGrid(map, characters, mover));
+	if (fits(map, characters, mover, target)) return findPathWith(map, characters, mover, target, gridOf);
+
+	const cells = Math.ceil(range / CELL_SIZE);
+	const col = Math.floor(target.x / CELL_SIZE);
+	const row = Math.floor(target.y / CELL_SIZE);
+	const spots: Point[] = [];
+	for (let r = Math.max(0, row - cells); r <= Math.min(gridOf().rows - 1, row + cells); r++) {
+		for (let c = Math.max(0, col - cells); c <= Math.min(gridOf().cols - 1, col + cells); c++) {
+			const cell = r * gridOf().cols + c;
+			const spot = center(gridOf(), cell);
+			if (gridOf().reachable[cell] && distance(spot, target) <= range) spots.push(spot);
+		}
+	}
+	spots.sort((a, b) => distance(a, target) - distance(b, target));
+	for (const spot of spots) {
+		const path = findPathWith(map, characters, mover, spot, gridOf);
+		if (path) return path;
+	}
+	return null;
+}
+
 // The same, with the grid made only when a straight line does not do, by the function given
 function findPathWith(
 	map: GameMap,
@@ -102,8 +134,9 @@ function findPathWith(
 	gridOf: () => Grid
 ): Point[] | null {
 	const start = mover.position;
-	if (isPathClear(map, characters, mover, start, target)) return [target];
+	// Friends on the way are walked past, but where the walk ends the mover must have room to stand
 	if (!fits(map, characters, mover, target)) return null;
+	if (isPathClear(map, characters, mover, start, target)) return [target];
 
 	const grid = gridOf();
 	const { cols, rows } = grid;

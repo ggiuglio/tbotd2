@@ -8,6 +8,7 @@ import { abilityCheck, check as checkAgainst } from './checks';
 import { featLockpickBonus } from './feats';
 import { inStealth } from './stealth';
 import { inCombat } from './combat';
+import { watchParty } from './band';
 import { revealBehind } from './sections';
 import { spendActionTime, spendQuickActionTime, type GameState } from './game';
 
@@ -145,5 +146,7 @@ function setDoorState(
 			doors: state.map.doors.map((d) => (d.id === door.id ? { ...d, state: doorState } : d))
 		}
 	};
-	return doorState === 'closed' || doorState === 'locked' ? state : revealBehind(state, actor, door);
+	if (doorState === 'closed' || doorState === 'locked') return state;
+	// Those keeping the party in see the door of the place open
+	return watchParty(revealBehind(state, actor, door), { by: actor, door });
 }

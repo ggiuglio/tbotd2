@@ -4,7 +4,7 @@
 	import { findScene } from '$lib/campaign/campaigns';
 	import { playingScene, restartGame, snapshot } from '$lib/state/level';
 	import { savesStore, type SavedGame } from '$lib/state/saves.svelte';
-	import { INTERACTIONS, settingsStore } from '$lib/state/settings.svelte';
+	import SettingsFields from './SettingsFields.svelte';
 
 	// The game menu: a button in the top left corner opens a dialog in the middle of the view, which offers to save
 	// the game (as a new save or over an old one), load a save, change the settings, restart from the beginning (of the
@@ -156,41 +156,11 @@
 						<button class="action option" onclick={() => show('load')}>Load</button>
 						<button class="action option" onclick={() => show('settings')}>Settings</button>
 						<a class="action option text-center" href="/campaigns">Campaigns</a>
+						<a class="action option text-center" href="/">Home</a>
 						<button class="action option danger" onclick={() => show('restart')}>Restart</button>
 					</div>
 				{:else if dialog === 'settings'}
-					<fieldset class="flex flex-col gap-2">
-						<legend class="mb-2 font-bold">Acting on the map</legend>
-						{#each INTERACTIONS as { key, label, hint } (key)}
-							<label class="flex cursor-pointer items-baseline gap-3">
-								<input
-									type="radio"
-									name="interaction"
-									value={key}
-									checked={settingsStore.interaction === key}
-									onchange={() => (settingsStore.interaction = key)}
-								/>
-								<span>
-									{label}
-									<span class="block text-sm opacity-60">{hint}</span>
-								</span>
-							</label>
-						{/each}
-					</fieldset>
-					<fieldset class="flex flex-col gap-2">
-						<legend class="mb-2 font-bold">Testing</legend>
-						<label class="flex cursor-pointer items-baseline gap-3">
-							<input
-								type="checkbox"
-								checked={settingsStore.testMode}
-								onchange={(event) => (settingsStore.testMode = event.currentTarget.checked)}
-							/>
-							<span>
-								Test mode
-								<span class="block text-sm opacity-60">A campaign lists all its scenes, each to be played straight away.</span>
-							</span>
-						</label>
-					</fieldset>
+					<SettingsFields />
 				{:else if dialog === 'restart'}
 					<p>
 						{sceneTitle

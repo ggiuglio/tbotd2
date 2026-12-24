@@ -82,8 +82,8 @@ function strike(
 		// Caught unaware: easier to hit, and hurt twice as much. The damage makes it aware, so only until the first hit
 		const unaware = isUnaware(victim);
 		const hit = checkHit(attacker, victim, attack, opportunity, unaware);
-		// An attacked NPC turns hostile, hit or miss
-		state = turnHostile(state, victimId);
+		// An NPC attacked by the party turns hostile to it, hit or miss
+		if (attacker.type === 'PG') state = turnHostile(state, victimId);
 		if (!hit.success) continue;
 		state = provoke(state, victimId);
 		state = calculateDamage(state, attacker, victimId, attack, unaware);
@@ -92,9 +92,10 @@ function strike(
 	return state;
 }
 
-// What being hit does to an NPC's temper, e.g. by a spell that cannot miss: it turns hostile and aggressive
-export function angerVictim(state: GameState, victimId: string): GameState {
-	return provoke(turnHostile(state, victimId), victimId);
+// What being hit does to an NPC's temper, e.g. by a spell that cannot miss: it turns aggressive, and hostile
+// to the party when the party did it
+export function angerVictim(state: GameState, attacker: Character, victimId: string): GameState {
+	return provoke(attacker.type === 'PG' ? turnHostile(state, victimId) : state, victimId);
 }
 
 // A hit NPC that was not aggressive becomes so: it goes after its enemies, see npcStep()

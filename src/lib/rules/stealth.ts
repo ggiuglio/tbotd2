@@ -4,7 +4,7 @@ import { isRevealedAt } from '$lib/engine/sections';
 import { wallBetween } from '$lib/engine/sight';
 import type { Character, GameMap, Point } from '$lib/engine/types';
 import { log } from '$lib/controls/gameControls/log/logger';
-import { areEnemies } from './combat';
+import { areEnemies } from './teams';
 import { findCharacter, updateCharacter, type GameState } from './game';
 import type { CheckResult } from './checks';
 import { d20 } from './dice';

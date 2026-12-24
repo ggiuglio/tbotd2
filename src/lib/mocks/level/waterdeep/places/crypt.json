@@ -798,6 +798,7 @@
 			},
 			"gold": 80,
 			"mood": "neutral",
+			"team": "inn",
 			"topics": [
 				{
 					"id": "haunted",

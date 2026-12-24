@@ -251,14 +251,20 @@ export type Character = {
 	viewMeters?: number;
 	// NPCs only: how wide its view opens while unaware, in degrees; VIEW_ANGLE when omitted
 	viewAngle?: number;
+	// NPCs only: the team it is in; all the NPCs are in one unless they say otherwise. The party is a team of its own:
+	// see rules/teams.ts. Those of one team never fight each other
+	team?: string;
+	// NPCs only: the NPC teams its own is at war with. It fights their members as it fights the party when hostile,
+	// whatever its mood, which is only how it feels about the party
+	foes?: string[];
 	// NPCs only: those with the same band stand together. When one turns hostile, e.g. attacked, they all do,
 	// wherever they are: see turnHostile()
 	band?: string;
 	// NPCs that are not hostile only: the part of the map it keeps the party in, e.g. a room it guards someone in.
-	// It turns hostile, with its band, as soon as a party member walks out of it: see watchParty()
+	// It turns hostile, with its band, as soon as a party member opens a door of it or walks out of it: see watchParty()
 	keepsIn?: Rect;
-	// Hostile NPCs only: it comes for the party even with none of them in sight, opening the closed doors
-	// in its way, e.g. a guard after the alarm: see npcStep()
+	// NPCs only: it comes for its enemies (the party when hostile, the teams it is at war with) even with none of
+	// them in sight, opening the closed doors in its way, e.g. a guard after the alarm: see npcStep()
 	hunts?: boolean;
 	// NPCs only: what they can be asked about in a conversation
 	topics?: Topic[];

@@ -10,7 +10,7 @@ import {
 	type Cone,
 	type Square
 } from '$lib/engine/geometry';
-import { isPathClear, moveCharacter } from '$lib/engine/movement';
+import { fits, isPathClear, moveCharacter } from '$lib/engine/movement';
 import { canSeeCharacter, wallBetween } from '$lib/engine/sight';
 import type { Ability, Character, Dice, Point } from '$lib/engine/types';
 import { log } from '$lib/controls/gameControls/log/logger';
@@ -413,7 +413,7 @@ function harm(
 			saved = check.success;
 			if (saved) taken = save.onSuccess === 'half' ? Math.floor(damage / 2) : 0;
 		}
-		state = angerVictim(state, id);
+		state = angerVictim(state, caster, id);
 		if (taken > 0) state = dealDamage(state, caster, findCharacter(state, id), taken);
 		state = checkVictimDead(state, id);
 		if (push && !saved && !findCharacter(state, id).dead) state = pushAway(state, caster, id, push);
@@ -437,6 +437,8 @@ function pushAway(state: GameState, caster: Character, victimId: string, meters:
 	let reached = from;
 	for (let d = PUSH_STEP; d <= length + 0.001; d += PUSH_STEP) {
 		const next = { x: from.x + dx * Math.min(d, length), y: from.y + dy * Math.min(d, length) };
+		// Pushed, nobody makes room: it stops against the first in its way, friend or not
+		if (!fits(state.map, state.characters, victim, next)) break;
 		if (!isPathClear(state.map, state.characters, victim, reached, next)) break;
 		reached = next;
 	}

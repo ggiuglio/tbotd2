@@ -20,6 +20,8 @@ export const npcs: Character[] = [
 		inventory: inventories.innkeeper,
 		gold: 80,
 		mood: 'neutral',
+		// The inn is no part of what lives under it
+		team: 'inn',
 		topics: [
 			{
 				id: 'haunted',

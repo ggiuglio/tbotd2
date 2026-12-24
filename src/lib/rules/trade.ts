@@ -16,9 +16,9 @@ export type Offer = { npcId: string; item: Item; slot?: EquipmentSlot; gold: num
 // What a sale request did: the new state, and the offer if the NPC made one
 export type OfferResult = { state: GameState; offer?: Offer };
 
-// Neutral and friendly NPCs trade; hostile and dead ones do not
+// Only friendly NPCs trade; neutral, hostile and dead ones do not
 export function canTrade(npc: Character): boolean {
-	return npc.type === 'PNG' && !npc.dead && (npc.mood === 'neutral' || npc.mood === 'friendly');
+	return npc.type === 'PNG' && !npc.dead && npc.mood === 'friendly';
 }
 
 // The items an NPC offers, each with its price

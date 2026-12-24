@@ -50,3 +50,11 @@ export function relinked(character: Character): Character {
 		inventory: { ...character.inventory, equipped: { ...character.inventory.equipped, leftHand: rightHand } }
 	};
 }
+
+// Everyone is in a team. The party is one; the NPCs are all in one too unless they say otherwise (Character.team)
+export const PARTY_TEAM = 'party';
+export const NPC_TEAM = 'npcs';
+
+export function teamOf(character: Character): string {
+	return character.type === 'PG' ? PARTY_TEAM : (character.team ?? NPC_TEAM);
+}

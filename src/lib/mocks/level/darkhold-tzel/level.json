@@ -57,6 +57,10 @@
 				},
 				"gold": 15,
 				"mood": "neutral",
+				"team": "hall-guards",
+				"foes": [
+					"hall-prisoners"
+				],
 				"band": "hall-guards",
 				"attitude": "aggressive",
 				"hunts": true,
@@ -143,6 +147,10 @@
 				},
 				"gold": 3,
 				"mood": "neutral",
+				"team": "hall-guards",
+				"foes": [
+					"hall-prisoners"
+				],
 				"band": "hall-guards",
 				"attitude": "aggressive",
 				"hunts": true,
@@ -233,6 +241,10 @@
 				},
 				"gold": 3,
 				"mood": "neutral",
+				"team": "hall-guards",
+				"foes": [
+					"hall-prisoners"
+				],
 				"band": "hall-guards",
 				"attitude": "defensive",
 				"topics": [
@@ -311,6 +323,10 @@
 				},
 				"gold": 3,
 				"mood": "neutral",
+				"team": "hall-guards",
+				"foes": [
+					"hall-prisoners"
+				],
 				"band": "hall-guards",
 				"attitude": "defensive",
 				"topics": [
@@ -331,7 +347,7 @@
 				"size": "medium",
 				"position": {
 					"x": 1100,
-					"y": 195
+					"y": 95
 				},
 				"level": 1,
 				"gender": "male",
@@ -375,6 +391,10 @@
 				},
 				"gold": 3,
 				"mood": "neutral",
+				"team": "hall-guards",
+				"foes": [
+					"hall-prisoners"
+				],
 				"band": "hall-guards",
 				"attitude": "aggressive",
 				"hunts": true,
@@ -401,7 +421,7 @@
 				"size": "medium",
 				"position": {
 					"x": 1228,
-					"y": 300
+					"y": 200
 				},
 				"level": 1,
 				"gender": "male",
@@ -445,6 +465,10 @@
 				},
 				"gold": 3,
 				"mood": "neutral",
+				"team": "hall-guards",
+				"foes": [
+					"hall-prisoners"
+				],
 				"band": "hall-guards",
 				"attitude": "aggressive",
 				"hunts": true,
@@ -471,7 +495,7 @@
 				"size": "medium",
 				"position": {
 					"x": 1228,
-					"y": 205
+					"y": 105
 				},
 				"level": 1,
 				"gender": "male",
@@ -515,6 +539,10 @@
 				},
 				"gold": 3,
 				"mood": "neutral",
+				"team": "hall-guards",
+				"foes": [
+					"hall-prisoners"
+				],
 				"band": "hall-guards",
 				"attitude": "aggressive",
 				"hunts": true,
@@ -563,7 +591,13 @@
 					"carried": []
 				},
 				"gold": 0,
-				"mood": "neutral",
+				"mood": "friendly",
+				"team": "hall-prisoners",
+				"foes": [
+					"hall-guards"
+				],
+				"attitude": "aggressive",
+				"hunts": true,
 				"topics": [
 					{
 						"id": "out",
@@ -609,7 +643,13 @@
 					"carried": []
 				},
 				"gold": 0,
-				"mood": "neutral",
+				"mood": "friendly",
+				"team": "hall-prisoners",
+				"foes": [
+					"hall-guards"
+				],
+				"attitude": "aggressive",
+				"hunts": true,
 				"topics": [
 					{
 						"id": "tzel",
@@ -655,7 +695,13 @@
 					"carried": []
 				},
 				"gold": 0,
-				"mood": "neutral",
+				"mood": "friendly",
+				"team": "hall-prisoners",
+				"foes": [
+					"hall-guards"
+				],
+				"attitude": "aggressive",
+				"hunts": true,
 				"topics": [
 					{
 						"id": "help",
@@ -674,7 +720,7 @@
 				"size": "medium",
 				"position": {
 					"x": 1430,
-					"y": 1340
+					"y": 1380
 				},
 				"level": 1,
 				"gender": "male",
@@ -696,7 +742,13 @@
 					"carried": []
 				},
 				"gold": 0,
-				"mood": "neutral",
+				"mood": "friendly",
+				"team": "hall-prisoners",
+				"foes": [
+					"hall-guards"
+				],
+				"attitude": "aggressive",
+				"hunts": true,
 				"topics": [
 					{
 						"id": "remember",
@@ -720,7 +772,7 @@
 				"size": "medium",
 				"position": {
 					"x": 1520,
-					"y": 1280
+					"y": 1320
 				},
 				"level": 1,
 				"gender": "male",
@@ -742,7 +794,13 @@
 					"carried": []
 				},
 				"gold": 0,
-				"mood": "neutral",
+				"mood": "friendly",
+				"team": "hall-prisoners",
+				"foes": [
+					"hall-guards"
+				],
+				"attitude": "aggressive",
+				"hunts": true,
 				"topics": [
 					{
 						"id": "council",
@@ -766,7 +824,7 @@
 				"size": "medium",
 				"position": {
 					"x": 1600,
-					"y": 1350
+					"y": 1390
 				},
 				"level": 1,
 				"gender": "male",
@@ -788,7 +846,13 @@
 					"carried": []
 				},
 				"gold": 0,
-				"mood": "neutral",
+				"mood": "friendly",
+				"team": "hall-prisoners",
+				"foes": [
+					"hall-guards"
+				],
+				"attitude": "aggressive",
+				"hunts": true,
 				"topics": [
 					{
 						"id": "chamber",

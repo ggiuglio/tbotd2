@@ -174,7 +174,9 @@ export function render(
 	ctx.lineJoin = 'round';
 	ctx.textAlign = 'center';
 	ctx.textBaseline = 'top';
-	for (const character of characters) {
+	// The dead first: whoever walks over a body is drawn on top of it
+	const bodiesFirst = [...characters].sort((a, b) => Number(b.dead === true) - Number(a.dead === true));
+	for (const character of bodiesFirst) {
 		const radius = characterRadius(character);
 		const color = character.dead
 			? DEAD_COLOR

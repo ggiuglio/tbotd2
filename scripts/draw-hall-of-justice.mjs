@@ -139,15 +139,15 @@ function doorway({ x, y, width, height }) {
 	const OFFICE = room(200, 140, 400, 320);
 	const OFFICE_WAY = room(360, 460, 80, 40);
 	const CORRIDOR = room(200, 500, 1100, 140);
-	const GUARDROOM = room(980, 140, 280, 190);
-	const SIDE = room(980, 330, 100, 170);
+	const GUARDROOM = room(980, 40, 280, 190);
+	const SIDE = room(980, 230, 100, 270);
 	const OFFICE_A = room(200, 680, 260, 240);
 	const WAY_A = room(300, 640, 80, 40);
 	const OFFICE_B = room(520, 680, 280, 240);
 	const WAY_B = room(620, 640, 80, 40);
 	const OFFICE_C = room(660, 200, 280, 260);
 	const WAY_C = room(760, 460, 80, 40);
-	begin({ x: 190, y: 130, width: 1120, height: 800 }, 311, [
+	begin({ x: 190, y: 30, width: 1120, height: 900 }, 311, [
 		OFFICE,
 		OFFICE_WAY,
 		CORRIDOR,
@@ -246,39 +246,39 @@ function doorway({ x, y, width, height }) {
 	hatch(GUARDROOM.x, GUARDROOM.y, GUARDROOM.width, 9, { o: 0.42 });
 	hatch(GUARDROOM.x, GUARDROOM.y, 9, GUARDROOM.height, { o: 0.42 });
 	hatch(GUARDROOM.x + GUARDROOM.width - 9, GUARDROOM.y, 9, GUARDROOM.height, { o: 0.42 });
-	hatch(1080, 321, 180, 9, { o: 0.42 });
+	hatch(1080, 221, 180, 9, { o: 0.42 });
 	{
-		// The table, an object at (1170, 252) with radius 30: dice, mugs, a few coins
-		disc(1170, 252, 30, 0.12, { w: 1.8 });
-		circle(1170, 252, 24, { w: 0.6, o: 0.4, j: 0.4, passes: 1 });
+		// The table, an object at (1170, 152) with radius 30: dice, mugs, a few coins
+		disc(1170, 152, 30, 0.12, { w: 1.8 });
+		circle(1170, 152, 24, { w: 0.6, o: 0.4, j: 0.4, passes: 1 });
 		for (const [dx, dy] of [
 			[-6, -4],
 			[3, 5]
 		]) {
-			fill(rectShape(1170 + dx - 3, 252 + dy - 3, 6, 6, between(0, 45)), PAPER);
-			rect(1170 + dx - 3, 252 + dy - 3, 6, 6, { w: 0.8, o: 0.85, j: 0.2, passes: 1 });
+			fill(rectShape(1170 + dx - 3, 152 + dy - 3, 6, 6, between(0, 45)), PAPER);
+			rect(1170 + dx - 3, 152 + dy - 3, 6, 6, { w: 0.8, o: 0.85, j: 0.2, passes: 1 });
 		}
 		for (const [mx, my] of [
-			[1154, 238],
-			[1188, 262],
-			[1178, 232]
+			[1154, 138],
+			[1188, 162],
+			[1178, 132]
 		]) {
 			disc(mx, my, 5, 0.25, { w: 1, passes: 1 });
 		}
-		for (let i = 0; i < 5; i++) circle(1160 + jit(8), 266 + jit(5), 1.8, { w: 0.7, o: 0.7, j: 0.2, passes: 1 });
+		for (let i = 0; i < 5; i++) circle(1160 + jit(8), 166 + jit(5), 1.8, { w: 0.7, o: 0.7, j: 0.2, passes: 1 });
 		// Stools round it
-		for (const angle of [0.4, 2.2, 3.9, 5.4]) disc(1170 + Math.cos(angle) * 46, 252 + Math.sin(angle) * 46, 9, 0.08, { w: 1.1, passes: 2 });
+		for (const angle of [0.4, 2.2, 3.9, 5.4]) disc(1170 + Math.cos(angle) * 46, 152 + Math.sin(angle) * 46, 9, 0.08, { w: 1.1, passes: 2 });
 	}
 	{
-		// The weapon rack, an object at (1170, 160), 110 by 22: pegs, most of them empty
-		const { x, y } = box(1170, 160, 110, 22, 0.18);
+		// The weapon rack, an object at (1170, 60), 110 by 22: pegs, most of them empty
+		const { x, y } = box(1170, 60, 110, 22, 0.18);
 		for (let px = x + 10; px < x + 104; px += 12) dot(px, y + 6, 1.4, 0.85);
 		line(x + 20, y + 4, x + 22, y + 20, { w: 2, o: 0.85, passes: 1 });
 		line(x + 16, y + 9, x + 26, y + 8, { w: 1.4, o: 0.8, passes: 1 });
 		disc(x + 84, y + 12, 8, 0.1, { w: 1.2, passes: 2 });
 	}
-	straw(1020, 170, 28, 16, 26);
-	for (const y of [175, 215, 255]) line(1252, y, 1259, y + 6, { w: 1.6, o: 0.75, passes: 1 });
+	straw(1020, 70, 28, 16, 26);
+	for (const y of [75, 115, 155]) line(1252, y, 1259, y + 6, { w: 1.6, o: 0.75, passes: 1 });
 
 	// --- The office south-west: ransacked, drawers and papers all over the floor
 	boards(OFFICE_A);
@@ -363,14 +363,14 @@ function doorway({ x, y, width, height }) {
 
 {
 	const STAIRS = room(990, 640, 80, 400);
-	const CORRIDOR = room(990, 1040, 810, 100);
+	const CORRIDOR = room(990, 1040, 810, 140);
 	const CELL_N = room(1160, 800, 260, 200);
 	const WAY_N = room(1250, 1000, 80, 40);
-	const CELL_S = room(1380, 1180, 260, 220);
-	const WAY_S = room(1470, 1140, 80, 40);
+	const CELL_S = room(1380, 1220, 260, 220);
+	const WAY_S = room(1470, 1180, 80, 40);
 	const CHAMBER = room(1840, 920, 360, 360);
 	const WAY_C = room(1800, 1050, 40, 80);
-	begin({ x: 980, y: 640, width: 1230, height: 770 }, 312, [STAIRS, CORRIDOR, CELL_N, WAY_N, CELL_S, WAY_S, CHAMBER, WAY_C]);
+	begin({ x: 980, y: 640, width: 1230, height: 810 }, 312, [STAIRS, CORRIDOR, CELL_N, WAY_N, CELL_S, WAY_S, CHAMBER, WAY_C]);
 
 	// --- The stairs down from the corridor above
 	steps(STAIRS.x, STAIRS.y, STAIRS.width, STAIRS.height, 'south');
@@ -381,7 +381,7 @@ function doorway({ x, y, width, height }) {
 	fill(rectShape(CORRIDOR.x, CORRIDOR.y, CORRIDOR.width, CORRIDOR.height), PENCIL, 0.06);
 	flagstones(CORRIDOR.x, CORRIDOR.y, CORRIDOR.width, CORRIDOR.height);
 	pebbles(CORRIDOR.x + 10, CORRIDOR.y + 10, CORRIDOR.width - 20, CORRIDOR.height - 20, 30);
-	for (const x of [1100, 1380, 1620, 1740]) stain(x + jit(20), 1090 + jit(20), between(18, 34), between(10, 16), 0.1);
+	for (const x of [1100, 1380, 1620, 1740]) stain(x + jit(20), 1110 + jit(30), between(18, 34), between(10, 16), 0.1);
 	edges(CORRIDOR, 0.5);
 	// Iron rings in the north wall, and torches in their brackets
 	for (const x of [1120, 1480, 1700]) circle(x, 1048, 4, { w: 1.4, o: 0.85, j: 0.2, passes: 2 });
@@ -390,14 +390,14 @@ function doorway({ x, y, width, height }) {
 		fill(circleShape(x, 1055, 4), PENCIL, 0.6);
 		stain(x, 1062, 16, 12, 0.05);
 	}
-	// The jailer's stool, an object at (1130, 1122) with radius 11, and his bottle
-	disc(1130, 1122, 11, 0.1, { w: 1.2, passes: 2 });
-	disc(1112, 1128, 3.5, 0.4, { w: 0.8, passes: 1 });
+	// The jailer's stool, an object at (1130, 1162) with radius 11, and his bottle
+	disc(1130, 1162, 11, 0.1, { w: 1.2, passes: 2 });
+	disc(1112, 1168, 3.5, 0.4, { w: 0.8, passes: 1 });
 
 	// --- The cells: bare stone, straw to sleep on, a bucket, tallies of days scratched in the walls
 	for (const [cell, way, bucket] of [
 		[CELL_N, WAY_N, [1185, 825]],
-		[CELL_S, WAY_S, [1615, 1205]]
+		[CELL_S, WAY_S, [1615, 1245]]
 	]) {
 		fill(rectShape(cell.x, cell.y, cell.width, cell.height), PENCIL, 0.08);
 		flagstones(cell.x, cell.y, cell.width, cell.height);

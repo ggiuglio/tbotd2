@@ -47,6 +47,7 @@ export function pick(
 		const closest = closestPointOnSegment(point, door.from, door.to);
 		consider(distance(point, closest), { description: doorDescription(door), point: closest, door });
 	}
+	const doorPicked = best;
 	for (const obj of map.objects) {
 		consider(shapeGap(obj, point), {
 			description: obj.description,
@@ -62,6 +63,11 @@ export function pick(
 			character
 		});
 	}
+
+	// A way found in an object, e.g. a grate under a drain, lies inside it: it wins over the object that hid it,
+	// or it could never be picked
+	const hidden = (doorPicked as Sighting | undefined)?.door;
+	if (hidden?.passage && (best as Sighting | undefined)?.object) return doorPicked;
 
 	return best;
 }

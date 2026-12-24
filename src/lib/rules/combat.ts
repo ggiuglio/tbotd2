@@ -9,9 +9,10 @@ import {
 	truncatePath
 } from '$lib/engine/geometry';
 import { isRevealedAt } from '$lib/engine/sections';
-import { wallBetween } from '$lib/engine/sight';
+import { canSeeCharacter, wallBetween } from '$lib/engine/sight';
 import type { Character, Cover, GameMap, Item, Point, Reach } from '$lib/engine/types';
 import { abilityModifier, attacks, type Attack } from './characters';
+import { areEnemies } from './teams';
 
 // Meters from the attacker's edge to the target's edge
 const REACH_METERS: Record<Reach, number> = {
@@ -160,10 +161,14 @@ export function heldAttacks(character: Character): Attack[] {
 	return [rightHand, leftHand, twoHands].filter((a) => a !== null);
 }
 
-// Time is limited while a living hostile NPC is in play: in a revealed section, and so in the turn order
+// Time is limited while there is a fight in play, that is among the living in revealed sections, who are in the
+// turn order: an NPC hostile to the party, or two NPCs of teams at war that can see each other
 export function inCombat(map: GameMap, characters: Character[]): boolean {
-	return characters.some(
-		(c) => c.type === 'PNG' && c.mood === 'hostile' && !c.dead && isRevealedAt(map, c.position)
+	const inPlay = characters.filter((c) => !c.dead && isRevealedAt(map, c.position));
+	if (inPlay.some((c) => c.type === 'PNG' && c.mood === 'hostile')) return true;
+	const feuding = inPlay.filter((c) => c.type === 'PNG' && c.foes?.length);
+	return feuding.some((a) =>
+		inPlay.some((b) => b.type === 'PNG' && areEnemies(a, b) && canSeeCharacter(map, a, b))
 	);
 }
 
@@ -197,24 +202,6 @@ export function attackBands(character: Character): AttackBand[] {
 		);
 	}
 	return bands.sort((a, b) => b.meters - a.meters);
-}
-
-// PGs and friendly NPCs are on one side; neutral and hostile NPCs each on their own
-type Side = 'party' | 'neutral' | 'hostile';
-
-function side(character: Character): Side {
-	if (character.type === 'PG' || character.mood === 'friendly') return 'party';
-	return character.mood ?? 'neutral';
-}
-
-export function areFriends(a: Character, b: Character): boolean {
-	return side(a) === side(b);
-}
-
-// Hostile NPCs against the party: neutral NPCs are no one's enemy
-export function areEnemies(a: Character, b: Character): boolean {
-	const sides = [side(a), side(b)];
-	return sides.includes('party') && sides.includes('hostile');
 }
 
 // How many opportunity attacks a character can make each round: its Dexterity modifier, at least 1

@@ -4,7 +4,7 @@ import type { Area } from '$lib/level/types';
 
 // The Hall of Justice of Darkhold, on the day its prosecutors are let go. Two floors on one map, joined by stairs:
 // - above, Tzel's office (north-west), where he starts with the captain of the guard and one of his men, both
-//   neutral until he attacks or walks out; the corridor outside it, with the offices of his former colleagues, the
+//   neutral until he attacks or opens the door; the corridor outside it, with the offices of his former colleagues, the
 //   main door at its east end held by two guards with spears, a side corridor north down which three more guards
 //   come from their guardroom, and opposite it the door of the stairs down
 // - below, the prison: a corridor with a cell of three prisoners on each side, and the torture chamber at its end,
@@ -227,14 +227,14 @@ const objects: MapObject[] = [
 	// --- The guardroom
 	{
 		id: 'guardroom-table',
-		center: { x: 1170, y: 252 },
+		center: { x: 1170, y: 152 },
 		radius: 30,
 		description: 'a round table with a game of dice left in the middle of a throw',
 		cover: 2
 	},
 	{
 		id: 'weapon-rack',
-		center: { x: 1170, y: 160 },
+		center: { x: 1170, y: 60 },
 		width: 110,
 		height: 22,
 		description: 'a weapon rack, most of its pegs empty this morning',
@@ -249,7 +249,7 @@ const objects: MapObject[] = [
 	// --- The prison
 	{
 		id: 'prison-stool',
-		center: { x: 1130, y: 1122 },
+		center: { x: 1130, y: 1162 },
 		radius: 11,
 		description: "the jailer's stool, and under it the jailer's bottle, empty",
 		cover: 1
@@ -263,7 +263,7 @@ const objects: MapObject[] = [
 	},
 	{
 		id: 'cell-south-bucket',
-		center: { x: 1615, y: 1205 },
+		center: { x: 1615, y: 1245 },
 		radius: 10,
 		description: 'a bucket nobody would look into twice',
 		cover: 0
@@ -350,11 +350,11 @@ const map: GameMap = {
 		wall(1300, 610, 1300, 640, CORRIDOR_WALL),
 
 		// The side corridor north, and the guardroom it comes from
-		wall(980, 140, 980, 500, GUARDROOM_WALL),
-		wall(980, 140, 1260, 140, GUARDROOM_WALL),
-		wall(1260, 140, 1260, 330, GUARDROOM_WALL),
-		wall(1080, 330, 1260, 330, GUARDROOM_WALL),
-		wall(1080, 330, 1080, 500, GUARDROOM_WALL),
+		wall(980, 40, 980, 500, GUARDROOM_WALL),
+		wall(980, 40, 1260, 40, GUARDROOM_WALL),
+		wall(1260, 40, 1260, 230, GUARDROOM_WALL),
+		wall(1080, 230, 1260, 230, GUARDROOM_WALL),
+		wall(1080, 230, 1080, 500, GUARDROOM_WALL),
 
 		// The office south-west
 		wall(300, 640, 300, 680, PASSAGE_WALL),
@@ -388,13 +388,13 @@ const map: GameMap = {
 		wall(1070, 640, 1070, 1040, STAIRS_WALL),
 
 		// The corridor of the prison, the stairs coming down at its west end and the torture chamber at the east one
-		wall(990, 1040, 990, 1140, PRISON_WALL),
+		wall(990, 1040, 990, 1180, PRISON_WALL),
 		wall(1070, 1040, 1250, 1040, PRISON_WALL),
 		wall(1330, 1040, 1800, 1040, PRISON_WALL),
-		wall(990, 1140, 1470, 1140, PRISON_WALL),
-		wall(1550, 1140, 1800, 1140, PRISON_WALL),
+		wall(990, 1180, 1470, 1180, PRISON_WALL),
+		wall(1550, 1180, 1800, 1180, PRISON_WALL),
 		wall(1800, 1040, 1800, 1050, PRISON_WALL),
-		wall(1800, 1130, 1800, 1140, PRISON_WALL),
+		wall(1800, 1130, 1800, 1180, PRISON_WALL),
 
 		// The cell north
 		wall(1250, 1000, 1250, 1040, PASSAGE_WALL),
@@ -406,13 +406,13 @@ const map: GameMap = {
 		wall(1160, 800, 1420, 800, CELL_WALL),
 
 		// The cell south
-		wall(1470, 1140, 1470, 1180, PASSAGE_WALL),
-		wall(1550, 1140, 1550, 1180, PASSAGE_WALL),
-		wall(1380, 1180, 1470, 1180, CELL_WALL),
-		wall(1550, 1180, 1640, 1180, CELL_WALL),
-		wall(1380, 1180, 1380, 1400, CELL_WALL),
-		wall(1640, 1180, 1640, 1400, CELL_WALL),
-		wall(1380, 1400, 1640, 1400, CELL_WALL),
+		wall(1470, 1180, 1470, 1220, PASSAGE_WALL),
+		wall(1550, 1180, 1550, 1220, PASSAGE_WALL),
+		wall(1380, 1220, 1470, 1220, CELL_WALL),
+		wall(1550, 1220, 1640, 1220, CELL_WALL),
+		wall(1380, 1220, 1380, 1440, CELL_WALL),
+		wall(1640, 1220, 1640, 1440, CELL_WALL),
+		wall(1380, 1440, 1640, 1440, CELL_WALL),
 
 		// The torture chamber
 		wall(1800, 1050, 1840, 1050, PASSAGE_WALL),
@@ -487,8 +487,8 @@ const map: GameMap = {
 		},
 		{
 			id: 'cell-door-south',
-			from: { x: 1470, y: 1140 },
-			to: { x: 1550, y: 1140 },
+			from: { x: 1470, y: 1180 },
+			to: { x: 1550, y: 1180 },
 			description: 'the door of a cell, thick oak with a barred hatch',
 			state: 'locked',
 			lockDC: 15,
@@ -514,8 +514,8 @@ const map: GameMap = {
 			areas: [
 				{ x: 360, y: 460, width: 80, height: 40 },
 				{ x: 200, y: 500, width: 1100, height: 140 },
-				{ x: 980, y: 140, width: 280, height: 190 },
-				{ x: 980, y: 330, width: 100, height: 170 }
+				{ x: 980, y: 40, width: 280, height: 190 },
+				{ x: 980, y: 230, width: 100, height: 270 }
 			]
 		},
 		{
@@ -547,7 +547,7 @@ const map: GameMap = {
 			name: 'the prison',
 			areas: [
 				{ x: 990, y: 640, width: 80, height: 400 },
-				{ x: 990, y: 1040, width: 810, height: 100 }
+				{ x: 990, y: 1040, width: 810, height: 140 }
 			]
 		},
 		{
@@ -562,8 +562,8 @@ const map: GameMap = {
 			id: 'cell-south',
 			name: 'a cell',
 			areas: [
-				{ x: 1470, y: 1140, width: 80, height: 40 },
-				{ x: 1380, y: 1180, width: 260, height: 220 }
+				{ x: 1470, y: 1180, width: 80, height: 40 },
+				{ x: 1380, y: 1220, width: 260, height: 220 }
 			]
 		},
 		{
@@ -577,8 +577,8 @@ const map: GameMap = {
 	],
 	// The floor above and the prison, each blank outside its rooms
 	backgrounds: [
-		{ src: '/maps/darkhold/hall-upper.svg', area: { x: 190, y: 130, width: 1120, height: 800 } },
-		{ src: '/maps/darkhold/hall-prison.svg', area: { x: 980, y: 640, width: 1230, height: 770 } }
+		{ src: '/maps/darkhold/hall-upper.svg', area: { x: 190, y: 30, width: 1120, height: 900 } },
+		{ src: '/maps/darkhold/hall-prison.svg', area: { x: 980, y: 640, width: 1230, height: 810 } }
 	]
 };
 
@@ -599,6 +599,9 @@ const spear: Item = {
 // The guards of the new regime, one band: neutral as long as Tzel behaves, all hostile as soon as one of them is.
 // In mail and heavy boots they are slower than a man running for his life
 const GUARDS = 'hall-guards';
+// The two teams of the hall are at war: the guards cut down a prisoner out of his cell. The prisoners side
+// with Tzel and go for the guards with their bare fists
+const PRISONERS = 'hall-prisoners';
 
 function guard(id: string, name: string, description: string, x: number, y: number, extra: Partial<Character>): Character {
 	return {
@@ -617,6 +620,8 @@ function guard(id: string, name: string, description: string, x: number, y: numb
 		inventory: { equipped: { rightHand: shortsword, body: leatherArmor }, carried: [] },
 		gold: 3,
 		mood: 'neutral',
+		team: GUARDS,
+		foes: [PRISONERS],
 		band: GUARDS,
 		...extra
 	};
@@ -702,12 +707,12 @@ const doorGuards = [
 // Tzel wherever he is. From there it takes them more than a round to reach the corridor, which leaves a man who runs
 // at once just the time to get through the door of the stairs opposite before they close the way
 const patrol = [
-	guard('patrol-guard-1', 'Guard', 'a guard on his way out of the guardroom, buckling his belt as he walks', 1100, 195, {}),
-	guard('patrol-guard-2', 'Guard', 'a guard with a broken nose, in no hurry', 1228, 300, {}),
-	guard('patrol-guard-3', 'Guard', 'a young guard, his helmet too big for him, trying to keep up with the other two', 1228, 205, {})
+	guard('patrol-guard-1', 'Guard', 'a guard on his way out of the guardroom, buckling his belt as he walks', 1100, 95, {}),
+	guard('patrol-guard-2', 'Guard', 'a guard with a broken nose, in no hurry', 1228, 200, {}),
+	guard('patrol-guard-3', 'Guard', 'a young guard, his helmet too big for him, trying to keep up with the other two', 1228, 105, {})
 ].map((g): Character => ({ ...g, attitude: 'aggressive', hunts: true, topics: GUARD_TOPICS }));
 
-// The prisoners, three to a cell: they fight nobody, and talk to whoever opens their door
+// The prisoners, three to a cell, a team of their own: friendly to Tzel, and at war with the guards
 function prisoner(id: string, name: string, description: string, x: number, y: number, topics: Topic[], gender: Character['gender'] = 'male'): Character {
 	return {
 		id,
@@ -724,7 +729,12 @@ function prisoner(id: string, name: string, description: string, x: number, y: n
 		baseMovement: 9,
 		inventory: { equipped: {}, carried: [] },
 		gold: 0,
-		mood: 'neutral',
+		mood: 'friendly',
+		team: PRISONERS,
+		foes: [GUARDS],
+		// Out of their cell they go for the guards, bare fists and all, wherever in the hall those are
+		attitude: 'aggressive',
+		hunts: true,
 		topics
 	};
 }
@@ -749,7 +759,7 @@ const prisoners: Character[] = [
 	], 'female'),
 
 	// The cell south
-	prisoner('prisoner-smuggler', 'Smuggler', 'a wiry smuggler Tzel sent down himself, last spring', 1430, 1340, [
+	prisoner('prisoner-smuggler', 'Smuggler', 'a wiry smuggler Tzel sent down himself, last spring', 1430, 1380, [
 		{ id: 'remember', question: 'Do I know you?', answer: 'Ten years, you asked for. And now look at us, neighbours. There is justice after all.' },
 		{
 			id: 'locks',
@@ -757,11 +767,11 @@ const prisoners: Character[] = [
 			answer: 'The cells? A patient man with the right tools opens them. The jailer keeps a spare set of keys upstairs, in some office, they say.'
 		}
 	]),
-	prisoner('prisoner-councillor', 'Councillor Brisk', 'a councillor of the old regime, still wearing one of his rings of office', 1520, 1280, [
+	prisoner('prisoner-councillor', 'Councillor Brisk', 'a councillor of the old regime, still wearing one of his rings of office', 1520, 1320, [
 		{ id: 'council', question: 'Councillor. What happened?', answer: 'We were outvoted. With crossbows.' },
 		{ id: 'reward', question: 'What is it worth to you, to get out?', answer: 'Everything I own. Which, as of this morning, is this ring and a strong opinion.' }
 	]),
-	prisoner('prisoner-executioner', 'Former Executioner', 'the former executioner, a big sad man who has seen his own tools carried past the door', 1600, 1350, [
+	prisoner('prisoner-executioner', 'Former Executioner', 'the former executioner, a big sad man who has seen his own tools carried past the door', 1600, 1390, [
 		{
 			id: 'chamber',
 			question: 'What is at the end of the corridor?',

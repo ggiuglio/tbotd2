@@ -1,4 +1,5 @@
-import { areEnemies, areFriends, attackBands, heldAttacks, menaceReach } from '$lib/rules/combat';
+import { attackBands, heldAttacks, menaceReach } from '$lib/rules/combat';
+import { areEnemies, areFriends } from '$lib/rules/teams';
 import { characterRadius, isUnaware } from '$lib/engine/characters';
 import { band, PIXELS_PER_METER } from '$lib/engine/geometry';
 import type { Area, AttackArea } from '$lib/engine/render';

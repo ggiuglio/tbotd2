@@ -1,6 +1,7 @@
 import type { Character } from '$lib/engine/types';
 import { abilityModifier } from './characters';
 import { d20 } from './dice';
+import { hasEnemies } from './teams';
 
 // The time of a turn is split in three blocks: the standard block allows a standard action, a move
 // or a quick action, the move block a move or a quick action, the quick block only a quick action
@@ -35,19 +36,22 @@ const MOVEMENT_EPSILON = 0.01;
 // would be hidden under the character, so the next move action is shown instead
 const MIN_MOVEMENT = 1;
 
-// Only the party and the hostile NPCs that have noticed it take turns: a neutral or friendly NPC, and a hostile one
-// still unaware, keeps its place in the order, as it may turn hostile or notice the party, but its turn is passed over
-export function takesTurns(character: Character): boolean {
-	return character.type === 'PG' || (character.mood === 'hostile' && !character.unaware);
+// Only the party and the NPCs with someone to fight take turns: those hostile to the party that have noticed it,
+// and those with a living enemy of another team in play (see hasEnemies()). The others keep their place in the order,
+// as they may turn hostile or notice the party, but their turn is passed over
+export function takesTurns(character: Character, inPlay: Character[]): boolean {
+	if (character.type === 'PG') return true;
+	return !character.unaware && hasEnemies(character, inPlay);
 }
 
 // The place in the order of the first character who takes turns, from the given place on and round the order:
 // the place itself when there is none. Wrapped tells whether the end of the order was passed to get there
 function nextTaking(order: string[], from: number, characters: Character[]): { index: number; wrapped: boolean } {
+	const inPlay = characters.filter((c) => order.includes(c.id));
 	for (let i = 0; i < order.length; i++) {
 		const index = (from + i) % order.length;
-		const character = characters.find((c) => c.id === order[index]);
-		if (character && takesTurns(character)) return { index, wrapped: from + i >= order.length };
+		const character = inPlay.find((c) => c.id === order[index]);
+		if (character && takesTurns(character, inPlay)) return { index, wrapped: from + i >= order.length };
 	}
 	return { index: from < order.length ? from : 0, wrapped: from >= order.length };
 }

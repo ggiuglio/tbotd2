@@ -1,10 +1,13 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import { goto } from '$app/navigation';
+	import { doorDescription } from '$lib/engine/sight';
 	import type { Character, Door } from '$lib/engine/types';
 	import { logStore } from './store.svelte';
 	import {
 		breakDoor,
 		closeDoor,
+		inReachOfDoor,
 		keys,
 		leaveThrough,
 		openDoor,
@@ -12,12 +15,14 @@
 		unlockWithKey,
 		type DoorResult
 	} from '$lib/rules/doors';
+	import { movementAvailable } from '$lib/rules/move';
 	import { animationStore } from '$lib/state/animation.svelte';
 	import { charactersStore } from '$lib/state/characters.svelte';
 	import { apply, game } from '$lib/state/game';
 	import { throughUrl } from '$lib/state/level';
 	import { mapStore } from '$lib/state/map.svelte';
 	import { turnsStore } from '$lib/state/turns.svelte';
+	import { walkTo } from '$lib/state/walk';
 
 	// The door last looked at, at the bottom of the log: open or close it, and when locked unlock it with
 	// a key, pick the lock or break it down. The options follow the door's state as it changes.
@@ -36,16 +41,50 @@
 		character !== undefined && turnsStore.activeId === character.id && !animationStore.current
 	);
 
-	function run(action: (character: Character, door: Door) => DoorResult) {
+	type Action = (character: Character, door: Door) => void;
+
+	// What to do with the door once the character has walked up to it
+	let pending: { characterId: string; doorId: string; action: Action } | undefined;
+
+	// Does it with the door. Out of reach with movement left, the character first walks up to the door
+	// and it is done on arrival, see the effect below
+	function act(action: Action) {
 		if (!character || !door || !canAct) return;
-		apply(action(character, door).state);
+		if (!inReachOfDoor(character, door) && movementAvailable(game(), character) > 0) {
+			const middle = { x: (door.from.x + door.to.x) / 2, y: (door.from.y + door.to.y) / 2 };
+			const sighting = { description: doorDescription(door), point: middle, door };
+			if (walkTo(character, middle, sighting)) {
+				pending = { characterId: character.id, doorId: door.id, action };
+			}
+			return;
+		}
+		action(character, door);
+	}
+
+	// The walk is over: what was asked is done, unless the character fell on the way or stopped short of the door
+	$effect(() => {
+		if (animationStore.current || !pending) return;
+		const { characterId, doorId, action } = pending;
+		pending = undefined;
+		untrack(() => {
+			const walker = charactersStore.find(characterId);
+			const target = mapStore.current.doors.find((d) => d.id === doorId);
+			if (!walker || walker.dead || !target || turnsStore.activeId !== walker.id) return;
+			if (inReachOfDoor(walker, target)) action(walker, target);
+		});
+	});
+
+	// Runs the rule and keeps its result
+	function run(action: (character: Character, door: Door) => DoorResult) {
+		act((c, d) => apply(action(c, d).state));
 	}
 
 	// The page loads the map in ?map=, see loadMap()
 	function enter() {
-		if (!character || !door || !canAct) return;
-		const level = leaveThrough(game(), character, door);
-		if (level) goto(throughUrl(level, door.id));
+		act((c, d) => {
+			const level = leaveThrough(game(), c, d);
+			if (level) goto(throughUrl(level, d.id));
+		});
 	}
 </script>
 

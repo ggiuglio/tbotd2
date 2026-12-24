@@ -15,7 +15,7 @@
 	<div class="mx-auto flex max-w-2xl flex-col gap-6">
 		<header class="flex items-baseline justify-between gap-4">
 			<h1 class="text-4xl font-bold">Campaigns</h1>
-			<a class="text-lg underline decoration-2 underline-offset-4 hover:opacity-60" href="/">Back to the game</a>
+			<a class="text-lg underline decoration-2 underline-offset-4 hover:opacity-60" href="/">Back</a>
 		</header>
 
 		<ul class="flex flex-col gap-4">

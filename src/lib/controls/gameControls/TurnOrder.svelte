@@ -27,6 +27,8 @@
 
 	// In combat the acting character first, then the ones still to act this round, then next round's first ones.
 	// Outside combat the order stays put, so the list does not move under the mouse as another PG is picked
+	let inPlay = $derived(characters.filter((c) => turns.order.includes(c.id)));
+
 	let upcoming = $derived(
 		turns.order
 			.map((_, i) => {
@@ -41,8 +43,8 @@
 				(u): u is { character: Character; nextRound: boolean; acting: boolean } =>
 					u.character !== undefined
 			)
-			// Only those who take turns are listed: in combat the party and the hostile NPCs, outside it the party
-			.filter((u) => (timed ? takesTurns(u.character) : u.character.type === 'PG'))
+			// Only those who take turns are listed: in combat the party and the NPCs with someone to fight, outside it the party
+			.filter((u) => (timed ? takesTurns(u.character, inPlay) : u.character.type === 'PG'))
 	);
 
 	// The stealth state: time counts, but no enemy has noticed the party, so none is waiting for a turn
