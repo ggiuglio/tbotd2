@@ -609,3 +609,35 @@ token('prisoner', 119, () => {
 	curve([[63, 52], [61, 60], [58, 64]], { ...THIN, w: 1.3 });
 	curve([[44, 63.5], [50, 61.5], [56, 63.5]], { w: 2.2 });
 });
+
+// --- The people of Darkhold: a man in a flat cap and a woman in a headscarf, both keeping their eyes down
+
+token('townsman', 120, () => {
+	const coat = blob([[8, 100], [16, 84], [34, 77], [66, 77], [84, 84], [92, 100]], 0.22);
+	shade(coat, 8, 76, 84, 24, { gap: 4, o: 0.45 });
+	// A scarf knotted at the throat
+	blob([[38, 74], [50, 78], [62, 74], [58, 86], [50, 82], [42, 86]], 0.05, { w: 2.2, step: 30 });
+	guardFace();
+	// The cap, pulled down, its peak over the eyes
+	const cap = blob([[27, 40], [29, 24], [40, 15], [56, 14], [68, 20], [73, 34], [72, 41], [50, 36]], 0.3);
+	shade(cap, 27, 14, 46, 27, { gap: 3.5, o: 0.5 });
+	blob([[24, 41], [50, 35], [62, 37], [44, 45], [27, 46]], 0.45, { w: 2.4, step: 30 });
+});
+
+token('townswoman', 121, () => {
+	const shawl = blob([[8, 100], [15, 84], [33, 76], [67, 76], [85, 84], [92, 100]], 0.16);
+	shade(shawl, 8, 76, 84, 24, { gap: 4, angle: -45, o: 0.4 });
+	curve([[36, 78], [50, 92], [64, 78]], { w: 2.2 });
+	// The headscarf, tied under the chin, round a narrow face
+	const scarf = blob([[24, 50], [26, 28], [38, 14], [50, 11], [62, 14], [74, 28], [76, 50], [70, 68], [58, 80], [50, 83], [42, 80], [30, 68]], 0.26);
+	shade(scarf, 24, 11, 52, 72, { gap: 4, o: 0.4 });
+	const face = blob([[35, 42], [50, 36], [65, 42], [65, 56], [59, 68], [50, 73], [41, 68], [35, 56]]);
+	shade(face, 58, 38, 9, 34, { o: 0.25 });
+	// Thin brows, tired eyes, a small mouth kept shut
+	curve([[38, 46.5], [42, 45], [46.5, 46.5]], { ...THIN, w: 1.8 });
+	curve([[53.5, 46.5], [58, 45], [62, 46.5]], { ...THIN, w: 1.8 });
+	for (const x of [42.5, 57.5]) dot(x, 51, 1.8, 0.95);
+	curve([[50, 50], [48.5, 58], [52, 59]], { ...THIN, w: 1.5 });
+	curve([[45, 65], [50, 66], [55, 65]], { w: 2.2 });
+	blob([[45, 80], [50, 77], [55, 80], [53, 86], [47, 86]], 0.3, { w: 2, step: 30 });
+});

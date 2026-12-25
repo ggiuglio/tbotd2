@@ -1,9 +1,744 @@
 {
 	"id": "darkhold-gate",
-	"name": "The gate of Darkhold",
-	"start": "darkhold-gate",
+	"name": "Darkhold",
+	"start": "darkhold-town",
 	"main": {
-		"npcs": []
+		"npcs": [
+			{
+				"id": "baker",
+				"token": "/tokens/townswoman.svg",
+				"name": "Baker",
+				"description": "the baker, floured to the elbows, counting her buns after each customer",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 1300,
+					"y": 852
+				},
+				"level": 1,
+				"gender": "female",
+				"abilities": {
+					"str": 10,
+					"dex": 10,
+					"con": 10,
+					"int": 10,
+					"wis": 10,
+					"cha": 10
+				},
+				"hp": {
+					"current": 5,
+					"max": 5
+				},
+				"baseMovement": 9,
+				"inventory": {
+					"equipped": {},
+					"carried": [
+						{
+							"id": "bread",
+							"name": "Loaf of Bread",
+							"type": "miscellanea",
+							"quantity": 8,
+							"weight": 1,
+							"forSale": true,
+							"price": 1
+						},
+						{
+							"id": "meat-pie",
+							"name": "Meat Pie",
+							"type": "miscellanea",
+							"quantity": 4,
+							"weight": 1,
+							"forSale": true,
+							"price": 2
+						},
+						{
+							"id": "rations",
+							"name": "Rations",
+							"type": "miscellanea",
+							"quantity": 5,
+							"weight": 2,
+							"forSale": true,
+							"price": 2
+						}
+					]
+				},
+				"gold": 30,
+				"mood": "friendly",
+				"topics": [
+					{
+						"id": "coach",
+						"question": "When does the coach leave?",
+						"answer": "When it is full or when the coachman is drunk enough, whichever comes first. Buy your tickets at the office, across the road from it."
+					},
+					{
+						"id": "gallows",
+						"question": "Busy day at the gallows?",
+						"answer": "Every day, since the new lot took the castle. I sell more pies on a hanging day, so I say nothing."
+					}
+				],
+				"tile": "darkhold-town"
+			},
+			{
+				"id": "apothecary",
+				"token": "/tokens/townsman.svg",
+				"name": "Apothecary",
+				"description": "the apothecary, a thin man who smells of cloves and looks at you as at a symptom",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 1850,
+					"y": 852
+				},
+				"level": 1,
+				"gender": "male",
+				"abilities": {
+					"str": 10,
+					"dex": 10,
+					"con": 10,
+					"int": 10,
+					"wis": 10,
+					"cha": 10
+				},
+				"hp": {
+					"current": 5,
+					"max": 5
+				},
+				"baseMovement": 9,
+				"inventory": {
+					"equipped": {},
+					"carried": [
+						{
+							"id": "healing-potion",
+							"name": "Potion of Healing",
+							"type": "miscellanea",
+							"quantity": 3,
+							"weight": 0.5,
+							"forSale": true,
+							"price": 25
+						},
+						{
+							"id": "bandages",
+							"name": "Bandages",
+							"type": "miscellanea",
+							"quantity": 6,
+							"weight": 0.2,
+							"forSale": true,
+							"price": 1
+						},
+						{
+							"id": "smelling-salts",
+							"name": "Smelling Salts",
+							"type": "miscellanea",
+							"quantity": 2,
+							"weight": 0.2,
+							"forSale": true,
+							"price": 3
+						}
+					]
+				},
+				"gold": 60,
+				"mood": "friendly",
+				"topics": [
+					{
+						"id": "rival",
+						"question": "I hear an alchemist had a bad night.",
+						"answer": "Burgled, they say, in his own tower. I would not know. I sell cough syrup, and I mean to go on selling it."
+					}
+				],
+				"tile": "darkhold-town"
+			},
+			{
+				"id": "cutler",
+				"token": "/tokens/townswoman.svg",
+				"name": "Cutler",
+				"description": "the cutler, a broad woman with a whetstone in her apron and all her fingers, which says something",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 2158,
+					"y": 1080
+				},
+				"level": 1,
+				"gender": "female",
+				"abilities": {
+					"str": 10,
+					"dex": 10,
+					"con": 10,
+					"int": 10,
+					"wis": 10,
+					"cha": 10
+				},
+				"hp": {
+					"current": 5,
+					"max": 5
+				},
+				"baseMovement": 9,
+				"inventory": {
+					"equipped": {},
+					"carried": [
+						{
+							"id": "dagger",
+							"name": "Dagger",
+							"type": "weapon",
+							"quantity": 3,
+							"weight": 1,
+							"forSale": true,
+							"price": 4,
+							"damage": {
+								"count": 1,
+								"sides": 4
+							},
+							"strike": "slash"
+						},
+						{
+							"id": "shortsword",
+							"name": "Shortsword",
+							"type": "weapon",
+							"quantity": 2,
+							"weight": 2,
+							"forSale": true,
+							"price": 12,
+							"damage": {
+								"count": 1,
+								"sides": 6
+							},
+							"strike": "slash"
+						},
+						{
+							"id": "arrow",
+							"name": "Arrow",
+							"type": "miscellanea",
+							"quantity": 40,
+							"weight": 0.05,
+							"forSale": true,
+							"price": 0.1
+						}
+					]
+				},
+				"gold": 80,
+				"mood": "friendly",
+				"topics": [
+					{
+						"id": "guards",
+						"question": "Many guards about today.",
+						"answer": "They are looking for somebody. They always are. Buy something or move along, you are making my counter look suspicious."
+					}
+				],
+				"tile": "darkhold-town"
+			},
+			{
+				"id": "chandler",
+				"token": "/tokens/townsman.svg",
+				"name": "Chandler",
+				"description": "the chandler, an old man who buys anything and asks where nothing came from",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 1300,
+					"y": 1758
+				},
+				"level": 1,
+				"gender": "male",
+				"abilities": {
+					"str": 10,
+					"dex": 10,
+					"con": 10,
+					"int": 10,
+					"wis": 10,
+					"cha": 10
+				},
+				"hp": {
+					"current": 5,
+					"max": 5
+				},
+				"baseMovement": 9,
+				"inventory": {
+					"equipped": {},
+					"carried": [
+						{
+							"id": "rope",
+							"name": "Rope, 15 m",
+							"type": "miscellanea",
+							"quantity": 2,
+							"weight": 10,
+							"forSale": true,
+							"price": 2
+						},
+						{
+							"id": "torch",
+							"name": "Torch",
+							"type": "miscellanea",
+							"quantity": 6,
+							"weight": 1,
+							"forSale": true,
+							"price": 1
+						},
+						{
+							"id": "lantern",
+							"name": "Lantern",
+							"type": "miscellanea",
+							"quantity": 1,
+							"weight": 2,
+							"forSale": true,
+							"price": 6
+						},
+						{
+							"id": "waterskin",
+							"name": "Waterskin",
+							"type": "miscellanea",
+							"quantity": 3,
+							"weight": 1,
+							"forSale": true,
+							"price": 1
+						}
+					]
+				},
+				"gold": 120,
+				"mood": "friendly",
+				"topics": [
+					{
+						"id": "selling",
+						"question": "Do you buy as well as sell?",
+						"answer": "Everything, and I never remember a face. A traveller short of the fare could do worse than empty his pockets on my counter."
+					},
+					{
+						"id": "fare",
+						"question": "How much is the coach?",
+						"answer": "More than last week. Ask at the office. And count your change."
+					}
+				],
+				"tile": "darkhold-town"
+			},
+			{
+				"id": "greengrocer",
+				"token": "/tokens/townsman.svg",
+				"name": "Greengrocer",
+				"description": "a stallholder with a face like one of his own turnips",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 1300,
+					"y": 1000
+				},
+				"level": 1,
+				"gender": "male",
+				"abilities": {
+					"str": 10,
+					"dex": 10,
+					"con": 10,
+					"int": 10,
+					"wis": 10,
+					"cha": 10
+				},
+				"hp": {
+					"current": 5,
+					"max": 5
+				},
+				"baseMovement": 9,
+				"inventory": {
+					"equipped": {},
+					"carried": [
+						{
+							"id": "turnip",
+							"name": "Turnip",
+							"type": "miscellanea",
+							"quantity": 12,
+							"weight": 1,
+							"forSale": true,
+							"price": 0.5
+						},
+						{
+							"id": "apple",
+							"name": "Apple",
+							"type": "miscellanea",
+							"quantity": 10,
+							"weight": 0.3,
+							"forSale": true,
+							"price": 0.5
+						}
+					]
+				},
+				"gold": 12,
+				"mood": "friendly",
+				"tile": "darkhold-town"
+			},
+			{
+				"id": "fishwife",
+				"token": "/tokens/townswoman.svg",
+				"name": "Fishwife",
+				"description": "a fishwife gutting a pike without looking at it, looking at you instead",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 1560,
+					"y": 960
+				},
+				"level": 1,
+				"gender": "female",
+				"abilities": {
+					"str": 10,
+					"dex": 10,
+					"con": 10,
+					"int": 10,
+					"wis": 10,
+					"cha": 10
+				},
+				"hp": {
+					"current": 5,
+					"max": 5
+				},
+				"baseMovement": 9,
+				"inventory": {
+					"equipped": {},
+					"carried": []
+				},
+				"gold": 5,
+				"mood": "neutral",
+				"topics": [
+					{
+						"id": "news",
+						"question": "What is the news?",
+						"answer": "The prosecutor is for the block, the one they called Tzel. Got away, some say. Nobody gets away. Fish?"
+					}
+				],
+				"tile": "darkhold-town"
+			},
+			{
+				"id": "coachman",
+				"token": "/tokens/townsman.svg",
+				"name": "Coachman",
+				"description": "the coachman, wrapped in three coats, a whip under his arm and a flask in his hand",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 1965,
+					"y": 1462
+				},
+				"level": 1,
+				"gender": "male",
+				"abilities": {
+					"str": 10,
+					"dex": 10,
+					"con": 10,
+					"int": 10,
+					"wis": 10,
+					"cha": 10
+				},
+				"hp": {
+					"current": 5,
+					"max": 5
+				},
+				"baseMovement": 9,
+				"inventory": {
+					"equipped": {},
+					"carried": []
+				},
+				"gold": 15,
+				"mood": "neutral",
+				"topics": [
+					{
+						"id": "seat",
+						"question": "Room for five to Waterdeep?",
+						"answer": "Room for anybody with a ticket. Tickets at the office, across the road, the door with the coach painted over it. I do not take coin, I only drive."
+					},
+					{
+						"id": "leave",
+						"question": "When do we leave?",
+						"answer": "When you are aboard and I have finished this flask. Not before the second, not long after."
+					},
+					{
+						"id": "gate",
+						"question": "Will the gate open for us?",
+						"answer": "It opens for the coach. Who is in the coach is not the gate's business, nor mine."
+					}
+				],
+				"tile": "darkhold-town"
+			},
+			{
+				"id": "gravedigger",
+				"token": "/tokens/hermit.svg",
+				"name": "Gravedigger",
+				"description": "the gravedigger, leaning on his spade by a fresh hole, in no hurry at all",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 2880,
+					"y": 760
+				},
+				"level": 1,
+				"gender": "male",
+				"abilities": {
+					"str": 10,
+					"dex": 10,
+					"con": 10,
+					"int": 10,
+					"wis": 10,
+					"cha": 10
+				},
+				"hp": {
+					"current": 5,
+					"max": 5
+				},
+				"baseMovement": 9,
+				"inventory": {
+					"equipped": {},
+					"carried": []
+				},
+				"gold": 5,
+				"mood": "neutral",
+				"topics": [
+					{
+						"id": "graves",
+						"question": "Who are the open graves for?",
+						"answer": "I dig three every morning. By evening they are full. I do not ask the names any more, they give me a list."
+					},
+					{
+						"id": "mausoleum",
+						"question": "Whose is the mausoleum?",
+						"answer": "The old lords, before the lot before this lot. Folk used to hide things there, in the bad years. These are the bad years again, mind.",
+						"friendlyOnly": true
+					}
+				],
+				"tile": "darkhold-town"
+			},
+			{
+				"id": "mourner",
+				"token": "/tokens/townswoman.svg",
+				"name": "Mourner",
+				"description": "a woman in black at a new headstone, not crying, just reading the name again and again",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 3200,
+					"y": 800
+				},
+				"level": 1,
+				"gender": "female",
+				"abilities": {
+					"str": 10,
+					"dex": 10,
+					"con": 10,
+					"int": 10,
+					"wis": 10,
+					"cha": 10
+				},
+				"hp": {
+					"current": 5,
+					"max": 5
+				},
+				"baseMovement": 9,
+				"inventory": {
+					"equipped": {},
+					"carried": []
+				},
+				"gold": 5,
+				"mood": "neutral",
+				"tile": "darkhold-town"
+			},
+			{
+				"id": "idler",
+				"token": "/tokens/townsman.svg",
+				"name": "Idler",
+				"description": "an idler on the edge of the well, watching the castle gate as a job",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 1790,
+					"y": 1195
+				},
+				"level": 1,
+				"gender": "male",
+				"abilities": {
+					"str": 10,
+					"dex": 10,
+					"con": 10,
+					"int": 10,
+					"wis": 10,
+					"cha": 10
+				},
+				"hp": {
+					"current": 5,
+					"max": 5
+				},
+				"baseMovement": 9,
+				"inventory": {
+					"equipped": {},
+					"carried": []
+				},
+				"gold": 5,
+				"mood": "neutral",
+				"topics": [
+					{
+						"id": "watching",
+						"question": "Waiting for something?",
+						"answer": "They post the list at noon. Who is wanted, who is caught. It is the only thing worth reading in this town."
+					}
+				],
+				"tile": "darkhold-town"
+			},
+			{
+				"id": "castle-guard-1",
+				"token": "/tokens/guard.svg",
+				"name": "Castle Guard",
+				"description": "a guard of the castle in black mail, a halberd grounded beside him",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 1108,
+					"y": 1250
+				},
+				"level": 2,
+				"gender": "male",
+				"abilities": {
+					"str": 14,
+					"dex": 11,
+					"con": 13,
+					"int": 9,
+					"wis": 11,
+					"cha": 9
+				},
+				"hp": {
+					"current": 12,
+					"max": 12
+				},
+				"baseMovement": 9,
+				"inventory": {
+					"equipped": {
+						"rightHand": {
+							"id": "halberd",
+							"name": "Halberd",
+							"type": "twoHandedWeapon",
+							"quantity": 1,
+							"weight": 6,
+							"reach": "long",
+							"damage": {
+								"count": 1,
+								"sides": 10
+							},
+							"strike": "slash"
+						},
+						"leftHand": {
+							"id": "halberd",
+							"name": "Halberd",
+							"type": "twoHandedWeapon",
+							"quantity": 1,
+							"weight": 6,
+							"reach": "long",
+							"damage": {
+								"count": 1,
+								"sides": 10
+							},
+							"strike": "slash"
+						},
+						"body": {
+							"id": "chain-mail",
+							"name": "Chain Mail",
+							"type": "armor",
+							"quantity": 1,
+							"weight": 20,
+							"armor": "chainMail"
+						}
+					},
+					"carried": []
+				},
+				"gold": 5,
+				"mood": "neutral",
+				"band": "castle-guards",
+				"attitude": "defensive",
+				"topics": [
+					{
+						"id": "castle",
+						"question": "Can we go in?",
+						"answer": "No."
+					}
+				],
+				"tile": "darkhold-town"
+			},
+			{
+				"id": "castle-guard-2",
+				"token": "/tokens/guard.svg",
+				"name": "Castle Guard",
+				"description": "a guard of the castle in black mail, a halberd grounded beside him",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 1108,
+					"y": 1350
+				},
+				"level": 2,
+				"gender": "male",
+				"abilities": {
+					"str": 14,
+					"dex": 11,
+					"con": 13,
+					"int": 9,
+					"wis": 11,
+					"cha": 9
+				},
+				"hp": {
+					"current": 12,
+					"max": 12
+				},
+				"baseMovement": 9,
+				"inventory": {
+					"equipped": {
+						"rightHand": {
+							"id": "halberd",
+							"name": "Halberd",
+							"type": "twoHandedWeapon",
+							"quantity": 1,
+							"weight": 6,
+							"reach": "long",
+							"damage": {
+								"count": 1,
+								"sides": 10
+							},
+							"strike": "slash"
+						},
+						"leftHand": {
+							"id": "halberd",
+							"name": "Halberd",
+							"type": "twoHandedWeapon",
+							"quantity": 1,
+							"weight": 6,
+							"reach": "long",
+							"damage": {
+								"count": 1,
+								"sides": 10
+							},
+							"strike": "slash"
+						},
+						"body": {
+							"id": "chain-mail",
+							"name": "Chain Mail",
+							"type": "armor",
+							"quantity": 1,
+							"weight": 20,
+							"armor": "chainMail"
+						}
+					},
+					"carried": []
+				},
+				"gold": 5,
+				"mood": "neutral",
+				"band": "castle-guards",
+				"attitude": "defensive",
+				"topics": [
+					{
+						"id": "castle",
+						"question": "Can we go in?",
+						"answer": "No."
+					}
+				],
+				"tile": "darkhold-town"
+			}
+		]
 	},
-	"places": []
+	"places": [
+		{
+			"id": "darkhold-coach-office",
+			"name": "The coach office",
+			"description": "Where the tickets for the coach to Waterdeep are sold: a counter, a clerk, and no questions."
+		}
+	]
 }

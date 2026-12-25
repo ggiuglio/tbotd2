@@ -1,29 +1,14 @@
-import type { GameMap, Point } from '$lib/engine/types';
 import type { SourceLevel } from '$lib/mockSources/types';
-import { map as streetMap } from '$lib/mockSources/level/street/map';
+import { coachOffice } from './coach-office';
 import { hall, HALL_ID } from './hall-of-justice';
 import { tower } from './tower';
 import { garden, GARDEN_ID, TOWER_ID } from './tower-garden';
+import { OFFICE_ID, town, TOWN_ID } from './town';
 
 // The levels of Darkhold, one per scene, by these ids
 export const TOWER_LEVEL = 'darkhold-alchemist';
 export const TZEL_LEVEL = 'darkhold-tzel';
 export const GATE_LEVEL = 'darkhold-gate';
-
-// The levels still without maps of their own borrow the maps of others, empty and with every door that led
-// somewhere else now leading nowhere, so the party stays in the scene: one map, with no places
-function placeholder(id: string, name: string, map: GameMap, partyStart: Point[]): SourceLevel {
-	return {
-		id,
-		name,
-		start: id,
-		main: {
-			maps: [{ id, name, map: { ...map, doors: map.doors.map(({ leadsTo: _, ...door }) => door) }, partyStart }],
-			npcs: []
-		},
-		places: []
-	};
-}
 
 export const darkholdLevels: SourceLevel[] = [
 	// Scene 1: the garden of the alchemist's tower, with the orc in it, and the tower as the place to go into
@@ -54,12 +39,21 @@ export const darkholdLevels: SourceLevel[] = [
 		},
 		places: []
 	},
-	// For now the street in front of the old manor
-	placeholder(GATE_LEVEL, 'The gate of Darkhold', streetMap, [
-		{ x: 180, y: 400 },
-		{ x: 180, y: 450 },
-		{ x: 180, y: 500 },
-		{ x: 180, y: 550 },
-		{ x: 240, y: 475 }
-	])
+	// Scene 3: the market square of Darkhold and the streets round it, with the coach office as the place to go into
+	{
+		id: GATE_LEVEL,
+		name: 'Darkhold',
+		start: TOWN_ID,
+		main: {
+			maps: [{ id: TOWN_ID, name: town.name, map: town.map, partyStart: town.partyStart, arrivals: town.arrivals }],
+			npcs: town.npcs.map((npc) => ({ ...npc, tile: TOWN_ID }))
+		},
+		places: [
+			{
+				id: OFFICE_ID,
+				description: 'Where the tickets for the coach to Waterdeep are sold: a counter, a clerk, and no questions.',
+				...coachOffice
+			}
+		]
+	}
 ];

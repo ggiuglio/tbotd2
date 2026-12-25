@@ -1,0 +1,775 @@
+{
+	"id": "darkhold-town",
+	"name": "Darkhold, the market square",
+	"map": {
+		"width": 3600,
+		"height": 2600,
+		"doors": [
+			{
+				"id": "graveyard-gate",
+				"from": {
+					"x": 3000,
+					"y": 1000
+				},
+				"to": {
+					"x": 3080,
+					"y": 1000
+				},
+				"description": "the gate of the graveyard, wrought iron, a skull worked into each half",
+				"state": "open"
+			},
+			{
+				"id": "coach-office-door",
+				"from": {
+					"x": 2190,
+					"y": 1480
+				},
+				"to": {
+					"x": 2190,
+					"y": 1560
+				},
+				"description": "the door of the coach office, a painted coach and four on the board above it",
+				"state": "closed",
+				"leadsTo": "darkhold-coach-office"
+			},
+			{
+				"id": "coach-door",
+				"from": {
+					"x": 1870,
+					"y": 1486
+				},
+				"to": {
+					"x": 1930,
+					"y": 1486
+				},
+				"description": "the door of the coach to Waterdeep, its step let down",
+				"state": "closed",
+				"leadsTo": "scene-end",
+				"requires": {
+					"item": "coach-tickets",
+					"refusal": "has no tickets: the coachman shakes his head and points at the coach office"
+				}
+			}
+		],
+		"objects": [
+			{
+				"id": "gallows",
+				"center": {
+					"x": 1450,
+					"y": 1300
+				},
+				"width": 180,
+				"height": 130,
+				"description": "the gallows: a platform with three nooses, kept oiled, and a notice of who is next",
+				"cover": 2,
+				"secret": {
+					"dc": 12,
+					"description": "Under the platform, where the trap drops, coins have fallen out of pockets for years.",
+					"items": [
+						{
+							"id": "gold-coin",
+							"name": "Gold Coin",
+							"type": "miscellanea",
+							"quantity": 14,
+							"weight": 0.02
+						}
+					]
+				}
+			},
+			{
+				"id": "well",
+				"center": {
+					"x": 1750,
+					"y": 1150
+				},
+				"radius": 32,
+				"description": "the well of the square, its water tasting of iron",
+				"cover": 2
+			},
+			{
+				"id": "stall-greens",
+				"center": {
+					"x": 1300,
+					"y": 1050
+				},
+				"width": 130,
+				"height": 60,
+				"description": "a market stall under a striped awning: turnips, cabbages, and a few things that may be turnips",
+				"cover": 2
+			},
+			{
+				"id": "stall-fish",
+				"center": {
+					"x": 1560,
+					"y": 1010
+				},
+				"width": 130,
+				"height": 60,
+				"description": "a market stall: river fish on wet straw, their eyes following you",
+				"cover": 2
+			},
+			{
+				"id": "stall-cloth",
+				"center": {
+					"x": 1260,
+					"y": 1560
+				},
+				"width": 130,
+				"height": 60,
+				"description": "a market stall of cloth, every bolt of it black, grey or dark grey",
+				"cover": 2
+			},
+			{
+				"id": "stall-empty",
+				"center": {
+					"x": 1560,
+					"y": 1590
+				},
+				"width": 130,
+				"height": 60,
+				"description": "an empty stall, a notice nailed to it: CLOSED BY ORDER",
+				"cover": 2
+			},
+			{
+				"id": "coach",
+				"center": {
+					"x": 1900,
+					"y": 1530
+				},
+				"width": 170,
+				"height": 76,
+				"description": "the coach to Waterdeep: black, mud to the axles, WATERDEEP chalked on its door",
+				"cover": 3
+			},
+			{
+				"id": "coach-horses",
+				"center": {
+					"x": 2022,
+					"y": 1530
+				},
+				"width": 66,
+				"height": 70,
+				"description": "the two horses of the coach, in harness, bored",
+				"cover": 2
+			},
+			{
+				"id": "coach-sign",
+				"center": {
+					"x": 1800,
+					"y": 1440
+				},
+				"radius": 8,
+				"description": "a signpost: COACH TO WATERDEEP. TICKETS AT THE OFFICE. NO TICKET, NO SEAT, NO EXCEPTIONS",
+				"cover": 1
+			},
+			{
+				"id": "coach-bench",
+				"center": {
+					"x": 1760,
+					"y": 1540
+				},
+				"width": 28,
+				"height": 100,
+				"description": "a bench for those waiting for the coach, carved all over with the names of those who got away",
+				"cover": 1
+			},
+			{
+				"id": "luggage",
+				"center": {
+					"x": 1845,
+					"y": 1612
+				},
+				"width": 60,
+				"height": 40,
+				"description": "trunks and bags waiting to be tied on the roof of the coach",
+				"cover": 1,
+				"openable": true,
+				"contents": [
+					{
+						"id": "travelling-cloak",
+						"name": "Travelling Cloak",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 2
+					},
+					{
+						"id": "gold-coin",
+						"name": "Gold Coin",
+						"type": "miscellanea",
+						"quantity": 6,
+						"weight": 0.02
+					}
+				]
+			},
+			{
+				"id": "bakery-counter",
+				"center": {
+					"x": 1300,
+					"y": 893
+				},
+				"width": 140,
+				"height": 26,
+				"description": "the counter of the bakery: loaves, pies, and a tray of buns going grey",
+				"cover": 2
+			},
+			{
+				"id": "bakery-end-1",
+				"center": {
+					"x": 1243,
+					"y": 850
+				},
+				"width": 26,
+				"height": 60,
+				"description": "a stack of crates closing the end of the stall",
+				"cover": 2
+			},
+			{
+				"id": "bakery-end-2",
+				"center": {
+					"x": 1357,
+					"y": 850
+				},
+				"width": 26,
+				"height": 60,
+				"description": "a stack of barrels closing the end of the stall",
+				"cover": 2
+			},
+			{
+				"id": "apothecary-counter",
+				"center": {
+					"x": 1850,
+					"y": 893
+				},
+				"width": 140,
+				"height": 26,
+				"description": "the counter of the apothecary: jars, bundles of herbs, a stuffed newt",
+				"cover": 2
+			},
+			{
+				"id": "apothecary-end-1",
+				"center": {
+					"x": 1793,
+					"y": 850
+				},
+				"width": 26,
+				"height": 60,
+				"description": "a stack of crates closing the end of the stall",
+				"cover": 2
+			},
+			{
+				"id": "apothecary-end-2",
+				"center": {
+					"x": 1907,
+					"y": 850
+				},
+				"width": 26,
+				"height": 60,
+				"description": "a stack of barrels closing the end of the stall",
+				"cover": 2
+			},
+			{
+				"id": "cutler-counter",
+				"center": {
+					"x": 2117,
+					"y": 1080
+				},
+				"width": 26,
+				"height": 140,
+				"description": "the counter of the cutler: blades laid out on oiled cloth, every one of them chained down",
+				"cover": 2
+			},
+			{
+				"id": "cutler-end-1",
+				"center": {
+					"x": 2160,
+					"y": 1023
+				},
+				"width": 60,
+				"height": 26,
+				"description": "a stack of crates closing the end of the stall",
+				"cover": 2
+			},
+			{
+				"id": "cutler-end-2",
+				"center": {
+					"x": 2160,
+					"y": 1137
+				},
+				"width": 60,
+				"height": 26,
+				"description": "a stack of barrels closing the end of the stall",
+				"cover": 2
+			},
+			{
+				"id": "chandler-counter",
+				"center": {
+					"x": 1300,
+					"y": 1717
+				},
+				"width": 140,
+				"height": 26,
+				"description": "the counter of the chandler: rope, lamps, tallow, nails, anything a traveller forgot",
+				"cover": 2
+			},
+			{
+				"id": "chandler-end-1",
+				"center": {
+					"x": 1243,
+					"y": 1760
+				},
+				"width": 26,
+				"height": 60,
+				"description": "a stack of crates closing the end of the stall",
+				"cover": 2
+			},
+			{
+				"id": "chandler-end-2",
+				"center": {
+					"x": 1357,
+					"y": 1760
+				},
+				"width": 26,
+				"height": 60,
+				"description": "a stack of barrels closing the end of the stall",
+				"cover": 2
+			},
+			{
+				"id": "headstone-1",
+				"center": {
+					"x": 2760,
+					"y": 500
+				},
+				"width": 30,
+				"height": 14,
+				"description": "a headstone, the name worn away",
+				"cover": 1
+			},
+			{
+				"id": "headstone-2",
+				"center": {
+					"x": 2856,
+					"y": 500
+				},
+				"width": 30,
+				"height": 14,
+				"description": "a headstone, leaning, moss in the letters",
+				"cover": 1
+			},
+			{
+				"id": "headstone-3",
+				"center": {
+					"x": 2952,
+					"y": 500
+				},
+				"width": 30,
+				"height": 14,
+				"description": "a headstone, new, the name of someone who argued with the regime",
+				"cover": 1
+			},
+			{
+				"id": "headstone-4",
+				"center": {
+					"x": 2760,
+					"y": 600
+				},
+				"width": 30,
+				"height": 14,
+				"description": "a headstone, the name worn away",
+				"cover": 1
+			},
+			{
+				"id": "headstone-5",
+				"center": {
+					"x": 2856,
+					"y": 600
+				},
+				"width": 30,
+				"height": 14,
+				"description": "a headstone, leaning, moss in the letters",
+				"cover": 1
+			},
+			{
+				"id": "headstone-6",
+				"center": {
+					"x": 2952,
+					"y": 600
+				},
+				"width": 30,
+				"height": 14,
+				"description": "a headstone, new, the name of someone who argued with the regime",
+				"cover": 1
+			},
+			{
+				"id": "headstone-7",
+				"center": {
+					"x": 2760,
+					"y": 700
+				},
+				"width": 30,
+				"height": 14,
+				"description": "a headstone, the name worn away",
+				"cover": 1
+			},
+			{
+				"id": "headstone-8",
+				"center": {
+					"x": 2856,
+					"y": 700
+				},
+				"width": 30,
+				"height": 14,
+				"description": "a headstone, leaning, moss in the letters",
+				"cover": 1
+			},
+			{
+				"id": "headstone-9",
+				"center": {
+					"x": 2952,
+					"y": 700
+				},
+				"width": 30,
+				"height": 14,
+				"description": "a headstone, new, the name of someone who argued with the regime",
+				"cover": 1
+			},
+			{
+				"id": "headstone-10",
+				"center": {
+					"x": 3144,
+					"y": 700
+				},
+				"width": 30,
+				"height": 14,
+				"description": "a headstone, the name worn away",
+				"cover": 1
+			},
+			{
+				"id": "headstone-11",
+				"center": {
+					"x": 3240,
+					"y": 700
+				},
+				"width": 30,
+				"height": 14,
+				"description": "a headstone, leaning, moss in the letters",
+				"cover": 1
+			},
+			{
+				"id": "headstone-12",
+				"center": {
+					"x": 3336,
+					"y": 700
+				},
+				"width": 30,
+				"height": 14,
+				"description": "a headstone, new, the name of someone who argued with the regime",
+				"cover": 1
+			},
+			{
+				"id": "headstone-13",
+				"center": {
+					"x": 2760,
+					"y": 800
+				},
+				"width": 30,
+				"height": 14,
+				"description": "a headstone, the name worn away",
+				"cover": 1
+			},
+			{
+				"id": "headstone-14",
+				"center": {
+					"x": 2856,
+					"y": 800
+				},
+				"width": 30,
+				"height": 14,
+				"description": "a headstone, leaning, moss in the letters",
+				"cover": 1
+			},
+			{
+				"id": "headstone-15",
+				"center": {
+					"x": 2952,
+					"y": 800
+				},
+				"width": 30,
+				"height": 14,
+				"description": "a headstone, new, the name of someone who argued with the regime",
+				"cover": 1
+			},
+			{
+				"id": "headstone-16",
+				"center": {
+					"x": 3144,
+					"y": 800
+				},
+				"width": 30,
+				"height": 14,
+				"description": "a headstone, the name worn away",
+				"cover": 1
+			},
+			{
+				"id": "headstone-17",
+				"center": {
+					"x": 3240,
+					"y": 800
+				},
+				"width": 30,
+				"height": 14,
+				"description": "a headstone, leaning, moss in the letters",
+				"cover": 1
+			},
+			{
+				"id": "headstone-18",
+				"center": {
+					"x": 3336,
+					"y": 800
+				},
+				"width": 30,
+				"height": 14,
+				"description": "a headstone, new, the name of someone who argued with the regime",
+				"cover": 1
+			},
+			{
+				"id": "headstone-19",
+				"center": {
+					"x": 2760,
+					"y": 900
+				},
+				"width": 30,
+				"height": 14,
+				"description": "a headstone, the name worn away",
+				"cover": 1
+			},
+			{
+				"id": "headstone-20",
+				"center": {
+					"x": 2856,
+					"y": 900
+				},
+				"width": 30,
+				"height": 14,
+				"description": "a headstone, leaning, moss in the letters",
+				"cover": 1
+			},
+			{
+				"id": "headstone-21",
+				"center": {
+					"x": 2952,
+					"y": 900
+				},
+				"width": 30,
+				"height": 14,
+				"description": "a headstone, new, the name of someone who argued with the regime",
+				"cover": 1
+			},
+			{
+				"id": "headstone-22",
+				"center": {
+					"x": 3144,
+					"y": 900
+				},
+				"width": 30,
+				"height": 14,
+				"description": "a headstone, the name worn away",
+				"cover": 1
+			},
+			{
+				"id": "headstone-23",
+				"center": {
+					"x": 3240,
+					"y": 900
+				},
+				"width": 30,
+				"height": 14,
+				"description": "a headstone, leaning, moss in the letters",
+				"cover": 1
+			},
+			{
+				"id": "headstone-24",
+				"center": {
+					"x": 3336,
+					"y": 900
+				},
+				"width": 30,
+				"height": 14,
+				"description": "a headstone, new, the name of someone who argued with the regime",
+				"cover": 1
+			},
+			{
+				"id": "mausoleum",
+				"center": {
+					"x": 3270,
+					"y": 520
+				},
+				"width": 170,
+				"height": 120,
+				"description": "the mausoleum of a family nobody mentions any more, its bronze door green and its angels headless",
+				"cover": 4,
+				"secret": {
+					"dc": 14,
+					"description": "A stone by the door is loose: behind it, what a mourner hid and never came back for.",
+					"items": [
+						{
+							"id": "gold-coin",
+							"name": "Gold Coin",
+							"type": "miscellanea",
+							"quantity": 30,
+							"weight": 0.02
+						},
+						{
+							"id": "signet-ring",
+							"name": "Signet Ring",
+							"type": "miscellanea",
+							"quantity": 1,
+							"weight": 0,
+							"price": 20
+						}
+					]
+				}
+			},
+			{
+				"id": "open-grave",
+				"center": {
+					"x": 2830,
+					"y": 750
+				},
+				"width": 40,
+				"height": 80,
+				"description": "an open grave, freshly dug and one of three: Darkhold plans ahead",
+				"cover": 1
+			},
+			{
+				"id": "graveyard-yew-1",
+				"center": {
+					"x": 2740,
+					"y": 470
+				},
+				"radius": 30,
+				"description": "a graveyard yew, old and black",
+				"cover": 3
+			},
+			{
+				"id": "graveyard-yew-2",
+				"center": {
+					"x": 3350,
+					"y": 950
+				},
+				"radius": 28,
+				"description": "a graveyard yew, old and black",
+				"cover": 3
+			},
+			{
+				"id": "graveyard-yew-3",
+				"center": {
+					"x": 2745,
+					"y": 950
+				},
+				"radius": 26,
+				"description": "a graveyard yew, old and black",
+				"cover": 3
+			},
+			{
+				"id": "graveyard-yew-4",
+				"center": {
+					"x": 3150,
+					"y": 700
+				},
+				"radius": 24,
+				"description": "a graveyard yew, old and black",
+				"cover": 3
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/darkhold/town.svg",
+				"area": {
+					"x": 60,
+					"y": 280,
+					"width": 3460,
+					"height": 2040
+				}
+			}
+		],
+		"descriptions": [
+			"the wall of the castle, black stone higher than the roofs, with men looking down from it",
+			"the gatehouse of the castle: the portcullis is down, and the gate behind it shut",
+			"a tower of the castle, arrow slits all the way up",
+			"the town wall, the way along its top patrolled day and night",
+			"the town gate, barred: it opens for the coach and for nobody else",
+			"the wall of a house, shuttered and minding its own business",
+			"the fence of the graveyard, iron railings bent by years of leaning mourners"
+		],
+		"walls": [
+			[0, 80, 300, 1000, 300, 1000, 2300, 80, 2300, 80, 300],
+			[1, 1000, 1180, 1070, 1180, 1070, 1420, 1000, 1420, 1000, 1180],
+			[2, 1000, 300, 1070, 300, 1070, 370, 1000, 370, 1000, 300],
+			[2, 1000, 2230, 1070, 2230, 1070, 2300, 1000, 2300, 1000, 2230],
+			[3, 1000, 300, 3500, 300, 3500, 2300, 2190, 2300],
+			[4, 2190, 2300, 2100, 2300],
+			[3, 2100, 2300, 1000, 2300],
+			[5, 1090, 420, 1500, 420, 1500, 820, 1090, 820, 1090, 420],
+			[5, 1590, 420, 2100, 420, 2100, 820, 1590, 820, 1590, 420],
+			[5, 2190, 420, 2600, 420, 2600, 820, 2190, 820, 2190, 420],
+			[5, 2190, 900, 2600, 900, 2600, 1250, 2190, 1250, 2190, 900],
+			[5, 2190, 1340, 2600, 1340, 2600, 1700, 2190, 1700, 2190, 1560],
+			[5, 2190, 1480, 2190, 1340],
+			[5, 2690, 1090, 3400, 1090, 3400, 1400, 2690, 1400, 2690, 1090],
+			[5, 2690, 1490, 3400, 1490, 3400, 1700, 2690, 1700, 2690, 1490],
+			[5, 1090, 1790, 1500, 1790, 1500, 2200, 1090, 2200, 1090, 1790],
+			[5, 1590, 1790, 2100, 1790, 2100, 2200, 1590, 2200, 1590, 1790],
+			[5, 2190, 1790, 2600, 1790, 2600, 2200, 2190, 2200, 2190, 1790],
+			[5, 2690, 1790, 3400, 1790, 3400, 2200, 2690, 2200, 2690, 1790],
+			[6, 2690, 420, 3400, 420, 3400, 1000],
+			[6, 2690, 420, 2690, 1000, 3000, 1000],
+			[6, 3080, 1000, 3400, 1000]
+		]
+	},
+	"partyStart": [
+		{
+			"x": 3040,
+			"y": 955
+		},
+		{
+			"x": 3000,
+			"y": 895
+		},
+		{
+			"x": 3080,
+			"y": 895
+		},
+		{
+			"x": 3000,
+			"y": 825
+		},
+		{
+			"x": 3080,
+			"y": 825
+		}
+	],
+	"arrivals": {
+		"darkhold-coach-office": [
+			{
+				"x": 2145,
+				"y": 1520
+			},
+			{
+				"x": 2145,
+				"y": 1455
+			},
+			{
+				"x": 2145,
+				"y": 1585
+			},
+			{
+				"x": 2080,
+				"y": 1488
+			},
+			{
+				"x": 2080,
+				"y": 1552
+			}
+		]
+	}
+}
