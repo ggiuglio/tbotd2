@@ -1,7 +1,7 @@
-// Draws the pencil sketches of Darkhold: the town with its castle, market square and graveyard, and the inside of
-// the coach office. Run: node scripts/draw-darkhold-town.mjs
-// They line up with the walls, doors and objects in src/lib/mockSources/campaign/ub/darkhold/town.ts and
-// coach-office.ts: when those move, move them here too
+// Draws the pencil sketches of Darkhold: the town with its castle, market square and graveyard, and the insides of
+// the coach office and of Rondel's shop. Run: node scripts/draw-darkhold-town.mjs
+// They line up with the walls, doors and objects in src/lib/mockSources/campaign/ub/darkhold/town.ts,
+// coach-office.ts and alchemist-shop.ts: when those move, move them here too
 import {
 	PAPER,
 	PENCIL,
@@ -480,6 +480,27 @@ function barrel(x, y, r) {
 		straw(x + 10, y + 12, 22, 10, 14);
 	}
 
+	// The door of Rondel's shop, in the north front of its block from x 1660 to 1740: a step, and an alembic hung
+	// over it. Drawn last, so that the rest of the town stays as it was
+	slab(1656, 1776, 88, 14, 0.08, { w: 1.4 });
+	stain(1700, 1750, 40, 26, 0.07);
+	disc(1700, 1806, 10, 0.02, { w: 1.2 });
+	line(1708, 1800, 1724, 1794, { w: 1.6, o: 0.85, passes: 1 });
+	line(1700, 1792, 1700, 1796, { w: 1.2, o: 0.8, passes: 1, over: 0 });
+
+	// The town gate, from x 2100 to 2190, stands open: the barred gate drawn above is rubbed out, and its two leaves
+	// are swung back into the town, with the road going out between them. Drawn last, as the door of the shop
+	fill(rectShape(2108, 2292, 74, 26), PAPER);
+	fill(rectShape(2108, 2292, 74, 26), PENCIL, 0.05);
+	for (const dx of [-14, 14]) line(2145 + dx, 2286, 2145 + dx, 2318, { w: 2.4, o: 0.3, j: 1, passes: 2 });
+	for (const [hinge, end] of [
+		[2108, 2090],
+		[2182, 2200]
+	]) {
+		line(hinge, 2298, end, 2240, { w: 5, o: 0.85, j: 0.5, passes: 2 });
+		line(hinge, 2298, end, 2240, { w: 1, o: 0.9, j: 2, passes: 1 });
+	}
+
 	save('maps/darkhold/town');
 }
 
@@ -503,7 +524,7 @@ function barrel(x, y, r) {
 	// The clerk's side, behind the counter: darker boards, a mat
 	fill(rectShape(415, 100, 185, 320), PENCIL, 0.06);
 	slab(445, 215, 80, 90, 0.1, { w: 1.2 });
-	// The counter, an object at (400, 260), 30 by 320: the brass grille along it, the slot in the middle
+	// The counter, an object at (400, 260), 30 by 320: the bars along it, the slot in the middle
 	slab(385, 100, 30, 320, 0.24, { w: 2.6, passes: 3 });
 	for (let y = 108; y < 416; y += 8) line(392, y, 408, y, { w: 0.9, o: 0.7, passes: 1, over: 0 });
 	line(400, 102, 400, 418, { w: 1.2, o: 0.7, j: 0.4, passes: 1 });
@@ -542,4 +563,134 @@ function barrel(x, y, r) {
 	fill(rectShape(100, 220, 8, 80), PENCIL, 0.12);
 
 	save('maps/darkhold/coach-office');
+}
+
+// ============================================================================================
+// Rondel's shop: the shop from (100, 100) to (560, 560), and behind it the laboratory from (600, 100) to (1000, 560),
+// a doorway between them from y 400 to 480. One picture for each, as each is a section of the map
+
+// A bottle or a jar seen from above
+function jar(x, y, r, tone = 0.2) {
+	disc(x, y, r, tone, { w: 0.9, passes: 1 });
+	dot(x, y, r * 0.35, 0.7);
+}
+
+{
+	begin({ x: 90, y: 90, width: 480, height: 480 }, 403, [{ x: 100, y: 100, width: 460, height: 460 }]);
+	fill(rectShape(100, 100, 460, 460), PENCIL, 0.05);
+	// Floorboards, north to south, worn pale from the door to the counter
+	for (let x = 100; x < 560; x += 22) {
+		line(x, 100, x, 560, { w: 0.8, o: 0.45, j: 0.7, passes: 1 });
+		for (let y = 100 + between(20, 120); y < 560; y += between(90, 170)) line(x, y, x + 22, y, { w: 0.6, o: 0.35, passes: 1, over: 0 });
+	}
+	fill(rectShape(292, 100, 76, 215), PAPER, 0.5);
+	hatch(100, 100, 190, 10, { angle: 45, gap: 4, o: 0.45 });
+	hatch(370, 100, 190, 10, { angle: 45, gap: 4, o: 0.45 });
+	hatch(100, 550, 460, 10, { angle: 45, gap: 4, o: 0.45 });
+	hatch(100, 100, 10, 460, { angle: 45, gap: 4, o: 0.45 });
+	hatch(550, 100, 10, 300, { angle: 45, gap: 4, o: 0.45 });
+	hatch(550, 480, 10, 80, { angle: 45, gap: 4, o: 0.45 });
+	// Rondel's side, behind the counter: darker boards
+	fill(rectShape(100, 345, 460, 215), PENCIL, 0.06);
+	// The counter, an object at (270, 330), 340 by 30: the scales, the bell, the sign
+	slab(100, 315, 340, 30, 0.24, { w: 2.6, passes: 3 });
+	line(102, 330, 438, 330, { w: 0.8, o: 0.5, j: 0.4, passes: 1 });
+	disc(180, 330, 10, 0.1, { w: 1.2 });
+	line(170, 330, 190, 330, { w: 1.2, o: 0.8, passes: 1 });
+	disc(330, 330, 6, 0.5, { w: 1 });
+	slab(380, 320, 44, 20, 0.02, { w: 1.2 });
+	for (const y of [326, 330, 334]) line(385, y, 419, y, { w: 0.8, o: 0.7, passes: 1 });
+	// The shelves of remedies, an object at (114, 210), 28 by 170, and what the guards swept off them
+	slab(100, 125, 28, 170, 0.18, { w: 2, passes: 2 });
+	for (let y = 142; y < 290; y += 28) line(101, y, 127, y, { w: 0.8, o: 0.6, passes: 1, over: 0 });
+	for (let y = 134; y < 290; y += 14) jar(114 + jit(5), y, between(3, 5));
+	for (let k = 0; k < 7; k++) jar(between(140, 200), between(140, 290), between(3, 5), 0.1);
+	stain(170, 230, 26, 34, 0.08);
+	// The display table, an object at (470, 200), 90 by 50: bottles in rows
+	slab(425, 175, 90, 50, 0.12, { w: 2, passes: 2 });
+	for (let x = 437; x < 510; x += 13) for (const y of [188, 200, 212]) jar(x + jit(1.5), y + jit(1.5), 4, between(0.1, 0.4));
+	// The price board, an object at (470, 112), 130 by 18
+	slab(405, 103, 130, 18, 0.3, { w: 1.6 });
+	for (let x = 412; x < 528; x += 18) line(x, 112, x + 11, 112, { w: 1.2, o: 0.8, j: 1, passes: 1 });
+	// The shelves behind the counter, an object at (250, 544), 280 by 28, and the jars pulled out of them
+	slab(110, 530, 280, 28, 0.2, { w: 2, passes: 2 });
+	for (let x = 138; x < 388; x += 28) line(x, 531, x, 557, { w: 0.8, o: 0.6, passes: 1, over: 0 });
+	for (let x = 124; x < 388; x += 28) if (rand() < 0.5) jar(x, 544 + jit(4), between(4, 6));
+	for (let k = 0; k < 9; k++) jar(between(180, 420), between(490, 522), between(3, 6), 0.1);
+	stain(310, 508, 50, 14, 0.09);
+	// The cash box, an object at (140, 390), 44 by 32, its lid forced
+	slab(118, 374, 44, 32, 0.3, { w: 2, passes: 2 });
+	line(122, 378, 158, 402, { w: 1, o: 0.7, passes: 1 });
+	slab(128, 362, 40, 10, 0.16, { w: 1.2 });
+	// The stool, an object at (400, 380) with radius 12, on its side
+	disc(400, 380, 12, 0.12, { w: 1.4 });
+	for (const [dx, dy] of [[-8, 8], [8, 8], [0, -10]]) line(400, 380, 400 + dx * 1.8, 380 + dy * 1.8, { w: 1.4, o: 0.8, passes: 1, over: 0 });
+	// The thresholds: the door to the square in the north wall, the door to the laboratory in the east wall
+	fill(rectShape(290, 100, 80, 8), PENCIL, 0.12);
+	fill(rectShape(552, 400, 8, 80), PENCIL, 0.12);
+
+	save('maps/darkhold/alchemist-shop');
+}
+
+{
+	begin({ x: 560, y: 90, width: 450, height: 480 }, 404, [
+		{ x: 600, y: 100, width: 400, height: 460 },
+		{ x: 560, y: 400, width: 40, height: 80 }
+	]);
+	fill(rectShape(600, 100, 400, 460), PENCIL, 0.07);
+	fill(rectShape(560, 400, 40, 80), PENCIL, 0.1);
+	flagstones(600, 100, 400, 460);
+	hatch(600, 100, 400, 10, { angle: 45, gap: 4, o: 0.45 });
+	hatch(600, 550, 400, 10, { angle: 45, gap: 4, o: 0.45 });
+	hatch(990, 100, 10, 460, { angle: 45, gap: 4, o: 0.45 });
+	hatch(600, 100, 10, 300, { angle: 45, gap: 4, o: 0.45 });
+	hatch(600, 480, 10, 80, { angle: 45, gap: 4, o: 0.45 });
+	// Burns and spills on the floor
+	for (const [x, y, rx, ry] of [
+		[800, 200, 40, 22],
+		[900, 330, 34, 26],
+		[720, 440, 30, 18]
+	]) stain(x, y, rx, ry, 0.1);
+	// The workbench, an object at (790, 126), 260 by 44: flasks, a retort with its long neck, burners
+	slab(660, 104, 260, 44, 0.16, { w: 2.4, passes: 3 });
+	for (let x = 680; x < 910; x += between(22, 34)) jar(x, 126 + jit(9), between(4, 8), between(0.05, 0.35));
+	stroke([[760, 118], [790, 112], [820, 128]], { w: 1.4, o: 0.8, j: 0.6 });
+	// The bookcase, an object at (660, 250), 28 by 150, and the books shaken out of it
+	slab(646, 175, 28, 150, 0.3, { w: 2.2, passes: 3 });
+	for (let y = 183; y < 322; y += 9) line(648, y, 672, y, { w: 0.8, o: 0.6, passes: 1, over: 0 });
+	for (const [x, y, turn] of [
+		[694, 300, 20],
+		[708, 322, -35],
+		[690, 340, 70]
+	]) {
+		fill(rectShape(x - 9, y - 6, 18, 12, turn), PAPER);
+		fill(rectShape(x - 9, y - 6, 18, 12, turn), PENCIL, 0.3);
+	}
+	// The cauldron, an object at (940, 270) with radius 30, and its ladle
+	stain(944, 276, 40, 36, 0.1);
+	disc(940, 270, 30, 0.3, { w: 2.4, passes: 3 });
+	fill(circleShape(940, 270, 21), PENCIL, 0.45);
+	circle(940, 270, 21, { w: 1.2, o: 0.8, j: 0.5, passes: 1 });
+	line(940, 270, 968, 246, { w: 2, o: 0.85, passes: 1 });
+	// The chest of reagents, an object at (680, 530), 50 by 34: its drawers
+	slab(655, 513, 50, 34, 0.24, { w: 2, passes: 2 });
+	for (const x of [672, 688]) line(x, 514, x, 546, { w: 0.9, o: 0.7, passes: 1, over: 0 });
+	line(656, 530, 704, 530, { w: 0.9, o: 0.7, passes: 1, over: 0 });
+	// The table with the forgery kit, an object at (915, 500), 120 by 60: the cloth over it, the lamp, the press
+	slab(855, 470, 120, 60, 0.14, { w: 2.4, passes: 3 });
+	slab(866, 478, 74, 44, 0.03, { w: 1, j: 1.4, passes: 1 });
+	for (let x = 878; x < 936; x += 12) line(x, 480, x + jit(2), 520, { w: 0.5, o: 0.3, passes: 1, over: 0 });
+	disc(957, 486, 8, 0.02, { w: 1.2 });
+	dot(957, 486, 2.6, 0.8);
+	slab(946, 504, 22, 18, 0.4, { w: 1.2 });
+	circle(957, 513, 5, { w: 1, o: 0.8, j: 0.3, passes: 1 });
+	// The stool at the table
+	disc(905, 446, 10, 0.1, { w: 1.2 });
+	// The cage of mice, an object at (965, 140) with radius 16
+	disc(965, 140, 16, 0.04, { w: 1.6 });
+	for (let x = 953; x <= 977; x += 6) line(x, 129, x, 151, { w: 0.7, o: 0.7, passes: 1, over: 0 });
+	// The threshold of the doorway from the shop
+	fill(rectShape(560, 400, 8, 80), PENCIL, 0.14);
+
+	save('maps/darkhold/alchemist-laboratory');
 }

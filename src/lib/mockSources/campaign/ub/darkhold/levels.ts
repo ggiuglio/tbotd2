@@ -1,9 +1,10 @@
 import type { SourceLevel } from '$lib/mockSources/types';
+import { alchemistShop } from './alchemist-shop';
 import { coachOffice } from './coach-office';
 import { hall, HALL_ID } from './hall-of-justice';
 import { tower } from './tower';
 import { garden, GARDEN_ID, TOWER_ID } from './tower-garden';
-import { OFFICE_ID, town, TOWN_ID } from './town';
+import { OFFICE_ID, SHOP_ID, town, TOWN_ID } from './town';
 
 // The levels of Darkhold, one per scene, by these ids
 export const TOWER_LEVEL = 'darkhold-alchemist';
@@ -39,7 +40,8 @@ export const darkholdLevels: SourceLevel[] = [
 		},
 		places: []
 	},
-	// Scene 3: the market square of Darkhold and the streets round it, with the coach office as the place to go into
+	// Scene 3: the market square of Darkhold and the streets round it, with the coach office and Rondel's shop as the
+	// places to go into
 	{
 		id: GATE_LEVEL,
 		name: 'Darkhold',
@@ -53,6 +55,11 @@ export const darkholdLevels: SourceLevel[] = [
 				id: OFFICE_ID,
 				description: 'Where the tickets for the coach to Waterdeep are sold: a counter, a clerk, and no questions.',
 				...coachOffice
+			},
+			{
+				id: SHOP_ID,
+				description: "Rondel's alchemist shop: remedies in front, and in the laboratory behind, the forgery kit. The castle's men are searching it.",
+				...alchemistShop
 			}
 		]
 	}

@@ -77,6 +77,7 @@ export function pick(
 function characterDescription(character: Character): string {
 	const base = `${character.name}, ${character.description}`;
 	if (character.dead) return `${base}, dead`;
+	if (character.asleep) return `${base}, fast asleep`;
 	if (character.mood === 'hostile') return `${base}, looking hostile and ${character.attitude ?? 'defensive'}`;
 	if (character.mood) return `${base}, looking ${character.mood}`;
 	return base;

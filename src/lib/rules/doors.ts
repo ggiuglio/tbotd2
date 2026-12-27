@@ -67,7 +67,8 @@ export function leaveThrough(state: GameState, actor: Character, door: Door): st
 	}
 	const { requires } = door;
 	const party = state.characters.filter((c) => c.type === 'PG' && !c.dead);
-	if (requires && !party.some((c) => carries(c, requires.item))) {
+	const item = requires?.item;
+	if (requires && !(item && party.some((c) => carries(c, item)))) {
 		const refuser = party.find((c) => c.id === requires.by) ?? actor;
 		log({ type: 'refusedToLeave', actor: refuser, refusal: requires.refusal });
 		return undefined;
@@ -76,7 +77,7 @@ export function leaveThrough(state: GameState, actor: Character, door: Door): st
 }
 
 // Whether the character has an item with this id, held, worn or carried
-function carries(character: Character, itemId: string): boolean {
+export function carries(character: Character, itemId: string): boolean {
 	const { equipped, carried } = character.inventory;
 	return [...Object.values(equipped), ...carried].some((i) => i?.id === itemId);
 }

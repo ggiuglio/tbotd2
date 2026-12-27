@@ -20,8 +20,13 @@ import type { AimedAttack } from '$lib/rules/combat';
 export type LogEvent =
 	// Turns
 	| { type: 'turnEnded'; actor: Character }
+	// Sleep: the actor cannot act because it is asleep; the actor woke, by itself (hurt) or woken by someone
+	| { type: 'asleep'; actor: Character }
+	| { type: 'wokeUp'; actor: Character; by?: Character }
+	| { type: 'fellAsleep'; actor: Character }
 	| { type: 'noTime'; actor: Character; action:
 				| 'attack'
+				| 'wake someone'
 				| 'cast a spell'
 				| 'talk'
 				| 'move'
@@ -129,6 +134,8 @@ export type LogEvent =
 	// Hidden items found in an object, after the search that found them
 	| { type: 'revealed'; actor: Character; object: MapObject; items: Item[] }
 	| { type: 'objectAction'; actor: Character; object: MapObject; action: ObjectAction }
+	| { type: 'objectActionRefused'; actor: Character; refusal: string }
+	| { type: 'joinedParty'; actor: Character }
 	| { type: 'itemGone'; actor: Character }
 	| { type: 'took'; actor: Character; item: Item; object: MapObject }
 	| { type: 'stored'; actor: Character; item: Item; object: MapObject }
@@ -136,6 +143,9 @@ export type LogEvent =
 	| { type: 'notDead'; actor: Character; target: Character }
 	| { type: 'searchedBody'; actor: Character; body: Character }
 	| { type: 'tookFromBody'; actor: Character; item: Item; body: Character }
+	// Between party members
+	| { type: 'handedOver'; actor: Character; item: Item; to: Character }
+	| { type: 'gaveGold'; actor: Character; gold: number; to: Character }
 	| { type: 'tookGold'; actor: Character; gold: number; body: Character }
 	// Doors
 	| { type: 'doorOpened'; actor: Character; door: Door }

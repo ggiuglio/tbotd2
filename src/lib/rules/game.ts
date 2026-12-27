@@ -1,3 +1,4 @@
+import { isAsleep } from '$lib/engine/characters';
 import type { Character, GameMap } from '$lib/engine/types';
 import { inCombat } from './combat';
 import {
@@ -43,6 +44,11 @@ export function spendActionTime(
 	block: ActionBlock,
 	action: Extract<LogEvent, { type: 'noTime' }>['action']
 ): GameState | null {
+	// Asleep, nobody does anything
+	if (isAsleep(findCharacter(state, actor.id))) {
+		log({ type: 'asleep', actor });
+		return null;
+	}
 	if (!availableActions(state)[block]) {
 		log({ type: 'noTime', actor, action });
 		return null;

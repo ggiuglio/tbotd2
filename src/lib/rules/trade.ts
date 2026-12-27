@@ -50,7 +50,21 @@ export function startTrade(
 	return { state, done: true };
 }
 
-// Buys one unit of an item the NPC has for sale, at its price
+// What the buyer can pay with: a party member's own gold and that of the other living members, who chip in
+// when the buyer is short; anybody else's own gold
+export function goldToSpend(state: GameState, buyer: Character): number {
+	return payers(state, buyer).reduce((sum, c) => sum + c.gold, 0);
+}
+
+// The buyer first, then for a party member the rest of the living party
+function payers(state: GameState, buyer: Character): Character[] {
+	const current = findCharacter(state, buyer.id);
+	if (current.type !== 'PG') return [current];
+	return [current, ...state.characters.filter((c) => c.type === 'PG' && !c.dead && c.id !== current.id)];
+}
+
+// Buys one unit of an item the NPC has for sale, at its price. The party pays together: what the buyer is short
+// of comes out of the others' gold
 export function buy(state: GameState, buyer: Character, seller: Character, itemId: string): GameState {
 	if (!checkCanTrade(state, buyer, seller)) return state;
 	const npc = findCharacter(state, seller.id);
@@ -59,8 +73,7 @@ export function buy(state: GameState, buyer: Character, seller: Character, itemI
 		log({ type: 'itemGone', actor: buyer });
 		return state;
 	}
-	const current = findCharacter(state, buyer.id);
-	if (current.gold < item.price) {
+	if (goldToSpend(state, buyer) < item.price) {
 		log({ type: 'cannotAfford', actor: buyer, item, price: item.price });
 		return state;
 	}
@@ -69,11 +82,14 @@ export function buy(state: GameState, buyer: Character, seller: Character, itemI
 	// Once bought it is the buyer's own: no longer for sale
 	const piece: Item = { ...taken.item, forSale: undefined };
 	state = updateCharacter(state, { ...npc, inventory: taken.inventory, gold: npc.gold + item.price });
-	state = updateCharacter(state, {
-		...current,
-		inventory: addItem(current.inventory, piece),
-		gold: current.gold - item.price
-	});
+	let owed = item.price;
+	for (const payer of payers(state, buyer)) {
+		const paid = Math.min(payer.gold, owed);
+		owed -= paid;
+		if (paid > 0) state = updateCharacter(state, { ...payer, gold: payer.gold - paid });
+	}
+	const current = findCharacter(state, buyer.id);
+	state = updateCharacter(state, { ...current, inventory: addItem(current.inventory, piece) });
 	log({ type: 'bought', actor: buyer, item: piece, seller: npc, price: item.price });
 	return state;
 }

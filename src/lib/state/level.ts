@@ -58,25 +58,29 @@ export function playingScene(): SceneRef | undefined {
 // the first time, and is found as it was left after that: its map and its NPCs, joined by the playing party.
 // The party arrives as it is, with its hit points, inventory and gold: the starting one the first time,
 // then whoever played the level before. Coming from another level it stands where the door it came through
-// leads, given by that door's id, see Area.arrivals
-export function loadMap(id: string, through?: string) {
+// leads, given by that door's id, see Area.arrivals.
+// Returns the id of the map played from now on, which is not always the one asked for: see below
+export function loadMap(id: string, through?: string): string {
 	const from = currentId;
-	// The first one of a page just loaded, e.g. reloaded: when it is in the level of a scene, that scene is played,
-	// in its level and by its characters
+	// The first one of a page just loaded, e.g. reloaded: the game that was played is gone with the page. When the
+	// map is in the level of a scene, that scene is played from its beginning: in its level, by its characters,
+	// and on the map the level starts on, wherever the party had got to
 	const scene = from === undefined ? sceneWith(id) : undefined;
 	const found = scene && findScene(scene);
 	if (scene && found) {
 		currentScene = scene;
 		playLevel(found.scene.level);
-		enter(areaId(id), found.characters);
-		return;
+		const start = startArea();
+		enter(start, found.characters);
+		return start;
 	}
 	id = areaId(id);
-	if (id === currentId) return;
+	if (id === currentId) return id;
 	if (from !== undefined) {
 		left.set(from, { map: mapStore.current, npcs: [...charactersStore.npcs, ...ambientStore.awayCharacters()] });
 	}
 	enter(id, charactersStore.party, from, through);
+	return id;
 }
 
 // The address of the page playing the level, coming through the door with this id when given: see loadMap()
@@ -165,8 +169,15 @@ export function restore(saved: GameSnapshot): string {
 // The party walks into the level, from another one when given, through the door with the id given: those alive
 // in the revealed sections roll initiative, and the log starts empty
 function enter(id: string, party: PartyMember[], from?: string, through?: string) {
-	const next = { ...area(id), ...left.get(id) };
-	const characters = areaCharacters(next, party, from, through);
+	const known = left.get(id);
+	const next = { ...area(id), ...known };
+	// The first time, the characters of the campaign the scene has there as NPCs are there too; after that they are
+	// where they were left, or in the party
+	const others = known || !currentScene ? [] : (findScene(currentScene)?.others ?? []);
+	const characters = [
+		...areaCharacters(next, party, from, through),
+		...others.filter((o) => o.area === id).map((o) => o.npc)
+	];
 	currentId = id;
 	mapStore.current = next.map;
 	charactersStore.current = characters;
@@ -183,5 +194,6 @@ function clearView() {
 	logStore.clearFocus();
 	panelsStore.closeContainer();
 	panelsStore.closeBody();
+	panelsStore.closeCompanion();
 	panelsStore.closeTrade();
 }

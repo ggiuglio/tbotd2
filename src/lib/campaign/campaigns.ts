@@ -19,11 +19,20 @@ export function campaignCharacters(of: Campaign, ids: string[]): PartyMember[] {
 	});
 }
 
-// The scene of a campaign, with who plays it: its characters as the campaign has them. Undefined when there is none
-export function findScene(ref: SceneRef): { scene: Scene; characters: PartyMember[] } | undefined {
+// A character of the campaign that a scene has as an NPC, and the area of the scene's level it stands in
+export type SceneNpc = { area: string; npc: Character };
+
+// The scene of a campaign, with who plays it, its characters as the campaign has them, and the others of the campaign
+// who are in it as NPCs: the same characters, with the role the scene gives them. Undefined when there is none
+export function findScene(ref: SceneRef): { scene: Scene; characters: PartyMember[]; others: SceneNpc[] } | undefined {
 	const campaign = loadCampaign(ref.campaign);
 	const scene = campaign?.chapters.flatMap((chapter) => chapter.scenes).find((s) => s.id === ref.scene);
-	return campaign && scene ? { scene, characters: campaignCharacters(campaign, scene.characters) } : undefined;
+	if (!campaign || !scene) return undefined;
+	const others = (scene.others ?? []).map(({ id, area, position, role }): SceneNpc => {
+		const [member] = campaignCharacters(campaign, [id]);
+		return { area, npc: { ...member, ...role, type: 'PNG', position } };
+	});
+	return { scene, characters: campaignCharacters(campaign, scene.characters), others };
 }
 
 // The address of the page that introduces a scene, with the way to play it

@@ -1,6 +1,6 @@
 import { attackBands, heldAttacks, menaceReach } from '$lib/rules/combat';
 import { areEnemies, areFriends } from '$lib/rules/teams';
-import { characterRadius, isUnaware } from '$lib/engine/characters';
+import { characterRadius, isAsleep, isUnaware } from '$lib/engine/characters';
 import { band, PIXELS_PER_METER } from '$lib/engine/geometry';
 import type { Area, AttackArea } from '$lib/engine/render';
 import type { Character, Point } from '$lib/engine/types';
@@ -16,7 +16,7 @@ export function moveRangeArea(mover: Character, metersLeft: number): Area | unde
 // The areas threatened by the mover's living enemies: neutral characters threaten no one, nor do those still unaware
 export function menaceAreas(characters: Character[], mover: Character): Area[] {
 	return characters.flatMap((c) => {
-		if (c.id === mover.id || c.dead || isUnaware(c) || !areEnemies(c, mover)) return [];
+		if (c.id === mover.id || c.dead || isUnaware(c) || isAsleep(c) || !areEnemies(c, mover)) return [];
 		const reach = menaceReach(c);
 		if (reach === null) return [];
 		return [{ center: c.position, radius: characterRadius(c) + reach * PIXELS_PER_METER }];

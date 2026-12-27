@@ -15,7 +15,8 @@ const shortbow: Item = {
 	strike: 'arrow'
 };
 
-// The alchemist, a wizard: no weapon and no armor, only his spells
+// The alchemist, a wizard: no weapon and no armor, only his spells. Three in his spellbook, of which he prepares two
+// for each level
 const rondel: PartyMember = {
 	id: 'rondel',
 	name: 'Rondel lo Scuro',
@@ -26,7 +27,7 @@ const rondel: PartyMember = {
 	class: 'wizard',
 	gender: 'male',
 	abilities: { str: 12, dex: 16, con: 18, int: 18, wis: 13, cha: 14 },
-	spells: ['magicMissile', 'burningHands'],
+	spells: ['magicMissile', 'burningHands', 'sleep'],
 	token: '/tokens/rondel.svg',
 	hp: { current: 12, max: 12 },
 	baseMovement: 9,
@@ -132,10 +133,14 @@ function blank(id: string, name: string, description: string, gender?: PartyMemb
 	};
 }
 
+// For now, to try out the last scene of Darkhold: 25 gold coins each, so that four of them make up the fare of the
+// coach. In every scene, as there is no gold of a scene's own
+const TEST_GOLD = 25;
+
 export const characters: PartyMember[] = [
 	rondel,
 	azeem,
 	{ ...blank('tzel', 'Tzel', 'a prosecutor of Darkhold, out of a job', 'male'), token: '/tokens/tzel.svg' },
 	morgan,
 	meriadoc
-];
+].map((character) => ({ ...character, gold: TEST_GOLD }));

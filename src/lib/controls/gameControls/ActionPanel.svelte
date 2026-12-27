@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { ActionMode } from '$lib/engine/types';
-	import { SPELLS, spellAreaLabel, spellDamageLabel, type Spell } from '$lib/rules/spells';
+	import { SPELLS, spellAreaLabel, spellEffectLabel, type Spell } from '$lib/rules/spells';
 	import { ACTION_ICONS } from '$lib/graphicEffects/actionIcons';
 
 	let {
@@ -53,7 +53,7 @@
 				>
 					<span class="font-bold">{SPELLS[known].name}</span>
 					<span class="text-xs opacity-70">
-						{spent ? 'already cast' : `${spellAreaLabel(known)} · ${spellDamageLabel(known)}`}
+						{spent ? 'already cast' : `${spellAreaLabel(known)} · ${spellEffectLabel(known)}`}
 					</span>
 				</button>
 			{/each}

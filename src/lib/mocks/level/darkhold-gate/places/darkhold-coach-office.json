@@ -30,7 +30,7 @@
 				},
 				"width": 30,
 				"height": 320,
-				"description": "the counter, wall to wall, with a brass grille and a slot just wide enough for coins to go in",
+				"description": "the counter, wall to wall, with iron bars from its top to the ceiling and a slot just wide enough for coins to go in",
 				"cover": 3
 			},
 			{
@@ -82,7 +82,7 @@
 						"id": "gold-coin",
 						"name": "Gold Coin",
 						"type": "miscellanea",
-						"quantity": 45,
+						"quantity": 20,
 						"weight": 0.02
 					}
 				]
@@ -122,11 +122,11 @@
 			"id": "coach-clerk",
 			"token": "/tokens/townsman.svg",
 			"name": "Coach Clerk",
-			"description": "the clerk of the coach office, ink on his nose, stamping things without reading them",
+			"description": "the clerk of the coach office, behind his bars and well back from them, ink on his nose, stamping things without reading them",
 			"type": "PNG",
 			"size": "medium",
 			"position": {
-				"x": 480,
+				"x": 510,
 				"y": 260
 			},
 			"level": 1,
@@ -149,12 +149,12 @@
 				"carried": [
 					{
 						"id": "coach-tickets",
-						"name": "Coach Tickets to Waterdeep",
+						"name": "Coach Ticket to Waterdeep",
 						"type": "miscellanea",
 						"quantity": 1,
 						"weight": 0,
 						"forSale": true,
-						"price": 20
+						"price": 100
 					},
 					{
 						"id": "strongbox-key",
@@ -168,13 +168,24 @@
 					}
 				]
 			},
-			"gold": 8,
+			"gold": 3,
 			"mood": "friendly",
+			"unmoved": true,
 			"topics": [
 				{
 					"id": "tickets",
-					"question": "Five for Waterdeep.",
-					"answer": "Twenty gold the lot, inside seats, no refunds, no names. The coach is in the square. It does not wait, except when it does."
+					"question": "Two for Waterdeep.",
+					"answer": "One. There is one seat left, and this is the last coach for a good while. A hundred gold coins, no refunds, no names."
+				},
+				{
+					"id": "price",
+					"question": "A hundred gold coins for one seat?",
+					"answer": "Free market. One seat, and a whole town that would rather not be here tomorrow: the price is whatever the most frightened man in Darkhold will pay, and today that is a hundred. Last week it was five. Next week there is no coach, so it will be nothing at all, and nobody will thank me for the saving."
+				},
+				{
+					"id": "robbery",
+					"question": "That is robbery.",
+					"answer": "Robbery is when I come to you. You came to me, of your own free will, with the castle behind you. That is supply and demand: I have the supply, you have the demand. An alchemist I know taught me that. Charming man. Sold me a cough cure at the same rate, the winter of the fever."
 				},
 				{
 					"id": "short",

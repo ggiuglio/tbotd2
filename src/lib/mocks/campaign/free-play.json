@@ -117,7 +117,8 @@
 				"burningHands",
 				"acidSplash",
 				"iceKnife",
-				"thunderwave"
+				"thunderwave",
+				"sleep"
 			],
 			"hp": {
 				"current": 13,

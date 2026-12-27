@@ -40,6 +40,8 @@ const MIN_MOVEMENT = 1;
 // and those with a living enemy of another team in play (see hasEnemies()). The others keep their place in the order,
 // as they may turn hostile or notice the party, but their turn is passed over
 export function takesTurns(character: Character, inPlay: Character[]): boolean {
+	// Asleep, nobody acts: the turn is passed over until it wakes
+	if (character.asleep) return false;
 	if (character.type === 'PG') return true;
 	return !character.unaware && hasEnemies(character, inPlay);
 }

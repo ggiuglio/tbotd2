@@ -11,12 +11,18 @@
 
 	// The conversation under way, at the bottom of the log: what the speaker can say next.
 	// Each option runs its rule; taunting or diplomacy ends the conversation, a topic is asked only once.
-	// Neutral and friendly NPCs also offer commerce
+	// Friendly NPCs also offer commerce. A steadfast NPC is neither taunted nor won over: it only has its topics.
+	// The conversation is over when the NPC joins the party
 
 	let conversation = $derived(logStore.conversation);
 	let speaker = $derived(charactersStore.find(conversation?.speakerId));
 	let npc = $derived(charactersStore.find(conversation?.npcId));
-	let topics = $derived(npc?.topics?.filter((t) => !conversation?.asked.includes(t.id)) ?? []);
+	// Not those already asked, nor those only another party member can bring up
+	let topics = $derived(
+		npc?.topics?.filter(
+			(t) => !conversation?.asked.includes(t.id) && (t.by === undefined || t.by === conversation?.speakerId)
+		) ?? []
+	);
 
 	// Only on the speaker's own turn, and not while someone is walking
 	let canSpeak = $derived(
@@ -49,14 +55,16 @@
 	}
 </script>
 
-{#if conversation && speaker && npc}
+{#if conversation && speaker && npc && npc.type === 'PNG'}
 	<div class="flex flex-col pl-4" class:muted={!canSpeak}>
 		{#each topics as topic (topic.id)}
 			<button class="option" disabled={!canSpeak} onclick={() => ask(topic)}>› {topic.question}</button>
 		{/each}
 		<div class="flex gap-x-4">
-			<button class="option" disabled={!canSpeak} onclick={taunting}>› Taunt</button>
-			<button class="option" disabled={!canSpeak} onclick={diplomatic}>› Diplomacy</button>
+			{#if !npc.steadfast}
+				<button class="option" disabled={!canSpeak} onclick={taunting}>› Taunt</button>
+				<button class="option" disabled={!canSpeak} onclick={diplomatic}>› Diplomacy</button>
+			{/if}
 			{#if canTrade(npc)}
 				<button class="option" disabled={!canSpeak} onclick={commerce}>› Commerce</button>
 			{/if}

@@ -25,7 +25,7 @@
 	import { tick, untrack } from 'svelte';
 	import { page } from '$app/state';
 	import { startArea } from '$lib/level/levels';
-	import { loadMap, throughUrl } from '$lib/state/level';
+	import { loadMap, mapUrl, throughUrl } from '$lib/state/level';
 	import { charactersStore } from '$lib/state/characters.svelte';
 	import { apply, game } from '$lib/state/game';
 	import { mapStore } from '$lib/state/map.svelte';
@@ -46,6 +46,9 @@
 	import ContainerInventory from '$lib/controls/characterControls/ContainerInventory.svelte';
 	import TradePanel from '$lib/controls/characterControls/TradePanel.svelte';
 	import BodyInventory from '$lib/controls/characterControls/BodyInventory.svelte';
+	import Spellbook from '$lib/controls/characterControls/Spellbook.svelte';
+	import CompanionInventory from '$lib/controls/characterControls/CompanionInventory.svelte';
+	import { companions, handOver } from '$lib/rules/exchange';
 	import { takeFromBody } from '$lib/rules/loot';
 	import { askForOffer } from '$lib/rules/trade';
 	import { tradeStore } from '$lib/state/trade.svelte';
@@ -62,7 +65,9 @@
 	import { searchBody } from '$lib/rules/loot';
 	import { doObjectAction, open } from '$lib/rules/objects';
 	import { settingsStore } from '$lib/state/settings.svelte';
-	import { canBurstAt, cast, knownSpells, spellArea, unusedSpells, type Spell } from '$lib/rules/spells';
+	import { canBurstAt, cast, mustPrepare, prepare, preparedSpells, spellArea, unusedSpells, type Spell } from '$lib/rules/spells';
+	import SpellChoice from '$lib/controls/gameControls/SpellChoice.svelte';
+	import ReloadConfirm from '$lib/controls/gameControls/ReloadConfirm.svelte';
 	import { areaPath } from '$lib/engine/geometry';
 
 	// The game itself, shown by the page once a map is chosen: see +page.svelte
@@ -76,7 +81,12 @@
 	// the party moves on as it is, and the level it leaves is kept as it was, see loadMap()
 	$effect.pre(() => {
 		const id = mapId;
-		untrack(() => loadMap(id, page.url.searchParams.get('via') ?? undefined));
+		untrack(() => {
+			const loaded = loadMap(id, page.url.searchParams.get('via') ?? undefined);
+			// A page just loaded starts its level from the beginning, which may be on another map than the one in
+			// the address: the address follows
+			if (loaded !== id) goto(mapUrl(loaded), { replaceState: true });
+		});
 	});
 
 	// Delay before an NPC acts, so its turn is visible
@@ -194,6 +204,9 @@
 	let active = $derived(charactersStore.find(turnsStore.activeId));
 	// The level is lost when nobody in the party is left alive, see GameOver
 	let partyDead = $derived(characters.every((c) => c.type !== 'PG' || c.dead));
+
+	// A party member who knows more spells than can be prepared chooses which to take before anything else, see SpellChoice
+	let preparing = $derived(characters.find(mustPrepare));
 	let animation = $derived(animationStore.current);
 
 	let mode = $state<ActionMode>('move');
@@ -222,7 +235,7 @@
 
 	// The spells of the PG on turn, cast with the cast action: it is only offered to a character that knows some.
 	// The spell selected is the one cast by a click on the map: one not cast yet, as each is cast only once
-	let spells = $derived(active?.type === 'PG' ? knownSpells(active) : []);
+	let spells = $derived(active?.type === 'PG' ? preparedSpells(active) : []);
 	let unused = $derived(active?.type === 'PG' ? unusedSpells(active) : []);
 	let selectedSpell = $state<Spell | undefined>();
 	let spell = $derived(selectedSpell && unused.includes(selectedSpell) ? selectedSpell : unused[0]);
@@ -360,6 +373,10 @@
 	// The PG shown in the panels, see turnsStore.currentCharacter
 	let currentCharacter = $derived(turnsStore.currentCharacter);
 
+	// The other living party members, to exchange things with, and the one whose things are shown, if any
+	let others = $derived(currentCharacter ? companions(game(), currentCharacter) : []);
+	let openCompanion = $derived(others.find((c) => c.id === panelsStore.companionId));
+
 	// Outside combat time is unlimited: every block is available and none is spent
 	let timed = $derived(inCombat(map, characters));
 	let available = $derived(timed ? turns.actions : FULL_ACTIONS);
@@ -446,9 +463,11 @@
 	);
 
 	// At the start of each turn, scroll the map so the acting character sits in the middle
-	// of the visible area, between the header and the console
+	// of the visible area, between the header and the console. Also when the party walks into another map: the
+	// turns start again there, and may well start with the same character in the same round
 	$effect(() => {
 		void turnKey;
+		void mapId;
 		const position = untrack(() => active?.position);
 		if (!position) return;
 		tick().then(() => {
@@ -468,7 +487,7 @@
 		const npc = active;
 		// An attack changes only the time left, not the NPC: the turns make the next step run
 		void turns;
-		if (npc?.type !== 'PNG' || animation || partyDead) return;
+		if (npc?.type !== 'PNG' || animation || partyDead || preparing) return;
 		const timer = setTimeout(() => {
 			const step = npcStep(game(), npc);
 			apply(step.state);
@@ -640,6 +659,12 @@
 	     placed by pixels, so nothing can end up outside the window whatever its size; where the room runs out the
 	     turn order scrolls and the bottom bar wraps. The layer lets clicks through to the map: its controls take
 	     them themselves. -->
+	<ReloadConfirm />
+	{#if preparing}
+		{#key preparing.id}
+			<SpellChoice character={preparing} onchoose={(chosen) => charactersStore.update(prepare(preparing, chosen))} />
+		{/key}
+	{/if}
 	{#if partyDead}
 		<GameOver />
 	{/if}
@@ -674,7 +699,11 @@
 				/>
 			</div>
 			<div class="flex min-w-0 flex-1 basis-80 justify-center gap-3 max-md:order-first max-md:basis-full">
-				<Toolbar bind:sheetOpen={panelsStore.sheetOpen} bind:inventoryOpen={panelsStore.inventoryOpen} />
+				<Toolbar
+					bind:sheetOpen={panelsStore.sheetOpen}
+					bind:inventoryOpen={panelsStore.inventoryOpen}
+					bind:spellbookOpen={panelsStore.spellbookOpen}
+				/>
 				<Terminal />
 			</div>
 			<div class="pointer-events-auto ml-auto flex gap-3">
@@ -709,6 +738,16 @@
 			>
 				<BodyInventory body={openBody} looter={currentCharacter} />
 			</Panel>
+		{:else if openCompanion}
+			<Panel
+				title={openCompanion.name}
+				side="left"
+				top={PANEL_GAP}
+				bottom={consoleHeight + 2 * PANEL_GAP}
+				onclose={() => panelsStore.closeCompanion()}
+			>
+				<CompanionInventory companion={openCompanion} owner={currentCharacter} />
+			</Panel>
 		{:else if openContainer}
 			<Panel
 				title="Container"
@@ -729,6 +768,16 @@
 			>
 				<CharacterSheet character={currentCharacter} />
 			</Panel>
+		{:else if panelsStore.spellbookOpen}
+			<Panel
+				title="Spellbook"
+				side="left"
+				top={PANEL_GAP}
+				bottom={consoleHeight + 2 * PANEL_GAP}
+				onclose={() => (panelsStore.spellbookOpen = false)}
+			>
+				<Spellbook character={currentCharacter} />
+			</Panel>
 		{/if}
 		{#if panelsStore.inventoryOpen}
 			<Panel
@@ -738,6 +787,22 @@
 				bottom={consoleHeight + 2 * PANEL_GAP}
 				onclose={() => (panelsStore.inventoryOpen = false)}
 			>
+				{#if others.length > 0}
+					<!-- Opens what another party member has next to this inventory, to pass things and gold between the two -->
+					<p class="mb-3 flex flex-wrap items-baseline gap-x-3 text-sm">
+						<span class="opacity-60">Exchange with</span>
+						{#each others as other (other.id)}
+							<button
+								class="text-[#8a3b12] hover:underline"
+								class:font-bold={other.id === openCompanion?.id}
+								onclick={() =>
+									other.id === openCompanion?.id ? panelsStore.closeCompanion() : panelsStore.openCompanion(other.id)}
+							>
+								{other.name}
+							</button>
+						{/each}
+					</p>
+				{/if}
 				<InventoryPanel
 					inventory={currentCharacter.inventory}
 					gold={currentCharacter.gold}
@@ -748,12 +813,17 @@
 					}}
 					ontake={openBody
 						? (item) => apply(takeFromBody(game(), currentCharacter, openBody.id, item.id))
+						: openCompanion
+							? (item) => apply(handOver(game(), openCompanion, currentCharacter.id, item.id))
+							: openContainer
+								? (item) => apply(takeItem(game(), currentCharacter, openContainer.id, item.id))
+								: undefined}
+					onput={openCompanion
+						? (item, slot) => apply(handOver(game(), currentCharacter, openCompanion.id, item.id, slot))
 						: openContainer
-							? (item) => apply(takeItem(game(), currentCharacter, openContainer.id, item.id))
+							? (item, slot) => apply(putItem(game(), currentCharacter, openContainer.id, item, slot))
 							: undefined}
-					onput={openContainer
-						? (item, slot) => apply(putItem(game(), currentCharacter, openContainer.id, item, slot))
-						: undefined}
+					putLabel={openCompanion ? 'Give' : 'Put in'}
 					onsell={tradeNpc && canTrade
 						? (item, slot) => {
 								const result = askForOffer(game(), currentCharacter, tradeNpc, item, slot);

@@ -62,8 +62,9 @@
 						}
 					]
 				},
-				"gold": 30,
+				"gold": 8,
 				"mood": "friendly",
+				"guardedBy": "castle-guards",
 				"topics": [
 					{
 						"id": "coach",
@@ -136,8 +137,9 @@
 						}
 					]
 				},
-				"gold": 60,
+				"gold": 12,
 				"mood": "friendly",
+				"guardedBy": "castle-guards",
 				"topics": [
 					{
 						"id": "rival",
@@ -215,8 +217,9 @@
 						}
 					]
 				},
-				"gold": 80,
+				"gold": 15,
 				"mood": "friendly",
+				"guardedBy": "castle-guards",
 				"topics": [
 					{
 						"id": "guards",
@@ -293,8 +296,9 @@
 						}
 					]
 				},
-				"gold": 120,
+				"gold": 20,
 				"mood": "friendly",
+				"guardedBy": "castle-guards",
 				"topics": [
 					{
 						"id": "selling",
@@ -358,8 +362,9 @@
 						}
 					]
 				},
-				"gold": 12,
+				"gold": 3,
 				"mood": "friendly",
+				"guardedBy": "castle-guards",
 				"tile": "darkhold-town"
 			},
 			{
@@ -392,8 +397,9 @@
 					"equipped": {},
 					"carried": []
 				},
-				"gold": 5,
+				"gold": 2,
 				"mood": "neutral",
+				"guardedBy": "castle-guards",
 				"topics": [
 					{
 						"id": "news",
@@ -433,13 +439,14 @@
 					"equipped": {},
 					"carried": []
 				},
-				"gold": 15,
+				"gold": 3,
 				"mood": "neutral",
+				"guardedBy": "castle-guards",
 				"topics": [
 					{
 						"id": "seat",
-						"question": "Room for five to Waterdeep?",
-						"answer": "Room for anybody with a ticket. Tickets at the office, across the road, the door with the coach painted over it. I do not take coin, I only drive."
+						"question": "Room for a few more to Waterdeep?",
+						"answer": "Ten seats, nine sold, and those nine are standing round you. Room for anybody with a ticket, one each. Tickets at the office, across the road, the door with the coach painted over it. I do not take coin, I only drive."
 					},
 					{
 						"id": "leave",
@@ -448,8 +455,8 @@
 					},
 					{
 						"id": "gate",
-						"question": "Will the gate open for us?",
-						"answer": "It opens for the coach. Who is in the coach is not the gate's business, nor mine."
+						"question": "The gate is open. Why does nobody just walk out?",
+						"answer": "Fifteen hundred kilometres of desert, that is why. They leave it open because it keeps people in better than a bar would."
 					}
 				],
 				"tile": "darkhold-town"
@@ -484,8 +491,9 @@
 					"equipped": {},
 					"carried": []
 				},
-				"gold": 5,
+				"gold": 2,
 				"mood": "neutral",
+				"guardedBy": "castle-guards",
 				"topics": [
 					{
 						"id": "graves",
@@ -531,8 +539,9 @@
 					"equipped": {},
 					"carried": []
 				},
-				"gold": 5,
+				"gold": 2,
 				"mood": "neutral",
+				"guardedBy": "castle-guards",
 				"tile": "darkhold-town"
 			},
 			{
@@ -565,13 +574,509 @@
 					"equipped": {},
 					"carried": []
 				},
-				"gold": 5,
+				"gold": 2,
 				"mood": "neutral",
+				"guardedBy": "castle-guards",
 				"topics": [
 					{
 						"id": "watching",
 						"question": "Waiting for something?",
 						"answer": "They post the list at noon. Who is wanted, who is caught. It is the only thing worth reading in this town."
+					}
+				],
+				"tile": "darkhold-town"
+			},
+			{
+				"id": "passenger-1",
+				"token": "/tokens/townsman.svg",
+				"name": "Merchant",
+				"description": "a merchant in a good coat, one hand on the pocket where his ticket is",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 1840,
+					"y": 1440
+				},
+				"level": 1,
+				"gender": "male",
+				"abilities": {
+					"str": 10,
+					"dex": 10,
+					"con": 10,
+					"int": 10,
+					"wis": 10,
+					"cha": 10
+				},
+				"hp": {
+					"current": 5,
+					"max": 5
+				},
+				"baseMovement": 9,
+				"inventory": {
+					"equipped": {},
+					"carried": [
+						{
+							"id": "coach-tickets",
+							"name": "Coach Ticket to Waterdeep",
+							"type": "miscellanea",
+							"quantity": 1,
+							"weight": 0
+						}
+					]
+				},
+				"gold": 2,
+				"mood": "neutral",
+				"guardedBy": "castle-guards",
+				"topics": [
+					{
+						"id": "seat",
+						"question": "Is there room on the coach?",
+						"answer": "Ten seats, and nine of us with tickets. The last one is at the office, if you can afford it. I sold my house for mine."
+					},
+					{
+						"id": "ticket",
+						"question": "Would you sell your ticket?",
+						"answer": "I would sooner sell my teeth. This is the last coach, they say. Ask at the office."
+					}
+				],
+				"tile": "darkhold-town"
+			},
+			{
+				"id": "passenger-2",
+				"token": "/tokens/townswoman.svg",
+				"name": "Widow",
+				"description": "a widow in travelling black, sitting very straight on her trunk",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 1790,
+					"y": 1395
+				},
+				"level": 1,
+				"gender": "female",
+				"abilities": {
+					"str": 10,
+					"dex": 10,
+					"con": 10,
+					"int": 10,
+					"wis": 10,
+					"cha": 10
+				},
+				"hp": {
+					"current": 5,
+					"max": 5
+				},
+				"baseMovement": 9,
+				"inventory": {
+					"equipped": {},
+					"carried": [
+						{
+							"id": "coach-tickets",
+							"name": "Coach Ticket to Waterdeep",
+							"type": "miscellanea",
+							"quantity": 1,
+							"weight": 0
+						}
+					]
+				},
+				"gold": 2,
+				"mood": "neutral",
+				"guardedBy": "castle-guards",
+				"topics": [
+					{
+						"id": "seat",
+						"question": "Is there room on the coach?",
+						"answer": "Ten seats, and nine of us with tickets. The last one is at the office, if you can afford it. I sold my house for mine."
+					},
+					{
+						"id": "ticket",
+						"question": "Would you sell your ticket?",
+						"answer": "I would sooner sell my teeth. This is the last coach, they say. Ask at the office."
+					}
+				],
+				"tile": "darkhold-town"
+			},
+			{
+				"id": "passenger-3",
+				"token": "/tokens/townsman.svg",
+				"name": "Notary",
+				"description": "a notary with a satchel of papers he would rather nobody read",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 1740,
+					"y": 1420
+				},
+				"level": 1,
+				"gender": "male",
+				"abilities": {
+					"str": 10,
+					"dex": 10,
+					"con": 10,
+					"int": 10,
+					"wis": 10,
+					"cha": 10
+				},
+				"hp": {
+					"current": 5,
+					"max": 5
+				},
+				"baseMovement": 9,
+				"inventory": {
+					"equipped": {},
+					"carried": [
+						{
+							"id": "coach-tickets",
+							"name": "Coach Ticket to Waterdeep",
+							"type": "miscellanea",
+							"quantity": 1,
+							"weight": 0
+						}
+					]
+				},
+				"gold": 2,
+				"mood": "neutral",
+				"guardedBy": "castle-guards",
+				"topics": [
+					{
+						"id": "seat",
+						"question": "Is there room on the coach?",
+						"answer": "Ten seats, and nine of us with tickets. The last one is at the office, if you can afford it. I sold my house for mine."
+					},
+					{
+						"id": "ticket",
+						"question": "Would you sell your ticket?",
+						"answer": "I would sooner sell my teeth. This is the last coach, they say. Ask at the office."
+					}
+				],
+				"tile": "darkhold-town"
+			},
+			{
+				"id": "passenger-4",
+				"token": "/tokens/townsman.svg",
+				"name": "Priest",
+				"description": "a priest of a god no longer welcome at the castle, praying with his eyes open",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 1720,
+					"y": 1475
+				},
+				"level": 1,
+				"gender": "male",
+				"abilities": {
+					"str": 10,
+					"dex": 10,
+					"con": 10,
+					"int": 10,
+					"wis": 10,
+					"cha": 10
+				},
+				"hp": {
+					"current": 5,
+					"max": 5
+				},
+				"baseMovement": 9,
+				"inventory": {
+					"equipped": {},
+					"carried": [
+						{
+							"id": "coach-tickets",
+							"name": "Coach Ticket to Waterdeep",
+							"type": "miscellanea",
+							"quantity": 1,
+							"weight": 0
+						}
+					]
+				},
+				"gold": 2,
+				"mood": "neutral",
+				"guardedBy": "castle-guards",
+				"topics": [
+					{
+						"id": "seat",
+						"question": "Is there room on the coach?",
+						"answer": "Ten seats, and nine of us with tickets. The last one is at the office, if you can afford it. I sold my house for mine."
+					},
+					{
+						"id": "ticket",
+						"question": "Would you sell your ticket?",
+						"answer": "I would sooner sell my teeth. This is the last coach, they say. Ask at the office."
+					}
+				],
+				"tile": "darkhold-town"
+			},
+			{
+				"id": "passenger-5",
+				"token": "/tokens/townsman.svg",
+				"name": "Old Soldier",
+				"description": "an old soldier of the last regime, out of uniform and fooling nobody",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 1715,
+					"y": 1520
+				},
+				"level": 1,
+				"gender": "male",
+				"abilities": {
+					"str": 10,
+					"dex": 10,
+					"con": 10,
+					"int": 10,
+					"wis": 10,
+					"cha": 10
+				},
+				"hp": {
+					"current": 5,
+					"max": 5
+				},
+				"baseMovement": 9,
+				"inventory": {
+					"equipped": {},
+					"carried": [
+						{
+							"id": "coach-tickets",
+							"name": "Coach Ticket to Waterdeep",
+							"type": "miscellanea",
+							"quantity": 1,
+							"weight": 0
+						}
+					]
+				},
+				"gold": 2,
+				"mood": "neutral",
+				"guardedBy": "castle-guards",
+				"topics": [
+					{
+						"id": "seat",
+						"question": "Is there room on the coach?",
+						"answer": "Ten seats, and nine of us with tickets. The last one is at the office, if you can afford it. I sold my house for mine."
+					},
+					{
+						"id": "ticket",
+						"question": "Would you sell your ticket?",
+						"answer": "I would sooner sell my teeth. This is the last coach, they say. Ask at the office."
+					}
+				],
+				"tile": "darkhold-town"
+			},
+			{
+				"id": "passenger-6",
+				"token": "/tokens/townswoman.svg",
+				"name": "Seamstress",
+				"description": "a seamstress with a carpet bag, counting the guards in the square under her breath",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 1715,
+					"y": 1570
+				},
+				"level": 1,
+				"gender": "female",
+				"abilities": {
+					"str": 10,
+					"dex": 10,
+					"con": 10,
+					"int": 10,
+					"wis": 10,
+					"cha": 10
+				},
+				"hp": {
+					"current": 5,
+					"max": 5
+				},
+				"baseMovement": 9,
+				"inventory": {
+					"equipped": {},
+					"carried": [
+						{
+							"id": "coach-tickets",
+							"name": "Coach Ticket to Waterdeep",
+							"type": "miscellanea",
+							"quantity": 1,
+							"weight": 0
+						}
+					]
+				},
+				"gold": 2,
+				"mood": "neutral",
+				"guardedBy": "castle-guards",
+				"topics": [
+					{
+						"id": "seat",
+						"question": "Is there room on the coach?",
+						"answer": "Ten seats, and nine of us with tickets. The last one is at the office, if you can afford it. I sold my house for mine."
+					},
+					{
+						"id": "ticket",
+						"question": "Would you sell your ticket?",
+						"answer": "I would sooner sell my teeth. This is the last coach, they say. Ask at the office."
+					}
+				],
+				"tile": "darkhold-town"
+			},
+			{
+				"id": "passenger-7",
+				"token": "/tokens/townsman.svg",
+				"name": "Jeweller",
+				"description": "a jeweller with empty hands and a heavy coat lining",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 1790,
+					"y": 1625
+				},
+				"level": 1,
+				"gender": "male",
+				"abilities": {
+					"str": 10,
+					"dex": 10,
+					"con": 10,
+					"int": 10,
+					"wis": 10,
+					"cha": 10
+				},
+				"hp": {
+					"current": 5,
+					"max": 5
+				},
+				"baseMovement": 9,
+				"inventory": {
+					"equipped": {},
+					"carried": [
+						{
+							"id": "coach-tickets",
+							"name": "Coach Ticket to Waterdeep",
+							"type": "miscellanea",
+							"quantity": 1,
+							"weight": 0
+						}
+					]
+				},
+				"gold": 2,
+				"mood": "neutral",
+				"guardedBy": "castle-guards",
+				"topics": [
+					{
+						"id": "seat",
+						"question": "Is there room on the coach?",
+						"answer": "Ten seats, and nine of us with tickets. The last one is at the office, if you can afford it. I sold my house for mine."
+					},
+					{
+						"id": "ticket",
+						"question": "Would you sell your ticket?",
+						"answer": "I would sooner sell my teeth. This is the last coach, they say. Ask at the office."
+					}
+				],
+				"tile": "darkhold-town"
+			},
+			{
+				"id": "passenger-8",
+				"token": "/tokens/townswoman.svg",
+				"name": "Governess",
+				"description": "a governess between positions, since her employers were arrested",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 1900,
+					"y": 1625
+				},
+				"level": 1,
+				"gender": "female",
+				"abilities": {
+					"str": 10,
+					"dex": 10,
+					"con": 10,
+					"int": 10,
+					"wis": 10,
+					"cha": 10
+				},
+				"hp": {
+					"current": 5,
+					"max": 5
+				},
+				"baseMovement": 9,
+				"inventory": {
+					"equipped": {},
+					"carried": [
+						{
+							"id": "coach-tickets",
+							"name": "Coach Ticket to Waterdeep",
+							"type": "miscellanea",
+							"quantity": 1,
+							"weight": 0
+						}
+					]
+				},
+				"gold": 2,
+				"mood": "neutral",
+				"guardedBy": "castle-guards",
+				"topics": [
+					{
+						"id": "seat",
+						"question": "Is there room on the coach?",
+						"answer": "Ten seats, and nine of us with tickets. The last one is at the office, if you can afford it. I sold my house for mine."
+					},
+					{
+						"id": "ticket",
+						"question": "Would you sell your ticket?",
+						"answer": "I would sooner sell my teeth. This is the last coach, they say. Ask at the office."
+					}
+				],
+				"tile": "darkhold-town"
+			},
+			{
+				"id": "passenger-9",
+				"token": "/tokens/townsman.svg",
+				"name": "Student",
+				"description": "a student who wrote a poem about the new lord and now wishes he had not",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 1955,
+					"y": 1620
+				},
+				"level": 1,
+				"gender": "male",
+				"abilities": {
+					"str": 10,
+					"dex": 10,
+					"con": 10,
+					"int": 10,
+					"wis": 10,
+					"cha": 10
+				},
+				"hp": {
+					"current": 5,
+					"max": 5
+				},
+				"baseMovement": 9,
+				"inventory": {
+					"equipped": {},
+					"carried": [
+						{
+							"id": "coach-tickets",
+							"name": "Coach Ticket to Waterdeep",
+							"type": "miscellanea",
+							"quantity": 1,
+							"weight": 0
+						}
+					]
+				},
+				"gold": 2,
+				"mood": "neutral",
+				"guardedBy": "castle-guards",
+				"topics": [
+					{
+						"id": "seat",
+						"question": "Is there room on the coach?",
+						"answer": "Ten seats, and nine of us with tickets. The last one is at the office, if you can afford it. I sold my house for mine."
+					},
+					{
+						"id": "ticket",
+						"question": "Would you sell your ticket?",
+						"answer": "I would sooner sell my teeth. This is the last coach, they say. Ask at the office."
 					}
 				],
 				"tile": "darkhold-town"
@@ -587,19 +1092,19 @@
 					"x": 1108,
 					"y": 1250
 				},
-				"level": 2,
+				"level": 3,
 				"gender": "male",
 				"abilities": {
-					"str": 14,
-					"dex": 11,
-					"con": 13,
+					"str": 16,
+					"dex": 12,
+					"con": 15,
 					"int": 9,
-					"wis": 11,
+					"wis": 12,
 					"cha": 9
 				},
 				"hp": {
-					"current": 12,
-					"max": 12
+					"current": 27,
+					"max": 27
 				},
 				"baseMovement": 9,
 				"inventory": {
@@ -641,15 +1146,22 @@
 					},
 					"carried": []
 				},
-				"gold": 5,
+				"gold": 2,
 				"mood": "neutral",
+				"guardedBy": "castle-guards",
 				"band": "castle-guards",
-				"attitude": "defensive",
+				"attitude": "aggressive",
+				"hunts": true,
 				"topics": [
 					{
 						"id": "castle",
 						"question": "Can we go in?",
 						"answer": "No."
+					},
+					{
+						"id": "looking",
+						"question": "Who are you looking for?",
+						"answer": "An alchemist, Rondel lo Scuro. Dark, shifty, smells of sulphur. That is half the town, you included, so move along before I start with you."
 					}
 				],
 				"tile": "darkhold-town"
@@ -665,19 +1177,19 @@
 					"x": 1108,
 					"y": 1350
 				},
-				"level": 2,
+				"level": 3,
 				"gender": "male",
 				"abilities": {
-					"str": 14,
-					"dex": 11,
-					"con": 13,
+					"str": 16,
+					"dex": 12,
+					"con": 15,
 					"int": 9,
-					"wis": 11,
+					"wis": 12,
 					"cha": 9
 				},
 				"hp": {
-					"current": 12,
-					"max": 12
+					"current": 27,
+					"max": 27
 				},
 				"baseMovement": 9,
 				"inventory": {
@@ -719,15 +1231,277 @@
 					},
 					"carried": []
 				},
-				"gold": 5,
+				"gold": 2,
 				"mood": "neutral",
+				"guardedBy": "castle-guards",
 				"band": "castle-guards",
-				"attitude": "defensive",
+				"attitude": "aggressive",
+				"hunts": true,
 				"topics": [
 					{
 						"id": "castle",
 						"question": "Can we go in?",
 						"answer": "No."
+					},
+					{
+						"id": "looking",
+						"question": "Who are you looking for?",
+						"answer": "An alchemist, Rondel lo Scuro. Dark, shifty, smells of sulphur. That is half the town, you included, so move along before I start with you."
+					}
+				],
+				"tile": "darkhold-town"
+			},
+			{
+				"id": "castle-guard-3",
+				"token": "/tokens/guard.svg",
+				"name": "Castle Guard",
+				"description": "a guard of the castle under the gallows, looking the crowd over one face at a time",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 1450,
+					"y": 1410
+				},
+				"level": 3,
+				"gender": "male",
+				"abilities": {
+					"str": 16,
+					"dex": 12,
+					"con": 15,
+					"int": 9,
+					"wis": 12,
+					"cha": 9
+				},
+				"hp": {
+					"current": 27,
+					"max": 27
+				},
+				"baseMovement": 9,
+				"inventory": {
+					"equipped": {
+						"rightHand": {
+							"id": "halberd",
+							"name": "Halberd",
+							"type": "twoHandedWeapon",
+							"quantity": 1,
+							"weight": 6,
+							"reach": "long",
+							"damage": {
+								"count": 1,
+								"sides": 10
+							},
+							"strike": "slash"
+						},
+						"leftHand": {
+							"id": "halberd",
+							"name": "Halberd",
+							"type": "twoHandedWeapon",
+							"quantity": 1,
+							"weight": 6,
+							"reach": "long",
+							"damage": {
+								"count": 1,
+								"sides": 10
+							},
+							"strike": "slash"
+						},
+						"body": {
+							"id": "chain-mail",
+							"name": "Chain Mail",
+							"type": "armor",
+							"quantity": 1,
+							"weight": 20,
+							"armor": "chainMail"
+						}
+					},
+					"carried": []
+				},
+				"gold": 2,
+				"mood": "neutral",
+				"guardedBy": "castle-guards",
+				"band": "castle-guards",
+				"attitude": "aggressive",
+				"hunts": true,
+				"topics": [
+					{
+						"id": "castle",
+						"question": "Can we go in?",
+						"answer": "No."
+					},
+					{
+						"id": "looking",
+						"question": "Who are you looking for?",
+						"answer": "An alchemist, Rondel lo Scuro. Dark, shifty, smells of sulphur. That is half the town, you included, so move along before I start with you."
+					}
+				],
+				"tile": "darkhold-town"
+			},
+			{
+				"id": "castle-guard-4",
+				"token": "/tokens/guard.svg",
+				"name": "Castle Guard",
+				"description": "a guard of the castle with a description in his hand, reading it again and looking no wiser",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 1960,
+					"y": 1110
+				},
+				"level": 3,
+				"gender": "male",
+				"abilities": {
+					"str": 16,
+					"dex": 12,
+					"con": 15,
+					"int": 9,
+					"wis": 12,
+					"cha": 9
+				},
+				"hp": {
+					"current": 27,
+					"max": 27
+				},
+				"baseMovement": 9,
+				"inventory": {
+					"equipped": {
+						"rightHand": {
+							"id": "halberd",
+							"name": "Halberd",
+							"type": "twoHandedWeapon",
+							"quantity": 1,
+							"weight": 6,
+							"reach": "long",
+							"damage": {
+								"count": 1,
+								"sides": 10
+							},
+							"strike": "slash"
+						},
+						"leftHand": {
+							"id": "halberd",
+							"name": "Halberd",
+							"type": "twoHandedWeapon",
+							"quantity": 1,
+							"weight": 6,
+							"reach": "long",
+							"damage": {
+								"count": 1,
+								"sides": 10
+							},
+							"strike": "slash"
+						},
+						"body": {
+							"id": "chain-mail",
+							"name": "Chain Mail",
+							"type": "armor",
+							"quantity": 1,
+							"weight": 20,
+							"armor": "chainMail"
+						}
+					},
+					"carried": []
+				},
+				"gold": 2,
+				"mood": "neutral",
+				"guardedBy": "castle-guards",
+				"band": "castle-guards",
+				"attitude": "aggressive",
+				"hunts": true,
+				"topics": [
+					{
+						"id": "castle",
+						"question": "Can we go in?",
+						"answer": "No."
+					},
+					{
+						"id": "looking",
+						"question": "Who are you looking for?",
+						"answer": "An alchemist, Rondel lo Scuro. Dark, shifty, smells of sulphur. That is half the town, you included, so move along before I start with you."
+					}
+				],
+				"tile": "darkhold-town"
+			},
+			{
+				"id": "castle-guard-5",
+				"token": "/tokens/guard.svg",
+				"name": "Castle Guard",
+				"description": "a guard of the castle posted by the alchemist's door, watching everybody but those who go in",
+				"type": "PNG",
+				"size": "medium",
+				"position": {
+					"x": 1590,
+					"y": 1735
+				},
+				"level": 3,
+				"gender": "male",
+				"abilities": {
+					"str": 16,
+					"dex": 12,
+					"con": 15,
+					"int": 9,
+					"wis": 12,
+					"cha": 9
+				},
+				"hp": {
+					"current": 27,
+					"max": 27
+				},
+				"baseMovement": 9,
+				"inventory": {
+					"equipped": {
+						"rightHand": {
+							"id": "halberd",
+							"name": "Halberd",
+							"type": "twoHandedWeapon",
+							"quantity": 1,
+							"weight": 6,
+							"reach": "long",
+							"damage": {
+								"count": 1,
+								"sides": 10
+							},
+							"strike": "slash"
+						},
+						"leftHand": {
+							"id": "halberd",
+							"name": "Halberd",
+							"type": "twoHandedWeapon",
+							"quantity": 1,
+							"weight": 6,
+							"reach": "long",
+							"damage": {
+								"count": 1,
+								"sides": 10
+							},
+							"strike": "slash"
+						},
+						"body": {
+							"id": "chain-mail",
+							"name": "Chain Mail",
+							"type": "armor",
+							"quantity": 1,
+							"weight": 20,
+							"armor": "chainMail"
+						}
+					},
+					"carried": []
+				},
+				"gold": 2,
+				"mood": "neutral",
+				"guardedBy": "castle-guards",
+				"band": "castle-guards",
+				"attitude": "aggressive",
+				"hunts": true,
+				"topics": [
+					{
+						"id": "castle",
+						"question": "Can we go in?",
+						"answer": "No."
+					},
+					{
+						"id": "looking",
+						"question": "Who are you looking for?",
+						"answer": "An alchemist, Rondel lo Scuro. Dark, shifty, smells of sulphur. That is half the town, you included, so move along before I start with you."
 					}
 				],
 				"tile": "darkhold-town"
@@ -739,6 +1513,11 @@
 			"id": "darkhold-coach-office",
 			"name": "The coach office",
 			"description": "Where the tickets for the coach to Waterdeep are sold: a counter, a clerk, and no questions."
+		},
+		{
+			"id": "darkhold-alchemist-shop",
+			"name": "Rondel's shop",
+			"description": "Rondel's alchemist shop: remedies in front, and in the laboratory behind, the forgery kit. The castle's men are searching it."
 		}
 	]
 }

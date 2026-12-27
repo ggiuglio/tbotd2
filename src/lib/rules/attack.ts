@@ -1,4 +1,4 @@
-import { isUnaware } from '$lib/engine/characters';
+import { isAsleep, isUnaware } from '$lib/engine/characters';
 import type { Character } from '$lib/engine/types';
 import { log } from '$lib/controls/gameControls/log/logger';
 import { turnHostile } from './band';
@@ -14,6 +14,7 @@ import {
 } from './combat';
 import { roll } from './dice';
 import { findCharacter, spendActionTime, updateCharacter, type GameState } from './game';
+import { wakeUp } from './sleep';
 import { notice } from './stealth';
 import { recordOpportunityAttack, removeFromTurns } from './turns';
 
@@ -80,7 +81,8 @@ function strike(
 		const victim = findCharacter(state, victimId);
 		if (isDead(victim)) break;
 		// Caught unaware: easier to hit, and hurt twice as much. The damage makes it aware, so only until the first hit
-		const unaware = isUnaware(victim);
+		// Asleep it is caught the same way, and the damage wakes it
+		const unaware = isUnaware(victim) || isAsleep(victim);
 		const hit = checkHit(attacker, victim, attack, opportunity, unaware);
 		// An NPC attacked by the party turns hostile to it, hit or miss
 		if (attacker.type === 'PG') state = turnHostile(state, victimId);
@@ -138,7 +140,8 @@ export function calculateDamage(
 	return dealDamage(state, attacker, victim, unaware ? rolled * UNAWARE_DAMAGE_MULTIPLIER : rolled, unaware);
 }
 
-// Takes the damage off the victim's HP, never below 0. Any damage makes an unaware victim notice the party
+// Takes the damage off the victim's HP, never below 0. Any damage makes an unaware victim notice the party,
+// and wakes a sleeping one
 export function dealDamage(
 	state: GameState,
 	attacker: Character,
@@ -149,7 +152,7 @@ export function dealDamage(
 	const hp = { ...victim.hp, current: Math.max(0, victim.hp.current - damage) };
 	log({ type: 'damaged', actor: attacker, target: victim, damage, hp, doubled });
 	state = updateCharacter(state, { ...victim, hp });
-	return damage > 0 && hp.current > 0 ? notice(state, victim.id) : state;
+	return damage > 0 && hp.current > 0 ? wakeUp(notice(state, victim.id), victim.id) : state;
 }
 
 // At 0 HP the victim dies: the body stays where it fell, out of the turn order

@@ -154,7 +154,7 @@ export function render(
 
 	// What the NPCs that have not noticed the party see: a green cone the way each faces, cut short by the walls
 	for (const character of characters) {
-		if (!isUnaware(character) || !isRevealedAt(map, character.position)) continue;
+		if (!isUnaware(character) || character.asleep || !isRevealedAt(map, character.position)) continue;
 		const [apex, ...outline] = visibleCone(map, viewCone(character));
 		ctx.beginPath();
 		ctx.moveTo(apex.x, apex.y);
@@ -216,7 +216,7 @@ export function render(
 			ctx.stroke();
 		}
 		// The name in black over a light edge, to read on any background; the mood shows in the ring's color
-		const label = character.dead ? `${character.name} (dead)` : character.name;
+		const label = character.dead ? `${character.name} (dead)` : character.asleep ? `${character.name} (asleep) zzz` : character.name;
 		const labelY = character.position.y + radius + 4;
 		ctx.strokeStyle = LABEL_EDGE_COLOR;
 		ctx.strokeText(label, character.position.x, labelY);

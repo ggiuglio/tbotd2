@@ -1,4 +1,4 @@
-import { characterRadius } from '$lib/engine/characters';
+import { characterRadius, teamOf } from '$lib/engine/characters';
 import { distance, pathLength, PIXELS_PER_METER, truncatePath } from '$lib/engine/geometry';
 import { fits, isPathClear, moveCharacter } from '$lib/engine/movement';
 import { findPath, findPathNear, findPathNextTo, isNextTo } from '$lib/engine/pathfinding';
@@ -10,6 +10,7 @@ import { watchParty } from './band';
 import { movement } from './characters';
 import { inCombat, opportunityAttacks } from './combat';
 import type { GameState } from './game';
+import { checkAwake } from './sleep';
 import { sneak } from './stealth';
 import { movementLeft, spendMovement } from './turns';
 
@@ -128,6 +129,7 @@ export function movementAvailable(state: GameState, mover: Character): number {
 
 // The meters left, or null (logged) when the mover has no time left to move
 export function checkMovementLeft(state: GameState, mover: Character): number | null {
+	if (!checkAwake(mover)) return null;
 	const left = movementAvailable(state, mover);
 	if (left > 0) return left;
 	log({ type: 'noTime', actor: mover, action: 'move' });
@@ -169,11 +171,24 @@ export function findRoute(
 		log({ type: 'alreadyNextTo', actor: mover, name: thing.name });
 		return null;
 	}
-	const path = thing
-		? findPathNextTo(state.map, state.characters, mover, thing.shape)
-		: findPathNear(state.map, state.characters, mover, target, NEARBY);
+	const search = (characters: Character[]) =>
+		thing
+			? findPathNextTo(state.map, characters, mover, thing.shape)
+			: findPathNear(state.map, characters, mover, target, NEARBY);
+	// Straight through its friends when there is no time limit. Should that end where one of them stands, the way
+	// round them is taken if there is one; if not, the walk stops short of them, see backToRoom()
+	let path = search(inTheWay(state, mover));
+	const end = path?.[path.length - 1];
+	if (end && !fits(state.map, state.characters, mover, end)) path = search(state.characters) ?? path;
 	if (!path) log({ type: 'cannotGetThere', actor: mover, name: thing?.name });
 	return path;
+}
+
+// Who the mover has to walk round. With no time limit, i.e. outside combat, those of its team are not in its way:
+// it walks straight through them, as they would step aside and back. It still needs room to stand where it stops
+function inTheWay(state: GameState, mover: Character): Character[] {
+	if (inCombat(state.map, state.characters)) return state.characters;
+	return state.characters.filter((c) => c.id === mover.id || teamOf(c) !== teamOf(mover));
 }
 
 // The route cut to the meters left; stopped when it falls short of the end
@@ -239,9 +254,11 @@ export function follow(
 		const trail = truncatePath(start, path, length - behind);
 		const spot = trail[trail.length - 1];
 		if (!fits(state.map, state.characters, follower, spot)) continue;
-		const route = isPathClear(state.map, state.characters, follower, follower.position, start)
+		// Like the leader, it walks through the others of the party on its way
+		const others = inTheWay(state, follower);
+		const route = isPathClear(state.map, others, follower, follower.position, start)
 			? [start, ...trail]
-			: findPath(state.map, state.characters, follower, spot);
+			: findPath(state.map, others, follower, spot);
 		if (!route) continue;
 		state = { ...state, characters: moveCharacter(state.characters, follower.id, spot) };
 		paths.push({ character: follower, path: route, behind });

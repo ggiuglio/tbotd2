@@ -1,5 +1,6 @@
 import type { Chapter } from '$lib/campaign/types';
 import { GATE_LEVEL, TOWER_LEVEL, TZEL_LEVEL } from './levels';
+import { townOthers } from './town';
 
 export const darkhold: Chapter = {
 	id: 'darkhold',
@@ -33,7 +34,9 @@ So one day Tzel gets a visit from the local guard, who says that he will be fire
 			id: 'so-long-darkhold',
 			name: 'So long, Darkhold',
 			description: 'Work in progress.',
-			characters: ['tzel', 'rondel', 'azeem', 'morgan', 'meriadoc'],
+			characters: ['rondel', 'azeem'],
+			// Tzel and Morgan are in the town too, not in the party until Rondel wins them over
+			others: townOthers,
 			level: GATE_LEVEL
 		}
 	]

@@ -16,8 +16,16 @@ export type Cover = 0 | 1 | 2 | 3 | 4;
 // A hidden way, e.g. a shaft under a grate, is added to the doors of the map when found
 export type Discovery = { dc: number; description: string; items?: Item[]; door?: Door };
 
-// Something special a character can do with an object, e.g. sit in a chair: the log tells what happens
-export type ObjectAction = { id: string; label: string; result: string };
+// Something special a character can do with an object, e.g. sit in a chair: the log tells what happens.
+// It can need things: only a character carrying every item with these ids does it, another is told the refusal.
+// And it can give things, e.g. the copies made at a forger's table: they go to the character's inventory
+export type ObjectAction = {
+	id: string;
+	label: string;
+	result: string;
+	needs?: { items: string[]; refusal: string };
+	gives?: Item[];
+};
 
 // The footprint of a thing on the map: a circle, or a box with its sides along the axes of the map
 export type Circle = { center: Point; radius: number };
@@ -67,8 +75,9 @@ export type Door = {
 	passage?: boolean;
 	// Doors with leadsTo only: nobody goes through until someone in the party carries the item with this id. The party
 	// member with the id by (the one trying, when by is missing, dead or not in the party) says so, e.g. that they
-	// 'will not leave without the documents'
-	requires?: { item: string; by?: string; refusal: string };
+	// 'will not leave without the documents'. Without an item nobody ever goes through: the door is only there to be
+	// refused, e.g. a town gate nobody is fool enough to walk out of
+	requires?: { item?: string; by?: string; refusal: string };
 	// Doors with leadsTo only: a way out that can be taken in the middle of a fight, e.g. a secret passage to flee through
 	escape?: boolean;
 };
@@ -103,8 +112,10 @@ export type ActionMode = 'auto' | 'look' | 'talk' | 'move' | 'attack' | 'cast';
 export type CharacterSize = 'medium' | 'large';
 
 // Something a character can be asked about: what the speaker says, and what the character answers.
-// A secret is only told by a friendly NPC
-export type Topic = { id: string; question: string; answer: string; friendlyOnly?: boolean };
+// A secret is only told by a friendly NPC. A topic with `by` is only for the party member with that id to bring up.
+// One with `joins` wins the NPC over: once it has answered, it joins the party with the rest of its team (those
+// who name the same Character.team), and the player plays them from then on
+export type Topic = { id: string; question: string; answer: string; friendlyOnly?: boolean; by?: string; joins?: boolean };
 
 // How an NPC feels about the PGs, from best to worst
 export type Mood = 'friendly' | 'neutral' | 'hostile';
@@ -229,6 +240,9 @@ export type Character = {
 	feats?: Feat[];
 	// The spells known, see SPELLS
 	spells?: Spell[];
+	// Those of the spells known it can cast in this level: a party member who knows more than can be prepared
+	// chooses them when the level starts, see preparedSpells(). All the spells known when omitted
+	prepared?: Spell[];
 	// Those already cast: each spell can be cast only once
 	spellsUsed?: Spell[];
 	hp: HitPoints;
@@ -239,6 +253,11 @@ export type Character = {
 	gold: number;
 	// NPCs only
 	mood?: Mood;
+	// NPCs only: it cannot be taunted, nor won over with diplomacy: a conversation with it only offers its topics
+	steadfast?: boolean;
+	// NPCs only: it can be taunted and tried with diplomacy, but nothing moves it: a taunt leaves its mood as it is,
+	// and the Diplomacy check cannot be made
+	unmoved?: boolean;
 	// NPCs only, defensive when omitted
 	attitude?: Attitude;
 	// Hostile NPCs only: it has not noticed the party. It lets its turns pass and shows the cone of its view,
@@ -251,6 +270,9 @@ export type Character = {
 	viewMeters?: number;
 	// NPCs only: how wide its view opens while unaware, in degrees; VIEW_ANGLE when omitted
 	viewAngle?: number;
+	// Asleep, it cannot act, and is caught off guard by whoever attacks it; it wakes when hurt or when someone next
+	// to it wakes it: see rules/sleep.ts
+	asleep?: boolean;
 	// NPCs only: the team it is in; all the NPCs are in one unless they say otherwise. The party is a team of its own:
 	// see rules/teams.ts. Those of one team never fight each other
 	team?: string;
@@ -260,6 +282,10 @@ export type Character = {
 	// NPCs only: those with the same band stand together. When one turns hostile, e.g. attacked, they all do,
 	// wherever they are: see turnHostile()
 	band?: string;
+	// NPCs only: the band that stands up for it, e.g. the guards of a town for its people. When it turns hostile,
+	// e.g. attacked, that band does too, if one of them sees it (no wall or closed door between the two); it is not
+	// of the band itself, and stays as it is when they turn
+	guardedBy?: string;
 	// NPCs that are not hostile only: the part of the map it keeps the party in, e.g. a room it guards someone in.
 	// It turns hostile, with its band, as soon as a party member opens a door of it or walks out of it: see watchParty()
 	keepsIn?: Rect;

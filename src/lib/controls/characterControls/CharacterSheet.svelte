@@ -11,7 +11,7 @@
 	import {
 		SPELLS,
 		spellAreaLabel,
-		spellDamageLabel,
+		spellEffectLabel,
 		spellDC,
 		spellLevelLabel,
 		spellSaveLabel,
@@ -253,8 +253,12 @@
 						<span class="text-xs opacity-70">
 							{spellLevelLabel(spell) ? `${spellLevelLabel(spell)} · ` : ''}{spellAreaLabel(spell)} ·
 							{spellSaveLabel(spell)}{SPELLS[spell].save ? ` (DC ${spellDC(character, spell)})` : ''} ·
-							{spellDamageLabel(spell)} damage
-							{spellUsed(character, spell) ? '· already cast' : ''}
+							{spellEffectLabel(spell)}
+							{character.prepared && !character.prepared.includes(spell)
+								? '· not prepared'
+								: spellUsed(character, spell)
+									? '· already cast'
+									: ''}
 						</span>
 					</li>
 				{/each}

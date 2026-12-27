@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Character } from '$lib/engine/types';
-	import { buy, declineOffer, itemsForSale, sell } from '$lib/rules/trade';
+	import { buy, declineOffer, goldToSpend, itemsForSale, sell } from '$lib/rules/trade';
+	import { charactersStore } from '$lib/state/characters.svelte';
 	import { apply, game } from '$lib/state/game';
 	import { tradeStore } from '$lib/state/trade.svelte';
 	import ItemPicture from './ItemPicture.svelte';
@@ -11,6 +12,8 @@
 
 	let items = $derived(itemsForSale(npc));
 	let offer = $derived(tradeStore.offer);
+	// The party pays together: the trader's own gold and the others'. Read off the store, to follow it as it changes
+	let purse = $derived(charactersStore.current && goldToSpend(game(), trader));
 
 	function accept() {
 		if (!offer || !canAct) return;
@@ -30,6 +33,10 @@
 	<p class="mb-3 text-sm">
 		<span class="opacity-60">Your gold</span>
 		<strong>{trader.gold}</strong>
+		{#if purse !== trader.gold}
+			<span class="ml-3 opacity-60">The party's gold</span>
+			<strong>{purse}</strong>
+		{/if}
 		<span class="ml-3 opacity-60">{npc.name}'s gold</span>
 		<strong>{npc.gold}</strong>
 	</p>
@@ -57,7 +64,7 @@
 				<span class="flex items-baseline gap-3">
 					<button
 						class="action"
-						disabled={!canAct || trader.gold < item.price}
+						disabled={!canAct || purse < item.price}
 						onclick={() => apply(buy(game(), trader, npc, item.id))}
 					>
 						Buy

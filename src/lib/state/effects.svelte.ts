@@ -35,7 +35,7 @@ const ARROW_STUCK_MS = 260;
 // around where it lands or its target
 export type ElementEffect = { id: number; element: SpellElement; area: AreaShape; duration: number };
 
-const ELEMENT_MS: Record<SpellElement, number> = { fire: 900, lightning: 750, ice: 1100, wind: 950, acid: 1000 };
+const ELEMENT_MS: Record<SpellElement, number> = { fire: 900, lightning: 750, ice: 1100, wind: 950, acid: 1000, sleep: 1700 };
 
 // Around a single target the element fills a circle this many times its radius, and at least so many map pixels
 const AROUND_TARGET = 2;

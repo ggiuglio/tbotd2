@@ -37,7 +37,7 @@ export type NpcStep = { state: GameState; path: Point[] | null };
 export function npcStep(state: GameState, npc: Character): NpcStep {
 	// Only when the NPC has nothing to do: ending the turn writes it in the log
 	const stay = () => ({ state: finishTurn(state, npc), path: null });
-	if (npc.unaware || isDead(npc)) return stay();
+	if (npc.unaware || npc.asleep || isDead(npc)) return stay();
 
 	// Without the standard action left, there is no spell to cast and no attack to walk to
 	if (!availableActions(state).standard) return stay();

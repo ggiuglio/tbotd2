@@ -4,6 +4,7 @@
 	import Conversation from './Conversation.svelte';
 	import DoorActions from './DoorActions.svelte';
 	import ObjectActions from './ObjectActions.svelte';
+	import SleeperActions from './SleeperActions.svelte';
 
 	// The entries come from the log store; under them, what can be said or done next
 	let entries = $derived(logStore.entries);
@@ -31,6 +32,7 @@
 		<ObjectActions />
 		<DoorActions />
 		<BodyActions />
+		<SleeperActions />
 	</div>
 </div>
 

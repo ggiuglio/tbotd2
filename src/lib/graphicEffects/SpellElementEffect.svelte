@@ -11,6 +11,7 @@
 	//   ice       shards shooting out and stopping, frost crystals forming where they land
 	//   wind      curling gusts and dust swirling outwards
 	//   acid      globs spraying out and splashing, bubbles swelling and popping where they land
+	//   sleep     a violet haze settling over the area, Zs drifting out and swaying, motes of dust twinkling
 
 	let {
 		effect,
@@ -44,6 +45,8 @@
 		};
 	}
 	const rand = random(id + 1);
+	// The way the whole drawing is turned, in degrees: to set upright what must not turn with it
+	const turned = (area.direction * 180) / Math.PI;
 
 	function polar(radius: number, angle: number): string {
 		return `${(radius * Math.cos(angle)).toFixed(1)} ${(radius * Math.sin(angle)).toFixed(1)}`;
@@ -59,7 +62,7 @@
 	// How many things are scattered and how big each is, in map pixels, from the size of the area
 	const surface = (square ? 1 : full ? Math.PI : half) * length * length;
 	const count = Math.round(Math.min(40, Math.max(10, surface / 900)));
-	const GROWTH: Record<typeof element, number> = { fire: 1.9, lightning: 1, ice: 1.1, wind: 1.3, acid: 1.3 };
+	const GROWTH: Record<typeof element, number> = { fire: 1.9, lightning: 1, ice: 1.1, wind: 1.3, acid: 1.3, sleep: 1.3 };
 	const size = Math.min(28, Math.max(9, length * (full ? 0.3 : 0.14))) * GROWTH[element];
 
 	// Something scattered over the area: the way it flies, how far from the apex it starts and ends up,
@@ -118,7 +121,9 @@
 					? scatter(Math.round(count * 0.7), 0.45, 0.5)
 					: element === 'acid'
 						? scatter(count, 0.35, 0.6)
-						: [];
+						: element === 'sleep'
+							? scatter(Math.round(count * 0.6), 0.45, 0.55)
+							: [];
 	const specks =
 		element === 'fire'
 			? scatter(Math.round(count * 0.4), 0.5, 0.45, 1.05)
@@ -128,7 +133,9 @@
 					? scatter(Math.round(count * 0.6), 0.4, 0.5, 1.05)
 					: element === 'acid'
 						? scatter(Math.round(count * 0.7), 0.5, 0.4)
-						: [];
+						: element === 'sleep'
+							? scatter(count, 0.6, 0.4)
+							: [];
 	const boltCount = Math.max(3, Math.min(7, Math.round(count / 5)));
 	const bolts =
 		element === 'lightning'
@@ -196,6 +203,14 @@
 							<circle class="glob" cx="-6.5" cy="1.2" r="1.6" />
 							<circle class="glob" cx="-10" cy="-0.6" r="1" />
 							<circle class="shine" cx="4" cy="-1.6" r="1.1" />
+						{:else if element === 'sleep'}
+							<!-- A Z, kept upright whichever way it drifts, swaying as it goes -->
+							<g transform="rotate({-(m.angle + m.turn + turned)})">
+								<g class="sway">
+									<path class="zed under" d="M-4.5 -4.5 L4.5 -4.5 L-4.5 4.5 L4.5 4.5" />
+									<path class="zed" d="M-4.5 -4.5 L4.5 -4.5 L-4.5 4.5 L4.5 4.5" />
+								</g>
+							</g>
 						{/if}
 					</g>
 				</g>
@@ -228,7 +243,7 @@
 							style:--delay="{s.delay}ms"
 							style:--life="{s.life}ms"
 						>
-							<circle r={element === 'fire' ? 1.6 : 1.2} />
+							<circle r={element === 'fire' ? 1.6 : element === 'sleep' ? 1.8 : 1.2} />
 						</g>
 					{/if}
 				</g>
@@ -508,7 +523,55 @@
 		}
 	}
 
+	/* Sleep: a haze comes down slowly, Zs drift out and sway, dust twinkles */
+	.sleep {
+		--wash: 0.34;
+		--ease: cubic-bezier(0.25, 0.1, 0.4, 1);
+	}
+	.sleep .wash {
+		fill: #9775fa;
+	}
+	.sleep .zed {
+		fill: none;
+		stroke: #f3f0ff;
+		stroke-width: 2;
+	}
+	.sleep .zed.under {
+		stroke: #3b2a8c;
+		stroke-width: 4.5;
+	}
+	.sway {
+		animation: sway 520ms ease-in-out infinite alternate;
+	}
+	@keyframes sway {
+		from {
+			transform: rotate(-14deg);
+		}
+		to {
+			transform: rotate(14deg);
+		}
+	}
+	.sleep .speck circle {
+		fill: #e5dbff;
+		stroke: #5f3dc4;
+		stroke-width: 0.7;
+		animation: twinkle 300ms ease-in-out infinite alternate;
+	}
+	@keyframes twinkle {
+		from {
+			fill-opacity: 1;
+		}
+		to {
+			fill-opacity: 0.25;
+		}
+	}
+
 	@media (prefers-reduced-motion: reduce) {
+		.flicker,
+		.sway,
+		.sleep .speck circle {
+			animation: none;
+		}
 		.flicker {
 			animation: none;
 		}

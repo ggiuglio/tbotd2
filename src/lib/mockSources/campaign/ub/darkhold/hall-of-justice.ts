@@ -59,6 +59,20 @@ const drainPassage = {
 	leadsTo: SCENE_END
 };
 
+// Tzel's own sword, kept in his desk: a longsword better than the guards'
+export const TZEL_SWORD: Item = {
+	id: 'longsword',
+	name: "Tzel's Sword",
+	kind: 'Longsword',
+	type: 'weapon',
+	quantity: 1,
+	weight: 3,
+	damage: { count: 1, sides: 8 },
+	attackBonus: 1,
+	damageBonus: 1,
+	strike: 'slash'
+};
+
 const objects: MapObject[] = [
 	// --- Tzel's office
 	{
@@ -82,20 +96,7 @@ const objects: MapObject[] = [
 		secret: {
 			dc: 10,
 			description: 'a hidden compartment under the top, sprung by a catch only its owner would look for',
-			items: [
-				{
-					id: 'longsword',
-					name: "Tzel's Sword",
-					kind: 'Longsword',
-					type: 'weapon',
-					quantity: 1,
-					weight: 3,
-					damage: { count: 1, sides: 8 },
-					attackBonus: 1,
-					damageBonus: 1,
-					strike: 'slash'
-				}
-			]
+			items: [TZEL_SWORD]
 		}
 	},
 	{

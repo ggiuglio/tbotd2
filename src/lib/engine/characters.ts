@@ -27,6 +27,11 @@ export function isUnaware(character: Character): boolean {
 	return character.type === 'PNG' && character.mood === 'hostile' && character.unaware === true && !character.dead;
 }
 
+// Alive and asleep: see rules/sleep.ts
+export function isAsleep(character: Character): boolean {
+	return character.asleep === true && !character.dead;
+}
+
 // The cone of the character's view: from its center, the way it faces
 export function viewCone(character: Character): Cone {
 	return {

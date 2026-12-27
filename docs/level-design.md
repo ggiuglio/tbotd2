@@ -53,6 +53,14 @@ Example: the orc guard of the alchemist's garden stands at the tower's door, on 
 south across the garden (`facing: 113`, `viewMeters: 20`, `viewAngle: 130`): walking straight at him crosses his cone, going round the tower the other
 way comes up behind him.
 
+## Sleeping characters
+
+`asleep: true` on a character puts it to sleep from the start of the level. Asleep it takes no turns, does not
+move, talk, trade or make opportunity attacks, and notices nothing (a sleeping `keepsIn` keeper lets the party
+through). Attacked, it is caught like a character that has not noticed its attacker (+2 to hit, double damage).
+It wakes when it takes damage, or when someone next to it uses the "Wake up" option shown when looking at it
+(a quick action). The map label reads "name (asleep) zzz".
+
 ## Teams
 
 Every character is in a team. The party is one team; all the NPCs of a level are in one team too, unless an NPC
@@ -73,13 +81,43 @@ names another with `team`. Those of one team never fight each other.
 
 Walking past someone of its own team, a character counts only half of the other's size, so a friend does not
 block a corridor; where it stops it needs the whole room, and those of another team always count whole.
+With no time limit, i.e. outside combat, a character walks straight through those of its team; it still needs
+the whole room where it stops.
 
 The rules are in `src/lib/rules/teams.ts`. A `band` (below) is something else: who raises the alarm together.
+
+## NPCs who join the party
+
+A topic with `joins: true` wins the NPC over: once it has answered, it and the living of its `team` become party
+members, played by the player, with what they carry and their gold. Give the topic `by`, the id of a party member,
+when only that one can bring it up. An NPC with `steadfast: true` is neither taunted nor won over with diplomacy: its
+conversation only offers its topics. One with `unmoved: true` has both options, and both fail: a taunt leaves its
+mood as it is, and the Diplomacy check has a DC nobody reaches, e.g. the clerk of the coach office. The party pays together: what a buyer is short of comes out of the others' gold.
+
+The characters of a campaign are all in the campaign, in their initial state, and nowhere else. One who is in a scene
+without being in its party is not written among the NPCs of the level: the scene lists it in `others`, with the area
+(map or place) and the spot it stands on, and its `role` there, i.e. what it is like as an NPC (mood, team, topics).
+It is on the map the first time the party enters that area.
+
+Example: Tzel and Morgan in Darkhold, neutral and steadfast, in front of the coach office. Rondel tells them his plan
+and both join, bringing the gold that makes up the fare.
+
+## Things done with objects
+
+An object's `actions` are done from its options, and the log tells the `result`. An action with `needs` is refused
+(with its `refusal`) to a character who does not carry every item it lists; one with `gives` puts those items in the
+character's inventory. Example: the table in Rondel's shop forges copies of the coach ticket for whoever carries the
+ticket and the forgery kit.
 
 ## Guards: bands, keeping the party in, hunting
 
 - NPCs with the same `band` stand together: when one of them turns hostile (attacked, hit by a spell, taunted) the
   living ones all do, wherever they are on the map. Those in sections not yet revealed are found hostile there.
+- An NPC with `guardedBy` (the name of a band) has that band stand up for it: when it turns hostile, e.g. attacked,
+  the band does too, but only if one of the band sees it: alive, awake, with no wall or closed door between it and the
+  NPC. Out of their sight, e.g. in a back alley, nobody comes. It is not of the band: when one of them turns, it stays
+  as it is. Example: everybody in the
+  market square of Darkhold is `guardedBy` the castle guards.
 - A neutral or friendly NPC with `keepsIn` (a rectangle of the map) keeps the party there: as soon as a party member
   opens a door on the edge of it (opened, unlocked or broken), or ends a move outside it, the NPC turns hostile, and
   its band with it. This happens once: after it they keep nobody in.
@@ -121,6 +159,10 @@ page is reloaded.
 - A level needs at least as many `partyStart` spots as there are party members.
 - For the way back, give the level `arrivals` from the other one: spots in front of the door that leads
   there, used instead of `partyStart` when the party comes from it.
+
+- A door with `requires` lets nobody through until someone in the party carries the item it names; the log says the
+  `refusal`. Without an `item` nobody ever goes through, e.g. the open town gate of Darkhold, a `passage` that only
+  answers that it is 1500 km to Waterdeep.
 
 Example: the street has the manor's door leading to the experiment, whose front door leads back, and the
 party arrives in the street in front of the manor. The Drunken Calf, in Waterdeep, does the same for the crypt.

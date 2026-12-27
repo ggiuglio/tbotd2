@@ -33,6 +33,38 @@
 				"leadsTo": "darkhold-coach-office"
 			},
 			{
+				"id": "alchemist-shop-door",
+				"from": {
+					"x": 1660,
+					"y": 1790
+				},
+				"to": {
+					"x": 1740,
+					"y": 1790
+				},
+				"description": "the door of Rondel's shop, a brass alembic hung over it and a castle seal across the lock, already broken",
+				"state": "closed",
+				"leadsTo": "darkhold-alchemist-shop"
+			},
+			{
+				"id": "town-gate",
+				"from": {
+					"x": 2100,
+					"y": 2300
+				},
+				"to": {
+					"x": 2190,
+					"y": 2300
+				},
+				"description": "the town gate, wide open: beyond it the road runs off into the desert, and nobody is on it",
+				"state": "closed",
+				"passage": true,
+				"leadsTo": "scene-end",
+				"requires": {
+					"refusal": "looks out of the gate and thinks again: \"It's 1500 km to Waterdeep. Maybe it's better to take the coach than to die in the desert...\""
+				}
+			},
+			{
 				"id": "coach-door",
 				"from": {
 					"x": 1870,
@@ -46,8 +78,8 @@
 				"state": "closed",
 				"leadsTo": "scene-end",
 				"requires": {
-					"item": "coach-tickets",
-					"refusal": "has no tickets: the coachman shakes his head and points at the coach office"
+					"item": "coach-ticket-copies",
+					"refusal": "has not a ticket for each of them: the coachman counts heads, then tickets, and shakes his head"
 				}
 			}
 		],
@@ -70,7 +102,7 @@
 							"id": "gold-coin",
 							"name": "Gold Coin",
 							"type": "miscellanea",
-							"quantity": 14,
+							"quantity": 6,
 							"weight": 0.02
 						}
 					]
@@ -196,7 +228,7 @@
 						"id": "gold-coin",
 						"name": "Gold Coin",
 						"type": "miscellanea",
-						"quantity": 6,
+						"quantity": 3,
 						"weight": 0.02
 					}
 				]
@@ -615,7 +647,7 @@
 							"id": "gold-coin",
 							"name": "Gold Coin",
 							"type": "miscellanea",
-							"quantity": 30,
+							"quantity": 12,
 							"weight": 0.02
 						},
 						{
@@ -624,7 +656,7 @@
 							"type": "miscellanea",
 							"quantity": 1,
 							"weight": 0,
-							"price": 20
+							"price": 8
 						}
 					]
 				}
@@ -697,7 +729,6 @@
 			"the gatehouse of the castle: the portcullis is down, and the gate behind it shut",
 			"a tower of the castle, arrow slits all the way up",
 			"the town wall, the way along its top patrolled day and night",
-			"the town gate, barred: it opens for the coach and for nobody else",
 			"the wall of a house, shuttered and minding its own business",
 			"the fence of the graveyard, iron railings bent by years of leaning mourners"
 		],
@@ -707,45 +738,45 @@
 			[2, 1000, 300, 1070, 300, 1070, 370, 1000, 370, 1000, 300],
 			[2, 1000, 2230, 1070, 2230, 1070, 2300, 1000, 2300, 1000, 2230],
 			[3, 1000, 300, 3500, 300, 3500, 2300, 2190, 2300],
-			[4, 2190, 2300, 2100, 2300],
 			[3, 2100, 2300, 1000, 2300],
-			[5, 1090, 420, 1500, 420, 1500, 820, 1090, 820, 1090, 420],
-			[5, 1590, 420, 2100, 420, 2100, 820, 1590, 820, 1590, 420],
-			[5, 2190, 420, 2600, 420, 2600, 820, 2190, 820, 2190, 420],
-			[5, 2190, 900, 2600, 900, 2600, 1250, 2190, 1250, 2190, 900],
-			[5, 2190, 1340, 2600, 1340, 2600, 1700, 2190, 1700, 2190, 1560],
-			[5, 2190, 1480, 2190, 1340],
-			[5, 2690, 1090, 3400, 1090, 3400, 1400, 2690, 1400, 2690, 1090],
-			[5, 2690, 1490, 3400, 1490, 3400, 1700, 2690, 1700, 2690, 1490],
-			[5, 1090, 1790, 1500, 1790, 1500, 2200, 1090, 2200, 1090, 1790],
-			[5, 1590, 1790, 2100, 1790, 2100, 2200, 1590, 2200, 1590, 1790],
-			[5, 2190, 1790, 2600, 1790, 2600, 2200, 2190, 2200, 2190, 1790],
-			[5, 2690, 1790, 3400, 1790, 3400, 2200, 2690, 2200, 2690, 1790],
-			[6, 2690, 420, 3400, 420, 3400, 1000],
-			[6, 2690, 420, 2690, 1000, 3000, 1000],
-			[6, 3080, 1000, 3400, 1000]
+			[4, 1090, 420, 1500, 420, 1500, 820, 1090, 820, 1090, 420],
+			[4, 1590, 420, 2100, 420, 2100, 820, 1590, 820, 1590, 420],
+			[4, 2190, 420, 2600, 420, 2600, 820, 2190, 820, 2190, 420],
+			[4, 2190, 900, 2600, 900, 2600, 1250, 2190, 1250, 2190, 900],
+			[4, 2190, 1340, 2600, 1340, 2600, 1700, 2190, 1700, 2190, 1560],
+			[4, 2190, 1480, 2190, 1340],
+			[4, 2690, 1090, 3400, 1090, 3400, 1400, 2690, 1400, 2690, 1090],
+			[4, 2690, 1490, 3400, 1490, 3400, 1700, 2690, 1700, 2690, 1490],
+			[4, 1090, 1790, 1500, 1790, 1500, 2200, 1090, 2200, 1090, 1790],
+			[4, 1590, 1790, 1660, 1790],
+			[4, 1740, 1790, 2100, 1790, 2100, 2200, 1590, 2200, 1590, 1790],
+			[4, 2190, 1790, 2600, 1790, 2600, 2200, 2190, 2200, 2190, 1790],
+			[4, 2690, 1790, 3400, 1790, 3400, 2200, 2690, 2200, 2690, 1790],
+			[5, 2690, 420, 3400, 420, 3400, 1000],
+			[5, 2690, 420, 2690, 1000, 3000, 1000],
+			[5, 3080, 1000, 3400, 1000]
 		]
 	},
 	"partyStart": [
 		{
-			"x": 3040,
-			"y": 955
+			"x": 2145,
+			"y": 2255
 		},
 		{
-			"x": 3000,
-			"y": 895
+			"x": 2145,
+			"y": 2195
 		},
 		{
-			"x": 3080,
-			"y": 895
+			"x": 2085,
+			"y": 2250
 		},
 		{
-			"x": 3000,
-			"y": 825
+			"x": 2205,
+			"y": 2250
 		},
 		{
-			"x": 3080,
-			"y": 825
+			"x": 2145,
+			"y": 2135
 		}
 	],
 	"arrivals": {
@@ -769,6 +800,28 @@
 			{
 				"x": 2080,
 				"y": 1552
+			}
+		],
+		"darkhold-alchemist-shop": [
+			{
+				"x": 1700,
+				"y": 1745
+			},
+			{
+				"x": 1640,
+				"y": 1745
+			},
+			{
+				"x": 1760,
+				"y": 1745
+			},
+			{
+				"x": 1670,
+				"y": 1685
+			},
+			{
+				"x": 1730,
+				"y": 1685
 			}
 		]
 	}

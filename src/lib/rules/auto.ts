@@ -7,7 +7,7 @@ import type { GameState } from './game';
 import { inReachOfBody } from './loot';
 import { movementAvailable, thingAt } from './move';
 import { inReach } from './objects';
-import { canCastAt, knownSpells, SPELLS, type Spell } from './spells';
+import { canCastAt, preparedSpells, SPELLS, type Spell } from './spells';
 
 // What can be done with what is under the mouse: picked by the auto action, or offered over the thing
 // by the action overlays
@@ -41,6 +41,8 @@ export function autoAction(state: GameState, actor: Character, sighting: Sightin
 	if (door?.leadsTo && !inReachOfDoor(actor, door) && movementAvailable(state, actor) > 0) return { kind: 'move' };
 	if (!target || target.dead) return useAction(actor, sighting) ?? LOOK;
 	if (!canTalkTo(target)) return LOOK;
+	// Asleep it answers nobody: looking at it offers to wake it
+	if (target.asleep && target.mood !== 'hostile') return LOOK;
 	if (target.mood !== 'hostile') return { kind: 'talk' };
 	return canAttack(state, actor, target) ? { kind: 'attack' } : LOOK;
 }
@@ -59,7 +61,7 @@ export function availableActions(state: GameState, actor: Character, sighting: S
 		living && canTalkTo(living) && canSeeCharacter(state.map, actor, living) && { kind: 'talk' },
 		use,
 		living?.type === 'PNG' && canAttack(state, actor, living) && { kind: 'attack' },
-		...knownSpells(actor).map(
+		...preparedSpells(actor).map(
 			(spell): AutoAction | false | undefined =>
 				living && canCastAt(state, actor, spell, living) && { kind: 'cast', spell }
 		),

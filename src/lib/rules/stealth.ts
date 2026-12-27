@@ -1,4 +1,4 @@
-import { characterRadius, isUnaware, viewCone } from '$lib/engine/characters';
+import { characterRadius, isAsleep, isUnaware, viewCone } from '$lib/engine/characters';
 import { distance, inCone, pathLength, PIXELS_PER_METER, truncatePath } from '$lib/engine/geometry';
 import { isRevealedAt } from '$lib/engine/sections';
 import { wallBetween } from '$lib/engine/sight';
@@ -17,18 +17,18 @@ export const STEALTH_DC_IN_VIEW = 16;
 // Pixels between the points of a move checked against the views of the NPCs
 const SNEAK_STEP = 4;
 
-// The NPCs in play that have not noticed the party: hostile, alive and in a revealed section
+// The NPCs in play that have not noticed the party and could: hostile, alive, awake and in a revealed section
 export function unawareNpcs(map: GameMap, characters: Character[]): Character[] {
-	return characters.filter((c) => isUnaware(c) && isRevealedAt(map, c.position));
+	return characters.filter((c) => isUnaware(c) && !isAsleep(c) && isRevealedAt(map, c.position));
 }
 
-// The stealth state: there are hostile NPCs in play, and none of them has noticed the party.
+// The stealth state: there are hostile NPCs in play, and none of them has noticed the party or is awake to.
 // Turns and time count as in combat, but the NPCs let theirs pass
 export function inStealth(map: GameMap, characters: Character[]): boolean {
 	const hostile = characters.filter(
 		(c) => c.type === 'PNG' && c.mood === 'hostile' && !c.dead && isRevealedAt(map, c.position)
 	);
-	return hostile.length > 0 && hostile.every(isUnaware);
+	return hostile.length > 0 && hostile.every((c) => isUnaware(c) || isAsleep(c));
 }
 
 // Distance helps: for every so many meters between the mover and the NPC (edge to edge), a bonus to the check

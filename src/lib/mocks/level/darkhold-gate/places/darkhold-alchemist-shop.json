@@ -1,0 +1,670 @@
+{
+	"id": "darkhold-alchemist-shop",
+	"description": "Rondel's alchemist shop: remedies in front, and in the laboratory behind, the forgery kit. The castle's men are searching it.",
+	"name": "Rondel's shop",
+	"map": {
+		"width": 1100,
+		"height": 660,
+		"doors": [
+			{
+				"id": "shop-way-out",
+				"from": {
+					"x": 290,
+					"y": 100
+				},
+				"to": {
+					"x": 370,
+					"y": 100
+				},
+				"description": "the door of the shop, out to the market square",
+				"state": "closed",
+				"leadsTo": "darkhold-town"
+			},
+			{
+				"id": "laboratory-door",
+				"from": {
+					"x": 560,
+					"y": 400
+				},
+				"to": {
+					"x": 560,
+					"y": 480
+				},
+				"description": "the door to the laboratory, STAFF ONLY painted on it, the staff being Rondel",
+				"state": "closed",
+				"reveals": [
+					"laboratory"
+				]
+			}
+		],
+		"objects": [
+			{
+				"id": "shop-counter",
+				"center": {
+					"x": 270,
+					"y": 330
+				},
+				"width": 340,
+				"height": 30,
+				"description": "the counter of the shop, from the west wall almost across: scales, a bell, a sign saying NO CREDIT, NO REFUNDS, NO QUESTIONS",
+				"cover": 3
+			},
+			{
+				"id": "remedy-shelves",
+				"center": {
+					"x": 114,
+					"y": 210
+				},
+				"width": 28,
+				"height": 170,
+				"description": "shelves of remedies for sale, half of them swept to the floor: the labels are in Rondel's hand, the cures mostly in his imagination",
+				"cover": 2,
+				"openable": true,
+				"contents": [
+					{
+						"id": "smelling-salts",
+						"name": "Smelling Salts",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 0.2
+					}
+				]
+			},
+			{
+				"id": "display-table",
+				"center": {
+					"x": 470,
+					"y": 200
+				},
+				"width": 90,
+				"height": 50,
+				"description": "a display table of tonics in coloured bottles, the dearest ones at the front",
+				"cover": 2,
+				"openable": true,
+				"contents": [
+					{
+						"id": "healing-potion",
+						"name": "Potion of Healing",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 0.5
+					}
+				]
+			},
+			{
+				"id": "price-board",
+				"center": {
+					"x": 470,
+					"y": 112
+				},
+				"width": 130,
+				"height": 18,
+				"description": "the price board: every price has been chalked out and written higher",
+				"cover": 0
+			},
+			{
+				"id": "back-shelves",
+				"center": {
+					"x": 250,
+					"y": 544
+				},
+				"width": 280,
+				"height": 28,
+				"description": "the shelves behind the counter, for what is not sold to just anybody: the guards have pulled out every jar",
+				"cover": 2,
+				"openable": true,
+				"contents": [
+					{
+						"id": "alchemist-fire",
+						"name": "Alchemist's Fire",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 1
+					},
+					{
+						"id": "antidote",
+						"name": "Antidote",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.5
+					}
+				]
+			},
+			{
+				"id": "cash-box",
+				"center": {
+					"x": 140,
+					"y": 390
+				},
+				"width": 44,
+				"height": 32,
+				"description": "the cash box of the shop, its lid forced and its tray empty: the guards got to it first",
+				"cover": 1,
+				"openable": true,
+				"contents": [],
+				"secret": {
+					"dc": 12,
+					"description": "The box has a false bottom, as anything of Rondel's has: the guards did not think of it.",
+					"items": [
+						{
+							"id": "gold-coin",
+							"name": "Gold Coin",
+							"type": "miscellanea",
+							"quantity": 15,
+							"weight": 0.02
+						}
+					]
+				}
+			},
+			{
+				"id": "shop-stool",
+				"center": {
+					"x": 400,
+					"y": 380
+				},
+				"radius": 12,
+				"description": "a high stool, kicked over",
+				"cover": 1
+			},
+			{
+				"id": "lab-bench",
+				"center": {
+					"x": 790,
+					"y": 126
+				},
+				"width": 260,
+				"height": 44,
+				"description": "the workbench, along the north wall: alembics, retorts and burners, one still warm",
+				"cover": 2
+			},
+			{
+				"id": "recipe-bookcase",
+				"center": {
+					"x": 660,
+					"y": 250
+				},
+				"width": 28,
+				"height": 150,
+				"description": "a bookcase of recipe books, some in Rondel's hand and rather more in the hands of his late competitors",
+				"cover": 4
+			},
+			{
+				"id": "lab-cauldron",
+				"center": {
+					"x": 940,
+					"y": 270
+				},
+				"radius": 30,
+				"description": "a copper cauldron, cold, with a ladle standing up in whatever set in it",
+				"cover": 2
+			},
+			{
+				"id": "reagent-chest",
+				"center": {
+					"x": 680,
+					"y": 530
+				},
+				"width": 50,
+				"height": 34,
+				"description": "a chest of reagents, each drawer labelled in a cipher",
+				"cover": 1,
+				"openable": true,
+				"contents": [
+					{
+						"id": "healing-potion",
+						"name": "Potion of Healing",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0.5
+					},
+					{
+						"id": "acid-vial",
+						"name": "Vial of Acid",
+						"type": "miscellanea",
+						"quantity": 2,
+						"weight": 0.5
+					}
+				]
+			},
+			{
+				"id": "forgery-table",
+				"center": {
+					"x": 915,
+					"y": 500
+				},
+				"width": 120,
+				"height": 60,
+				"description": "a table under the only good lamp, covered with a cloth: inks, blank seals and a small press are under it",
+				"cover": 2,
+				"openable": true,
+				"contents": [
+					{
+						"id": "forgery-kit",
+						"name": "Forgery Kit",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 3
+					},
+					{
+						"id": "blank-pass",
+						"name": "Blank Travel Pass",
+						"type": "miscellanea",
+						"quantity": 5,
+						"weight": 0
+					}
+				],
+				"actions": [
+					{
+						"id": "forge-tickets",
+						"label": "Forge copies of the ticket",
+						"result": "lays the ticket under the lamp and goes to work with ink, seal and press: three more tickets for the coach to Waterdeep, better than the real one",
+						"needs": {
+							"items": [
+								"coach-tickets",
+								"forgery-kit"
+							],
+							"refusal": "has nothing to work with: copies need the forgery kit in hand, and a real coach ticket to copy"
+						},
+						"gives": [
+							{
+								"id": "coach-ticket-copies",
+								"name": "Forged Coach Ticket to Waterdeep",
+								"type": "miscellanea",
+								"quantity": 3,
+								"weight": 0
+							}
+						]
+					}
+				]
+			},
+			{
+				"id": "mouse-cage",
+				"center": {
+					"x": 965,
+					"y": 140
+				},
+				"radius": 16,
+				"description": "a cage of white mice, the survivors of the last batch",
+				"cover": 1
+			}
+		],
+		"sections": [
+			{
+				"id": "shop",
+				"name": "the shop",
+				"revealed": true,
+				"areas": [
+					{
+						"x": 100,
+						"y": 100,
+						"width": 460,
+						"height": 460
+					}
+				]
+			},
+			{
+				"id": "laboratory",
+				"name": "the laboratory",
+				"areas": [
+					{
+						"x": 600,
+						"y": 100,
+						"width": 400,
+						"height": 460
+					},
+					{
+						"x": 560,
+						"y": 400,
+						"width": 40,
+						"height": 80
+					}
+				]
+			}
+		],
+		"backgrounds": [
+			{
+				"src": "/maps/darkhold/alchemist-shop.svg",
+				"area": {
+					"x": 90,
+					"y": 90,
+					"width": 480,
+					"height": 480
+				}
+			},
+			{
+				"src": "/maps/darkhold/alchemist-laboratory.svg",
+				"area": {
+					"x": 560,
+					"y": 90,
+					"width": 450,
+					"height": 480
+				}
+			}
+		],
+		"descriptions": [
+			"the wall of Rondel's shop, panelled dark, with a framed licence that is not quite genuine",
+			"the thick wall between the shop and the laboratory",
+			"the wall of the laboratory, stained by years of fumes, the one window bricked up"
+		],
+		"walls": [
+			[0, 100, 100, 290, 100],
+			[0, 370, 100, 560, 100, 560, 400],
+			[0, 560, 480, 560, 560, 100, 560, 100, 100],
+			[1, 560, 400, 600, 400],
+			[1, 560, 480, 600, 480],
+			[2, 600, 400, 600, 100, 1000, 100, 1000, 560, 600, 560, 600, 480]
+		]
+	},
+	"npcs": [
+		{
+			"id": "shop-guard-1",
+			"token": "/tokens/guard.svg",
+			"name": "Guard",
+			"description": "a guard of the castle in mail emptying jars onto the floor, one by one, to see what is in them",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 300,
+				"y": 480
+			},
+			"level": 2,
+			"gender": "male",
+			"abilities": {
+				"str": 15,
+				"dex": 11,
+				"con": 14,
+				"int": 9,
+				"wis": 10,
+				"cha": 9
+			},
+			"hp": {
+				"current": 15,
+				"max": 15
+			},
+			"baseMovement": 6,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "longsword",
+						"name": "Longsword",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 3,
+						"damage": {
+							"count": 1,
+							"sides": 8
+						},
+						"strike": "slash"
+					},
+					"body": {
+						"id": "chain-mail",
+						"name": "Chain Mail",
+						"type": "armor",
+						"quantity": 1,
+						"weight": 20,
+						"armor": "chainMail"
+					}
+				},
+				"carried": []
+			},
+			"gold": 2,
+			"mood": "hostile",
+			"attitude": "aggressive",
+			"band": "shop-guards"
+		},
+		{
+			"id": "shop-guard-3",
+			"token": "/tokens/guard.svg",
+			"name": "Guard",
+			"description": "a guard of the castle in mail sweeping remedies off the shelves with the flat of his sword",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 180,
+				"y": 270
+			},
+			"level": 2,
+			"gender": "male",
+			"abilities": {
+				"str": 15,
+				"dex": 11,
+				"con": 14,
+				"int": 9,
+				"wis": 10,
+				"cha": 9
+			},
+			"hp": {
+				"current": 15,
+				"max": 15
+			},
+			"baseMovement": 6,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "longsword",
+						"name": "Longsword",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 3,
+						"damage": {
+							"count": 1,
+							"sides": 8
+						},
+						"strike": "slash"
+					},
+					"body": {
+						"id": "chain-mail",
+						"name": "Chain Mail",
+						"type": "armor",
+						"quantity": 1,
+						"weight": 20,
+						"armor": "chainMail"
+					}
+				},
+				"carried": []
+			},
+			"gold": 2,
+			"mood": "hostile",
+			"attitude": "aggressive",
+			"band": "shop-guards"
+		},
+		{
+			"id": "shop-guard-4",
+			"token": "/tokens/guard.svg",
+			"name": "Guard",
+			"description": "a guard of the castle in mail holding a tonic up to the light, his other hand on his sword",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 480,
+				"y": 275
+			},
+			"level": 2,
+			"gender": "male",
+			"abilities": {
+				"str": 15,
+				"dex": 11,
+				"con": 14,
+				"int": 9,
+				"wis": 10,
+				"cha": 9
+			},
+			"hp": {
+				"current": 15,
+				"max": 15
+			},
+			"baseMovement": 6,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "longsword",
+						"name": "Longsword",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 3,
+						"damage": {
+							"count": 1,
+							"sides": 8
+						},
+						"strike": "slash"
+					},
+					"body": {
+						"id": "chain-mail",
+						"name": "Chain Mail",
+						"type": "armor",
+						"quantity": 1,
+						"weight": 20,
+						"armor": "chainMail"
+					}
+				},
+				"carried": []
+			},
+			"gold": 2,
+			"mood": "hostile",
+			"attitude": "aggressive",
+			"band": "shop-guards"
+		},
+		{
+			"id": "shop-guard-2",
+			"token": "/tokens/guard.svg",
+			"name": "Guard",
+			"description": "a guard of the castle sniffing at a retort, and regretting it",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 790,
+				"y": 190
+			},
+			"level": 1,
+			"gender": "male",
+			"abilities": {
+				"str": 13,
+				"dex": 11,
+				"con": 12,
+				"int": 9,
+				"wis": 10,
+				"cha": 9
+			},
+			"hp": {
+				"current": 9,
+				"max": 9
+			},
+			"baseMovement": 6,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "shortsword",
+						"name": "Shortsword",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 2,
+						"damage": {
+							"count": 1,
+							"sides": 6
+						},
+						"strike": "slash"
+					},
+					"body": {
+						"id": "leather-armor",
+						"name": "Leather Armor",
+						"type": "armor",
+						"quantity": 1,
+						"weight": 10,
+						"armor": "leather"
+					}
+				},
+				"carried": []
+			},
+			"gold": 2,
+			"mood": "hostile",
+			"attitude": "aggressive",
+			"band": "shop-guards"
+		},
+		{
+			"id": "shop-guard-sergeant",
+			"token": "/tokens/guard.svg",
+			"name": "Sergeant of the Guard",
+			"description": "a sergeant of the castle shaking out recipe books by the spine, a warrant with Rondel's name on it in his belt",
+			"type": "PNG",
+			"size": "medium",
+			"position": {
+				"x": 720,
+				"y": 250
+			},
+			"level": 2,
+			"gender": "male",
+			"abilities": {
+				"str": 13,
+				"dex": 11,
+				"con": 12,
+				"int": 11,
+				"wis": 12,
+				"cha": 12
+			},
+			"hp": {
+				"current": 12,
+				"max": 12
+			},
+			"baseMovement": 6,
+			"inventory": {
+				"equipped": {
+					"rightHand": {
+						"id": "shortsword",
+						"name": "Shortsword",
+						"type": "weapon",
+						"quantity": 1,
+						"weight": 2,
+						"damage": {
+							"count": 1,
+							"sides": 6
+						},
+						"strike": "slash"
+					},
+					"body": {
+						"id": "leather-armor",
+						"name": "Leather Armor",
+						"type": "armor",
+						"quantity": 1,
+						"weight": 10,
+						"armor": "leather"
+					}
+				},
+				"carried": [
+					{
+						"id": "warrant",
+						"name": "Warrant for Rondel lo Scuro",
+						"type": "miscellanea",
+						"quantity": 1,
+						"weight": 0
+					}
+				]
+			},
+			"gold": 4,
+			"mood": "hostile",
+			"attitude": "aggressive",
+			"band": "shop-guards"
+		}
+	],
+	"partyStart": [
+		{
+			"x": 330,
+			"y": 160
+		},
+		{
+			"x": 270,
+			"y": 160
+		},
+		{
+			"x": 390,
+			"y": 160
+		},
+		{
+			"x": 300,
+			"y": 225
+		},
+		{
+			"x": 360,
+			"y": 225
+		}
+	]
+}

@@ -27,6 +27,7 @@ export function log(event: LogEvent) {
 		if (object) logStore.startExamination(event.actor.id, 'object', object.id);
 		if (door) logStore.startExamination(event.actor.id, 'door', door.id);
 		if (character?.dead) logStore.startExamination(event.actor.id, 'body', character.id);
+		else if (character?.asleep) logStore.startExamination(event.actor.id, 'sleeper', character.id);
 	}
 }
 
@@ -37,6 +38,12 @@ export function describe(event: LogEvent): LogEntry {
 	switch (event.type) {
 		case 'turnEnded':
 			return entry('ends turn');
+		case 'asleep':
+			return entry('is asleep');
+		case 'fellAsleep':
+			return entry('falls asleep');
+		case 'wokeUp':
+			return entry(event.by ? `is woken up by ${event.by.name}` : 'wakes up');
 		case 'noTime':
 			return entry(`has no time left to ${event.action}`);
 		case 'died':
@@ -153,6 +160,10 @@ export function describe(event: LogEvent): LogEntry {
 			return entry(`opens ${event.object.description}`);
 		case 'objectAction':
 			return entry(event.action.result);
+		case 'objectActionRefused':
+			return entry(event.refusal);
+		case 'joinedParty':
+			return entry('joins the party');
 		case 'itemGone':
 			return entry('finds it is no longer there');
 		case 'took':
@@ -164,6 +175,10 @@ export function describe(event: LogEvent): LogEntry {
 			return entry(`cannot search ${event.target.name}, who is still alive`);
 		case 'searchedBody':
 			return entry(`searches ${event.body.name}'s body`);
+		case 'handedOver':
+			return entry(`hands ${itemLabel(event.item)} to ${event.to.name}`);
+		case 'gaveGold':
+			return entry(`gives ${coins(event.gold)} to ${event.to.name}`);
 		case 'tookFromBody':
 			return entry(`takes ${itemLabel(event.item)} from ${event.body.name}'s body`);
 		case 'tookGold':

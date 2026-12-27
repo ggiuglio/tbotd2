@@ -2,8 +2,12 @@ import type { Character, GameMap } from '$lib/engine/types';
 import type { Area } from '$lib/level/types';
 import { TICKETS, TOWN_ID } from './town';
 
-// The coach office of Darkhold: one room, the door from the road in its west wall, and a counter right across it
-// with the clerk behind, who sells the tickets the coachman asks for. scripts/draw-darkhold-town.mjs draws it:
+// The coach office of Darkhold: one room, the door from the road in its west wall, and a counter right across it,
+// from wall to wall, with iron bars from its top to the ceiling. The clerk sits behind them, with one ticket left for
+// the last coach, at a price nobody has alone. There is no way round to his side, and he sits too far back to be
+// reached over the counter, even with a long weapon: he cannot be struck in melee, and dead his body cannot be
+// searched, so killing him only loses the ticket. Against arrows the bars and the counter give him the most cover
+// there is short of a wall (3 quarters). scripts/draw-darkhold-town.mjs draws it:
 // when something moves here, move it there
 
 const WALL = 'the wall of the coach office, papered with old timetables and notices of who may not travel';
@@ -34,7 +38,7 @@ const map: GameMap = {
 			center: { x: 400, y: 260 },
 			width: 30,
 			height: 320,
-			description: 'the counter, wall to wall, with a brass grille and a slot just wide enough for coins to go in',
+			description: 'the counter, wall to wall, with iron bars from its top to the ceiling and a slot just wide enough for coins to go in',
 			cover: 3
 		},
 		{
@@ -69,7 +73,7 @@ const map: GameMap = {
 			cover: 1,
 			openable: true,
 			locked: true,
-			contents: [{ id: 'gold-coin', name: 'Gold Coin', type: 'miscellanea', quantity: 45, weight: 0.02 }]
+			contents: [{ id: 'gold-coin', name: 'Gold Coin', type: 'miscellanea', quantity: 20, weight: 0.02 }]
 		},
 		{
 			id: 'office-stove',
@@ -82,15 +86,16 @@ const map: GameMap = {
 	backgrounds: [{ src: '/maps/darkhold/coach-office.svg', area: { x: 90, y: 90, width: 520, height: 340 } }]
 };
 
-// He sells to whoever pays: asking names is the castle's job, not his
+// He sells to whoever pays: asking names is the castle's job, not his. Nothing moves him, neither taunts nor fair
+// words: the price is the price, and he goes on selling
 const clerk: Character = {
 	id: 'coach-clerk',
 	token: '/tokens/townsman.svg',
 	name: 'Coach Clerk',
-	description: 'the clerk of the coach office, ink on his nose, stamping things without reading them',
+	description: 'the clerk of the coach office, behind his bars and well back from them, ink on his nose, stamping things without reading them',
 	type: 'PNG',
 	size: 'medium',
-	position: { x: 480, y: 260 },
+	position: { x: 510, y: 260 },
 	level: 1,
 	gender: 'male',
 	abilities: { str: 8, dex: 10, con: 9, int: 12, wis: 11, cha: 9 },
@@ -101,23 +106,36 @@ const clerk: Character = {
 		carried: [
 			{
 				id: TICKETS,
-				name: 'Coach Tickets to Waterdeep',
+				name: 'Coach Ticket to Waterdeep',
 				type: 'miscellanea',
 				quantity: 1,
 				weight: 0,
 				forSale: true,
-				price: 20
+				price: 100
 			},
 			{ id: 'strongbox-key', name: 'Strongbox Key', type: 'miscellanea', quantity: 1, weight: 0, unlocks: ['strongbox'] }
 		]
 	},
-	gold: 8,
+	gold: 3,
 	mood: 'friendly',
+	unmoved: true,
 	topics: [
 		{
 			id: 'tickets',
-			question: 'Five for Waterdeep.',
-			answer: 'Twenty gold the lot, inside seats, no refunds, no names. The coach is in the square. It does not wait, except when it does.'
+			question: 'Two for Waterdeep.',
+			answer: 'One. There is one seat left, and this is the last coach for a good while. A hundred gold coins, no refunds, no names.'
+		},
+		{
+			id: 'price',
+			question: 'A hundred gold coins for one seat?',
+			answer:
+				'Free market. One seat, and a whole town that would rather not be here tomorrow: the price is whatever the most frightened man in Darkhold will pay, and today that is a hundred. Last week it was five. Next week there is no coach, so it will be nothing at all, and nobody will thank me for the saving.'
+		},
+		{
+			id: 'robbery',
+			question: 'That is robbery.',
+			answer:
+				'Robbery is when I come to you. You came to me, of your own free will, with the castle behind you. That is supply and demand: I have the supply, you have the demand. An alchemist I know taught me that. Charming man. Sold me a cough cure at the same rate, the winter of the fever.'
 		},
 		{
 			id: 'short',

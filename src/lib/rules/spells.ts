@@ -1,4 +1,4 @@
-import { characterRadius } from '$lib/engine/characters';
+import { characterRadius, isAsleep } from '$lib/engine/characters';
 import {
 	coneTowards,
 	distance,
@@ -37,7 +37,7 @@ export type SpellArea =
 export type SpellSave = { ability: Ability; onSuccess: 'half' | 'none' };
 
 // What a spell's power looks like: played over all of the spell's area, the cone or around the target
-export type SpellElement = 'fire' | 'lightning' | 'ice' | 'wind' | 'acid';
+export type SpellElement = 'fire' | 'lightning' | 'ice' | 'wind' | 'acid' | 'sleep';
 
 // How a spell is shown over the map when cast: a dart flying to its target, or an element filling its area
 export type SpellAnimation = 'missile' | SpellElement;
@@ -48,8 +48,11 @@ export type SpellInfo = {
 	// For now only a label, and part of the spell DC
 	level?: number;
 	area: SpellArea;
-	// Rolled once on everyone the spell hits: all the dice plus the bonus, e.g. 1d10 + 2d6
+	// Rolled once on everyone the spell hits: all the dice plus the bonus, e.g. 1d10 + 2d6. No dice and no bonus
+	// for a spell that does not hurt
 	damage: { dice: Dice[]; bonus: number };
+	// Everyone hit falls asleep (see rules/sleep.ts), unless they pass the saving throw
+	sleep?: boolean;
 	// None: everyone hit takes the full damage
 	save?: SpellSave;
 	// Meters everyone hit is pushed straight away from the caster, unless they pass the saving throw.
@@ -58,7 +61,7 @@ export type SpellInfo = {
 	animation?: SpellAnimation;
 };
 
-export type Spell = 'magicMissile' | 'burningHands' | 'acidSplash' | 'iceKnife' | 'thunderwave';
+export type Spell = 'magicMissile' | 'burningHands' | 'acidSplash' | 'iceKnife' | 'thunderwave' | 'sleep';
 
 // The spells a character can know. Each is cast as a standard action, the same as an attack, and only once:
 // a spell cast is used up. It always hits: there is no attack roll, only a saving throw for spells that allow one.
@@ -114,6 +117,16 @@ export const SPELLS: Record<Spell, SpellInfo> = {
 		save: { ability: 'con', onSuccess: 'half' },
 		push: 4,
 		animation: 'wind'
+	},
+	sleep: {
+		name: 'Sleep',
+		description: 'Everyone around where it lands falls into a deep sleep, until hurt or shaken awake.',
+		level: 1,
+		area: { shape: 'burst', range: 40, radius: 4 },
+		damage: { dice: [], bonus: 0 },
+		save: { ability: 'wis', onSuccess: 'none' },
+		sleep: true,
+		animation: 'sleep'
 	}
 };
 
@@ -141,14 +154,43 @@ export function knownSpells(character: Character | undefined): Spell[] {
 	return character?.spells ?? [];
 }
 
+// How many spells a party member takes along in a level, out of those in its spellbook
+export const PREPARED_SPELLS = 2;
+
+// A party member who knows more spells than can be prepared and has not chosen yet: it must, before the level is
+// played. NPCs have all their spells
+export function mustPrepare(character: Character): boolean {
+	return (
+		character.type === 'PG' && !character.dead && !character.prepared && knownSpells(character).length > PREPARED_SPELLS
+	);
+}
+
+// The spells the character can cast in this level: those it prepared, or all it knows when there was no choosing
+export function preparedSpells(character: Character | undefined): Spell[] {
+	return knownSpells(character).filter((spell) => !character?.prepared || character.prepared.includes(spell));
+}
+
+// The party member takes these spells along, of those it knows: no more than can be prepared
+export function prepare(character: Character, spells: Spell[]): Character {
+	const prepared = knownSpells(character).filter((spell) => spells.includes(spell)).slice(0, PREPARED_SPELLS);
+	return { ...character, prepared };
+}
+
 // Whether the character has already cast the spell, which cannot be cast again
 export function spellUsed(character: Character | undefined, spell: Spell): boolean {
 	return character?.spellsUsed?.includes(spell) ?? false;
 }
 
-// The spells the character knows and has not cast yet
+// The spells the character has prepared and has not cast yet
 export function unusedSpells(character: Character | undefined): Spell[] {
-	return knownSpells(character).filter((spell) => !spellUsed(character, spell));
+	return preparedSpells(character).filter((spell) => !spellUsed(character, spell));
+}
+
+// What the spell does to those it hits, e.g. "1d4+1 damage", "sleep"
+export function spellEffectLabel(spell: Spell): string {
+	const { damage, sleep } = SPELLS[spell];
+	const hurts = damage.dice.length > 0 || damage.bonus !== 0;
+	return [hurts ? `${spellDamageLabel(spell)} damage` : '', sleep ? 'sleep' : ''].filter(Boolean).join(', ');
 }
 
 // e.g. 1d4+1 or 1d10+2d6
@@ -303,7 +345,7 @@ export function cast(
 	point: Point,
 	target: Character | undefined
 ): GameState {
-	if (!knownSpells(caster).includes(spell)) return state;
+	if (!preparedSpells(caster).includes(spell)) return state;
 	if (spellUsed(caster, spell)) {
 		log({ type: 'spellUsedUp', actor: caster, spell: SPELLS[spell].name });
 		return state;
@@ -393,7 +435,8 @@ function rollDamage(spell: Spell): number {
 }
 
 // The same damage to each victim in turn, less for those who pass the spell's saving throw, if it has one.
-// Those who fail it, or all when there is none, are pushed away if the spell pushes, unless it killed them
+// Those who fail it, or all when there is none, are pushed away if the spell pushes, and fall asleep if it puts to
+// sleep, unless it killed them
 function harm(
 	state: GameState,
 	caster: Character,
@@ -401,7 +444,7 @@ function harm(
 	victimIds: string[],
 	damage: number
 ): GameState {
-	const { name, save, push } = SPELLS[spell];
+	const { name, save, push, sleep } = SPELLS[spell];
 	const dc = spellDC(caster, spell);
 	for (const id of victimIds) {
 		const victim = findCharacter(state, id);
@@ -417,8 +460,17 @@ function harm(
 		if (taken > 0) state = dealDamage(state, caster, findCharacter(state, id), taken);
 		state = checkVictimDead(state, id);
 		if (push && !saved && !findCharacter(state, id).dead) state = pushAway(state, caster, id, push);
+		if (sleep && !saved) state = putToSleep(state, id);
 	}
 	return state;
+}
+
+// The victim falls asleep, unless it is dead or asleep already: it wakes when hurt or shaken, see rules/sleep.ts
+function putToSleep(state: GameState, victimId: string): GameState {
+	const victim = findCharacter(state, victimId);
+	if (victim.dead || isAsleep(victim)) return state;
+	log({ type: 'fellAsleep', actor: victim });
+	return updateCharacter(state, { ...victim, asleep: true });
 }
 
 // How finely a push is tried along its way, in map pixels

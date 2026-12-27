@@ -21,7 +21,8 @@
 			},
 			"spells": [
 				"magicMissile",
-				"burningHands"
+				"burningHands",
+				"sleep"
 			],
 			"token": "/tokens/rondel.svg",
 			"hp": {
@@ -33,7 +34,7 @@
 				"equipped": {},
 				"carried": []
 			},
-			"gold": 0
+			"gold": 25
 		},
 		{
 			"id": "azeem",
@@ -104,7 +105,7 @@
 					}
 				]
 			},
-			"gold": 0
+			"gold": 25
 		},
 		{
 			"id": "tzel",
@@ -131,7 +132,7 @@
 				"equipped": {},
 				"carried": []
 			},
-			"gold": 0,
+			"gold": 25,
 			"token": "/tokens/tzel.svg"
 		},
 		{
@@ -209,7 +210,7 @@
 					}
 				]
 			},
-			"gold": 0
+			"gold": 25
 		},
 		{
 			"id": "meriadoc",
@@ -279,7 +280,7 @@
 					}
 				]
 			},
-			"gold": 0
+			"gold": 25
 		}
 	],
 	"chapters": [
@@ -319,11 +320,89 @@
 					"name": "So long, Darkhold",
 					"description": "Work in progress.",
 					"characters": [
-						"tzel",
 						"rondel",
-						"azeem",
-						"morgan",
-						"meriadoc"
+						"azeem"
+					],
+					"others": [
+						{
+							"id": "tzel",
+							"area": "darkhold-town",
+							"position": {
+								"x": 2150,
+								"y": 1405
+							},
+							"role": {
+								"mood": "neutral",
+								"steadfast": true,
+								"team": "fugitives",
+								"topics": [
+									{
+										"id": "here",
+										"question": "What is a prosecutor doing at the coach office?",
+										"answer": "Leaving. The castle changed hands this morning, and my job with it: I was to be my own next case. The coach goes to Waterdeep, and so do I."
+									},
+									{
+										"id": "guards",
+										"question": "The square is full of guards.",
+										"answer": "Looking for you, mostly. I wrote descriptions like theirs for years: they could not find the gallows with one."
+									},
+									{
+										"id": "plan",
+										"question": "Here is the plan. One seat left, a hundred gold coins. We put our money together and buy the one ticket, I make copies of it with the tools I have in my shop, and then we all leave.",
+										"answer": "Forgery. Last week I would have hanged you for it. This week I am in: here is my purse.",
+										"by": "rondel",
+										"joins": true
+									}
+								],
+								"inventory": {
+									"equipped": {
+										"rightHand": {
+											"id": "longsword",
+											"name": "Tzel's Sword",
+											"kind": "Longsword",
+											"type": "weapon",
+											"quantity": 1,
+											"weight": 3,
+											"damage": {
+												"count": 1,
+												"sides": 8
+											},
+											"attackBonus": 1,
+											"damageBonus": 1,
+											"strike": "slash"
+										}
+									},
+									"carried": []
+								}
+							}
+						},
+						{
+							"id": "morgan",
+							"area": "darkhold-town",
+							"position": {
+								"x": 2150,
+								"y": 1635
+							},
+							"role": {
+								"mood": "neutral",
+								"steadfast": true,
+								"team": "fugitives",
+								"topics": [
+									{
+										"id": "waterdeep",
+										"question": "Are you coming to Waterdeep?",
+										"answer": "Wherever the coach goes. I shot at the wrong man, and missed. I never miss twice, but he does not mean to give me the second."
+									},
+									{
+										"id": "plan",
+										"question": "Here is the plan. One seat left, a hundred gold coins. We put our money together and buy the one ticket, I make copies of it with the tools I have in my shop, and then we all leave.",
+										"answer": "If your copies are as good as your cures, we are all dead. I am in anyway.",
+										"by": "rondel",
+										"joins": true
+									}
+								]
+							}
+						}
 					],
 					"level": "darkhold-gate"
 				}

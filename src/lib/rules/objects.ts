@@ -14,7 +14,7 @@ import { checkOpportunityAttack } from './attack';
 import { REACH } from './characters';
 import { abilityCheck } from './checks';
 import { findCharacter, spendActionTime, spendQuickActionTime, updateCharacter, type GameState } from './game';
-import { fits, keys } from './doors';
+import { carries, fits, keys } from './doors';
 import { addItem, isGold, removeItem, unequip } from './inventory';
 
 // What an action on an object did: the new state, and whether it was carried out
@@ -109,7 +109,8 @@ export function open(state: GameState, actor: Character, obj: MapObject): Object
 	return { state, done: true };
 }
 
-// Takes no time: the log tells what happens
+// Takes no time: the log tells what happens. An action that needs things is refused to an actor who does not
+// carry them all; what it gives goes to the actor's inventory
 export function doObjectAction(
 	state: GameState,
 	actor: Character,
@@ -117,7 +118,15 @@ export function doObjectAction(
 	action: ObjectAction
 ): ObjectResult {
 	if (!checkReach(actor, obj)) return { state, done: false };
+	if (action.needs && !action.needs.items.every((id) => carries(actor, id))) {
+		log({ type: 'objectActionRefused', actor, refusal: action.needs.refusal });
+		return { state, done: false };
+	}
 	log({ type: 'objectAction', actor, object: obj, action });
+	if (action.gives?.length) {
+		const current = findCharacter(state, actor.id);
+		state = updateCharacter(state, { ...current, inventory: action.gives.reduce(addItem, current.inventory) });
+	}
 	return { state, done: true };
 }
 

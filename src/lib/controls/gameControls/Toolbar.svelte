@@ -1,8 +1,9 @@
 <script lang="ts">
 	let {
 		sheetOpen = $bindable(),
-		inventoryOpen = $bindable()
-	}: { sheetOpen: boolean; inventoryOpen: boolean } = $props();
+		inventoryOpen = $bindable(),
+		spellbookOpen = $bindable()
+	}: { sheetOpen: boolean; inventoryOpen: boolean; spellbookOpen: boolean } = $props();
 </script>
 
 <nav class="paper pointer-events-auto flex w-16 flex-col overflow-visible items-center justify-around py-2">
@@ -36,8 +37,14 @@
 			<path d="M8 14h8v6H8z" />
 		</svg>
 	</button>
-	<!-- Not implemented yet -->
-	<button class="icon-button" data-tooltip="Spellbook (coming soon)" aria-label="Spellbook" disabled>
+	<button
+		class="icon-button"
+		class:selected={spellbookOpen}
+		data-tooltip="Spellbook"
+		aria-label="Spellbook"
+		aria-pressed={spellbookOpen}
+		onclick={() => (spellbookOpen = !spellbookOpen)}
+	>
 		<!-- Book with a star -->
 		<svg viewBox="0 0 24 24">
 			<path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z" />

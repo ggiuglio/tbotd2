@@ -10,6 +10,7 @@
 		onchange,
 		ontake,
 		onput,
+		putLabel = 'Put in',
 		onsell,
 		gold,
 		owner
@@ -21,6 +22,8 @@
 		ontake?: (item: Item) => void;
 		// Puts the item (from its slot when equipped) in the open container; without it, no Put in button
 		onput?: (item: Item, slot?: EquipmentSlot) => void;
+		// What that button says, e.g. 'Give' when the item goes to another party member
+		putLabel?: string;
 		// Asks the trading NPC for an offer on one unit of the item; without it, no Sell button
 		onsell?: (item: Item, slot?: EquipmentSlot) => void;
 		// The character's gold coins, shown above the items
@@ -205,7 +208,7 @@
 							<button class="action" onclick={() => equipToDefault(item)}>Equip</button>
 						{/if}
 						{#if onput}
-							<button class="action" onclick={() => onput(item, slot)}>Put in</button>
+							<button class="action" onclick={() => onput(item, slot)}>{putLabel}</button>
 						{/if}
 						{#if onsell}
 							<button class="action" onclick={() => onsell(item, slot)}>Sell</button>

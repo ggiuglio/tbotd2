@@ -1,4 +1,5 @@
 import { canSeeCharacter } from '$lib/engine/sight';
+import { isAsleep, relinked } from '$lib/engine/characters';
 import type { Character, Mood, Topic } from '$lib/engine/types';
 import { log } from '$lib/controls/gameControls/log/logger';
 import { turnHostile } from './band';
@@ -10,6 +11,8 @@ import { findCharacter, spendQuickActionTime, updateCharacter, type GameState } 
 const MOODS: Mood[] = ['friendly', 'neutral', 'hostile'];
 
 const DIPLOMACY_BASE_DC = 15;
+// Out of anybody's reach: the DC of an NPC nothing moves, see Character.unmoved
+const UNMOVED_DC = 100;
 
 // An NPC that can be talked to: it has a mood
 type Listener = Character & { mood: Mood };
@@ -32,6 +35,7 @@ export function askAbout(
 	topic: Topic
 ): TalkResult {
 	if (!checkCanTalkTo(state, speaker, npc)) return { state, done: false };
+	if (topic.by !== undefined && topic.by !== speaker.id) return { state, done: false };
 	log({ type: 'said', actor: speaker, text: topic.question });
 	if (npc.mood === 'hostile') {
 		log({ type: 'refusedToAnswer', actor: npc });
@@ -42,15 +46,31 @@ export function askAbout(
 		return { state, done: false };
 	}
 	log({ type: 'said', actor: npc, text: topic.answer });
-	return { state, done: true };
+	return { state: topic.joins ? joinParty(state, npc) : state, done: true };
+}
+
+// The NPC goes over to the party, and with it the living of its team, when it names one: from now on they are
+// party members like the others, played by the player, with what they carry and their gold. They keep their
+// places in the turn order
+export function joinParty(state: GameState, npc: Character): GameState {
+	const joining = state.characters.filter(
+		(c) => c.type === 'PNG' && !c.dead && (c.id === npc.id || (npc.team !== undefined && c.team === npc.team))
+	);
+	for (const member of joining) {
+		const { mood: _mood, team: _team, foes: _foes, band: _band, topics: _topics, steadfast: _steadfast, attitude: _attitude, ...rest } = member;
+		state = updateCharacter(state, relinked({ ...rest, type: 'PG' }));
+		log({ type: 'joinedParty', actor: member });
+	}
+	return state;
 }
 
 // A quick action: the NPC's mood worsens one step
 export function taunt(state: GameState, speaker: Character, npc: Character): TalkResult {
-	if (!checkCanTalkTo(state, speaker, npc)) return { state, done: false };
+	if (npc.steadfast || !checkCanTalkTo(state, speaker, npc)) return { state, done: false };
 	const spent = spendQuickActionTime(state, speaker, 'talk');
 	if (!spent) return { state, done: false };
-	const mood = tauntedMood(npc.mood);
+	// Nothing moves some: the taunt is made, and wasted
+	const mood = npc.unmoved ? npc.mood : tauntedMood(npc.mood);
 	log({ type: 'taunted', actor: speaker, npc, before: npc.mood, after: mood });
 	// Taunted into hostility, its band turns with it
 	return { state: mood === 'hostile' ? turnHostile(spent, npc.id) : setMood(spent, npc.id, mood), done: true };
@@ -59,7 +79,7 @@ export function taunt(state: GameState, speaker: Character, npc: Character): Tal
 // A quick action: a Diplomacy check against the NPC's diplomacy DC, on a success its mood improves one step.
 // An NPC already friendly needs no convincing, and it takes no time
 export function diplomacy(state: GameState, speaker: Character, npc: Character): TalkResult {
-	if (!checkCanTalkTo(state, speaker, npc)) return { state, done: false };
+	if (npc.steadfast || !checkCanTalkTo(state, speaker, npc)) return { state, done: false };
 	if (npc.mood === 'friendly') {
 		log({ type: 'alreadyFriendly', actor: speaker, npc });
 		return { state, done: true };
@@ -89,6 +109,11 @@ export function checkCanTalkTo(
 		log({ type: 'cannotSee', actor: speaker, target: npc });
 		return false;
 	}
+	// Neither talks in their sleep
+	if (isAsleep(speaker) || isAsleep(npc)) {
+		log({ type: 'asleep', actor: isAsleep(speaker) ? speaker : npc });
+		return false;
+	}
 	return true;
 }
 
@@ -100,8 +125,9 @@ export function tauntedMood(mood: Mood): Mood {
 	return shift(mood, 1);
 }
 
-// Harder the more HP the NPC has lost
+// Harder the more HP the NPC has lost; hopeless with one nothing moves
 export function diplomacyDC(npc: Character): number {
+	if (npc.unmoved) return UNMOVED_DC;
 	return DIPLOMACY_BASE_DC + npc.hp.max - npc.hp.current;
 }
 

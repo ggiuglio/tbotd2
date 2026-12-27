@@ -1,4 +1,4 @@
-import { characterRadius, isUnaware } from '$lib/engine/characters';
+import { characterRadius, isAsleep, isUnaware } from '$lib/engine/characters';
 import {
 	band,
 	distance,
@@ -229,7 +229,7 @@ function opportunists(
 	made: OpportunityAttacksMade
 ): { enemy: Character; melee: Attack[] }[] {
 	return characters.flatMap((enemy) => {
-		if (enemy.id === target.id || enemy.dead || isUnaware(enemy) || !areEnemies(enemy, target)) return [];
+		if (enemy.id === target.id || enemy.dead || isUnaware(enemy) || isAsleep(enemy) || !areEnemies(enemy, target)) return [];
 		if ((made[enemy.id] ?? 0) >= opportunityAttacksPerRound(enemy)) return [];
 		const melee = heldAttacks(enemy).filter((a) => !a.weapon.ranged);
 		return melee.length > 0 ? [{ enemy, melee }] : [];
