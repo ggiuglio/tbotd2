@@ -3,6 +3,54 @@
 	"description": "Rondel's alchemist shop: remedies in front, and in the laboratory behind, the forgery kit. The castle's men are searching it.",
 	"name": "Rondel's shop",
 	"map": {
+		"events": [
+			{
+				"id": "nothing-to-forge-with",
+				"trigger": {
+					"type": "objectAction",
+					"object": "forgery-table",
+					"action": "forge-tickets"
+				},
+				"when": [
+					{
+						"type": "lacks",
+						"items": [
+							"coach-tickets",
+							"forgery-kit"
+						],
+						"by": "actor"
+					}
+				],
+				"result": [
+					{
+						"type": "refuse",
+						"text": "has nothing to work with: copies need the forgery kit in hand, and a real coach ticket to copy"
+					}
+				]
+			},
+			{
+				"id": "tickets-forged",
+				"trigger": {
+					"type": "objectAction",
+					"object": "forgery-table",
+					"action": "forge-tickets"
+				},
+				"result": [
+					{
+						"type": "give",
+						"items": [
+							{
+								"id": "coach-ticket-copies",
+								"name": "Forged Coach Ticket to Waterdeep",
+								"type": "miscellanea",
+								"quantity": 3,
+								"weight": 0
+							}
+						]
+					}
+				]
+			}
+		],
 		"width": 1100,
 		"height": 660,
 		"doors": [
@@ -31,10 +79,7 @@
 					"y": 480
 				},
 				"description": "the door to the laboratory, STAFF ONLY painted on it, the staff being Rondel",
-				"state": "closed",
-				"reveals": [
-					"laboratory"
-				]
+				"state": "closed"
 			}
 		],
 		"objects": [
@@ -257,23 +302,7 @@
 					{
 						"id": "forge-tickets",
 						"label": "Forge copies of the ticket",
-						"result": "lays the ticket under the lamp and goes to work with ink, seal and press: three more tickets for the coach to Waterdeep, better than the real one",
-						"needs": {
-							"items": [
-								"coach-tickets",
-								"forgery-kit"
-							],
-							"refusal": "has nothing to work with: copies need the forgery kit in hand, and a real coach ticket to copy"
-						},
-						"gives": [
-							{
-								"id": "coach-ticket-copies",
-								"name": "Forged Coach Ticket to Waterdeep",
-								"type": "miscellanea",
-								"quantity": 3,
-								"weight": 0
-							}
-						]
+						"result": "lays the ticket under the lamp and goes to work with ink, seal and press: three more tickets for the coach to Waterdeep, better than the real one"
 					}
 				]
 			},
@@ -292,7 +321,7 @@
 			{
 				"id": "shop",
 				"name": "the shop",
-				"revealed": true,
+				"view": "display",
 				"areas": [
 					{
 						"x": 100,
@@ -305,6 +334,8 @@
 			{
 				"id": "laboratory",
 				"name": "the laboratory",
+				"view": "hide",
+				"door": "laboratory-door",
 				"areas": [
 					{
 						"x": 600,

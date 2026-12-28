@@ -10,6 +10,7 @@
 	} from '$lib/graphicEffects/overlays';
 	import CharacterSheet from '$lib/controls/characterControls/CharacterSheet.svelte';
 	import GameMenu from '$lib/controls/gameControls/GameMenu.svelte';
+	import Dialogue from '$lib/controls/gameControls/Dialogue.svelte';
 	import GameOver from '$lib/controls/gameControls/GameOver.svelte';
 	import Minimap from '$lib/controls/gameControls/Minimap.svelte';
 	import MapEffects from '$lib/graphicEffects/MapEffects.svelte';
@@ -27,6 +28,7 @@
 	import { startArea } from '$lib/level/levels';
 	import { loadMap, mapUrl, throughUrl } from '$lib/state/level';
 	import { charactersStore } from '$lib/state/characters.svelte';
+	import { dialogueStore } from '$lib/state/dialogue.svelte';
 	import { apply, game } from '$lib/state/game';
 	import { mapStore } from '$lib/state/map.svelte';
 	import { logStore } from '$lib/controls/gameControls/log/store.svelte';
@@ -537,8 +539,10 @@
 		else if (auto.kind === 'unlockDoor') apply(unlockWithKey(game(), actor, auto.door, auto.key).state);
 		else if (auto.kind === 'enterDoor') {
 			// The page loads the map in ?map=, see loadMap()
-			const level = leaveThrough(game(), actor, auto.door);
-			if (level) goto(throughUrl(level, auto.door.id));
+			const { state, to } = leaveThrough(game(), actor, auto.door);
+			apply(state);
+			// Once what the party has to say on its way out is said
+			if (to) dialogueStore.afterwards(() => goto(throughUrl(to, auto.door.id)));
 		} else if (auto.kind === 'openObject') {
 			const { state, done } = open(game(), actor, auto.object);
 			apply(state);
@@ -668,6 +672,7 @@
 	{#if partyDead}
 		<GameOver />
 	{/if}
+	<Dialogue />
 
 	<div class="pointer-events-none fixed inset-0 z-20 flex flex-col gap-3 p-4">
 		<div class="flex min-h-0 flex-1 items-start justify-between gap-3">

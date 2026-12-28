@@ -18,6 +18,7 @@
 	import { movementAvailable } from '$lib/rules/move';
 	import { animationStore } from '$lib/state/animation.svelte';
 	import { charactersStore } from '$lib/state/characters.svelte';
+	import { dialogueStore } from '$lib/state/dialogue.svelte';
 	import { apply, game } from '$lib/state/game';
 	import { throughUrl } from '$lib/state/level';
 	import { mapStore } from '$lib/state/map.svelte';
@@ -82,8 +83,10 @@
 	// The page loads the map in ?map=, see loadMap()
 	function enter() {
 		act((c, d) => {
-			const level = leaveThrough(game(), c, d);
-			if (level) goto(throughUrl(level, d.id));
+			const { state, to } = leaveThrough(game(), c, d);
+			apply(state);
+			// Once what the party has to say on its way out is said
+			if (to) dialogueStore.afterwards(() => goto(throughUrl(to, d.id)));
 		});
 	}
 </script>

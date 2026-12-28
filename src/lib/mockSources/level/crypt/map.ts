@@ -92,8 +92,7 @@ export const map: GameMap = {
 			from: { x: 560, y: 600 },
 			to: { x: 640, y: 600 },
 			description: 'the cellar door, scratched deep on this side',
-			state: 'closed',
-			reveals: ['crypt']
+			state: 'closed'
 		},
 		// Hard for anyone but the thief, with her tools
 		{
@@ -103,8 +102,7 @@ export const map: GameMap = {
 			description: 'a heavy iron door with a complicated lock',
 			state: 'locked',
 			lockDC: 18,
-			breakDC: 23,
-			reveals: ['lair']
+			breakDC: 23
 		},
 		// Wide enough for the ogre
 		{
@@ -112,16 +110,17 @@ export const map: GameMap = {
 			from: { x: 1600, y: 960 },
 			to: { x: 1600, y: 1080 },
 			description: 'a crude door of lashed planks, gnawed at the edges',
-			state: 'closed',
-			reveals: ['den']
+			state: 'closed'
 		}
 	],
 	// Each with the stairs leading down into it
 	sections: [
-		{ id: 'inn', name: 'the inn', revealed: true, areas: [{ x: 100, y: 100, width: 700, height: 500 }] },
+		{ id: 'inn', name: 'the inn', view: 'display', areas: [{ x: 100, y: 100, width: 700, height: 500 }] },
 		{
 			id: 'crypt',
 			name: 'the crypt',
+			view: 'hide',
+			door: 'cellar-door',
 			areas: [
 				{ x: 560, y: 600, width: 80, height: 200 },
 				{ x: 200, y: 800, width: 800, height: 550 }
@@ -130,6 +129,8 @@ export const map: GameMap = {
 		{
 			id: 'lair',
 			name: 'the goblin lair',
+			view: 'hide',
+			door: 'lair-door',
 			areas: [
 				{ x: 1000, y: 1040, width: 150, height: 80 },
 				{ x: 1150, y: 700, width: 450, height: 650 }
@@ -138,6 +139,8 @@ export const map: GameMap = {
 		{
 			id: 'den',
 			name: "the ogre's den",
+			view: 'hide',
+			door: 'den-door',
 			areas: [
 				{ x: 1600, y: 960, width: 40, height: 120 },
 				{ x: 1640, y: 700, width: 300, height: 650 }

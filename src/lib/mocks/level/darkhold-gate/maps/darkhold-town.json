@@ -2,6 +2,73 @@
 	"id": "darkhold-town",
 	"name": "Darkhold, the market square",
 	"map": {
+		"events": [
+			{
+				"id": "nobody-walks-to-waterdeep",
+				"trigger": {
+					"type": "leaving",
+					"door": "town-gate"
+				},
+				"result": [
+					{
+						"type": "refuse",
+						"text": "looks out of the gate and thinks again: \"It's 1500 km to Waterdeep. Maybe it's better to take the coach than to die in the desert...\""
+					}
+				]
+			},
+			{
+				"id": "no-boarding-without-tickets",
+				"trigger": {
+					"type": "leaving",
+					"door": "coach-door"
+				},
+				"when": [
+					{
+						"type": "lacks",
+						"items": [
+							"coach-ticket-copies"
+						],
+						"by": "party"
+					}
+				],
+				"result": [
+					{
+						"type": "refuse",
+						"text": "has not a ticket for each of them: the coachman counts heads, then tickets, and shakes his head"
+					}
+				]
+			},
+			{
+				"id": "tzel-joins",
+				"trigger": {
+					"type": "topicAnswered",
+					"npc": "tzel",
+					"topic": "plan"
+				},
+				"result": [
+					{
+						"type": "joinParty",
+						"npc": "tzel"
+					}
+				],
+				"once": true
+			},
+			{
+				"id": "morgan-joins",
+				"trigger": {
+					"type": "topicAnswered",
+					"npc": "morgan",
+					"topic": "plan"
+				},
+				"result": [
+					{
+						"type": "joinParty",
+						"npc": "morgan"
+					}
+				],
+				"once": true
+			}
+		],
 		"width": 3600,
 		"height": 2600,
 		"doors": [
@@ -59,10 +126,7 @@
 				"description": "the town gate, wide open: beyond it the road runs off into the desert, and nobody is on it",
 				"state": "closed",
 				"passage": true,
-				"leadsTo": "scene-end",
-				"requires": {
-					"refusal": "looks out of the gate and thinks again: \"It's 1500 km to Waterdeep. Maybe it's better to take the coach than to die in the desert...\""
-				}
+				"leadsTo": "scene-end"
 			},
 			{
 				"id": "coach-door",
@@ -76,11 +140,7 @@
 				},
 				"description": "the door of the coach to Waterdeep, its step let down",
 				"state": "closed",
-				"leadsTo": "scene-end",
-				"requires": {
-					"item": "coach-ticket-copies",
-					"refusal": "has not a ticket for each of them: the coachman counts heads, then tickets, and shakes his head"
-				}
+				"leadsTo": "scene-end"
 			}
 		],
 		"objects": [

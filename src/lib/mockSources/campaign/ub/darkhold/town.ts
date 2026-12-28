@@ -1,5 +1,5 @@
 import { SCENE_END, type SceneOther } from '$lib/campaign/types';
-import type { Character, GameMap, Item, MapObject, Point, Topic, Wall } from '$lib/engine/types';
+import type { Character, GameMap, Item, LevelEvent, MapObject, Point, Topic, Wall } from '$lib/engine/types';
 import type { Area } from '$lib/level/types';
 import { TZEL_SWORD } from './hall-of-justice';
 
@@ -131,7 +131,50 @@ function shopfront(id: string, side: 'north' | 'south' | 'west', wall: number, f
 	];
 }
 
+const TOWN_GATE = 'town-gate';
+const COACH_DOOR = 'coach-door';
+
+// Tzel and Morgan, who wait in front of the coach office (see townOthers), and the plan Rondel tells them
+const FUGITIVE_IDS = ['tzel', 'morgan'];
+const PLAN = 'plan';
+
+const events: LevelEvent[] = [
+	// Nobody ever walks out of the gate
+	{
+		id: 'nobody-walks-to-waterdeep',
+		trigger: { type: 'leaving', door: TOWN_GATE },
+		result: [
+			{
+				type: 'refuse',
+				text: 'looks out of the gate and thinks again: "It\'s 1500 km to Waterdeep. Maybe it\'s better to take the coach than to die in the desert..."'
+			}
+		]
+	},
+	// Nobody boards the coach until the party has the forged tickets
+	{
+		id: 'no-boarding-without-tickets',
+		trigger: { type: 'leaving', door: COACH_DOOR },
+		when: [{ type: 'lacks', items: [TICKET_COPIES], by: 'party' }],
+		result: [
+			{
+				type: 'refuse',
+				text: 'has not a ticket for each of them: the coachman counts heads, then tickets, and shakes his head'
+			}
+		]
+	},
+	// Rondel's plan wins over whichever of the two hears it, and the other with them, as they are one team
+	...FUGITIVE_IDS.map(
+		(npc): LevelEvent => ({
+			id: `${npc}-joins`,
+			trigger: { type: 'topicAnswered', npc, topic: PLAN },
+			result: [{ type: 'joinParty', npc }],
+			once: true
+		})
+	)
+];
+
 const map: GameMap = {
+	events,
 	width: 3600,
 	height: 2600,
 	walls: [
@@ -182,31 +225,24 @@ const map: GameMap = {
 			state: 'closed',
 			leadsTo: SHOP_ID
 		},
-		// The town gate stands open, as a way on, but nobody takes it: it is only there to be thought better of
+		// The town gate stands open, as a way on, but nobody takes it: it is only there to be thought better of, see the events
 		{
-			id: 'town-gate',
+			id: TOWN_GATE,
 			from: { x: 2100, y: 2300 },
 			to: { x: 2190, y: 2300 },
 			description: 'the town gate, wide open: beyond it the road runs off into the desert, and nobody is on it',
 			state: 'closed',
 			passage: true,
-			leadsTo: SCENE_END,
-			requires: {
-				refusal: 'looks out of the gate and thinks again: "It\'s 1500 km to Waterdeep. Maybe it\'s better to take the coach than to die in the desert..."'
-			}
+			leadsTo: SCENE_END
 		},
-		// Boarding the coach ends the scene: the coachman lets nobody on without tickets
+		// Boarding the coach ends the scene: the coachman lets nobody on without tickets, see the events
 		{
-			id: 'coach-door',
+			id: COACH_DOOR,
 			from: { x: 1870, y: 1486 },
 			to: { x: 1930, y: 1486 },
 			description: 'the door of the coach to Waterdeep, its step let down',
 			state: 'closed',
-			leadsTo: SCENE_END,
-			requires: {
-				item: TICKET_COPIES,
-				refusal: 'has not a ticket for each of them: the coachman counts heads, then tickets, and shakes his head'
-			}
+			leadsTo: SCENE_END
 		}
 	],
 	objects: [
@@ -573,16 +609,15 @@ const squareGuards: Character[] = (
 // nobody plays them. They are not NPCs of the level but the characters of the campaign, the same as in the other
 // scenes: the scene has them here (see Scene.others), and this is only where they stand and what they are like.
 // There is no taunting them and no sweet-talking them: only Rondel's plan brings them round, and then both join the
-// party, with their gold, which the fare cannot be made up without
+// party (see the events of the map), with their gold, which the fare cannot be made up without
 const FUGITIVES = 'fugitives';
 function fugitive(id: string, position: Point, answer: string, topics: Topic[], extra: Partial<SceneOther['role']> = {}): SceneOther {
 	const plan: Topic = {
-		id: 'plan',
+		id: PLAN,
 		question:
 			'Here is the plan. One seat left, a hundred gold coins. We put our money together and buy the one ticket, I make copies of it with the tools I have in my shop, and then we all leave.',
 		answer,
-		by: 'rondel',
-		joins: true
+		by: 'rondel'
 	};
 	return { id, area: TOWN_ID, position, role: { mood: 'neutral', steadfast: true, team: FUGITIVES, topics: [...topics, plan], ...extra } };
 }

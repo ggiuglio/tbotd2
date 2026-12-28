@@ -19,7 +19,32 @@ const PASSAGE_WALL = 'the thick wall between the shop and the laboratory';
 const potion = (quantity: number): Item => ({ id: 'healing-potion', name: 'Potion of Healing', type: 'miscellanea', quantity, weight: 0.5 });
 const gold = (quantity: number): Item => ({ id: 'gold-coin', name: 'Gold Coin', type: 'miscellanea', quantity, weight: 0.02 });
 
+const FORGERY_TABLE = 'forgery-table';
+const FORGE = 'forge-tickets';
+const forging = { type: 'objectAction', object: FORGERY_TABLE, action: FORGE } as const;
+
 const map: GameMap = {
+	// Forging the tickets takes the forgery kit and the real ticket in hand, and gives three copies of it
+	events: [
+		{
+			id: 'nothing-to-forge-with',
+			trigger: forging,
+			when: [{ type: 'lacks', items: [TICKETS, FORGERY_KIT], by: 'actor' }],
+			result: [
+				{ type: 'refuse', text: 'has nothing to work with: copies need the forgery kit in hand, and a real coach ticket to copy' }
+			]
+		},
+		{
+			id: 'tickets-forged',
+			trigger: forging,
+			result: [
+				{
+					type: 'give',
+					items: [{ id: TICKET_COPIES, name: 'Forged Coach Ticket to Waterdeep', type: 'miscellanea', quantity: 3, weight: 0 }]
+				}
+			]
+		}
+	],
 	width: 1100,
 	height: 660,
 	walls: [
@@ -54,8 +79,7 @@ const map: GameMap = {
 			from: { x: 560, y: 400 },
 			to: { x: 560, y: 480 },
 			description: 'the door to the laboratory, STAFF ONLY painted on it, the staff being Rondel',
-			state: 'closed',
-			reveals: ['laboratory']
+			state: 'closed'
 		}
 	],
 	objects: [
@@ -161,7 +185,7 @@ const map: GameMap = {
 			contents: [potion(1), { id: 'acid-vial', name: 'Vial of Acid', type: 'miscellanea', quantity: 2, weight: 0.5 }]
 		},
 		{
-			id: 'forgery-table',
+			id: FORGERY_TABLE,
 			center: { x: 915, y: 500 },
 			width: 120,
 			height: 60,
@@ -172,27 +196,24 @@ const map: GameMap = {
 				{ id: FORGERY_KIT, name: 'Forgery Kit', type: 'miscellanea', quantity: 1, weight: 3 },
 				{ id: 'blank-pass', name: 'Blank Travel Pass', type: 'miscellanea', quantity: 5, weight: 0 }
 			],
-			// The plan: one real ticket, bought with everybody's money, and a copy of it for each of the others
+			// The plan: one real ticket, bought with everybody's money, and a copy of it for each of the others, see the events
 			actions: [
 				{
-					id: 'forge-tickets',
+					id: FORGE,
 					label: 'Forge copies of the ticket',
-					result: 'lays the ticket under the lamp and goes to work with ink, seal and press: three more tickets for the coach to Waterdeep, better than the real one',
-					needs: {
-						items: [TICKETS, FORGERY_KIT],
-						refusal: 'has nothing to work with: copies need the forgery kit in hand, and a real coach ticket to copy'
-					},
-					gives: [{ id: TICKET_COPIES, name: 'Forged Coach Ticket to Waterdeep', type: 'miscellanea', quantity: 3, weight: 0 }]
+					result: 'lays the ticket under the lamp and goes to work with ink, seal and press: three more tickets for the coach to Waterdeep, better than the real one'
 				}
 			]
 		},
 		{ id: 'mouse-cage', center: { x: 965, y: 140 }, radius: 16, description: 'a cage of white mice, the survivors of the last batch', cover: 1 }
 	],
 	sections: [
-		{ id: 'shop', name: 'the shop', revealed: true, areas: [{ x: 100, y: 100, width: 460, height: 460 }] },
+		{ id: 'shop', name: 'the shop', view: 'display', areas: [{ x: 100, y: 100, width: 460, height: 460 }] },
 		{
 			id: 'laboratory',
 			name: 'the laboratory',
+			view: 'hide',
+			door: 'laboratory-door',
 			areas: [
 				{ x: 600, y: 100, width: 400, height: 460 },
 				{ x: 560, y: 400, width: 40, height: 80 }

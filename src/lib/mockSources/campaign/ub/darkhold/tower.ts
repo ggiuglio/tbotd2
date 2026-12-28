@@ -50,8 +50,7 @@ const map: GameMap = {
 			from: pointOnCircle(UPPER, FLOOR_RADIUS, 180 - STAIRS_ANGLE),
 			to: pointOnCircle(UPPER, FLOOR_RADIUS, 180 + STAIRS_ANGLE),
 			description: 'the door at the top of the stairs, a line of candlelight under it',
-			state: 'closed',
-			reveals: ['upper']
+			state: 'closed'
 		}
 	],
 	objects: [
@@ -133,13 +132,13 @@ const map: GameMap = {
 		{
 			id: 'ground',
 			name: 'the laboratory',
-			revealed: true,
+			view: 'display',
 			areas: [
 				{ x: 140, y: 170, width: 520, height: 520 },
 				{ x: 660, y: 390, width: 280, height: 80 }
 			]
 		},
-		{ id: 'upper', name: 'the study', areas: [{ x: 940, y: 170, width: 520, height: 520 }] }
+		{ id: 'upper', name: 'the study', view: 'hide', door: 'stairs-door', areas: [{ x: 940, y: 170, width: 520, height: 520 }] }
 	],
 	backgrounds: [
 		{ src: '/maps/darkhold/tower-ground.svg', area: { x: 130, y: 160, width: 820, height: 540 } },

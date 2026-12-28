@@ -9,12 +9,10 @@ export function revealedCharacters(map: GameMap, characters: Character[]): Chara
 	return characters.filter((c) => isRevealedAt(map, c.position));
 }
 
-// A door just opened, by any means, reveals the sections it leads into the first time:
+// A door just opened, by any means, displays the hidden sections that name it as their door (see Section.door):
 // they show on the map, and the living characters in them roll initiative and join the turn order
 export function revealBehind(state: GameState, actor: Character, door: Door): GameState {
-	const sections = (state.map.sections ?? []).filter(
-		(s) => !s.revealed && door.reveals?.includes(s.id)
-	);
+	const sections = (state.map.sections ?? []).filter((s) => s.view === 'hide' && s.door === door.id);
 	if (sections.length === 0) return state;
 
 	const hiddenBefore = state.characters.filter((c) => !isRevealedAt(state.map, c.position));
@@ -23,7 +21,7 @@ export function revealBehind(state: GameState, actor: Character, door: Door): Ga
 		...state,
 		map: {
 			...state.map,
-			sections: state.map.sections?.map((s) => (ids.includes(s.id) ? { ...s, revealed: true } : s))
+			sections: state.map.sections?.map((s) => (ids.includes(s.id) ? { ...s, view: 'display' as const } : s))
 		}
 	};
 	for (const section of sections) log({ type: 'sectionRevealed', actor, section });

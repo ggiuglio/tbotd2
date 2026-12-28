@@ -64,34 +64,6 @@
 				"band": "hall-guards",
 				"attitude": "aggressive",
 				"hunts": true,
-				"keepsIn": {
-					"x": 200,
-					"y": 140,
-					"width": 400,
-					"height": 330
-				},
-				"topics": [
-					{
-						"id": "what",
-						"question": "To what do I owe the visit, captain?",
-						"answer": "Change of management, prosecutor. The Council was dissolved at dawn, most of it in acid. Your post is abolished, and so are you: fired, and beheaded, effective immediately."
-					},
-					{
-						"id": "appeal",
-						"question": "I assume there is a procedure for appeals.",
-						"answer": "There is. You wrote it yourself: appeals are heard after the sentence is carried out."
-					},
-					{
-						"id": "things",
-						"question": "May I at least put my papers in order?",
-						"answer": "Take your time, the block is not going anywhere. But you do it in this room: one foot out of that door and we skip the ceremony."
-					},
-					{
-						"id": "colleagues",
-						"question": "And my colleagues?",
-						"answer": "The clever ones left in the night. The others are downstairs, three to a cell, waiting their turn after yours."
-					}
-				],
 				"tile": "darkhold-hall-of-justice"
 			},
 			{
@@ -154,12 +126,6 @@
 				"band": "hall-guards",
 				"attitude": "aggressive",
 				"hunts": true,
-				"keepsIn": {
-					"x": 200,
-					"y": 140,
-					"width": 400,
-					"height": 330
-				},
 				"topics": [
 					{
 						"id": "orders",

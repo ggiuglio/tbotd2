@@ -14,7 +14,8 @@ import { checkOpportunityAttack } from './attack';
 import { REACH } from './characters';
 import { abilityCheck } from './checks';
 import { findCharacter, spendActionTime, spendQuickActionTime, updateCharacter, type GameState } from './game';
-import { carries, fits, keys } from './doors';
+import { fits, keys } from './doors';
+import { fireEvents } from './events';
 import { addItem, isGold, removeItem, unequip } from './inventory';
 
 // What an action on an object did: the new state, and whether it was carried out
@@ -109,8 +110,8 @@ export function open(state: GameState, actor: Character, obj: MapObject): Object
 	return { state, done: true };
 }
 
-// Takes no time: the log tells what happens. An action that needs things is refused to an actor who does not
-// carry them all; what it gives goes to the actor's inventory
+// Takes no time: the log tells what happens. The events of the map say what it takes, and can refuse it, and what
+// comes of it: see the objectAction trigger of LevelEvent
 export function doObjectAction(
 	state: GameState,
 	actor: Character,
@@ -118,16 +119,10 @@ export function doObjectAction(
 	action: ObjectAction
 ): ObjectResult {
 	if (!checkReach(actor, obj)) return { state, done: false };
-	if (action.needs && !action.needs.items.every((id) => carries(actor, id))) {
-		log({ type: 'objectActionRefused', actor, refusal: action.needs.refusal });
-		return { state, done: false };
-	}
+	const fired = fireEvents(state, { type: 'objectAction', actor, object: obj, action });
+	if (fired.refused) return { state: fired.state, done: false };
 	log({ type: 'objectAction', actor, object: obj, action });
-	if (action.gives?.length) {
-		const current = findCharacter(state, actor.id);
-		state = updateCharacter(state, { ...current, inventory: action.gives.reduce(addItem, current.inventory) });
-	}
-	return { state, done: true };
+	return { state: fired.state, done: true };
 }
 
 // Moves a whole stack from the container into the taker's carried items, or gold coins into its gold. Takes no time

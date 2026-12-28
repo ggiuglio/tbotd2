@@ -8,6 +8,7 @@
 // The other files a level has there (for Waterdeep the places, wards and street names of the city, written by
 // scripts/waterdeep) are left alone
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import type { GameMap } from '$lib/engine/types';
 import { storedMap } from '$lib/level/storedMap';
 import { campaigns, levels } from '$lib/mockSources';
 
@@ -19,6 +20,36 @@ function write(file: string, data: unknown) {
 		`[${numbers.replace(/\s+/g, ' ')}]`
 	);
 	writeFileSync(`${OUT}/${file}`, text + '\n');
+}
+
+// A hidden section names the door that displays it: without one, or with one the map has not, it would stay hidden
+function checkSections(where: string, map: GameMap) {
+	for (const { id, view, door } of map.sections ?? []) {
+		if (view === 'hide' && !map.doors.some((d) => d.id === door))
+			throw new Error(`${where}: the hidden section ${id} names the door ${door}, which the map has not`);
+	}
+}
+
+// The events of a map name its doors, and its objects and their actions, by id: one that names something the map
+// has not would never happen, and nothing would say so
+function checkEvents(where: string, map: GameMap) {
+	const doors = [...map.doors, ...map.objects.flatMap((o) => (o.secret?.door ? [o.secret.door] : []))].map((d) => d.id);
+	const ids = new Set<string>();
+	for (const { id, trigger } of map.events ?? []) {
+		const missing =
+			trigger.type === 'doorOpened'
+				? trigger.doors.filter((d) => !doors.includes(d)).map((d) => `door ${d}`)
+				: trigger.type === 'leaving'
+					? doors.includes(trigger.door) ? [] : [`door ${trigger.door}`]
+					: trigger.type === 'objectAction'
+						? map.objects.some((o) => o.id === trigger.object && o.actions?.some((a) => a.id === trigger.action))
+							? []
+							: [`action ${trigger.action} of object ${trigger.object}`]
+						: [];
+		if (missing.length > 0) throw new Error(`${where}: the event ${id} names ${missing.join(', ')}, which the map has not`);
+		if (ids.has(id)) throw new Error(`${where}: two events are called ${id}`);
+		ids.add(id);
+	}
 }
 
 mkdirSync(`${OUT}/campaign`, { recursive: true });
@@ -34,6 +65,10 @@ for (const level of levels) {
 		mkdirSync(`${OUT}/${folder}/${kind}`, { recursive: true });
 	}
 	const { main, places: all, ...rest } = level;
+	for (const area of [...main.maps, ...all]) {
+		checkEvents(`${level.id}/${area.id}`, area.map);
+		checkSections(`${level.id}/${area.id}`, area.map);
+	}
 	write(`${folder}/level.json`, {
 		...rest,
 		main: { npcs: main.npcs },

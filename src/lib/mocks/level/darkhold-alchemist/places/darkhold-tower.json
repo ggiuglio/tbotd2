@@ -31,10 +31,7 @@
 					"y": 390
 				},
 				"description": "the door at the top of the stairs, a line of candlelight under it",
-				"state": "closed",
-				"reveals": [
-					"upper"
-				]
+				"state": "closed"
 			}
 		],
 		"objects": [
@@ -156,7 +153,7 @@
 			{
 				"id": "ground",
 				"name": "the laboratory",
-				"revealed": true,
+				"view": "display",
 				"areas": [
 					{
 						"x": 140,
@@ -175,6 +172,8 @@
 			{
 				"id": "upper",
 				"name": "the study",
+				"view": "hide",
+				"door": "stairs-door",
 				"areas": [
 					{
 						"x": 940,

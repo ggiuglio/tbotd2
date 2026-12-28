@@ -114,8 +114,6 @@ export type LogEvent =
 	  }
 	// An NPC is no longer unaware: it saw the character, or was hurt
 	| { type: 'noticed'; actor: Character; seen?: Character }
-	// An NPC that kept the party somewhere saw the character walk out of there, see Character.keepsIn
-	| { type: 'sawLeaving'; actor: Character; runaway: Character }
 	// An NPC turned hostile, and so many others of its band with it
 	| { type: 'alarmRaised'; actor: Character; others: number }
 	// Objects
@@ -134,7 +132,6 @@ export type LogEvent =
 	// Hidden items found in an object, after the search that found them
 	| { type: 'revealed'; actor: Character; object: MapObject; items: Item[] }
 	| { type: 'objectAction'; actor: Character; object: MapObject; action: ObjectAction }
-	| { type: 'objectActionRefused'; actor: Character; refusal: string }
 	| { type: 'joinedParty'; actor: Character }
 	| { type: 'itemGone'; actor: Character }
 	| { type: 'took'; actor: Character; item: Item; object: MapObject }
@@ -155,7 +152,9 @@ export type LogEvent =
 	| { type: 'lockPicked'; actor: Character; door: Door; check: CheckResult }
 	| { type: 'doorBroken'; actor: Character; door: Door; check: CheckResult }
 	| { type: 'cannotLeave'; actor: Character; door: Door }
-	| { type: 'refusedToLeave'; actor: Character; refusal: string }
+	// Events of the map
+	// What an event says of the character: what it tells, or why it refuses what the character tried, see EventEffect
+	| { type: 'told'; actor: Character; text: string }
 	// Commerce
 	| { type: 'askedToTrade'; actor: Character; npc: Character }
 	| { type: 'refusedToTrade'; actor: Character }

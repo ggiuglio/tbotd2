@@ -6,12 +6,15 @@ import { FREE_PLAY, findScene, sceneAfter, sceneUrl, sceneWith } from '$lib/camp
 import { relinked } from '$lib/engine/characters';
 import { area, areaCharacters, areaId, playLevel, startArea } from '$lib/level/levels';
 import type { PartyMember } from '$lib/level/types';
+import { fireEvents } from '$lib/rules/events';
 import { revealedCharacters } from '$lib/rules/sections';
 import { startTurns, type TurnState } from '$lib/rules/turns';
 import { ambientStore } from './ambient.svelte';
 import { animationStore } from './animation.svelte';
 import { charactersStore } from './characters.svelte';
+import { dialogueStore } from './dialogue.svelte';
 import { effectsStore } from './effects.svelte';
+import { apply, game } from './game';
 import { mapStore } from './map.svelte';
 import { panelsStore } from './panels.svelte';
 import { turnsStore } from './turns.svelte';
@@ -141,9 +144,24 @@ function withoutWalls(map: GameMap): SavedMap {
 	return rest;
 }
 
-// The saved map with its walls back, from the level; a game saved before they were left out has its own
+// The saved map with its walls back, from the level; a game saved before they were left out has its own. One saved
+// before maps had events gets those of the level, all still to happen. One saved before sections had a view and a
+// door gets them from what it has: whether each was revealed, and the door of the level
 function withWalls(id: string, map: SavedMap): GameMap {
-	return { ...map, walls: map.walls ?? area(id).map.walls };
+	const { walls, events, sections } = area(id).map;
+	return {
+		...map,
+		walls: map.walls ?? walls,
+		events: map.events ?? events,
+		sections: map.sections?.map((s) => {
+			const old = s as typeof s & { revealed?: boolean };
+			return {
+				...s,
+				view: s.view ?? (old.revealed ? 'display' : 'hide'),
+				door: s.door ?? sections?.find((o) => o.id === s.id)?.door
+			};
+		})
+	};
 }
 
 // Throws away the game being played and puts a saved one in its place, exactly as it was: the turn order
@@ -184,11 +202,14 @@ function enter(id: string, party: PartyMember[], from?: string, through?: string
 	turnsStore.current = startTurns(revealedCharacters(next.map, characters).filter((c) => !c.dead));
 	logStore.entries = [];
 	clearView();
+	// What the map has happen as the party first comes onto it
+	if (!known) apply(fireEvents(game(), { type: 'entered' }).state);
 }
 
 // Nothing on screen belongs to the game that was there before: no walk under way, no options under the log, no panel
 function clearView() {
 	animationStore.stop();
+	dialogueStore.clear();
 	ambientStore.clear();
 	effectsStore.clear();
 	logStore.clearFocus();

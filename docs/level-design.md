@@ -56,8 +56,7 @@ way comes up behind him.
 ## Sleeping characters
 
 `asleep: true` on a character puts it to sleep from the start of the level. Asleep it takes no turns, does not
-move, talk, trade or make opportunity attacks, and notices nothing (a sleeping `keepsIn` keeper lets the party
-through). Attacked, it is caught like a character that has not noticed its attacker (+2 to hit, double damage).
+move, talk, trade or make opportunity attacks, and notices nothing (it is not `watching`, see Events). Attacked, it is caught like a character that has not noticed its attacker (+2 to hit, double damage).
 It wakes when it takes damage, or when someone next to it uses the "Wake up" option shown when looking at it
 (a quick action). The map label reads "name (asleep) zzz".
 
@@ -88,9 +87,9 @@ The rules are in `src/lib/rules/teams.ts`. A `band` (below) is something else: w
 
 ## NPCs who join the party
 
-A topic with `joins: true` wins the NPC over: once it has answered, it and the living of its `team` become party
-members, played by the player, with what they carry and their gold. Give the topic `by`, the id of a party member,
-when only that one can bring it up. An NPC with `steadfast: true` is neither taunted nor won over with diplomacy: its
+An event with the `joinParty` effect wins an NPC over (see Events), e.g. triggered by a topic it has answered: it and
+the living of its `team` become party members, played by the player, with what they carry and their gold. Give the
+topic `by`, the id of a party member, when only that one can bring it up. An NPC with `steadfast: true` is neither taunted nor won over with diplomacy: its
 conversation only offers its topics. One with `unmoved: true` has both options, and both fail: a taunt leaves its
 mood as it is, and the Diplomacy check has a DC nobody reaches, e.g. the clerk of the coach office. The party pays together: what a buyer is short of comes out of the others' gold.
 
@@ -104,23 +103,22 @@ and both join, bringing the gold that makes up the fare.
 
 ## Things done with objects
 
-An object's `actions` are done from its options, and the log tells the `result`. An action with `needs` is refused
-(with its `refusal`) to a character who does not carry every item it lists; one with `gives` puts those items in the
-character's inventory. Example: the table in Rondel's shop forges copies of the coach ticket for whoever carries the
-ticket and the forgery kit.
+An object's `actions` are done from its options, and the log tells the `result`. What an action takes and what comes
+of it is written as events of the map, triggered by `objectAction` (see Events). Example: the table in Rondel's shop
+forges copies of the coach ticket; one event refuses whoever does not carry the ticket and the forgery kit, the next
+gives the copies.
 
 ## Guards: bands, keeping the party in, hunting
 
 - NPCs with the same `band` stand together: when one of them turns hostile (attacked, hit by a spell, taunted) the
-  living ones all do, wherever they are on the map. Those in sections not yet revealed are found hostile there.
+  living ones all do, wherever they are on the map. Those in sections still hidden are found hostile there.
 - An NPC with `guardedBy` (the name of a band) has that band stand up for it: when it turns hostile, e.g. attacked,
   the band does too, but only if one of the band sees it: alive, awake, with no wall or closed door between it and the
   NPC. Out of their sight, e.g. in a back alley, nobody comes. It is not of the band: when one of them turns, it stays
   as it is. Example: everybody in the
   market square of Darkhold is `guardedBy` the castle guards.
-- A neutral or friendly NPC with `keepsIn` (a rectangle of the map) keeps the party there: as soon as a party member
-  opens a door on the edge of it (opened, unlocked or broken), or ends a move outside it, the NPC turns hostile, and
-  its band with it. This happens once: after it they keep nobody in.
+- Guards who keep the party somewhere are two events of the map (see Events): one triggered by the door of the place
+  being opened, one by a party member standing outside it, both with the guards `watching` and the `turnHostile` effect.
 - A hostile NPC only goes for enemies it can see. One with `hunts: true` goes for the closest in play even out of
   sight: it opens the closed doors in its way (locked ones stop it, and so do doors that lead to another level), and
   when others block the way it comes up behind them. Give it `attitude: 'aggressive'`, or it only moves when one move
@@ -129,9 +127,75 @@ ticket and the forgery kit.
 - A single character blocks a corridor less than about 3.2 m (80 px) wider than itself: 100 px is plugged by one
   guard, 140 px by two side by side.
 
-Example: in the Hall of Justice (`darkhold/hall-of-justice.ts`) the captain and his man keep Tzel in his office, the
+Example: in the Hall of Justice (`darkhold/hall-of-justice.ts`) the captain and his man keep Tzel in his office (two events), the
 three in the guardroom hunt, and the two at the main door are defensive. The guards move 6 m to Tzel's 9, and the
 three start far enough for a man who runs at once to reach the stairs before them.
+
+## Sections
+
+A map can be divided into `sections`, e.g. its rooms, each a list of rectangles (`areas`, which must not overlap) with
+a `view`: `display` or `hide`. A hidden section does not show on the map, and the NPCs in it are out of the turn
+order. It names its `door`, the id of a door of the map: the first time that door is opened (opened, unlocked, picked
+or broken) the section is displayed, for good, and the living in it roll initiative. A section displayed from the
+start needs no door. A map without sections is all displayed.
+
+```ts
+sections: [
+	{ id: 'shop', name: 'the shop', view: 'display', areas: [{ x: 100, y: 100, width: 460, height: 460 }] },
+	{ id: 'laboratory', name: 'the laboratory', view: 'hide', door: 'laboratory-door', areas: [...] }
+]
+```
+
+`node scripts/build-mocks.mjs` fails when a hidden section names no door of its map.
+
+## Events
+
+What happens on a map beyond the rules is written in its `events` (`LevelEvent` in `src/lib/engine/types.ts`, carried
+out by `src/lib/rules/events.ts`). An event has a `trigger` and a `result`, a list of effects carried out in order;
+`when` lists conditions that must all hold, and `once: true` makes it happen a single time. Only what the party does
+triggers events. Those of a map are tried in the order they are written.
+
+Triggers:
+
+- `entered`: the party comes onto the map for the first time, e.g. as the level starts.
+- `doorOpened` (`doors`): one of the doors is opened, unlocked, picked or broken.
+- `leftArea` (`area`): after the party moved, a living party member stands outside the rectangle.
+- `leaving` (`door`): someone is about to go through a door with `leadsTo`.
+- `topicAnswered` (`npc`, `topic`): the NPC has answered the topic.
+- `objectAction` (`object`, `action`): someone is about to do the action of the object.
+
+Conditions:
+
+- `carries` / `lacks` (`items`, `by`): every item is carried, or not, by the `actor` (who triggered the event) or by
+  the `party` between them.
+- `watching` (`npcs`): one of the NPCs is alive, awake, in a displayed section and not hostile yet.
+
+Effects:
+
+- `turnHostile` (`npcs`): the NPCs turn hostile, each with its `band`.
+- `refuse` (`text`, `by`): what triggered the event is not done (`leaving`, `objectAction`), and no later event
+  happens; the log says the text of the party member `by`, or of the one who tried.
+- `joinParty` (`npc`): the NPC and the living of its `team` become party members.
+- `give` (`items`): the items go to the inventory of the one who triggered the event.
+- `tell` (`text`): the log says the text of the one who triggered the event.
+- `dialogue` (`lines`, each with `by`, a character id, and `text`): the characters talk to each other. The lines are
+  shown one at a time, as balloons coming out of the speakers in the list of characters (which lists them all
+  while they talk), and go to the log; nothing else is done until the
+  last, e.g. on `leaving` the level is only left then. Nothing is said unless every speaker is on the map, alive.
+  This is apart from talking to an NPC (topics, taunts, diplomacy). Examples: Rondel and Azeem at the garden gate; the captain as Tzel's scene starts.
+
+```ts
+// Tzel gets fired: the door of his office opened with one of his keepers there to see it
+{
+	id: 'tzel-opens-the-office-door',
+	trigger: { type: 'doorOpened', doors: ['office-door'] },
+	when: [{ type: 'watching', npcs: ['guard-captain', 'office-guard'] }],
+	result: [{ type: 'turnHostile', npcs: ['guard-captain', 'office-guard'] }],
+	once: true
+}
+```
+
+`node scripts/build-mocks.mjs` fails when an event names a door, an object or an action its map does not have.
 
 ## Hidden ways and ways of escape
 
@@ -160,9 +224,9 @@ page is reloaded.
 - For the way back, give the level `arrivals` from the other one: spots in front of the door that leads
   there, used instead of `partyStart` when the party comes from it.
 
-- A door with `requires` lets nobody through until someone in the party carries the item it names; the log says the
-  `refusal`. Without an `item` nobody ever goes through, e.g. the open town gate of Darkhold, a `passage` that only
-  answers that it is 1500 km to Waterdeep.
+- An event triggered by `leaving` the door, with the `refuse` effect, lets nobody through (see Events): with a `lacks`
+  condition, until the party carries an item; with no condition never, e.g. the open town gate of Darkhold, a `passage`
+  that only answers that it is 1500 km to Waterdeep.
 
 Example: the street has the manor's door leading to the experiment, whose front door leads back, and the
 party arrives in the street in front of the manor. The Drunken Calf, in Waterdeep, does the same for the crypt.

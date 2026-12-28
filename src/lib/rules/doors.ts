@@ -8,7 +8,7 @@ import { abilityCheck, check as checkAgainst } from './checks';
 import { featLockpickBonus } from './feats';
 import { inStealth } from './stealth';
 import { inCombat } from './combat';
-import { watchParty } from './band';
+import { fireEvents } from './events';
 import { revealBehind } from './sections';
 import { spendActionTime, spendQuickActionTime, type GameState } from './game';
 
@@ -55,31 +55,21 @@ export function closeDoor(state: GameState, actor: Character, door: Door): DoorR
 	return { state: setDoorState(spent, actor, door, 'closed'), done: true };
 }
 
-// Going through a door that leads to another level takes the whole party there: returns the id of that level,
-// or undefined when the actor cannot leave. The door must be within reach and not locked, nobody leaves
-// in the middle of a fight (enemies that have not noticed the party are no fight) but through a way of escape, and not without what the door requires. Loading the level is up to the caller,
-// see loadMap()
-export function leaveThrough(state: GameState, actor: Character, door: Door): string | undefined {
-	if (!door.leadsTo || door.state === 'locked' || !checkReach(actor, door)) return undefined;
+// What trying to go through a door did: the new state, and the id of the level it leads to when the actor leaves
+export type LeaveResult = { state: GameState; to?: string };
+
+// Going through a door that leads to another level takes the whole party there: `to` is the id of that level,
+// missing when the actor cannot leave. The door must be within reach and not locked, nobody leaves in the middle of
+// a fight (enemies that have not noticed the party are no fight) but through a way of escape, and an event of the
+// map can refuse it, see the leaving trigger of LevelEvent. Loading the level is up to the caller, see loadMap()
+export function leaveThrough(state: GameState, actor: Character, door: Door): LeaveResult {
+	if (!door.leadsTo || door.state === 'locked' || !checkReach(actor, door)) return { state };
 	if (!door.escape && inCombat(state.map, state.characters) && !inStealth(state.map, state.characters)) {
 		log({ type: 'cannotLeave', actor, door });
-		return undefined;
+		return { state };
 	}
-	const { requires } = door;
-	const party = state.characters.filter((c) => c.type === 'PG' && !c.dead);
-	const item = requires?.item;
-	if (requires && !(item && party.some((c) => carries(c, item)))) {
-		const refuser = party.find((c) => c.id === requires.by) ?? actor;
-		log({ type: 'refusedToLeave', actor: refuser, refusal: requires.refusal });
-		return undefined;
-	}
-	return door.leadsTo;
-}
-
-// Whether the character has an item with this id, held, worn or carried
-export function carries(character: Character, itemId: string): boolean {
-	const { equipped, carried } = character.inventory;
-	return [...Object.values(equipped), ...carried].some((i) => i?.id === itemId);
+	const fired = fireEvents(state, { type: 'leaving', actor, door });
+	return fired.refused ? { state: fired.state } : { state: fired.state, to: door.leadsTo };
 }
 
 // The actor's items that can unlock some door: keys and skeleton keys
@@ -133,7 +123,7 @@ export function breakDoor(state: GameState, actor: Character, door: Door): DoorR
 	return { state: check.success ? setDoorState(spent, actor, door, 'broken') : spent, done: check.success };
 }
 
-// Opening it, by any means, may reveal the sections behind it
+// Opening it, by any means, may reveal the sections behind it, and start the events of the map
 function setDoorState(
 	state: GameState,
 	actor: Character,
@@ -148,6 +138,5 @@ function setDoorState(
 		}
 	};
 	if (doorState === 'closed' || doorState === 'locked') return state;
-	// Those keeping the party in see the door of the place open
-	return watchParty(revealBehind(state, actor, door), { by: actor, door });
+	return fireEvents(revealBehind(state, actor, door), { type: 'doorOpened', actor, door }).state;
 }

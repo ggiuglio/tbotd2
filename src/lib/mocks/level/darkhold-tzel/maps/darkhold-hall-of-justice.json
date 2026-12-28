@@ -2,6 +2,121 @@
 	"id": "darkhold-hall-of-justice",
 	"name": "The Hall of Justice",
 	"map": {
+		"events": [
+			{
+				"id": "the-captain-brings-the-news",
+				"trigger": {
+					"type": "entered"
+				},
+				"result": [
+					{
+						"type": "dialogue",
+						"lines": [
+							{
+								"by": "tzel",
+								"text": "To what do I owe the visit, captain?"
+							},
+							{
+								"by": "guard-captain",
+								"text": "Change of management, prosecutor. The Council was dissolved at dawn, most of it in acid. Your post is abolished, and so are you: fired, and beheaded, effective immediately."
+							},
+							{
+								"by": "tzel",
+								"text": "I assume there is a procedure for appeals."
+							},
+							{
+								"by": "guard-captain",
+								"text": "There is. You wrote it yourself: appeals are heard after the sentence is carried out."
+							},
+							{
+								"by": "tzel",
+								"text": "And my colleagues?"
+							},
+							{
+								"by": "guard-captain",
+								"text": "The clever ones left in the night. The others are downstairs, three to a cell, waiting their turn after yours."
+							},
+							{
+								"by": "tzel",
+								"text": "May I at least put my papers in order?"
+							},
+							{
+								"by": "guard-captain",
+								"text": "Take your time, the block is not going anywhere. But you do it in this room: one foot out of that door and we skip the ceremony."
+							}
+						]
+					}
+				],
+				"once": true
+			},
+			{
+				"id": "tzel-opens-the-office-door",
+				"trigger": {
+					"type": "doorOpened",
+					"doors": [
+						"office-door"
+					]
+				},
+				"when": [
+					{
+						"type": "watching",
+						"npcs": [
+							"guard-captain",
+							"office-guard"
+						]
+					}
+				],
+				"result": [
+					{
+						"type": "tell",
+						"text": "has one foot out of the door: the guards skip the ceremony!"
+					},
+					{
+						"type": "turnHostile",
+						"npcs": [
+							"guard-captain",
+							"office-guard"
+						]
+					}
+				],
+				"once": true
+			},
+			{
+				"id": "tzel-leaves-the-office",
+				"trigger": {
+					"type": "leftArea",
+					"area": {
+						"x": 200,
+						"y": 140,
+						"width": 400,
+						"height": 330
+					}
+				},
+				"when": [
+					{
+						"type": "watching",
+						"npcs": [
+							"guard-captain",
+							"office-guard"
+						]
+					}
+				],
+				"result": [
+					{
+						"type": "tell",
+						"text": "is seen out of the office: the guards skip the ceremony!"
+					},
+					{
+						"type": "turnHostile",
+						"npcs": [
+							"guard-captain",
+							"office-guard"
+						]
+					}
+				],
+				"once": true
+			}
+		],
 		"width": 2300,
 		"height": 1500,
 		"doors": [
@@ -16,10 +131,7 @@
 					"y": 460
 				},
 				"description": "the door of the office, PROSECUTOR painted on its glass and a workman already scraping at the letters",
-				"state": "closed",
-				"reveals": [
-					"corridor"
-				]
+				"state": "closed"
 			},
 			{
 				"id": "main-door",
@@ -46,10 +158,7 @@
 					"y": 640
 				},
 				"description": "the door of a colleague's office, left ajar by whoever went through it last",
-				"state": "closed",
-				"reveals": [
-					"office-a"
-				]
+				"state": "closed"
 			},
 			{
 				"id": "office-b-door",
@@ -62,10 +171,7 @@
 					"y": 640
 				},
 				"description": "the door of a colleague's office, its name plate unscrewed",
-				"state": "closed",
-				"reveals": [
-					"office-b"
-				]
+				"state": "closed"
 			},
 			{
 				"id": "office-c-door",
@@ -80,10 +186,7 @@
 				"description": "the door of the chief prosecutor's office, sealed with the wax of the new regime",
 				"state": "locked",
 				"lockDC": 14,
-				"breakDC": 20,
-				"reveals": [
-					"office-c"
-				]
+				"breakDC": 20
 			},
 			{
 				"id": "stairs-door",
@@ -96,10 +199,7 @@
 					"y": 640
 				},
 				"description": "the door of the stairs down to the prison, iron-bound, a smell of damp coming from under it",
-				"state": "closed",
-				"reveals": [
-					"prison"
-				]
+				"state": "closed"
 			},
 			{
 				"id": "cell-door-north",
@@ -114,10 +214,7 @@
 				"description": "the door of a cell, thick oak with a barred hatch",
 				"state": "locked",
 				"lockDC": 15,
-				"breakDC": 22,
-				"reveals": [
-					"cell-north"
-				]
+				"breakDC": 22
 			},
 			{
 				"id": "cell-door-south",
@@ -132,10 +229,7 @@
 				"description": "the door of a cell, thick oak with a barred hatch",
 				"state": "locked",
 				"lockDC": 15,
-				"breakDC": 22,
-				"reveals": [
-					"cell-south"
-				]
+				"breakDC": 22
 			},
 			{
 				"id": "chamber-door",
@@ -148,10 +242,7 @@
 					"y": 1130
 				},
 				"description": "the door at the end of the prison, padded on the inside to keep the noise in",
-				"state": "closed",
-				"reveals": [
-					"chamber"
-				]
+				"state": "closed"
 			}
 		],
 		"objects": [
@@ -606,7 +697,7 @@
 			{
 				"id": "office",
 				"name": "Tzel's office",
-				"revealed": true,
+				"view": "display",
 				"areas": [
 					{
 						"x": 200,
@@ -619,6 +710,8 @@
 			{
 				"id": "corridor",
 				"name": "the corridor",
+				"view": "hide",
+				"door": "office-door",
 				"areas": [
 					{
 						"x": 360,
@@ -649,6 +742,8 @@
 			{
 				"id": "office-a",
 				"name": "a colleague's office",
+				"view": "hide",
+				"door": "office-a-door",
 				"areas": [
 					{
 						"x": 300,
@@ -667,6 +762,8 @@
 			{
 				"id": "office-b",
 				"name": "a colleague's office",
+				"view": "hide",
+				"door": "office-b-door",
 				"areas": [
 					{
 						"x": 620,
@@ -685,6 +782,8 @@
 			{
 				"id": "office-c",
 				"name": "the chief prosecutor's office",
+				"view": "hide",
+				"door": "office-c-door",
 				"areas": [
 					{
 						"x": 760,
@@ -703,6 +802,8 @@
 			{
 				"id": "prison",
 				"name": "the prison",
+				"view": "hide",
+				"door": "stairs-door",
 				"areas": [
 					{
 						"x": 990,
@@ -721,6 +822,8 @@
 			{
 				"id": "cell-north",
 				"name": "a cell",
+				"view": "hide",
+				"door": "cell-door-north",
 				"areas": [
 					{
 						"x": 1250,
@@ -739,6 +842,8 @@
 			{
 				"id": "cell-south",
 				"name": "a cell",
+				"view": "hide",
+				"door": "cell-door-south",
 				"areas": [
 					{
 						"x": 1470,
@@ -757,6 +862,8 @@
 			{
 				"id": "chamber",
 				"name": "the torture chamber",
+				"view": "hide",
+				"door": "chamber-door",
 				"areas": [
 					{
 						"x": 1800,

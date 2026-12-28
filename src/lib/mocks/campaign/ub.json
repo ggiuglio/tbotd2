@@ -350,8 +350,7 @@
 										"id": "plan",
 										"question": "Here is the plan. One seat left, a hundred gold coins. We put our money together and buy the one ticket, I make copies of it with the tools I have in my shop, and then we all leave.",
 										"answer": "Forgery. Last week I would have hanged you for it. This week I am in: here is my purse.",
-										"by": "rondel",
-										"joins": true
+										"by": "rondel"
 									}
 								],
 								"inventory": {
@@ -397,8 +396,7 @@
 										"id": "plan",
 										"question": "Here is the plan. One seat left, a hundred gold coins. We put our money together and buy the one ticket, I make copies of it with the tools I have in my shop, and then we all leave.",
 										"answer": "If your copies are as good as your cures, we are all dead. I am in anyway.",
-										"by": "rondel",
-										"joins": true
+										"by": "rondel"
 									}
 								]
 							}

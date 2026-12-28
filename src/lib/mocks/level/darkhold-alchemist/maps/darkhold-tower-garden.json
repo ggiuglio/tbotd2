@@ -2,6 +2,66 @@
 	"id": "darkhold-tower-garden",
 	"name": "The alchemist's garden",
 	"map": {
+		"events": [
+			{
+				"id": "no-leaving-without-the-documents",
+				"trigger": {
+					"type": "leaving",
+					"door": "garden-gate"
+				},
+				"when": [
+					{
+						"type": "lacks",
+						"items": [
+							"compromising-documents"
+						],
+						"by": "party"
+					}
+				],
+				"result": [
+					{
+						"type": "refuse",
+						"by": "rondel",
+						"text": "will not leave without the documents"
+					}
+				]
+			},
+			{
+				"id": "the-tower-on-fire",
+				"trigger": {
+					"type": "leaving",
+					"door": "garden-gate"
+				},
+				"result": [
+					{
+						"type": "dialogue",
+						"lines": [
+							{
+								"by": "rondel",
+								"text": "Wait a second, I forgot something."
+							},
+							{
+								"by": "azeem",
+								"text": "Apart from your second being 15 minutes: why did you set the tower on fire?"
+							},
+							{
+								"by": "rondel",
+								"text": "When you do something, it's important to do it properly."
+							},
+							{
+								"by": "azeem",
+								"text": "Ok, but our whole idea of disguising this as a robbery gone bad goes down the drain...\nGuards will be on us in no time."
+							},
+							{
+								"by": "rondel",
+								"text": "Don't worry, guards were on us anyway, for that thing I did to their office...\nNow let's get out of this city, before they see the stables."
+							}
+						]
+					}
+				],
+				"once": true
+			}
+		],
 		"width": 2000,
 		"height": 1600,
 		"doors": [
@@ -33,12 +93,7 @@
 				},
 				"description": "the garden gate, out into the night",
 				"state": "closed",
-				"leadsTo": "scene-end",
-				"requires": {
-					"item": "compromising-documents",
-					"by": "rondel",
-					"refusal": "will not leave without the documents"
-				}
+				"leadsTo": "scene-end"
 			}
 		],
 		"objects": [

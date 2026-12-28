@@ -1,4 +1,4 @@
-import type { EquipmentSlot, Inventory, Item, ItemType } from '$lib/engine/types';
+import type { Character, EquipmentSlot, Inventory, Item, ItemType } from '$lib/engine/types';
 
 // For each item type, the alternative sets of slots it can fill:
 // an item is equipped in every slot of one set at once
@@ -99,4 +99,10 @@ function addToCarried(carried: Item[], item: Item): Item[] {
 	const stack = carried.find((i) => i.id === item.id);
 	if (!stack) return [...carried, item];
 	return carried.map((i) => (i === stack ? { ...i, quantity: i.quantity + item.quantity } : i));
+}
+
+// Whether the character has an item with this id, held, worn or carried
+export function carries(character: Character, itemId: string): boolean {
+	const { equipped, carried } = character.inventory;
+	return [...Object.values(equipped), ...carried].some((i) => i?.id === itemId);
 }

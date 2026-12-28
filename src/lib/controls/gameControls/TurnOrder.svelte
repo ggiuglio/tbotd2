@@ -2,6 +2,7 @@
 	import { MOOD_COLOR } from '$lib/engine/render';
 	import type { Character } from '$lib/engine/types';
 	import { takesTurns, type TurnState } from '$lib/rules/turns';
+	import { dialogueStore } from '$lib/state/dialogue.svelte';
 
 	let {
 		turns,
@@ -47,6 +48,18 @@
 			.filter((u) => (timed ? takesTurns(u.character, inPlay) : u.character.type === 'PG'))
 	);
 
+	// While characters talk to each other (see dialogueStore) those who speak are all listed, the ones without a
+	// turn after the others: their lines are balloons coming out of their rows, see Dialogue
+	let listed = $derived([
+		...upcoming,
+		...dialogueStore.speakers
+			.filter((id) => !upcoming.some((u) => u.character.id === id))
+			.map((id) => characters.find((c) => c.id === id))
+			.filter((c): c is Character => c !== undefined)
+			.map((character) => ({ character, nextRound: false, acting: false }))
+	]);
+	let speaking = $derived(dialogueStore.current?.speaker.id);
+
 	// The stealth state: time counts, but no enemy has noticed the party, so none is waiting for a turn
 	let stealth = $derived(timed && upcoming.every((u) => u.character.type === 'PG'));
 </script>
@@ -65,8 +78,8 @@
 		{/if}
 	</header>
 	<ol class="flex flex-col gap-1" aria-label="Turn order">
-		{#each upcoming as { character, nextRound, acting }, i (character.id)}
-			{#if nextRound && !upcoming[i - 1]?.nextRound}
+		{#each listed as { character, nextRound, acting }, i (character.id)}
+			{#if nextRound && !listed[i - 1]?.nextRound}
 				<li class="px-2 pt-1 text-xs text-neutral-500">Round {turns.round + 1}</li>
 			{/if}
 			{@const selectable = !timed && !acting && character.type === 'PG' && !character.dead}
@@ -75,6 +88,8 @@
 					? 'bg-amber-400 font-semibold text-neutral-900'
 					: 'bg-white/90 text-neutral-700'}"
 				class:selectable
+				class:speaking={speaking === character.id}
+				data-speaker={character.id}
 			>
 				{#if selectable}
 					<!-- Covers the whole row: the row itself is the button -->
@@ -103,6 +118,9 @@
 	.selectable {
 		position: relative;
 		cursor: pointer;
+	}
+	.speaking {
+		outline: 2px solid #2b2b3a;
 	}
 	.selectable:hover:has(button:not(:disabled)) {
 		background: #fde68a;

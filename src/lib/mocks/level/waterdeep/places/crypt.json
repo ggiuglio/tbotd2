@@ -31,10 +31,7 @@
 					"y": 600
 				},
 				"description": "the cellar door, scratched deep on this side",
-				"state": "closed",
-				"reveals": [
-					"crypt"
-				]
+				"state": "closed"
 			},
 			{
 				"id": "lair-door",
@@ -49,10 +46,7 @@
 				"description": "a heavy iron door with a complicated lock",
 				"state": "locked",
 				"lockDC": 18,
-				"breakDC": 23,
-				"reveals": [
-					"lair"
-				]
+				"breakDC": 23
 			},
 			{
 				"id": "den-door",
@@ -65,17 +59,14 @@
 					"y": 1080
 				},
 				"description": "a crude door of lashed planks, gnawed at the edges",
-				"state": "closed",
-				"reveals": [
-					"den"
-				]
+				"state": "closed"
 			}
 		],
 		"sections": [
 			{
 				"id": "inn",
 				"name": "the inn",
-				"revealed": true,
+				"view": "display",
 				"areas": [
 					{
 						"x": 100,
@@ -88,6 +79,8 @@
 			{
 				"id": "crypt",
 				"name": "the crypt",
+				"view": "hide",
+				"door": "cellar-door",
 				"areas": [
 					{
 						"x": 560,
@@ -106,6 +99,8 @@
 			{
 				"id": "lair",
 				"name": "the goblin lair",
+				"view": "hide",
+				"door": "lair-door",
 				"areas": [
 					{
 						"x": 1000,
@@ -124,6 +119,8 @@
 			{
 				"id": "den",
 				"name": "the ogre's den",
+				"view": "hide",
+				"door": "den-door",
 				"areas": [
 					{
 						"x": 1600,

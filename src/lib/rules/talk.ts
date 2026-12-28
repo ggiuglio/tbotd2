@@ -1,8 +1,9 @@
 import { canSeeCharacter } from '$lib/engine/sight';
-import { isAsleep, relinked } from '$lib/engine/characters';
+import { isAsleep } from '$lib/engine/characters';
 import type { Character, Mood, Topic } from '$lib/engine/types';
 import { log } from '$lib/controls/gameControls/log/logger';
 import { turnHostile } from './band';
+import { fireEvents } from './events';
 import type { CheckResult } from './checks';
 import { skillCheck } from './skills';
 import { findCharacter, spendQuickActionTime, updateCharacter, type GameState } from './game';
@@ -27,7 +28,8 @@ export function talk(state: GameState, speaker: Character, npc: Character | unde
 }
 
 // Saying one of the NPC's topics takes no time: the NPC answers, unless it is hostile, or the topic
-// is a secret it only tells when friendly. A refused topic stays on offer, e.g. for after diplomacy
+// is a secret it only tells when friendly. A refused topic stays on offer, e.g. for after diplomacy. An answer can
+// start the events of the map, e.g. the NPC joins the party
 export function askAbout(
 	state: GameState,
 	speaker: Character,
@@ -46,22 +48,7 @@ export function askAbout(
 		return { state, done: false };
 	}
 	log({ type: 'said', actor: npc, text: topic.answer });
-	return { state: topic.joins ? joinParty(state, npc) : state, done: true };
-}
-
-// The NPC goes over to the party, and with it the living of its team, when it names one: from now on they are
-// party members like the others, played by the player, with what they carry and their gold. They keep their
-// places in the turn order
-export function joinParty(state: GameState, npc: Character): GameState {
-	const joining = state.characters.filter(
-		(c) => c.type === 'PNG' && !c.dead && (c.id === npc.id || (npc.team !== undefined && c.team === npc.team))
-	);
-	for (const member of joining) {
-		const { mood: _mood, team: _team, foes: _foes, band: _band, topics: _topics, steadfast: _steadfast, attitude: _attitude, ...rest } = member;
-		state = updateCharacter(state, relinked({ ...rest, type: 'PG' }));
-		log({ type: 'joinedParty', actor: member });
-	}
-	return state;
+	return { state: fireEvents(state, { type: 'topicAnswered', actor: speaker, npc, topic }).state, done: true };
 }
 
 // A quick action: the NPC's mood worsens one step

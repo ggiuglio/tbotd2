@@ -20,7 +20,42 @@ const DOOR_GAP: [number, number] = [170, 190];
 
 const GARDEN_WALL = 'the garden wall, twice the height of a man and topped with iron spikes';
 
+const GATE = 'garden-gate';
+
 const map: GameMap = {
+	// The gate ends the scene, and Rondel did not come all this way for nothing
+	events: [
+		{
+			id: 'no-leaving-without-the-documents',
+			trigger: { type: 'leaving', door: GATE },
+			when: [{ type: 'lacks', items: [DOCUMENTS], by: 'party' }],
+			result: [{ type: 'refuse', by: 'rondel', text: 'will not leave without the documents' }]
+		},
+		// On their way out, with the tower burning behind them: the scene ends when they have said it
+		{
+			id: 'the-tower-on-fire',
+			trigger: { type: 'leaving', door: GATE },
+			result: [
+				{
+					type: 'dialogue',
+					lines: [
+						{ by: 'rondel', text: 'Wait a second, I forgot something.' },
+						{ by: 'azeem', text: 'Apart from your second being 15 minutes: why did you set the tower on fire?' },
+						{ by: 'rondel', text: "When you do something, it's important to do it properly." },
+						{
+							by: 'azeem',
+							text: 'Ok, but our whole idea of disguising this as a robbery gone bad goes down the drain...\nGuards will be on us in no time.'
+						},
+						{
+							by: 'rondel',
+							text: "Don't worry, guards were on us anyway, for that thing I did to their office...\nNow let's get out of this city, before they see the stables."
+						}
+					]
+				}
+			],
+			once: true
+		}
+	],
 	width: 2000,
 	height: 1600,
 	walls: [
@@ -43,13 +78,12 @@ const map: GameMap = {
 			leadsTo: TOWER_ID
 		},
 		{
-			id: 'garden-gate',
+			id: GATE,
 			from: { x: 960, y: 1500 },
 			to: { x: 1040, y: 1500 },
 			description: 'the garden gate, out into the night',
 			state: 'closed',
-			leadsTo: SCENE_END,
-			requires: { item: DOCUMENTS, by: 'rondel', refusal: 'will not leave without the documents' }
+			leadsTo: SCENE_END
 		}
 	],
 	objects: [

@@ -137,8 +137,6 @@ export function describe(event: LogEvent): LogEntry {
 		}
 		case 'noticed':
 			return entry(event.seen ? `notices ${event.seen.name}!` : 'is caught unaware no longer');
-		case 'sawLeaving':
-			return entry(`sees ${event.runaway.name} trying to leave!`);
 		case 'alarmRaised':
 			return entry(`raises the alarm: ${event.others === 1 ? '1 more turns' : `${event.others} more turn`} hostile`);
 
@@ -160,8 +158,6 @@ export function describe(event: LogEvent): LogEntry {
 			return entry(`opens ${event.object.description}`);
 		case 'objectAction':
 			return entry(event.action.result);
-		case 'objectActionRefused':
-			return entry(event.refusal);
 		case 'joinedParty':
 			return entry('joins the party');
 		case 'itemGone':
@@ -190,8 +186,8 @@ export function describe(event: LogEvent): LogEntry {
 			return entry(`closes ${event.door.description}`);
 		case 'cannotLeave':
 			return entry(`cannot leave through ${event.door.description} with enemies about`);
-		case 'refusedToLeave':
-			return entry(event.refusal);
+		case 'told':
+			return entry(event.text);
 		case 'doorBlocked':
 			return entry(`cannot close ${event.door.description}: ${event.blocker.name} is in the way`);
 		case 'keyTried':

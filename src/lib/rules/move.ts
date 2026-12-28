@@ -6,9 +6,9 @@ import type { Sighting } from '$lib/engine/sight';
 import type { Character, Point, Shape } from '$lib/engine/types';
 import { log } from '$lib/controls/gameControls/log/logger';
 import { checkOpportunityAttack } from './attack';
-import { watchParty } from './band';
 import { movement } from './characters';
 import { inCombat, opportunityAttacks } from './combat';
+import { fireEvents } from './events';
 import type { GameState } from './game';
 import { checkAwake } from './sleep';
 import { sneak } from './stealth';
@@ -99,8 +99,8 @@ export function walk(
 	log({ type: 'moved', actor: mover, meters, name, target, destination, stopped });
 	// Enemies that have not noticed the party may notice the move
 	if (!fatal) state = sneak(state, mover, mover.position, path, newAction);
-	// Those keeping the party somewhere may see it leave
-	if (mover.type === 'PG') state = watchParty(state);
+	// Where the party now stands may start the events of the map
+	if (mover.type === 'PG') state = fireEvents(state, { type: 'moved' }).state;
 	return { state, path };
 }
 
@@ -263,5 +263,5 @@ export function follow(
 		state = { ...state, characters: moveCharacter(state.characters, follower.id, spot) };
 		paths.push({ character: follower, path: route, behind });
 	}
-	return { state: paths.length > 0 ? watchParty(state) : state, paths };
+	return { state: paths.length > 0 ? fireEvents(state, { type: 'moved' }).state : state, paths };
 }

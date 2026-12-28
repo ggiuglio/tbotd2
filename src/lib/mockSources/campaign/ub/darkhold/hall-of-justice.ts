@@ -1,5 +1,5 @@
 import { SCENE_END } from '$lib/campaign/types';
-import type { Character, GameMap, Item, MapObject, Rect, Topic, Wall } from '$lib/engine/types';
+import type { Character, GameMap, Item, LevelEvent, MapObject, Rect, Topic, Wall } from '$lib/engine/types';
 import type { Area } from '$lib/level/types';
 
 // The Hall of Justice of Darkhold, on the day its prosecutors are let go. Two floors on one map, joined by stairs:
@@ -22,6 +22,12 @@ const wall = (x1: number, y1: number, x2: number, y2: number, description: strin
 
 // The inside of Tzel's office, up to its door: where the captain keeps him
 const OFFICE: Rect = { x: 200, y: 140, width: 400, height: 330 };
+const OFFICE_DOOR = 'office-door';
+
+// The captain and his man, who keep Tzel in his office
+const CAPTAIN = 'guard-captain';
+const OFFICE_GUARD = 'office-guard';
+const KEEPERS = [CAPTAIN, OFFICE_GUARD];
 
 const OFFICE_WALL = "the panelled wall of Tzel's office, hung with his commendations";
 const CORRIDOR_WALL = 'the wall of the corridor, grey plaster over stone, a notice board with fresh proclamations nailed over the old ones';
@@ -323,7 +329,64 @@ const objects: MapObject[] = [
 	}
 ];
 
+// Tzel gets fired: the captain and his man let him be as long as he stays in his office. As soon as he opens its door
+// or is found out of it, with one of the two there to see it, both turn hostile, and the rest of the guards with
+// them, as they are one band. It happens once: either way out of the room does it
+const events: LevelEvent[] = [
+	// As the scene starts the captain says what he came for
+	{
+		id: 'the-captain-brings-the-news',
+		trigger: { type: 'entered' },
+		result: [
+			{
+				type: 'dialogue',
+				lines: [
+					{ by: 'tzel', text: 'To what do I owe the visit, captain?' },
+					{
+						by: CAPTAIN,
+						text: 'Change of management, prosecutor. The Council was dissolved at dawn, most of it in acid. Your post is abolished, and so are you: fired, and beheaded, effective immediately.'
+					},
+					{ by: 'tzel', text: 'I assume there is a procedure for appeals.' },
+					{ by: CAPTAIN, text: 'There is. You wrote it yourself: appeals are heard after the sentence is carried out.' },
+					{ by: 'tzel', text: 'And my colleagues?' },
+					{
+						by: CAPTAIN,
+						text: 'The clever ones left in the night. The others are downstairs, three to a cell, waiting their turn after yours.'
+					},
+					{ by: 'tzel', text: 'May I at least put my papers in order?' },
+					{
+						by: CAPTAIN,
+						text: 'Take your time, the block is not going anywhere. But you do it in this room: one foot out of that door and we skip the ceremony.'
+					}
+				]
+			}
+		],
+		once: true
+	},
+	{
+		id: 'tzel-opens-the-office-door',
+		trigger: { type: 'doorOpened', doors: [OFFICE_DOOR] },
+		when: [{ type: 'watching', npcs: KEEPERS }],
+		result: [
+			{ type: 'tell', text: 'has one foot out of the door: the guards skip the ceremony!' },
+			{ type: 'turnHostile', npcs: KEEPERS }
+		],
+		once: true
+	},
+	{
+		id: 'tzel-leaves-the-office',
+		trigger: { type: 'leftArea', area: OFFICE },
+		when: [{ type: 'watching', npcs: KEEPERS }],
+		result: [
+			{ type: 'tell', text: 'is seen out of the office: the guards skip the ceremony!' },
+			{ type: 'turnHostile', npcs: KEEPERS }
+		],
+		once: true
+	}
+];
+
 const map: GameMap = {
+	events,
 	width: 2300,
 	height: 1500,
 	walls: [
@@ -426,12 +489,11 @@ const map: GameMap = {
 	],
 	doors: [
 		{
-			id: 'office-door',
+			id: OFFICE_DOOR,
 			from: { x: 360, y: 460 },
 			to: { x: 440, y: 460 },
 			description: 'the door of the office, PROSECUTOR painted on its glass and a workman already scraping at the letters',
-			state: 'closed',
-			reveals: ['corridor']
+			state: 'closed'
 		},
 		// The way out through the front, for who can fight his way to it: nobody leaves with enemies about
 		{
@@ -447,16 +509,14 @@ const map: GameMap = {
 			from: { x: 300, y: 640 },
 			to: { x: 380, y: 640 },
 			description: "the door of a colleague's office, left ajar by whoever went through it last",
-			state: 'closed',
-			reveals: ['office-a']
+			state: 'closed'
 		},
 		{
 			id: 'office-b-door',
 			from: { x: 620, y: 640 },
 			to: { x: 700, y: 640 },
 			description: "the door of a colleague's office, its name plate unscrewed",
-			state: 'closed',
-			reveals: ['office-b']
+			state: 'closed'
 		},
 		{
 			id: 'office-c-door',
@@ -465,16 +525,14 @@ const map: GameMap = {
 			description: "the door of the chief prosecutor's office, sealed with the wax of the new regime",
 			state: 'locked',
 			lockDC: 14,
-			breakDC: 20,
-			reveals: ['office-c']
+			breakDC: 20
 		},
 		{
 			id: 'stairs-door',
 			from: { x: 990, y: 640 },
 			to: { x: 1070, y: 640 },
 			description: 'the door of the stairs down to the prison, iron-bound, a smell of damp coming from under it',
-			state: 'closed',
-			reveals: ['prison']
+			state: 'closed'
 		},
 		{
 			id: 'cell-door-north',
@@ -483,8 +541,7 @@ const map: GameMap = {
 			description: 'the door of a cell, thick oak with a barred hatch',
 			state: 'locked',
 			lockDC: 15,
-			breakDC: 22,
-			reveals: ['cell-north']
+			breakDC: 22
 		},
 		{
 			id: 'cell-door-south',
@@ -493,25 +550,25 @@ const map: GameMap = {
 			description: 'the door of a cell, thick oak with a barred hatch',
 			state: 'locked',
 			lockDC: 15,
-			breakDC: 22,
-			reveals: ['cell-south']
+			breakDC: 22
 		},
 		{
 			id: 'chamber-door',
 			from: { x: 1800, y: 1050 },
 			to: { x: 1800, y: 1130 },
 			description: 'the door at the end of the prison, padded on the inside to keep the noise in',
-			state: 'closed',
-			reveals: ['chamber']
+			state: 'closed'
 		}
 	],
 	objects,
 	// Each room with the doorway that leads into it
 	sections: [
-		{ id: 'office', name: "Tzel's office", revealed: true, areas: [{ x: 200, y: 140, width: 400, height: 320 }] },
+		{ id: 'office', name: "Tzel's office", view: 'display', areas: [{ x: 200, y: 140, width: 400, height: 320 }] },
 		{
 			id: 'corridor',
 			name: 'the corridor',
+			view: 'hide',
+			door: OFFICE_DOOR,
 			areas: [
 				{ x: 360, y: 460, width: 80, height: 40 },
 				{ x: 200, y: 500, width: 1100, height: 140 },
@@ -522,6 +579,8 @@ const map: GameMap = {
 		{
 			id: 'office-a',
 			name: "a colleague's office",
+			view: 'hide',
+			door: 'office-a-door',
 			areas: [
 				{ x: 300, y: 640, width: 80, height: 40 },
 				{ x: 200, y: 680, width: 260, height: 240 }
@@ -530,6 +589,8 @@ const map: GameMap = {
 		{
 			id: 'office-b',
 			name: "a colleague's office",
+			view: 'hide',
+			door: 'office-b-door',
 			areas: [
 				{ x: 620, y: 640, width: 80, height: 40 },
 				{ x: 520, y: 680, width: 280, height: 240 }
@@ -538,6 +599,8 @@ const map: GameMap = {
 		{
 			id: 'office-c',
 			name: "the chief prosecutor's office",
+			view: 'hide',
+			door: 'office-c-door',
 			areas: [
 				{ x: 760, y: 460, width: 80, height: 40 },
 				{ x: 660, y: 200, width: 280, height: 260 }
@@ -546,6 +609,8 @@ const map: GameMap = {
 		{
 			id: 'prison',
 			name: 'the prison',
+			view: 'hide',
+			door: 'stairs-door',
 			areas: [
 				{ x: 990, y: 640, width: 80, height: 400 },
 				{ x: 990, y: 1040, width: 810, height: 140 }
@@ -554,6 +619,8 @@ const map: GameMap = {
 		{
 			id: 'cell-north',
 			name: 'a cell',
+			view: 'hide',
+			door: 'cell-door-north',
 			areas: [
 				{ x: 1250, y: 1000, width: 80, height: 40 },
 				{ x: 1160, y: 800, width: 260, height: 200 }
@@ -562,6 +629,8 @@ const map: GameMap = {
 		{
 			id: 'cell-south',
 			name: 'a cell',
+			view: 'hide',
+			door: 'cell-door-south',
 			areas: [
 				{ x: 1470, y: 1180, width: 80, height: 40 },
 				{ x: 1380, y: 1220, width: 260, height: 220 }
@@ -570,6 +639,8 @@ const map: GameMap = {
 		{
 			id: 'chamber',
 			name: 'the torture chamber',
+			view: 'hide',
+			door: 'chamber-door',
 			areas: [
 				{ x: 1800, y: 1050, width: 40, height: 80 },
 				{ x: 1840, y: 920, width: 360, height: 360 }
@@ -636,7 +707,7 @@ const GUARD_TOPICS: Topic[] = [
 // The captain, in front of the desk: he lets Tzel put his things in order, as long as he does it in this room
 const captain: Character = {
 	...guard(
-		'guard-captain',
+		CAPTAIN,
 		'Captain Varrin',
 		'the captain of the guard in a studded jerkin, a warrant in one hand and the other resting on the hilt of his sword',
 		400,
@@ -656,41 +727,18 @@ const captain: Character = {
 	},
 	gold: 15,
 	attitude: 'aggressive',
-	hunts: true,
-	keepsIn: OFFICE,
-	topics: [
-		{
-			id: 'what',
-			question: 'To what do I owe the visit, captain?',
-			answer:
-				'Change of management, prosecutor. The Council was dissolved at dawn, most of it in acid. Your post is abolished, and so are you: fired, and beheaded, effective immediately.'
-		},
-		{
-			id: 'appeal',
-			question: 'I assume there is a procedure for appeals.',
-			answer: 'There is. You wrote it yourself: appeals are heard after the sentence is carried out.'
-		},
-		{
-			id: 'things',
-			question: 'May I at least put my papers in order?',
-			answer: 'Take your time, the block is not going anywhere. But you do it in this room: one foot out of that door and we skip the ceremony.'
-		},
-		{
-			id: 'colleagues',
-			question: 'And my colleagues?',
-			answer: 'The clever ones left in the night. The others are downstairs, three to a cell, waiting their turn after yours.'
-		}
-	]
+	// What he has to say he says as the scene starts, see the events
+	hunts: true
 };
 
 // His man, by the door of the office
 const officeGuard = guard(
-	'office-guard',
+	OFFICE_GUARD,
 	'Guard',
 	'a guard leaning by the door, looking at the bookcases as if working out what they would fetch',
 	478,
 	422,
-	{ attitude: 'aggressive', hunts: true, keepsIn: OFFICE, topics: GUARD_TOPICS }
+	{ attitude: 'aggressive', hunts: true, topics: GUARD_TOPICS }
 );
 
 // The two at the main door: they hold it, and only strike who comes within a move of them
