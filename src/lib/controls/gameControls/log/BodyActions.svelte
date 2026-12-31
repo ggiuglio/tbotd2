@@ -6,6 +6,7 @@
 	import { apply, game } from '$lib/state/game';
 	import { panelsStore } from '$lib/state/panels.svelte';
 	import { turnsStore } from '$lib/state/turns.svelte';
+	import { reachCharacter } from '$lib/state/walk';
 
 	// The body last looked at, at the bottom of the log: searching it shows what it has on it
 	// next to the character's inventory
@@ -23,9 +24,12 @@
 
 	function searching() {
 		if (!character || !body || !canAct) return;
-		const { state, done } = searchBody(game(), character, body);
-		apply(state);
-		if (done) panelsStore.openBody(body.id);
+		// Walking up to it first when it is out of reach: see reachAndDo()
+		reachCharacter(character, body, (walker, target) => {
+			const { state, done } = searchBody(game(), walker, target);
+			apply(state);
+			if (done) panelsStore.openBody(target.id);
+		});
 	}
 </script>
 

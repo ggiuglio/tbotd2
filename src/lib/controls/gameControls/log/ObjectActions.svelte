@@ -1,11 +1,8 @@
 <script lang="ts">
-	import { untrack } from 'svelte';
 	import type { MapObject } from '$lib/engine/types';
 	import { logStore } from './store.svelte';
-	import { movementAvailable } from '$lib/rules/move';
 	import {
 		doObjectAction,
-		inReach,
 		inspect,
 		open,
 		searchForTraps,
@@ -17,7 +14,7 @@
 	import { mapStore } from '$lib/state/map.svelte';
 	import { panelsStore } from '$lib/state/panels.svelte';
 	import { turnsStore } from '$lib/state/turns.svelte';
-	import { walkTo } from '$lib/state/walk';
+	import { reachObject } from '$lib/state/walk';
 	import type { Character } from '$lib/engine/types';
 
 	// The object last looked at, at the bottom of the log: what the character can do with it.
@@ -38,41 +35,16 @@
 
 	type Action = (character: Character, object: MapObject) => ObjectResult;
 
-	// What to do with the object once the character has walked up to it
-	let pending: { characterId: string; objectId: string; action: Action; then?: () => void } | undefined;
-
-	// Runs the rule and keeps its result; then() follows when it was carried out. Out of reach with movement
-	// left, the character first walks up to the object and the rule runs on arrival, see the effect below
+	// Runs the rule and keeps its result; then() follows when it was carried out. The character walks up to the
+	// object first when it is out of reach: see reachAndDo()
 	function run(action: Action, then?: () => void) {
 		if (!character || !object || !canAct) return;
-		if (!inReach(character, object) && movementAvailable(game(), character) > 0) {
-			const sighting = { description: object.description, point: object.center, object };
-			if (walkTo(character, object.center, sighting)) {
-				pending = { characterId: character.id, objectId: object.id, action, then };
-			}
-			return;
-		}
-		carryOut(character, object, action, then);
-	}
-
-	function carryOut(character: Character, object: MapObject, action: Action, then?: () => void) {
-		const { state, done } = action(character, object);
-		apply(state);
-		if (done) then?.();
-	}
-
-	// The walk is over: what was asked is done, unless the character fell on the way or stopped short of the object
-	$effect(() => {
-		if (animationStore.current || !pending) return;
-		const { characterId, objectId, action, then } = pending;
-		pending = undefined;
-		untrack(() => {
-			const walker = charactersStore.find(characterId);
-			const target = mapStore.current.objects.find((o) => o.id === objectId);
-			if (!walker || walker.dead || !target || turnsStore.activeId !== walker.id) return;
-			if (inReach(walker, target)) carryOut(walker, target, action, then);
+		reachObject(character, object, (walker, target) => {
+			const { state, done } = action(walker, target);
+			apply(state);
+			if (done) then?.();
 		});
-	});
+	}
 
 	function opening() {
 		const id = object?.id;

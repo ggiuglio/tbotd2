@@ -18,6 +18,7 @@ import { apply, game } from './game';
 import { mapStore } from './map.svelte';
 import { panelsStore } from './panels.svelte';
 import { turnsStore } from './turns.svelte';
+import { dropPending } from './walk';
 
 // What the party left behind in a level: its map (doors, containers, revealed sections) and its NPCs,
 // the dead included, as they were
@@ -209,6 +210,7 @@ function enter(id: string, party: PartyMember[], from?: string, through?: string
 // Nothing on screen belongs to the game that was there before: no walk under way, no options under the log, no panel
 function clearView() {
 	animationStore.stop();
+	dropPending();
 	dialogueStore.clear();
 	ambientStore.clear();
 	effectsStore.clear();

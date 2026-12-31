@@ -57,7 +57,7 @@
 	import { inCombat } from '$lib/rules/combat';
 	import { attack } from '$lib/rules/attack';
 	import { movementAvailable, thingAt } from '$lib/rules/move';
-	import { walkTo } from '$lib/state/walk';
+	import { finishWalk, walkTo } from '$lib/state/walk';
 	import { equipItem } from '$lib/rules/equip';
 	import { talk } from '$lib/rules/talk';
 	import { activeId, endTurn, FULL_ACTIONS, makeActive } from '$lib/rules/turns';
@@ -435,7 +435,7 @@
 			const shown = [...walks, ...strolls].reduce((all, walk) => applyMove(all, walk, now), chars);
 			if (current) render(ctx, currentMap, shown, id);
 			else render(ctx, currentMap, shown, id, range, threats, attack, band);
-			if (current && walks.every((walk) => isMoveFinished(walk, now))) animationStore.stop();
+			if (current && walks.every((walk) => isMoveFinished(walk, now))) finishWalk();
 			else if (!current && strolls.some((walk) => isMoveFinished(walk, now))) ambientStore.prune(now);
 			else frame = requestAnimationFrame(tick);
 		});
